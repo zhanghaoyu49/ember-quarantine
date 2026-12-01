@@ -46,7 +46,7 @@ export function landmarkBuilding(b){
     for(let x=1;x<w;x+=2.5)a.box(x,h*.75,d/2,1.2,.2,d*.8,mat(0x3e5550));
     sign(b.sign,w/2,2.85,d+.45,'#d9e9c5',2.8);
   }else{
-    a.box(w/2,0,d/2,w,h,dark);a.box(w/2,0,d/2,w+.25,.4,d+.25,concrete);
+    a.box(w/2,0,d/2,w,h,d,dark);a.box(w/2,0,d/2,w+.25,.4,d+.25,concrete);
     for(let k=1.2;k<h-.3;k+=1.25){a.box(w/2,k,d+.025,w-.25,.85,.12,glass);a.box(w+.025,k,d/2,.12,.85,d-.25,glass);for(let x=.8;x<w;x+=1.2)a.box(x,k,d+.1,.09,.85,.12,steel);for(let z=.8;z<d;z+=1.2)a.box(w+.1,k,z,.12,.85,.09,steel);}
     for(let x=1;x<w;x+=2.2)a.box(x,0,d+.2,.22,h,.24,concrete);
     a.box(w/2,h,d/2,w+.16,.25,d+.16,concrete);sign(b.sign,w/2,2.8,d+.38,'#bfdedc',2.9);

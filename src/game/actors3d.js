@@ -11,11 +11,20 @@ export function makeActor(e,player=false){
   const legs=[limb(-.14,.8,0,.21,.64,.23,cloth),limb(.14,.8,0,.21,.64,.23,cloth)];legs.forEach(l=>g.add(l));
   const arms=[limb(-.32,1.23,0,.17,.47,.2,armor),limb(.32,1.23,0,.17,.47,.2,armor)];arms.forEach(l=>{l.rotation.x=-.65;g.add(l);});
   const gun=new THREE.Group();gun.position.set(.25,1.07,.2);const weapon=new Batch();weapon.box(0,0,.25,heavy?.18:.12,.16,heavy?.75:.58,dark);weapon.box(0,.05,.67,.065,.07,.38,steel);weapon.box(0,-.15,.14,.12,.16,.19,dark);gun.add(weapon.finish());g.add(gun);
+  let muzzle=null;
+  if(player){
+    const flash=new Batch();
+    flash.sphere(0,-.075,.08,.09,.15,.22,mat(0xffbe60,.6,0,2.4));
+    muzzle=flash.finish(false);
+    muzzle.position.set(0,.08,.86);
+    muzzle.visible=false;
+    gun.add(muzzle);
+  }
   const model=new THREE.Group();model.add(g);const k=boss?1.65:heavy?1.13:1;g.scale.setScalar(k);
   const ring=new THREE.Mesh(new THREE.RingGeometry(.48,.53,40),new THREE.MeshBasicMaterial({color:player?0x8be9bd:0xd0785f,side:THREE.DoubleSide,transparent:true,opacity:.8,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.035;ring.scale.setScalar(k);model.add(ring);
   const shadow=new THREE.Mesh(new THREE.CircleGeometry(.48,24),new THREE.MeshBasicMaterial({color:0x071017,transparent:true,opacity:.35,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.025;shadow.scale.setScalar(k);model.add(shadow);
   const health=new THREE.Group(),back=new THREE.Mesh(new THREE.PlaneGeometry(1.05,.095),new THREE.MeshBasicMaterial({color:0x16232a,depthTest:false})),fill=new THREE.Mesh(new THREE.PlaneGeometry(1,.06),new THREE.MeshBasicMaterial({color:boss?0xffb763:0xe97760,depthTest:false}));fill.position.z=.01;health.add(back,fill);health.position.y=2.1*k;model.add(health);health.visible=!player;
-  return {model,g,body,legs,arms,gun,ring,health,fill,k,lastX:e.x,lastY:e.y,walk:0};
+  return {model,g,body,legs,arms,gun,muzzle,ring,health,fill,k,lastX:e.x,lastY:e.y,walk:0};
 }
 export function updateActor(a,e,t,dt,camera,player=false){
   a.model.position.set(e.x,.02,e.y);a.model.visible=true;
@@ -23,7 +32,11 @@ export function updateActor(a,e,t,dt,camera,player=false){
   a.g.rotation.z=0;a.g.position.y=0;a.ring.visible=true;
   const dx=e.x-a.lastX,dz=e.y-a.lastY,speed=Math.hypot(dx,dz)/Math.max(.001,dt);a.lastX=e.x;a.lastY=e.y;
   const heading=e.angle??(speed>.15?Math.atan2(dz,dx):0);a.g.rotation.y=Math.PI/2-heading;a.walk+=dt*(speed>.1?Math.min(13,speed*3):0);
-  const stride=speed>.1?Math.sin(a.walk)*.46:0;a.legs[0].rotation.x=stride;a.legs[1].rotation.x=-stride;a.body.position.y=Math.abs(stride)*.08;a.gun.position.z=.2-(player&&e.shot>.12?.09:0);
+  const stride=speed>.1?Math.sin(a.walk)*.46:0;a.legs[0].rotation.x=stride;a.legs[1].rotation.x=-stride;a.body.position.y=Math.abs(stride)*.08;const recoil=player?Math.min(1,e.shot/.17):0;
+  a.gun.position.z=.2-.12*recoil*recoil;
+  a.gun.rotation.x=-.13*recoil;
+  if(a.muzzle)a.muzzle.visible=e.shot>.11;
+  a.body.rotation.x=-.18*Math.min(1,(e.flash||0)/.12);
   a.ring.material.color.set(e.wind>0?0xff6542:player?0x8be9bd:0xd0785f);a.ring.material.opacity=e.wind>0?.6+.35*Math.sin(t*24):.75;
   a.health.visible=!player&&(e.hp<e.max||e.type==='boss');a.health.quaternion.copy(camera.quaternion);a.fill.scale.x=player?1:Math.max(0,e.hp/e.max);a.fill.position.x=-(1-a.fill.scale.x)/2;
 }

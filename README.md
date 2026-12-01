@@ -66,3 +66,7 @@ git push -u origin main
 - 未选定本项目的开源许可。公开分享仓库并不自动授权他人复制/改作；如需开放授权请项目所有者确定许可证。Three.js 等第三方依赖各自适用其许可证。
 
 参考品质标杆：Cinderwatch（仅学习程序化生产与质量目标；本游戏未复制该项目的代码或素材）。
+
+## V0.4 开发分支
+
+本分支修复办公楼模型导致首帧中断的问题，加入玩家枪口闪光、枪械后坐与敌人受击动作。窄屏、触屏和已识别的软件光栅器自动关闭实时阴影，保留角色脚下的接触阴影。可用系统 Chromium 复测，例如在 Linux 上运行 `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium npm run test:browser`。本轮验证结果见 [开发验证记录](docs/development-validation.md)。

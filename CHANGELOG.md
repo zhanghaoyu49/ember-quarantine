@@ -1,5 +1,12 @@
 # Changelog
 
+## V0.4 开发中
+- 修复办公楼主体尺寸缺失导致的 WebGL 首帧崩溃。
+- 加入玩家枪口闪光、平滑后坐和敌人受击动作。
+- 移动端与已识别的软件光栅器关闭实时阴影，软件渲染降低内部分辨率。
+- 游戏循环在慢帧中分步推进，减少低帧率导致的撤离计时拖延。
+- 增加依赖锁文件和系统 Chromium 测试入口。
+
 ## 0.3.0 — migration baseline
 - Integrate hand-authored city layout, 26 buildings, 25 supply points, 20 enemies, landmark geometry and cover collision.
 - Retain V0.2 WebGL rendering, combat, two-phase Warden boss and extraction; preserve local save key.

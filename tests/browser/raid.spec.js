@@ -5,7 +5,8 @@ async function walkNorth(page,target){await page.keyboard.down('w');await page.k
 test('renderer initializes and displays a playable scene',async({page},testInfo)=>{
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await start(page);await expect.poll(async()=>(await snap(page)).left).toBeLessThan(1200);
-  const renderer=(await snap(page)).renderer;expect(['webgl','canvas']).toContain(renderer);
+  const renderer=(await snap(page)).renderer;if(process.env.REQUIRE_WEBGL)expect(renderer).toBe('webgl');
+  else expect(['webgl','canvas']).toContain(renderer);
   if(renderer!=='webgl')testInfo.annotations.push({type:'renderer',description:'Canvas fallback; true WebGL not verified by this run'});
   await page.screenshot({path:testInfo.outputPath('start-district.png')});expect(errors).toEqual([]);
 });

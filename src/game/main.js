@@ -40,9 +40,14 @@ function updateHud(){
   $('prompt').classList.toggle('visible',!!$('prompt').textContent);render.minimap(game);
 }
 function frame(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const elapsed=Math.min(.25,(now-last)/1000);
+  const dt=Math.min(.05,elapsed);
+  last=now;
   const prevAmmo=game.player.ammo,prevHp=game.player.hp;
-  game.step(dt,input());if(game.player.ammo<prevAmmo)audio.tone(105,.075,'sawtooth',.035);if(game.player.hp<prevHp)audio.tone(70,.14,'triangle',.08);
+  const controls=input();
+  const steps=Math.max(1,Math.ceil(elapsed/.05));
+  for(let i=0;i<steps;i++)game.step(elapsed/steps,controls);
+  if(game.player.ammo<prevAmmo)audio.tone(105,.075,'sawtooth',.035);if(game.player.hp<prevHp)audio.tone(70,.14,'triangle',.08);
   if(game.mode!==prior){prior=game.mode;setOverlay(prior);}
   render.draw(game,dt);feedTime-=dt;$('feed').style.opacity=feedTime>0?'1':'0';
   uiTime+=dt;if(uiTime>.1){uiTime=0;updateHud();}requestAnimationFrame(frame);
