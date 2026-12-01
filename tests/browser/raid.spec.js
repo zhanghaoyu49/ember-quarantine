@@ -1,0 +1,27 @@
+import {test,expect} from '@playwright/test';
+const snap=page=>page.evaluate(()=>window.gameSnapshot());
+async function start(page){await page.goto('./');await expect(page.locator('#start')).toBeVisible();await page.locator('#start').click();await expect.poll(async()=> (await snap(page)).mode).toBe('playing');}
+async function walkNorth(page,target){await page.keyboard.down('w');await page.keyboard.down('d');try{await expect.poll(async()=>(await snap(page)).player.y,{timeout:30000,intervals:[50,100,200]}).toBeLessThanOrEqual(target);}finally{await page.keyboard.up('w');await page.keyboard.up('d');}}
+test('renderer initializes and displays a playable scene',async({page},testInfo)=>{
+  const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+  await start(page);await expect.poll(async()=>(await snap(page)).left).toBeLessThan(1200);
+  const renderer=(await snap(page)).renderer;expect(['webgl','canvas']).toContain(renderer);
+  if(renderer!=='webgl')testInfo.annotations.push({type:'renderer',description:'Canvas fallback; true WebGL not verified by this run'});
+  await page.screenshot({path:testInfo.outputPath('start-district.png')});expect(errors).toEqual([]);
+});
+test('desktop loot, extraction and local persistence',async({page},testInfo)=>{
+  test.skip(testInfo.project.name!=='desktop','Desktop keyboard workflow');
+  await start(page);await walkNorth(page,73.5);await page.keyboard.press('e');await expect.poll(async()=>(await snap(page)).value).toBeGreaterThan(0);
+  await walkNorth(page,69.6);await page.keyboard.press('e');await expect(page.locator('#headline')).toHaveText('撤离成功',{timeout:30000});
+  const bank=await page.evaluate(()=>Number(localStorage.getItem('eq-bank')));expect(bank).toBeGreaterThan(0);await page.reload();await expect(page.locator('#stash')).toContainText(bank.toLocaleString());
+});
+test('touch HUD and mobile movement',async({page},testInfo)=>{
+  test.skip(testInfo.project.name!=='mobile','Mobile touch workflow');
+  await start(page);await expect(page.locator('#stick')).toBeVisible();await expect(page.locator('#fire')).toBeVisible();await expect(page.locator('#interact')).toBeVisible();
+  // Use actual pointer capture on Chromium's mobile-emulated viewport.
+  const r=await page.locator('#stick').boundingBox();const x=r.x+r.width/2,y=r.y+r.height/2;
+  await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+25,y-25);
+  try{await expect.poll(async()=>(await snap(page)).player.y,{timeout:30000,intervals:[50,100,200]}).toBeLessThanOrEqual(73.5);}finally{await page.mouse.up();}
+  await page.locator('#interact').tap();await expect.poll(async()=>(await snap(page)).value).toBeGreaterThan(0);
+  await page.screenshot({path:testInfo.outputPath('mobile-loot.png')});
+});

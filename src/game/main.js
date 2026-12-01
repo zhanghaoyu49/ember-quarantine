@@ -1,0 +1,51 @@
+import { Game } from './engine.js';
+import { createRenderer } from './renderer3d.js';
+import { createInput } from './input.js';
+import { AudioFx } from './audio.js';
+import { ZONES,dist } from './config.js';
+import { DISTRICT_INFO } from './layout.js';
+const $=id=>document.getElementById(id);
+const audio=new AudioFx();
+let bank=0;try{bank=Number(localStorage.getItem('eq-bank')||0)||0;}catch{}
+let feedTime=0;
+const game=new Game(msg=>{$('feed').textContent=msg;feedTime=3;if(msg.startsWith('获得'))audio.tone(660,.18);});
+const render=createRenderer($('world'),$('map'));
+const input=createInput($('world'),render,game);
+let prior='ready',last=performance.now(),uiTime=0;
+function setOverlay(mode){
+  $('overlay').classList.toggle('hidden',mode==='playing');if(mode==='playing')return;
+  if(mode==='paused'){$('headline').innerHTML='行动<span>暂停</span>';$('sub').textContent='战场时间已冻结';$('bodycopy').textContent='继续行动，或调整设备方向后返回战场。';$('start').innerHTML='继续行动 <span>↗</span>';}
+  else if(mode==='win'||mode==='lose'){
+    if(mode==='win'){bank+=game.value;try{localStorage.setItem('eq-bank',String(bank));}catch{}}
+    $('headline').innerHTML=mode==='win'?'撤离<span>成功</span>':'行动<span>失败</span>';
+    $('sub').textContent=mode==='win'?'战利品已存入安全屋':'本局战利品遗失';
+    $('bodycopy').textContent='搜集估值 ¥'+game.value.toLocaleString()+' · 击败 '+game.kills+' · Boss '+(game.bossDead?'已击败':'未击败')+'。'+(mode==='win'?'成功带出 ¥'+game.value.toLocaleString():'重新行动，规划更安全的撤离路线。');
+    $('start').innerHTML='再次出击 <span>↗</span>';
+  }
+  $('stash').textContent='安全屋资产 ¥'+bank.toLocaleString();
+}
+$('start').onclick=()=>{audio.init();if(game.mode==='paused')game.mode='playing';else{game.start();render.cam={x:game.player.x,y:game.player.y};}prior=game.mode;setOverlay(game.mode);};
+$('pause').onclick=()=>{if(game.mode==='playing'){game.mode='paused';prior='paused';setOverlay('paused');}};
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(game.mode==='playing')$('pause').click();else if(game.mode==='paused')$('start').click();}});
+function updateHud(){
+  const p=game.player,sec=Math.ceil(game.left);
+  $('time').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+  $('hp').textContent=Math.ceil(p.hp);$('hpbar').style.width=p.hp+'%';$('ammo').innerHTML=p.ammo+' <em>/ '+p.reserve+'</em>';
+  $('reloadHint').textContent=p.reload?'换弹中…':'R 换弹 · Q 医疗 '+p.med;
+  $('value').textContent='¥'+game.value.toLocaleString();$('kills').textContent='击败 '+game.kills+' · 医疗 '+p.med;
+  const z=ZONES.slice().sort((a,b)=>dist(a,p)-dist(b,p))[0];$('district').textContent=z.name;
+  const n=game.near();$('objective').textContent=game.value?'前往撤离点，或继续搜集':'搜集物资，安全撤离';
+  $('hint').textContent=game.bossDead?'重装守卫已击败 · 返回撤离点':(DISTRICT_INFO[z.name]||'北部货运区')+(z.name==='北部货运区'?' · 可选挑战':'');
+  $('prompt').textContent=game.mode!=='playing'?'':game.extract>0?'撤离中 '+Math.ceil(game.extract)+' 秒':n.box?'[E] 搜索物资箱':n.exit?'[E] 启动撤离 · 3秒':'';
+  $('prompt').classList.toggle('visible',!!$('prompt').textContent);render.minimap(game);
+}
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const prevAmmo=game.player.ammo,prevHp=game.player.hp;
+  game.step(dt,input());if(game.player.ammo<prevAmmo)audio.tone(105,.075,'sawtooth',.035);if(game.player.hp<prevHp)audio.tone(70,.14,'triangle',.08);
+  if(game.mode!==prior){prior=game.mode;setOverlay(prior);}
+  render.draw(game,dt);feedTime-=dt;$('feed').style.opacity=feedTime>0?'1':'0';
+  uiTime+=dt;if(uiTime>.1){uiTime=0;updateHud();}requestAnimationFrame(frame);
+}
+setOverlay('ready');updateHud();requestAnimationFrame(frame);
+window.gameSnapshot=()=>({mode:game.mode,player:{...game.player},value:game.value,kills:game.kills,left:game.left,bossDead:game.bossDead,renderer:document.documentElement.dataset.renderer,district:ZONES.slice().sort((a,b)=>dist(a,game.player)-dist(b,game.player))[0].name});

@@ -1,0 +1,29 @@
+import * as THREE from 'three';
+import { Batch,mat } from './art.js';
+function limb(x,y,z,w,h,d,m){const group=new THREE.Group();group.position.set(x,y,z);const a=new Batch();a.box(0,-h,0,w,h,d,m);group.add(a.finish());return group;}
+export function makeActor(e,player=false){
+  const boss=e.type==='boss',heavy=e.type==='guard'||boss,armor=mat(player?0x79b5a9:boss?0xc5a06c:heavy?0x875f50:0xa17c53,.65,.2),cloth=mat(0x293b42),dark=mat(0x17282d,.7,.15),steel=mat(0x657775,.45,.5);
+  const a=new Batch(),g=new THREE.Group(),body=new THREE.Group();
+  a.box(0,.82,0,.48,.56,.32,armor);a.box(0,.9,-.21,.37,.38,.15,dark);a.box(0,1.39,0,.33,.32,.33,armor);a.box(0,1.47,.18,.29,.12,.035,mat(player?0x8af0dc:0xffa76b,.3,.15,1.1));a.box(0,.73,0,.48,.12,.36,dark);
+  for(const x of [-.16,.16])a.box(x,.93,.19,.13,.19,.12,steel);
+  if(heavy){for(const x of [-.32,.32])a.box(x,1.13,0,.28,.25,.38,armor);a.box(0,.91,-.29,.54,.51,.23,dark);if(boss){a.box(0,1.57,-.13,.47,.18,.35,steel);a.box(0,1.06,.19,.28,.29,.08,mat(0xff6841,.4,.1,1.8));}}
+  body.add(a.finish());g.add(body);
+  const legs=[limb(-.14,.8,0,.21,.64,.23,cloth),limb(.14,.8,0,.21,.64,.23,cloth)];legs.forEach(l=>g.add(l));
+  const arms=[limb(-.32,1.23,0,.17,.47,.2,armor),limb(.32,1.23,0,.17,.47,.2,armor)];arms.forEach(l=>{l.rotation.x=-.65;g.add(l);});
+  const gun=new THREE.Group();gun.position.set(.25,1.07,.2);const weapon=new Batch();weapon.box(0,0,.25,heavy?.18:.12,.16,heavy?.75:.58,dark);weapon.box(0,.05,.67,.065,.07,.38,steel);weapon.box(0,-.15,.14,.12,.16,.19,dark);gun.add(weapon.finish());g.add(gun);
+  const model=new THREE.Group();model.add(g);const k=boss?1.65:heavy?1.13:1;g.scale.setScalar(k);
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.48,.53,40),new THREE.MeshBasicMaterial({color:player?0x8be9bd:0xd0785f,side:THREE.DoubleSide,transparent:true,opacity:.8,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.035;ring.scale.setScalar(k);model.add(ring);
+  const shadow=new THREE.Mesh(new THREE.CircleGeometry(.48,24),new THREE.MeshBasicMaterial({color:0x071017,transparent:true,opacity:.35,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.025;shadow.scale.setScalar(k);model.add(shadow);
+  const health=new THREE.Group(),back=new THREE.Mesh(new THREE.PlaneGeometry(1.05,.095),new THREE.MeshBasicMaterial({color:0x16232a,depthTest:false})),fill=new THREE.Mesh(new THREE.PlaneGeometry(1,.06),new THREE.MeshBasicMaterial({color:boss?0xffb763:0xe97760,depthTest:false}));fill.position.z=.01;health.add(back,fill);health.position.y=2.1*k;model.add(health);health.visible=!player;
+  return {model,g,body,legs,arms,gun,ring,health,fill,k,lastX:e.x,lastY:e.y,walk:0};
+}
+export function updateActor(a,e,t,dt,camera,player=false){
+  a.model.position.set(e.x,.02,e.y);a.model.visible=true;
+  if(e.hp<=0){a.g.rotation.z=1.52;a.g.position.y=.2;a.health.visible=false;a.ring.visible=false;return;}
+  a.g.rotation.z=0;a.g.position.y=0;a.ring.visible=true;
+  const dx=e.x-a.lastX,dz=e.y-a.lastY,speed=Math.hypot(dx,dz)/Math.max(.001,dt);a.lastX=e.x;a.lastY=e.y;
+  const heading=e.angle??(speed>.15?Math.atan2(dz,dx):0);a.g.rotation.y=Math.PI/2-heading;a.walk+=dt*(speed>.1?Math.min(13,speed*3):0);
+  const stride=speed>.1?Math.sin(a.walk)*.46:0;a.legs[0].rotation.x=stride;a.legs[1].rotation.x=-stride;a.body.position.y=Math.abs(stride)*.08;a.gun.position.z=.2-(player&&e.shot>.12?.09:0);
+  a.ring.material.color.set(e.wind>0?0xff6542:player?0x8be9bd:0xd0785f);a.ring.material.opacity=e.wind>0?.6+.35*Math.sin(t*24):.75;
+  a.health.visible=!player&&(e.hp<e.max||e.type==='boss');a.health.quaternion.copy(camera.quaternion);a.fill.scale.x=player?1:Math.max(0,e.hp/e.max);a.fill.position.x=-(1-a.fill.scale.x)/2;
+}

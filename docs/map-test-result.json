@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "buildings": 26,
+  "covers": 26,
+  "props": 50,
+  "cratesReachable": 25,
+  "enemySpawns": 20,
+  "exitsReachable": 2,
+  "bossReachable": true,
+  "tutorialRoute": true,
+  "coverCollisionAndLOS": true,
+  "connectedHalfUnitSamples": 15745
+}
