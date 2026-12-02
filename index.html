@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0d1822" />
   <title>余烬封锁区 · EMBER QUARANTINE</title>
-  <script type="module" crossorigin src="./assets/index-Dm7pDwEH.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-xTDsqb2o.css">
+  <script type="module" crossorigin src="./assets/index-ClrfCyHr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BG6pttND.css">
 </head>
 <body>
 <div id="app">
   <canvas id="world" aria-label="城市战斗地图"></canvas>
   <div class="grain"></div>
   <header class="top">
-    <div class="brand"><span>EQ / 04A</span><b>余烬封锁区</b><small>EMBER QUARANTINE</small></div>
+    <div class="brand"><span>EQ / 05</span><b>余烬封锁区</b><small>EMBER QUARANTINE</small></div>
     <div class="timer"><small>封锁剩余时间</small><strong id="time">20:00</strong></div>
     <button id="pause" aria-label="暂停">Ⅱ</button>
   </header>
@@ -22,11 +22,12 @@
   <div id="feed" aria-live="polite"></div><div id="prompt"></div>
   <div class="hud">
     <div class="health"><small>生命 / VITALS</small><strong id="hp">100</strong><div class="bar"><i id="hpbar"></i></div></div>
-    <div class="ammo"><small>CARBINE / MK-01</small><strong id="ammo">30 <em>/ 120</em></strong><small id="reloadHint">R 换弹</small></div>
-    <div class="loot"><small>背包估值</small><strong id="value">¥0</strong><small id="kills">击败 0</small></div>
+    <div class="ammo"><small id="weapon-name">主武器</small><strong id="ammo">30 <em>/ 120</em></strong><small id="reloadHint">R 换弹</small></div>
+    <div class="loot"><small>搜获估值</small><strong id="value">¥0</strong><small id="kills">击败 0</small></div>
   </div>
-  <div class="desktop-help">WASD 移动 · 鼠标瞄准 / 左键射击 · E 交互 · R 换弹 · Q 治疗</div>
+  <div class="desktop-help">WASD 移动 · 鼠标瞄准 / 左键射击 · E 交互 · Tab 背包 · R 换弹 · Q 治疗</div>
   <div class="touch"><div id="stick" aria-label="移动摇杆"><i></i></div><div class="actions"><button id="heal">治疗</button><button id="reload">换弹</button><button id="interact">交互</button><button id="fire">射击</button></div></div>
-  <div id="overlay" class="overlay"><div class="panel"><div class="eyebrow">FIELD OPERATIONS / 04A</div><h1 id="headline">余烬<span>封锁区</span></h1><p id="sub">雨夜 · 第七街区 · 20分钟封锁</p><div id="bodycopy">城市已经失守。穿过废弃商业街、车站与货运区，搜集遗留物资，在封锁倒计时结束前抵达绿色撤离点。<br><br>击败巡逻敌人，或挑战重装守卫获取高价值物资。阵亡将失去本局战利品。</div><div class="brief"><span>单人 PVE</span><span>45° 等距视角</span><span>PC / MOBILE</span></div><div class="launch-controls"><label class="quality">画质<select id="quality"><option value="auto">自动</option><option value="high">高</option><option value="medium">中</option><option value="low">低</option></select></label><button id="start">进入封锁区 <span>↗</span></button><button id="landscape" type="button">切换横屏</button><small id="rotate-hint" role="status"></small></div><small id="stash">安全屋资产 ¥0</small></div></div>
+  <button id="bag-toggle" hidden>背包</button><aside id="raid-pack" hidden></aside>
+  <section id="shelter"></section><div id="overlay" class="overlay"><div class="panel"><div class="eyebrow">FIELD OPERATIONS / 05</div><h1 id="headline">余烬<span>封锁区</span></h1><p id="sub">雨夜 · 第七街区 · 20分钟封锁</p><div id="bodycopy">城市已经失守。穿过废弃商业街、车站与货运区，搜集遗留物资，在封锁倒计时结束前抵达绿色撤离点。<br><br>击败巡逻敌人，或挑战重装守卫获取高价值物资。阵亡将失去本局战利品。</div><div class="brief"><span>单人 PVE</span><span>45° 等距视角</span><span>PC / MOBILE</span></div><div class="launch-controls"><label class="quality">画质<select id="quality"><option value="auto">自动</option><option value="high">高</option><option value="medium">中</option><option value="low">低</option></select></label><button id="resume">进入封锁区 <span>↗</span></button><button id="landscape" type="button">切换横屏</button><small id="rotate-hint" role="status"></small></div><small id="stash">安全屋资产 ¥0</small></div></div>
 </div>
 </body></html>
