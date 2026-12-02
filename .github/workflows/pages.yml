@@ -39,7 +39,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pages: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,11 +47,10 @@ jobs:
         with:
           name: verified-game
           path: ${{ runner.temp }}/game
-      - name: Update tested static files and request a branch build
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Update tested static files
         run: |
           rsync -a --delete --exclude=.git --exclude=.nojekyll "$RUNNER_TEMP/game/" ./
+          printf '%s\n' "$GITHUB_SHA" > version.txt
           touch .nojekyll
           git config user.name github-actions
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
@@ -61,4 +59,3 @@ jobs:
             git commit -m "Publish verified game $GITHUB_SHA"
             git push origin HEAD:gh-pages
           fi
-          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
