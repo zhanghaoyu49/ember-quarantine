@@ -9,10 +9,20 @@ export class RaidPack{
     const kinds=['tools','military','medical','locker','terminal','vault'];
     game.city.boxes.forEach((b,i)=>prepare(b,kinds[i%6],game.random,i===0?['bolt','wire']:[]));
   }
-  get loot(){return [...this.bag.items,...this.safe.items].filter(i=>i.found);}
+  get loot(){return [...this.bag.items,...this.safe.items,...(this.game.equipment.weapon.magazine||[])].filter(i=>i.found);}
   sync(){const p=this.game.player;p.reserve=this.bag.items.filter(i=>i.type==='round').reduce((n,i)=>n+i.qty,0);
     p.med=this.bag.items.filter(i=>healing[i.type]).reduce((n,i)=>n+i.qty,0);this.revision++;}
-  use(type,n){const used=consume(this.bag.items,type,n);if(used)this.spent.push({type,qty:used});this.sync();return used;}
+  recordSpent(type,qty){const row=this.spent.find(i=>i.type===type);if(row)row.qty+=qty;else this.spent.push({type,qty});}
+  loadAmmo(n){
+    const gun=this.game.equipment.weapon;gun.magazine??=[];
+    for(const i of [...this.bag.items].filter(i=>i.type==='round')){
+      const take=Math.min(n,i.qty);if(!take)break;
+      gun.magazine.push({type:'round',qty:take,bound:i.bound,found:i.found});n-=take;i.qty-=take;
+      if(!i.qty)this.bag.items.splice(this.bag.items.indexOf(i),1);
+    }
+    this.sync();
+  }
+  use(type,n){const used=consume(this.bag.items,type,n);if(used)this.recordSpent(type,used);this.sync();return used;}
   nearest(){const p=this.game.player;return this.game.city.boxes.filter(b=>available(b)&&dist(b,p)<2.6).sort((a,b)=>dist(a,p)-dist(b,p))[0];}
   open(b){this.search=b;this.panel=true;this.revision++;if(b.kind==='loose'){b.revealed=b.contents.length;b.opened=true;this.take(b.contents[0]?.id);this.close();}}
   close(){if(this.panel){this.search=null;this.panel=false;this.revision++;}}
