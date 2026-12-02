@@ -20,7 +20,15 @@ export function makeActor(e,player=false){
     muzzle.visible=false;
     gun.add(muzzle);
   }
-  const model=new THREE.Group();model.add(g);const k=boss?1.65:heavy?1.13:1;g.scale.setScalar(k);
+  if(player){
+    const pack=new Batch();pack.box(0,.72,-.25,.5,.55,.27,mat(0x406575));
+    for(const x of [-.22,.22])pack.box(x,.83,-.4,.09,.34,.08,mat(0x7bf2db,.4,0,1.2));
+    pack.sphere(0,1.53,0,.25,.16,.24,mat(0xadc5ae));body.add(pack.finish());
+  }else if(boss){
+    const plates=new Batch();for(const x of [-.36,.36])plates.box(x,1.14,0,.32,.48,.44,armor);
+    plates.box(0,.8,-.4,.6,.85,.27,steel);body.add(plates.finish());
+  }
+  const model=new THREE.Group();model.add(g);const k=boss?1.85:heavy?1.27:player?1.3:1.14;g.scale.setScalar(k);
   const ring=new THREE.Mesh(new THREE.RingGeometry(.48,.53,40),new THREE.MeshBasicMaterial({color:player?0x8be9bd:0xd0785f,side:THREE.DoubleSide,transparent:true,opacity:.8,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.035;ring.scale.setScalar(k);model.add(ring);
   const shadow=new THREE.Mesh(new THREE.CircleGeometry(.48,24),new THREE.MeshBasicMaterial({color:0x071017,transparent:true,opacity:.35,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.025;shadow.scale.setScalar(k);model.add(shadow);
   const health=new THREE.Group(),back=new THREE.Mesh(new THREE.PlaneGeometry(1.05,.095),new THREE.MeshBasicMaterial({color:0x16232a,depthTest:false})),fill=new THREE.Mesh(new THREE.PlaneGeometry(1,.06),new THREE.MeshBasicMaterial({color:boss?0xffb763:0xe97760,depthTest:false}));fill.position.z=.01;health.add(back,fill);health.position.y=2.1*k;model.add(health);health.visible=!player;

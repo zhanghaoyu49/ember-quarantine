@@ -36,7 +36,7 @@ export class Batch {
   sphere(x,y,z,w,h,d,m){this.part(unitSphere,x,y,z,w,h,d,m);}
   finish(shadows=true){
     const group=new THREE.Group();
-    for(const [m,gs] of this.buckets){const geo=mergeGeometries(gs,false);gs.forEach(g=>g.dispose());if(!geo)continue;const mesh=new THREE.Mesh(geo,m);mesh.castShadow=shadows&&!m.emissiveIntensity;mesh.receiveShadow=true;group.add(mesh);}return group;
+    for(const [m,gs] of this.buckets){const geo=mergeGeometries(gs,false);gs.forEach(g=>g.dispose());if(!geo)continue;const mesh=new THREE.Mesh(geo,m);mesh.castShadow=shadows&&m.emissive.getHex()===0;mesh.receiveShadow=true;group.add(mesh);}return group;
   }
 }
 export function label(text,color='#c9e5df',width=256){

@@ -10,6 +10,9 @@ let bank=0;try{bank=Number(localStorage.getItem('eq-bank')||0)||0;}catch{}
 let feedTime=0;
 const game=new Game(msg=>{$('feed').textContent=msg;feedTime=3;if(msg.startsWith('获得'))audio.tone(660,.18);});
 const render=createRenderer($('world'),$('map'));
+const quality=$('quality');
+quality.disabled=!render.setQuality;
+quality.onchange=()=>render.setQuality?.(quality.value);
 const input=createInput($('world'),render,game);
 let prior='ready',last=performance.now(),uiTime=0;
 function setOverlay(mode){
@@ -49,8 +52,13 @@ function frame(now){
   for(let i=0;i<steps;i++)game.step(elapsed/steps,controls);
   if(game.player.ammo<prevAmmo)audio.tone(105,.075,'sawtooth',.035);if(game.player.hp<prevHp)audio.tone(70,.14,'triangle',.08);
   if(game.mode!==prior){prior=game.mode;setOverlay(prior);}
-  render.draw(game,dt);feedTime-=dt;$('feed').style.opacity=feedTime>0?'1':'0';
+  render.measure?.(now);render.draw(game,dt);feedTime-=dt;$('feed').style.opacity=feedTime>0?'1':'0';
   uiTime+=dt;if(uiTime>.1){uiTime=0;updateHud();}requestAnimationFrame(frame);
 }
 setOverlay('ready');updateHud();requestAnimationFrame(frame);
 window.gameSnapshot=()=>({mode:game.mode,player:{...game.player},value:game.value,kills:game.kills,left:game.left,bossDead:game.bossDead,renderer:document.documentElement.dataset.renderer,district:ZONES.slice().sort((a,b)=>dist(a,game.player)-dist(b,game.player))[0].name});
+
+// Vite removes the inspection handle from production bundles.
+if(import.meta.env.DEV && new URLSearchParams(location.search).has('qa')){
+  window.raidQA={game,render,updateHud};
+}

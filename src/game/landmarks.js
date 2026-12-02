@@ -89,9 +89,9 @@ export function landmarkProp(o){
 export function groundDetails(surfaces){
   const a=new Batch(),colors={checkpoint:0x69746d,market:0x5d6e70,plaza:0x828985,cargo:0x655f58,road:0x4e5e66};
   for(const p of surfaces){
-    const h=p.type==='road'?.01:.025,m=mat(colors[p.type]||colors.road,.85,.08);a.box(p.x+p.w/2,h,p.y+p.d/2,p.w,.016,p.d,m);
+    const h=p.type==='road'?.01:.025,m=mat(p.type==='checkpoint'?0x686862:colors[p.type]||colors.road,p.type==='road'?.32:.59,.13);a.box(p.x+p.w/2,h,p.y+p.d/2,p.w,.016,p.d,m);
     if(p.type==='road')continue;
-    const seam=mat(0x445457),step=p.type==='plaza'?2:1.2;
+    const seam=mat(0x445457),step=p.type==='checkpoint'?4:p.type==='plaza'?2:1.6;
     for(let x=p.x+step;x<p.x+p.w;x+=step)a.box(x,h+.017,p.y+p.d/2,.025,.006,p.d,seam);
     for(let z=p.y+step;z<p.y+p.d;z+=step)a.box(p.x+p.w/2,h+.017,z,p.w,.006,.025,seam);
     if(p.type==='cargo'||p.type==='checkpoint')for(const z of [p.y+.4,p.y+p.d-.4])for(let x=p.x+.6;x<p.x+p.w-.6;x+=1.1)a.box(x,h+.026,z,.65,.012,.09,mat(0xc9a26a));

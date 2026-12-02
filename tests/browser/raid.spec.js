@@ -14,6 +14,13 @@ test('desktop loot, extraction and local persistence',async({page},testInfo)=>{
   test.skip(testInfo.project.name!=='desktop','Desktop keyboard workflow');
   await start(page);await walkNorth(page,73.5);await page.keyboard.press('e');await expect.poll(async()=>(await snap(page)).value).toBeGreaterThan(0);
   await walkNorth(page,69.6);await page.keyboard.press('e');await expect(page.locator('#headline')).toHaveText('撤离成功',{timeout:30000});
+  await page.locator('#start').click();
+  await expect.poll(async()=>(await snap(page)).value).toBe(0);
+  await page.keyboard.down(' ');
+  try{await expect.poll(async()=>(await snap(page)).player.ammo).toBeLessThan(30);}
+  finally{await page.keyboard.up(' ');}
+  await page.keyboard.press('r');
+  await expect.poll(async()=>(await snap(page)).player.ammo).toBe(30);
   const bank=await page.evaluate(()=>Number(localStorage.getItem('eq-bank')));expect(bank).toBeGreaterThan(0);await page.reload();await expect(page.locator('#stash')).toContainText(bank.toLocaleString());
 });
 test('touch HUD and mobile movement',async({page},testInfo)=>{

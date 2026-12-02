@@ -1,4 +1,4 @@
-name: Test and deploy to GitHub Pages
+name: Verify game and update Pages branch
 on:
   push:
     branches: [main]
@@ -6,54 +6,59 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-      - name: Logic and map regression
-        run: npm test
-      - name: Build static game
-        run: npm run build
-      - name: Install browser
-        run: npx playwright install --with-deps chromium
-      - name: Browser smoke and interaction tests
-        run: npm run test:browser
-      - name: Save browser test artifacts
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+        env:
+          REQUIRE_WEBGL: '1'
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
           name: browser-test-report
-          path: |
-            playwright-report/
-            test-results/
-          if-no-files-found: ignore
-      - name: Configure Pages
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
-      - name: Upload static build
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+          path: playwright-report
+      - uses: actions/upload-artifact@v4
         with:
+          name: verified-game
           path: dist
-  deploy:
+  publish:
+    needs: verify
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: write
+      pages: write
     steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-game
+          path: ${{ runner.temp }}/game
+      - name: Update tested static files and request a branch build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rsync -a --delete --exclude=.git --exclude=.nojekyll "$RUNNER_TEMP/game/" ./
+          touch .nojekyll
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish verified game $GITHUB_SHA"
+            git push origin HEAD:gh-pages
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
