@@ -22,3 +22,9 @@ test('full warehouse routes returns to pending; equipment changes combat',()=>{
  const s=fresh();s.cash=20000;s.plan={...presets['战术']};supply(s);const kit=depart(s);const g=new Game();g.start(10,kit);assert.equal(g.stats[2],36);assert(g.protection>.2);assert(g.speed<5.6);g.shoot();assert.equal(g.player.shot,.09);
  while(used(s)<capacity(s))deposit(s,instance('watch'));g.mode='win';settle(s,kit.id,g);assert(s.pending.some(i=>i.type==='pulse'));
 });
+test('construction consumes stock and cash atomically; unlocked recipes produce real inventory',async()=>{
+ const {upgrade,craft}=await import('../src/raid/hideout.js'),s=fresh();
+ assert.throws(()=>upgrade(s,'store'));assert.equal(s.cash,1200);
+ deposit(s,instance('bolt'));upgrade(s,'store');assert.equal(s.levels.store,2);assert.equal(s.cash,1050);assert(!s.stock.some(i=>i.type==='bolt'));assert.equal(capacity(s),108);
+ deposit(s,instance('cloth'));craft(s,'wrap');assert.equal(s.stock.filter(i=>i.type==='wrap').reduce((n,i)=>n+i.qty,0),4);
+});

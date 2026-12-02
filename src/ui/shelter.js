@@ -1,3 +1,4 @@
+import {drawShelter} from './shelterArt.js';
 import {items,gear,total,worth,rarity} from '../raid/items.js';
 import {icon,itemTitle,info} from './itemView.js';
 import {presets,missing,shortageCost,supply,listPlan,depart,relief} from '../raid/loadout.js';
@@ -5,7 +6,9 @@ import {capacity,used,price,buy,sell,claim,deposit,allowed} from '../raid/econom
 import {readSave,transact} from '../raid/save.js';
 import {settle} from '../raid/settlement.js';
 
-const sections={home:'安全屋',stock:'仓库',plan:'出击配装',shop:'商人'};
+import {upgrade,craft,needsFor,requirement} from '../raid/hideout.js';
+import {facilitiesView,intelText} from './facilitiesView.js';
+const sections={home:'安全屋',stock:'仓库',plan:'出击配装',shop:'商人',facilities:'设施建设'};
 const money=n=>'¥'+Math.round(n).toLocaleString();
 const btn=(key,label,attrs='')=>'<button data-op="'+key+'" '+attrs+'>'+label+'</button>';
 const option=(v,label,sel)=>'<option value="'+v+'" '+(v===sel?'selected':'')+'>'+label+'</option>';
@@ -13,16 +16,17 @@ export function shelter(game,launch){
  const host=document.querySelector('#shelter');
  let tab='home',filter='全部',order='value',status='',checked=new Set(),activeId=null,lastSafe='',busy=false;
  function current(){return readSave(localStorage);}
+ let demand={};
  function row(i,action,select=false){
   const d=items[i.type];
-  return '<article class="stock-row tier'+d.tier+'" title="'+info(i)+'">'+(select?'<input type="checkbox" data-check="'+i.id+'" '+(checked.has(i.id)?'checked':'')+'>':'')+icon(i.type)+'<div><b>'+itemTitle(i)+'</b><small>'+d.category+' · '+rarity[d.tier]+(i.bound?' · 救济专用':'')+'</small></div><em>'+money(worth(i))+'</em>'+action+'</article>';
+  return '<article class="stock-row tier'+d.tier+'" title="'+info(i)+'">'+(select?'<input type="checkbox" data-check="'+i.id+'" '+(checked.has(i.id)?'checked':'')+'>':'')+icon(i.type)+'<div><b>'+itemTitle(i)+'</b><small>'+d.category+' · '+rarity[d.tier]+(i.bound?' · 救济专用':'')+(demand[i.type]?' · 建设所需':'')+'</small></div><em>'+money(worth(i))+'</em>'+action+'</article>';
  }
  function listText(list){return list.length?list.map(itemTitle).join('、'):'无';}
  function draw(){
   if(host.hidden)return;const s=current(),p=s.plan,needs=missing(s);
-  let content='';
+  demand=needsFor(s);let content='';
   if(tab==='home'){
-   content='<div class="base-hero"><small>第七街区 · 地下应急避难所</small><h1>余烬<span>封锁区</span></h1><p>南侧检查站可搜集基础补给。将物资带回仓库，出售或留作建设。</p></div>';
+   content='<div class="base-hero"><canvas id="base-art" aria-label="地下避难所等距剖面"></canvas><small>第七街区 · 地下应急避难所</small><h1>余烬<span>封锁区</span></h1><p>'+intelText(s)+'</p></div>';
    content+='<div class="load-strip"><div><small>当前主武器</small><b>'+items[p.weapon].name+'</b></div><div><small>携行弹药</small><b>'+p.rounds+' 发</b></div><div><small>战备估值</small><b>'+money(listPlan(p).reduce((v,[t,n])=>v+items[t].value*n,0))+'</b></div></div>';
    content+=s.active?btn('recover','结算中断的行动'):needs.length?btn('plan','前往战备台 · 缺少 '+needs.length+' 项'):btn('launch','进入封锁区 ↗','id="start" class="primary"');
   }else if(tab==='plan'){
@@ -44,10 +48,12 @@ export function shelter(game,launch){
     const n=d.type==='round'?30:1;
     return row({type:d.type,qty:n},btn('buy',allowed(s,d.type)?'购买 '+money(price(d.type,s)*n):'设施未解锁','data-type="'+d.type+'" '+(!allowed(s,d.type)?'disabled':'')));
    }).join('');
+  }else if(tab==='facilities'){content=facilitiesView(s);
   }else if(tab==='report'&&s.last){
-   const r=s.last;content='<h2 id="result-title">'+(r.win?'撤离成功':'行动失败')+'</h2><p>行动 '+Math.floor(r.elapsed/60)+' 分 '+Math.floor(r.elapsed%60)+' 秒 · 击败 '+r.kills+'</p><dl>'+Object.entries({'带入估值':money(r.entry),'搜获物资':listText(r.found),'已消耗':listText(r.spent),'已保留':listText(r.kept),'已损失':listText(r.lost),'资产净变化':money(r.net)}).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>'+btn('stock','查看仓库')+btn('home','返回安全屋');
+   const r=s.last;content='<h2 id="result-title">'+(r.win?'撤离成功':'行动失败')+'</h2><p>行动 '+Math.floor(r.elapsed/60)+' 分 '+Math.floor(r.elapsed%60)+' 秒 · 击败 '+r.kills+'</p><dl>'+Object.entries({'带入估值':money(r.entry),'搜获物资':listText(r.found),'已消耗':listText(r.spent),'已保留':listText(r.kept),'已损失':listText(r.lost),'资产净变化':money(r.net),'建设材料库存':requirement(s,needsFor(s))}).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>'+btn('stock','查看仓库')+btn('home','返回安全屋');
   }
   host.innerHTML='<div class="shelter-shell"><header><strong>地下避难所 <small>／ 07</small></strong><b id="cash">资金 '+money(s.cash)+'</b></header><nav>'+Object.entries(sections).map(([k,v])=>btn(k,v,'aria-current="'+(k===tab)+'"')).join('')+(s.last?btn('report','行动记录'):'')+'</nav><main>'+content+'<output role="status">'+status+'</output></main></div>';
+  drawShelter(host.querySelector('#base-art'),s.levels);
  }
  function filtered(s){return s.stock.filter(i=>filter==='全部'||items[i.type].category===filter).sort((a,b)=>order==='value'?worth(b)-worth(a):items[a.type].name.localeCompare(items[b.type].name,'zh'));}
  async function action(fn){if(busy)return;busy=true;try{await transact(fn);status='';}catch(e){status=e.message;}finally{busy=false;draw();}}
@@ -65,6 +71,7 @@ export function shelter(game,launch){
   await action(s=>{
    if(s.active&&op!=='recover')throw Error('请先结算上次行动');
    switch(op){
+    case 'upgrade':upgrade(s,t.dataset.key);break;case 'craft':craft(s,t.dataset.type);break;
     case 'recover':settle(s,s.active.id,null);tab='report';break;
     case 'preset':s.plan={...presets[t.dataset.key]};break;
     case 'supply':supply(s);break;case 'relief':relief(s);break;

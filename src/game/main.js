@@ -60,7 +60,7 @@ function frame(now){
   for(let i=0;i<steps;i++)game.step(elapsed/steps,controls);
   if(game.player.ammo<prevAmmo)audio.tone(105,.075,'sawtooth',.035);if(game.player.hp<prevHp)audio.tone(70,.14,'triangle',.08);
   if(game.mode!==prior){prior=game.mode;setOverlay(prior);}
-  render.measure?.(now);render.draw(game,dt);feedTime-=dt;$('feed').style.opacity=feedTime>0?'1':'0';
+  if(game.mode==='playing'||game.mode==='paused'){render.measure?.(now);render.draw(game,dt);}feedTime-=dt;$('feed').style.opacity=feedTime>0?'1':'0';
   base.checkpoint();refreshPack();uiTime+=dt;if(uiTime>.1){uiTime=0;updateHud();}requestAnimationFrame(frame);
 }
 setOverlay('ready');updateHud();requestAnimationFrame(frame);

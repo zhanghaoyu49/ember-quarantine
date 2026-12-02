@@ -1,0 +1,87 @@
+
+added 20 packages in 2s
+
+> ember-quarantine@0.4.0-a test
+> node tests/verify-map.mjs && node --test tests/*.test.mjs
+
+{
+  "result": "PASS",
+  "buildings": 26,
+  "covers": 26,
+  "props": 50,
+  "cratesReachable": 25,
+  "enemySpawns": 20,
+  "exitsReachable": 2,
+  "bossReachable": true,
+  "tutorialRoute": true,
+  "coverCollisionAndLOS": true,
+  "connectedHalfUnitSamples": 15745
+}
+✔ 20 minute countdown; paused time does not advance (13.956727ms)
+✔ starter movement, loot, extraction and replay (4.249776ms)
+✔ empty extraction is blocked and leaving a zone cancels extraction (1.123433ms)
+✔ shooting, reload and healing (3.205815ms)
+✔ patrol kill leaves a searchable body (2.13228ms)
+✔ boss phase two triggers telegraphed strike; moving away avoids it (2.550601ms)
+✔ boss kill gives core; death and timeout end raid (1.942585ms)
+✔ solid cover blocks movement and vision (1.150476ms)
+✔ a building on the camera ray fades independently and restores its original material (35.607641ms)
+✔ grid rotation, bounds, overlap and secure ownership (7.626381ms)
+✔ split and merge conserve quantity (0.360224ms)
+✔ search interruption preserves revealed instances; medicine is consumed (4.857562ms)
+✔ migration reads legacy money only once and leaves the old key intact (5.941813ms)
+✔ departure transfers the original instances, settlement is idempotent and sales credit cash (5.038222ms)
+✔ death retains only the safe pocket; relief cannot be repeatedly sold (2.554934ms)
+✔ full warehouse routes returns to pending; equipment changes combat (2.861533ms)
+✔ construction consumes stock and cash atomically; unlocked recipes produce real inventory (1.406977ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 324.758427
+
+> ember-quarantine@0.4.0-a build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 39 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   3.21 kB │ gzip:   1.68 kB
+dist/assets/index-Cu7MHEPe.css   16.02 kB │ gzip:   4.61 kB
+dist/assets/index-DX-eJWSv.js   615.31 kB │ gzip: 170.74 kB │ map: 2,305.45 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 233ms
+
+> ember-quarantine@0.4.0-a test:browser
+> playwright test
+
+[WebServer] (node:3248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+(node:3268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › tests/browser/raid.spec.js:5:1 › renderer initializes and displays a playable scene (14.1s)
+  ✓  2 [desktop] › tests/browser/raid.spec.js:13:1 › desktop loot, extraction and local persistence (38.8s)
+  -  3 [desktop] › tests/browser/raid.spec.js:28:1 › touch HUD and mobile movement
+  -  4 [desktop] › tests/browser/raid.spec.js:39:1 › landscape accepts two independent thumb contacts
+(node:3565) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [mobile] › tests/browser/raid.spec.js:5:1 › renderer initializes and displays a playable scene (11.3s)
+  -  6 [mobile] › tests/browser/raid.spec.js:13:1 › desktop loot, extraction and local persistence
+  ✓  7 [mobile] › tests/browser/raid.spec.js:28:1 › touch HUD and mobile movement (13.5s)
+  ✓  8 [mobile] › tests/browser/raid.spec.js:39:1 › landscape accepts two independent thumb contacts (12.7s)
+
+  3 skipped
+  5 passed (1.6m)
