@@ -4,6 +4,8 @@ import { createInput } from './input.js';
 import { AudioFx } from './audio.js';
 import { ZONES,dist } from './config.js';
 import { DISTRICT_INFO } from './layout.js';
+import {tables} from '../raid/containers.js';
+import {items} from '../raid/items.js';
 import {shelter} from '../ui/shelter.js';
 import {mountInventory} from '../ui/raidInventory.js';
 const $=id=>document.getElementById(id);
@@ -24,8 +26,8 @@ function setOverlay(mode){
   if(mode==='paused'){$('headline').innerHTML='行动<span>暂停</span>';$('sub').textContent='战场时间已冻结';$('bodycopy').textContent='继续行动，或调整设备方向后返回战场。';$('resume').innerHTML='继续行动 <span>↗</span>';}
 
 }
-const base=shelter(game,kit=>{audio.init();game.start(import.meta.env.DEV?window.raidQA?.seed:undefined,kit);render.cam={x:game.player.x,y:game.player.y};prior='playing';setOverlay('playing');});
-$('resume').onclick=()=>{game.mode='playing';prior='playing';setOverlay('playing');};
+const base=shelter(game,kit=>{audio.init();game.start(import.meta.env.DEV?window.raidQA?.seed:undefined,kit);render.cam={x:game.player.x,y:game.player.y};last=performance.now();prior='playing';setOverlay('playing');});
+$('resume').onclick=()=>{game.mode='playing';last=performance.now();prior='playing';setOverlay('playing');};
 $('landscape').onclick=async()=>{
   const hint=$('rotate-hint');
   try{
@@ -40,6 +42,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(game.pack.panel){g
 function updateHud(){
   const p=game.player,sec=Math.ceil(game.left);
   $('time').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+  $('weapon-name').textContent=items[game.equipment.weapon.type].name;
   $('hp').textContent=Math.ceil(p.hp);$('hpbar').style.width=p.hp+'%';$('ammo').innerHTML=p.ammo+' <em>/ '+p.reserve+'</em>';
   $('reloadHint').textContent=p.reload?'换弹中…':'R 换弹 · Q 医疗 '+p.med;
   $('value').textContent='¥'+game.value.toLocaleString();$('kills').textContent='击败 '+game.kills+' · 医疗 '+p.med;
@@ -47,17 +50,19 @@ function updateHud(){
   const n=game.near();$('objective').textContent=game.value?'前往撤离点，或继续搜集':'搜集物资，安全撤离';
   $('hint').textContent=game.bossDead?'重装守卫已击败 · 返回撤离点':(DISTRICT_INFO[z.name]||'北部货运区')+(z.name==='北部货运区'?' · 可选挑战':'');
   const interactHint=matchMedia('(pointer:coarse)').matches?'点按交互':'[E]';
-  $('prompt').textContent=game.mode!=='playing'?'':game.extract>0?'撤离中 '+Math.ceil(game.extract)+' 秒':n.box?interactHint+' 搜索物资箱':n.exit?interactHint+' 启动撤离 · 3秒':'';
+  $('prompt').textContent=game.mode!=='playing'?'':game.extract>0?'撤离中 '+Math.ceil(game.extract)+' 秒':n.action==='box'?interactHint+' '+tables[n.box.kind][0]+(n.box.key?' · '+items[n.box.key].name:''):n.exit?interactHint+' 启动撤离 · 3秒':'';
   $('prompt').classList.toggle('visible',!!$('prompt').textContent);render.minimap(game);
 }
 function frame(now){
-  const elapsed=Math.min(.25,(now-last)/1000);
+  const realElapsed=Math.max(0,(now-last)/1000);
+  if(game.mode==='playing')game.elapse(realElapsed);
+  const elapsed=Math.min(.25,realElapsed);
   const dt=Math.min(.05,elapsed);
   last=now;
   const prevAmmo=game.player.ammo,prevHp=game.player.hp;
   const controls=input();
   const steps=Math.max(1,Math.ceil(elapsed/.05));
-  for(let i=0;i<steps;i++)game.step(elapsed/steps,controls);
+  for(let i=0;i<steps;i++)game.step(elapsed/steps,controls,false);
   if(game.player.ammo<prevAmmo)audio.tone(105,.075,'sawtooth',.035);if(game.player.hp<prevHp)audio.tone(70,.14,'triangle',.08);
   if(game.mode!==prior){prior=game.mode;setOverlay(prior);}
   if(game.mode==='playing'||game.mode==='paused'){render.measure?.(now);render.draw(game,dt);}feedTime-=dt;$('feed').style.opacity=feedTime>0?'1':'0';

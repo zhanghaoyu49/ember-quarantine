@@ -68,8 +68,8 @@ async function capture(device,viewport,shots){
     await page.keyboard.down(' ');
     try{await page.waitForFunction(()=>gameSnapshot().bossDead);}
     finally{await page.keyboard.up(' ');}
-    const value=await page.evaluate(()=>gameSnapshot().value);
-    if(value!==3500)throw new Error('Missing Warden core');
+    const dropped=await page.evaluate(()=>raidQA.game.city.boxes.some(b=>b.boss&&b.contents.some(i=>i.type==='core')));
+    if(!dropped)throw new Error('Missing Warden core');
   }
   if(Object.keys(metrics).length)await writeFile(dir+'/performance.json',JSON.stringify(metrics,null,2)+'\n');
   await page.close();

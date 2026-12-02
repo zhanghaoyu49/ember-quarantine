@@ -21,13 +21,21 @@ export function mountInventory(game){
   revision=p.revision;oldPack=p;
   const b=p.search,{i}=selected();
   const loot=b?'<div class="search-results"><h4>'+tables[b.kind][0]+' · '+(b.opened?'搜索完成':'逐件搜索中…')+'</h4>'+b.contents.slice(0,b.revealed).map(i=>'<button class="loot-pick tier'+items[i.type].tier+'" data-take="'+i.id+'" title="'+info(i)+'">'+icon(i.type)+itemTitle(i)+' ＋</button>').join('')+(!b.contents.length&&b.opened?'已清空':'')+'</div>':'';
-  panel.innerHTML='<header><b>'+(b?'搜索现场':'随身物资')+'</b><button data-action="close">关闭 ×</button></header>'+loot+'<section class="pack-pair">'+renderGrid(p.bag,'背包')+renderGrid(p.safe,'安全箱')+'</section><p>'+(i?itemTitle(i)+' · '+info(i):'点击物品查看详情，点空格移动')+'</p><footer>'+['整理',...(i?['旋转','拆分','转移','丢弃']:[])].map(a=>'<button data-action="'+a+'">'+a+'</button>').join('')+'</footer>';
+  panel.innerHTML='<header><b>'+(b?'搜索现场':'随身物资')+'</b><button data-action="close">关闭 ×</button></header>'+loot+'<section class="pack-pair">'+renderGrid(p.bag,'背包')+renderGrid(p.safe,'安全箱')+'</section><p>'+(i?itemTitle(i)+' · '+info(i):'点选物品，再点空格移动')+'</p><footer>'+['整理',...(i?['旋转','拆分','转移','丢弃']:[])].map(a=>'<button data-action="'+a+'">'+a+'</button>').join('')+'</footer>';
  }
  function position(target,id){
   const gridEl=target.closest('[data-grid]');if(!gridEl)return;
   const dest=game.pack[gridEl.dataset.grid],{g,i}=selected();if(!i||i.id!==id)return;
-  const n=Number(target.dataset.cell);
-  if(!Number.isInteger(n))return;
+  const n=Number(target.closest('[data-cell]')?.dataset.cell);
+  if(!Number.isInteger(n)){
+    const other=dest.items.find(j=>j.id===target.closest('[data-item]')?.dataset.item);
+    if(other&&other!==i&&other.type===i.type&&!!other.bound===!!i.bound&&!!other.found===!!i.found){
+      const count=Math.min(items[i.type].stack-other.qty,i.qty);
+      i.qty-=count;other.qty+=count;
+      if(!i.qty)g.items.splice(g.items.indexOf(i),1);
+    }
+    return;
+  }
   if(place(dest,i,n%dest.w,Math.floor(n/dest.w),rotation)&&dest!==g)g.items.splice(g.items.indexOf(i),1);
  }
  panel.onclick=e=>{

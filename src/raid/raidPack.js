@@ -1,13 +1,18 @@
 import {grid,insert,transfer,consume} from './inventory.js';
 import {items,instance,healing,total} from './items.js';
 import {prepare,tables,reveal,available} from './containers.js';
+import {districts,placements} from './ecology.js';
+import {lineClear} from '../game/city.js';
 import {dist} from '../game/config.js';
 export class RaidPack{
   constructor(game){
-    this.game=game;this.bag=grid(3,4);this.safe=grid(1,1,true);this.search=null;this.panel=false;this.revision=0;this.spent=[];
+    this.game=game;this.bag=grid(3,4);this.safe=grid(1,1,true);this.search=null;this.panel=false;this.revision=0;this.spent=[];this.finds=[];
     insert(this.bag,instance('round',60));insert(this.bag,instance('round',60));insert(this.bag,instance('kit',2));
-    const kinds=['tools','military','medical','locker','terminal','vault'];
-    game.city.boxes.forEach((b,i)=>prepare(b,kinds[i%6],game.random,i===0?['bolt','wire']:[]));
+    game.city.boxes.forEach((box,index)=>{
+      const [region,kind,key]=placements[index];box.region=region;box.key=key;
+      const fixed=index===0?['bolt','wire']:index===27?['wrap']:kind==='vault'?['drive']:[];
+      prepare(box,kind,game.random,fixed,districts[region].pool);
+    });
   }
   get loot(){return [...this.bag.items,...this.safe.items,...(this.game.equipment.weapon.magazine||[])].filter(i=>i.found);}
   sync(){const p=this.game.player;p.reserve=this.bag.items.filter(i=>i.type==='round').reduce((n,i)=>n+i.qty,0);
@@ -23,16 +28,23 @@ export class RaidPack{
     this.sync();
   }
   use(type,n){const used=consume(this.bag.items,type,n);if(used)this.recordSpent(type,used);this.sync();return used;}
-  nearest(){const p=this.game.player;return this.game.city.boxes.filter(b=>available(b)&&dist(b,p)<2.6).sort((a,b)=>dist(a,p)-dist(b,p))[0];}
-  open(b){this.search=b;this.panel=true;this.revision++;if(b.kind==='loose'){b.revealed=b.contents.length;b.opened=true;this.take(b.contents[0]?.id);this.close();}}
+  nearest(){const p=this.game.player;return this.game.city.boxes.filter(b=>available(b)&&dist(b,p)<2.6&&lineClear(this.game.city,p,b)).sort((a,b)=>dist(a,p)-dist(b,p))[0];}
+  open(b){
+    if(b.key){
+      const owner=[this.bag,this.safe].find(g=>g.items.some(i=>i.type===b.key));
+      if(!owner){this.game.notify('需要'+items[b.key].name);return;}
+      consume(owner.items,b.key,1);this.recordSpent(b.key,1);b.key=null;this.sync();
+    }
+    this.search=b;this.panel=true;this.revision++;if(b.kind==='loose'){b.revealed=b.contents.length;b.opened=true;this.take(b.contents[0]?.id);this.close();}}
   close(){if(this.panel){this.search=null;this.panel=false;this.revision++;}}
   tick(dt,input,hurt){if(!this.panel)return;
     if(hurt||input.fire||Math.hypot(input.x,input.y)>.02||(this.search&&dist(this.search,this.game.player)>=2.6)){this.close();return;}
     if(this.search&&!this.search.opened){const b=this.search,prev=b.revealed;reveal(b,dt);if(b.opened||prev!==b.revealed)this.revision++;}
   }
   take(id){const b=this.search;if(!b||!b.contents.slice(0,b.revealed).some(i=>i.id===id))return false;
-    if(!transfer(b.contents,this.bag,id)){this.game.notify('背包空间不足');return false;}b.revealed--;this.sync();return true;}
-  drop(g,i){const b=prepare({x:this.game.player.x,y:this.game.player.y},'loose',this.game.random);b.contents=[i];b.opened=true;b.revealed=1;
+    const picked={...b.contents.find(i=>i.id===id)};
+    if(!transfer(b.contents,this.bag,id)){this.game.notify('背包空间不足');return false;}if(!b.discarded)this.finds.push(picked);b.revealed--;this.sync();return true;}
+  drop(g,i){const b=prepare({x:this.game.player.x,y:this.game.player.y},'loose',this.game.random);b.discarded=true;b.contents=[i];b.opened=true;b.revealed=1;
     g.items.splice(g.items.indexOf(i),1);this.game.city.boxes.push(b);this.sync();}
-  corpse(enemy){const b=prepare({x:enemy.x,y:enemy.y},'body',this.game.random,enemy.type==='boss'?['core','drive']:['round']);this.game.city.boxes.push(b);}
+  corpse(enemy){const b=prepare({x:enemy.x,y:enemy.y},'body',this.game.random,enemy.type==='boss'?['core','drive']:['round']);b.boss=enemy.type==='boss';this.game.city.boxes.push(b);}
 }

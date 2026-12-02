@@ -27,7 +27,7 @@ try {
     return false;
   }
   assert.equal(city.buildings.length,26);
-  assert.equal(city.boxes.length,25);
+  assert.equal(city.boxes.length,30);
   assert.equal(city.enemies.length,20);
   assert(city.boxes.every(b=>reachable(b,2.6)));
   assert(city.exits.every(e=>reachable(e,1)));

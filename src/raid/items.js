@@ -23,6 +23,11 @@ group('机械','parts',[['bolt','紧固件',45,0,1,1,8],['wire','铜线',55,0,1,
 group('电子','chip',[['cell','干电池',30,0,1,1,6],['relay','继电器',95,1,1,1,4],['board','电路板',140,2,2,1,3],['chip','控制芯片',310,3,1,1,3],['lens','光学镜片',220,2,1,1,3],['radio','便携电台',290,2,2,1],['drive','加密硬盘',520,3,2,1],['coil','感应线圈',120,1,1,1,4]],{material:true,secure:true,note:'可交付设施或出售。'});
 group('民用','supply',[['cloth','防水布',40,0,1,1,5],['soap','消毒皂',60,0,1,1,5],['water','净水罐',80,1,1,2,3],['tea','旧城茶叶',155,1,1,1,4],['film','底片盒',190,2,1,1,3],['key','货站钥匙',230,2,1,1,3],['card','车站门禁卡',260,2,1,1,3]],{secure:true,material:true});
 group('收藏','relic',[['watch','检疫怀表',450,2,1,1],['jade','旧城玉佩',720,3,1,1],['coin','纪念金币',1050,4,1,1],['map','工程蓝图',650,3,2,1],['idol','琥珀雕像',1320,4,1,2],['core','守卫核心',3500,5,2,2],['seal','应急金印',2400,5,2,1]],{secure:true,material:true});
+const construction=new Set(['bolt','wire','spring','bearing','gear','motor','filter','alloy','cell','relay','board','chip','drive','coil','cloth','soap','water','core']);
+for(const d of Object.values(catalog)){
+ d.material=construction.has(d.type);
+ if(!d.material&&!d.use&&!d.equip)d.description=d.type==='key'?'开启北部货运区密库，使用后消耗。':d.type==='card'?'开启地铁站密库，使用后消耗。':d.name+'。可在商人处兑换资金。';
+}
 export const items=catalog;
 export const packs={sack:[3,4],field:[4,5],haul:[5,6]};
 export const healing={wrap:25,kit:45,trauma:80};

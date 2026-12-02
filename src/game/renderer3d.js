@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Renderer as LegacyRenderer } from './render.js';
+import {fitRoom} from '../raid/roomArt.js';
 import {containerAsset} from '../raid/containerArt.js';
 import {tables} from '../raid/containers.js';
 import { prepareBuilding,updateBuildingFade } from './buildingFade.js';
@@ -76,7 +77,7 @@ export class Renderer3D {
     for(const p of g.city.surfaces.filter(s=>s.type==='road')){const horizontal=p.w>p.d;for(let k=2;k<(horizontal?p.w:p.d)-2;k+=4)a.box(horizontal?p.x+k:p.x+p.w/2,.037,horizontal?p.y+p.d/2:p.y+k,horizontal?1.5:.075,.013,horizontal?.075:1.5,roadmark);}
     for(let i=0;i<130;i++){const lane=2+Math.floor(r()*5)*16,k=3+r()*78,x=i%2?lane+(r()-.5)*1.5:k,z=i%2?k:lane+(r()-.5)*1.5;a.box(x,.006,z,.4+r()*1.2,.012,.5+r()*1.4,wet,r()*Math.PI);if(i%5===0)a.box(x,.02,z,.45,.10,.25,mat(0x495651),r()*3);}
     this.cityRoot.add(buildBackdrop(),streetSurface(g.city),towerBeam());this.cityRoot.add(groundDetails(g.city.surfaces));this.cityRoot.add(a.finish(false));
-    for(const b of g.city.buildings){const obj=landmarkBuilding(b)||buildingAsset(b);if(b.style==='barracks')fitBarracks(obj,b);this.cityRoot.add(obj);this.buildings.push({b,...prepareBuilding(obj)});}
+    for(const b of g.city.buildings){const shell=b.recess?{...b,d:b.d-b.recess}:b;const obj=landmarkBuilding(shell)||buildingAsset(shell);if(b.recess)fitRoom(obj,b);if(b.style==='barracks')fitBarracks(obj,b);this.cityRoot.add(obj);this.buildings.push({b,...prepareBuilding(obj)});}
     for(const o of g.city.props){const obj=o.kind==='gate'?gateAsset():landmarkProp(o)||propAsset(o);
       if(o.kind==='gate')obj.position.set(o.x,0,o.y);
       if(o.kind==='watchtower')fitTower(obj);
@@ -92,7 +93,7 @@ export class Renderer3D {
     for(const e of g.enemies){const a=makeActor(e);this.dynamic.add(a.model);this.actors.push({e,a});}
     this.player=makeActor(g.player,true);this.dynamic.add(this.player.model);this.bossMarker=label('重装守卫 / WARDEN','#ffaf69');this.dynamic.add(this.bossMarker);this.telegraph=ring(1,0xff633f);this.telegraph.visible=false;this.dynamic.add(this.telegraph);
   }
-    addBox(b){const o=containerAsset(b.kind);o.group.position.set(b.x,.13,b.y);this.cityRoot.add(o.group);const s=label(tables[b.kind][0],'#f8cb79',160);s.position.set(b.x,1.35,b.y);s.scale.set(1.6,.55,1);this.cityRoot.add(s);this.crates.push({b,...o,s});}
+    addBox(b){const o=containerAsset(b.kind);o.group.position.set(b.x,.13,b.y);this.cityRoot.add(o.group);const s=label(b.boss?'重装守卫遗物':tables[b.kind][0],'#f8cb79',160);s.position.set(b.x,1.35,b.y);s.scale.set(1.6,.55,1);this.cityRoot.add(s);this.crates.push({b,...o,s});}
   draw(g,dt){
     if(this.city!==g.city)this.resetScene(g);this.t+=dt;const p=g.player;this.cam.x+=(p.x-this.cam.x)*Math.min(1,dt*8);this.cam.y+=(p.y-this.cam.y)*Math.min(1,dt*8);const shift=this.mobile?1.2:0;target.set(this.cam.x+shift,0,this.cam.y+shift);this.camera.position.copy(target).add(new V(36,51,36));this.camera.lookAt(target);this.camera.updateMatrixWorld();this.sun.target.position.set(p.x,0,p.y);this.sun.position.set(p.x-19,32,p.y+12);this.sun.target.updateMatrixWorld();
     const towardsCamera=this.camera.getWorldDirection(v).negate();
@@ -103,7 +104,7 @@ export class Renderer3D {
     }
     const closest=this.lamps.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);this.localLights.forEach((l,i)=>{const o=closest[i];l.intensity=o&&dist(o,p)<17?51:0;if(o)l.position.set(o.x+.55,3.15,o.y);});
     while(this.crates.length<g.city.boxes.length)this.addBox(g.city.boxes[this.crates.length]);
-    for(const o of this.crates){o.lid.rotation.x+=((o.b.opened?-1.2:0)-o.lid.rotation.x)*Math.min(1,dt*7);o.s.visible=!o.b.opened&&dist(o.b,p)<2.7;}for(const o of this.markers)o.s.visible=dist(o.z,p)<12;for(const o of this.exits){o.m2.scale.setScalar(1+Math.sin(this.t*2.8)*.035);o.beam.material.opacity=.23+Math.sin(this.t*2)*.08;o.s.visible=dist(o.e,p)<5;}
+    for(const o of this.crates){o.group.visible=o.b.kind!=='loose'||o.b.contents.length>0;o.lid.rotation.x+=((o.b.opened?-1.2:0)-o.lid.rotation.x)*Math.min(1,dt*7);o.s.visible=(!o.b.opened||o.b.contents.length>0)&&dist(o.b,p)<2.7;}for(const o of this.markers)o.s.visible=dist(o.z,p)<12;for(const o of this.exits){o.m2.scale.setScalar(1+Math.sin(this.t*2.8)*.035);o.beam.material.opacity=.23+Math.sin(this.t*2)*.08;o.s.visible=dist(o.e,p)<5;}
     updateActor(this.player,p,this.t,dt,this.camera,true);let boss=null;for(const {e,a} of this.actors){a.model.visible=dist(e,p)<35;if(a.model.visible)updateActor(a,e,this.t,dt,this.camera);if(e.type==='boss'&&e.hp>0)boss=e;}
     this.bossMarker.visible=!!boss&&dist(boss,p)<19;if(boss)this.bossMarker.position.set(boss.x,4.1,boss.y);this.telegraph.visible=!!boss&&boss.wind>0&&dist(boss,p)<20;if(this.telegraph.visible){const point=boss.strike||boss;this.telegraph.position.set(point.x,.07,point.y);this.telegraph.scale.setScalar(boss.strike?3.2:1.4);this.telegraph.material.opacity=.5+.4*Math.sin(this.t*18);}
     this.traces.forEach(l=>l.visible=false);this.rings.forEach(l=>l.visible=false);let i=0,j=0;for(const f of g.fx){if(f.kind==='trace'&&i<this.traces.length){const l=this.traces[i++],a=l.geometry.attributes.position;l.visible=true;a.setXYZ(0,f.x,.94,f.y);a.setXYZ(1,f.tx,.88,f.ty);a.needsUpdate=true;l.material.color.set(f.color);l.material.opacity=f.life/f.max;}else if(f.kind==='ring'&&j<this.rings.length){const l=this.rings[j++];l.visible=true;l.position.set(f.x,.09,f.y);l.scale.setScalar(.35+(1-f.life/f.max)*1.8);l.material.color.set(f.color);l.material.opacity=f.life/f.max;}}

@@ -26,11 +26,11 @@ export class Game {
       this.pack.loadAmmo(load);this.player.ammo+=load;gun.loaded=this.player.ammo;
     }
     this.mode='playing';this.notify('行动开始 · 搜索附近物资箱');}
-  near(){const p=this.player,box=this.pack.nearest(),exit=this.city.exits.find(e=>dist(e,p)<3.1);return {box,exit};}
+  near(){const p=this.player,box=this.pack.nearest(),exit=this.city.exits.find(e=>dist(e,p)<3.1);return {box,exit,action:box&&(!exit||dist(box,p)<dist(exit,p))?'box':exit?'exit':null};}
   interact(){
     if(this.mode!=='playing')return;
-    const {box,exit}=this.near();
-    if(box&&(!exit||dist(box,this.player)<dist(exit,this.player))){this.pack.open(box);return;}
+    const {box,exit,action}=this.near();
+    if(action==='box'){this.pack.open(box);return;}
     if(exit){if(!this.value){this.notify('背包为空 · 至少带出一件物资');return;}this.extract=3;this.notify('撤离启动 · 留在区域内 3 秒');}
     else this.notify('靠近物资箱或撤离点后再交互');
   }
@@ -50,10 +50,15 @@ export class Game {
       if(hit.hp<=0){this.kills++;this.pack.corpse(hit);if(hit.type==='boss')this.bossDead=true;this.notify('敌人倒下 · 可搜索战利品');}}
     return true;
   }
-  step(dt,input){
+  elapse(dt){
+    this.elapsed+=dt;this.left=Math.max(0,this.left-dt);
+    if(this.left===0)this.mode='lose';
+  }
+  step(dt,input,advanceClock=true){
     if(this.mode!=='playing')return;const p=this.player;
     const hpBefore=p.hp;
-    this.elapsed+=dt;this.left=Math.max(0,this.left-dt);p.shot=Math.max(0,p.shot-dt);
+    if(advanceClock){this.elapse(dt);if(this.mode!=='playing')return;}
+    p.shot=Math.max(0,p.shot-dt);
     if(p.reload){p.reload=Math.max(0,p.reload-dt);if(!p.reload){const n=Math.min(this.stats[2]-p.ammo,p.reserve);p.ammo+=n;this.pack.loadAmmo(n);this.equipment.weapon.loaded=p.ammo;}}
     const l=Math.hypot(input.x,input.y);
     if(l>.02){const sx=input.x/Math.max(1,l),sy=input.y/Math.max(1,l),dx=(sx+sy)*.7071,dy=(sy-sx)*.7071;move(this.city,p,dx*this.speed*dt,dy*this.speed*dt);if(!input.fire)p.angle=Math.atan2(dy,dx);}

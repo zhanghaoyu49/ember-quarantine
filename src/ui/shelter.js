@@ -17,6 +17,7 @@ export function shelter(game,launch){
  let tab='home',filter='全部',order='value',status='',checked=new Set(),activeId=null,lastSafe='',busy=false;
  function current(){return readSave(localStorage);}
  let demand={};
+ let confirmLoss=false;
  function row(i,action,select=false){
   const d=items[i.type];
   return '<article class="stock-row tier'+d.tier+'" title="'+info(i)+'">'+(select?'<input type="checkbox" data-check="'+i.id+'" '+(checked.has(i.id)?'checked':'')+'>':'')+icon(i.type)+'<div><b>'+itemTitle(i)+'</b><small>'+d.category+' · '+rarity[d.tier]+(i.bound?' · 救济专用':'')+(demand[i.type]?' · 建设所需':'')+'</small></div><em>'+money(worth(i))+'</em>'+action+'</article>';
@@ -28,7 +29,8 @@ export function shelter(game,launch){
   if(tab==='home'){
    content='<div class="base-hero"><canvas id="base-art" aria-label="地下避难所等距剖面"></canvas><small>第七街区 · 地下应急避难所</small><h1>余烬<span>封锁区</span></h1><p>'+intelText(s)+'</p></div>';
    content+='<div class="load-strip"><div><small>当前主武器</small><b>'+items[p.weapon].name+'</b></div><div><small>携行弹药</small><b>'+p.rounds+' 发</b></div><div><small>战备估值</small><b>'+money(listPlan(p).reduce((v,[t,n])=>v+items[t].value*n,0))+'</b></div></div>';
-   content+=s.active?btn('recover','结算中断的行动'):needs.length?btn('plan','前往战备台 · 缺少 '+needs.length+' 项'):btn('launch','进入封锁区 ↗','id="start" class="primary"');
+   content+=s.active?btn('recover',confirmLoss?'确认放弃普通战备，保留安全箱':'结算中断的行动'):needs.length?btn('plan','前往战备台 · 缺少 '+needs.length+' 项'):btn('launch','进入封锁区 ↗','id="start" class="primary"');
+  content+='<div class="base-settings"><label>画质 <select data-quality>'+['auto','high','medium','low'].map((k,n)=>option(k,['自动','高','中','低'][n],document.querySelector('#quality').value)).join('')+'</select></label>'+btn('orient','切换横屏')+'</div>';
   }else if(tab==='plan'){
    content='<h2>出击配装</h2><div class="tabbar">'+Object.keys(presets).map(k=>btn('preset',k,'data-key="'+k+'"')).join('')+'</div><div class="kit-select">';
    for(const [key,label] of Object.entries({weapon:'主武器',helmet:'头盔',armor:'护甲',pack:'背包',med:'医疗用品'})){
@@ -36,7 +38,7 @@ export function shelter(game,launch){
    }
    content+='<label>弹药<select data-slot="rounds">'+[30,60,90,120].map(n=>option(n,n+' 发',p.rounds)).join('')+'</select></label><label>安全箱 · '+s.levels.security+' 格</label></div>';
    const [damage,interval,mag,reload,range]=gear[p.weapon];
-   content+='<p>伤害 '+damage+' · 间隔 '+interval+' 秒 · 弹匣 '+mag+' · 换弹 '+reload+' 秒 · 射程 '+range+'</p><p>'+ (needs.length?'缺少 '+needs.map(([t,n])=>items[t].name+' ×'+n).join('、'):'仓库已备齐')+'</p>';
+   content+='<p>战备估值 '+money(listPlan(p).reduce((sum,[t,n])=>sum+items[t].value*n,0))+' · '+p.rounds+' 发 · 医疗 '+p.meds+' 件</p><p>伤害 '+damage+' · 间隔 '+interval+' 秒 · 弹匣 '+mag+' · 换弹 '+reload+' 秒 · 射程 '+range+'</p><p>'+ (needs.length?'缺少 '+needs.map(([t,n])=>items[t].name+' ×'+n).join('、'):'仓库已备齐')+'</p>';
    content+=needs.length?btn('supply','购买缺少物品 '+money(shortageCost(s))):btn('launch','开始行动 ↗','class="primary"');
    content+=btn('relief','领取基础救济');
   }else if(tab==='stock'){
@@ -59,6 +61,7 @@ export function shelter(game,launch){
  async function action(fn){if(busy)return;busy=true;try{await transact(fn);status='';}catch(e){status=e.message;}finally{busy=false;draw();}}
  host.onchange=e=>{
   const t=e.target;
+  if(t.hasAttribute('data-quality')){const q=document.querySelector('#quality');q.value=t.value;q.dispatchEvent(new Event('change'));}
   if(t.dataset.slot)action(s=>{s.plan[t.dataset.slot]=t.dataset.slot==='rounds'?Number(t.value):t.value;});
   if(t.hasAttribute('data-filter')){filter=t.value;checked.clear();draw();}
   if(t.hasAttribute('data-order')){order=t.value;draw();}
@@ -66,13 +69,15 @@ export function shelter(game,launch){
  };
  host.onclick=async e=>{
   const t=e.target.closest('[data-op]');if(!t||busy)return;const op=t.dataset.op;
-  if(op in sections||op==='report'){tab=op;status='';draw();return;}
+  if(op in sections||op==='report'){tab=op;status='';confirmLoss=false;draw();return;}
+  if(op==='recover'&&!confirmLoss){confirmLoss=true;status='上次离开时行动仍在进行。确认后将按撤离失败结算。';draw();return;}
+  if(op==='orient'){await document.querySelector('#landscape').onclick();status=document.querySelector('#rotate-hint').textContent;draw();return;}
   if(op==='launch'){let kit;await action(s=>{kit=depart(s);});if(kit&&!status){activeId=kit.id;lastSafe='';host.hidden=true;launch(kit);}return;}
   await action(s=>{
    if(s.active&&op!=='recover')throw Error('请先结算上次行动');
    switch(op){
     case 'upgrade':upgrade(s,t.dataset.key);break;case 'craft':craft(s,t.dataset.type);break;
-    case 'recover':settle(s,s.active.id,null);tab='report';break;
+    case 'recover':settle(s,s.active.id,null);confirmLoss=false;tab='report';break;
     case 'preset':s.plan={...presets[t.dataset.key]};break;
     case 'supply':supply(s);break;case 'relief':relief(s);break;
     case 'buy':buy(s,t.dataset.type,t.dataset.type==='round'?30:1);break;

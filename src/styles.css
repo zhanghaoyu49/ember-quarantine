@@ -93,3 +93,14 @@ html[data-quality=low] .grain{opacity:1;background:radial-gradient(ellipse at ce
 .base-hero{position:relative;isolation:isolate;min-height:215px;display:flex;flex-direction:column;justify-content:center}.base-hero p{max-width:46%;margin:7px 0}.base-hero #base-art{position:absolute;right:-3%;top:0;width:62%;height:100%;object-fit:contain;z-index:-1}.base-hero h1{font-size:clamp(33px,5vw,66px)}
 @media(max-width:520px){.base-hero{min-height:260px;justify-content:flex-start}.base-hero #base-art{top:60px;width:93%;height:160px}.base-hero p{margin-top:auto;max-width:100%}}
 @media(max-height:500px){.base-hero{min-height:132px}.base-hero #base-art{height:100%;top:0;width:58%}.base-hero p{max-width:48%;font-size:12px;margin:3px 0}}
+#shelter{grid-template:minmax(0,1fr)/minmax(0,1fr);overflow:hidden}
+.shelter-shell,.shelter-shell main{min-height:0}
+#app:has(#shelter:not([hidden]))>:is(.top,.hud,.mission,.mapbox,.touch,.desktop-help,#prompt,#feed,#bag-toggle){visibility:hidden}
+@media(pointer:coarse){
+ #raid-pack{--cell:44px;max-width:92vw}
+ #raid-pack footer button,#raid-pack header button,#raid-pack .loot-pick{min-height:44px}
+ .shelter-shell :is(button,select){min-height:44px}
+}
+.base-settings{display:flex;align-items:center;gap:10px;margin-top:14px;color:#adbbb4;font-size:13px}
+@media(pointer:fine){.base-settings [data-op=orient]{display:none}}
+@media(pointer:coarse){#raid-pack header{position:sticky;top:-7px;z-index:2;background:#13242f}}

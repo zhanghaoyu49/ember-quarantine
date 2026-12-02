@@ -1,0 +1,53 @@
+{
+  "seed": 414,
+  "renderer": "WebGL / Chromium SwiftShader",
+  "elapsed": 25.965699999999995,
+  "kills": 1,
+  "entry": 970,
+  "found": [
+    {
+      "type": "wrap",
+      "qty": 1
+    },
+    {
+      "type": "bolt",
+      "qty": 1
+    },
+    {
+      "type": "wire",
+      "qty": 1
+    }
+  ],
+  "spent": [
+    {
+      "type": "round",
+      "qty": 2
+    }
+  ],
+  "net": 131,
+  "cashAtExtraction": 1200,
+  "cashAfterSale": 1255,
+  "cashAfterUpgrade": 1105,
+  "warehouseLevel": 2,
+  "cashAfterResupply": 145,
+  "secondWeapon": "pulse",
+  "performance": {
+    "quality": "low",
+    "viewport": [
+      1280,
+      800
+    ],
+    "samples": 20,
+    "meanMs": 510.80999999999983,
+    "fps": 1.9576750650926966,
+    "drawCalls": 162,
+    "triangles": 22672,
+    "geometries": 463,
+    "textures": 46
+  },
+  "mobile": [
+    "844×390",
+    "390×844"
+  ],
+  "errors": []
+}
