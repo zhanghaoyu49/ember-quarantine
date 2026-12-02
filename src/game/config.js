@@ -7,3 +7,8 @@ export const ENEMY={scout:{hp:45,speed:2.6,range:6,damage:5,cd:1.5,color:'#d8864
 export function rng(seed=1829){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
 export const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+
+// Standing height including equipment, in scene metres.
+export function actorHeight(type){
+  return {player:1.78,scout:1.74,guard:1.86,boss:2.04}[type]??1.78;
+}

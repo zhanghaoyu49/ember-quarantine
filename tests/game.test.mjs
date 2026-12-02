@@ -13,3 +13,18 @@ test('patrol kill adds loot and ammo',()=>{const g=raid();const e=g.enemies.find
 test('boss phase two triggers telegraphed strike; moving away avoids it',()=>{const g=raid();const e=g.enemies.find(e=>e.type==='boss');g.enemies=[e];e.x=8;e.y=69;e.homeX=8;e.homeY=69;e.hp=200;e.attack=0;e.wind=0;g.player.x=8;g.player.y=75;g.step(.025,idle);assert(e.strike);assert.equal(e.wind,1.5);g.player.y=80;const hp=g.player.hp;advance(g,1.6);assert.equal(g.player.hp,hp);assert.equal(e.strike,null);});
 test('boss kill gives core; death and timeout end raid',()=>{const g=raid();const e=g.enemies.find(e=>e.type==='boss');g.enemies=[e];e.x=8;e.y=69;e.hp=24;g.shoot(null,true);assert(g.bossDead);assert.equal(g.value,3500);g.player.hp=0;g.step(.025,idle);assert.equal(g.mode,'lose');g.start();g.left=.01;g.step(.025,idle);assert.equal(g.mode,'lose');});
 test('solid cover blocks movement and vision',()=>{const g=raid();const b=g.city.covers[0];assert(blocked(g.city,b.x+b.w/2,b.y+b.d/2));assert(!lineClear(g.city,{x:b.x-.5,y:b.y+b.d/2},{x:b.x+b.w+.5,y:b.y+b.d/2}));const p={x:8,y:75};move(g.city,p,0,-.2);assert.equal(p.y,74.8);});
+
+test('a building on the camera ray fades independently and restores its original material',async()=>{
+  const {BoxGeometry,Group,Mesh,MeshBasicMaterial,Vector3}=await import('three');
+  const {prepareBuilding,updateBuildingFade}=await import('../src/game/buildingFade.js');
+  const original=new MeshBasicMaterial();
+  const group=new Group(),wall=new Mesh(new BoxGeometry(3,5,3),original);
+  group.add(wall);group.position.set(3,2.5,3);
+  const other=new Mesh(wall.geometry,original);
+  const building=prepareBuilding(group),direction=new Vector3(1,1,1).normalize();
+  updateBuildingFade(building,{x:0,y:0},direction,1);
+  assert.equal(group.scale.y,1);assert.equal(wall.material.opacity,.18);
+  assert.equal(other.material.opacity,1);
+  updateBuildingFade(building,{x:6,y:6},direction,1);
+  assert.equal(wall.material,original);assert.equal(group.scale.y,1);
+});

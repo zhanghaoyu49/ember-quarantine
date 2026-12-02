@@ -16,6 +16,7 @@ quality.onchange=()=>render.setQuality?.(quality.value);
 const input=createInput($('world'),render,game);
 let prior='ready',last=performance.now(),uiTime=0;
 function setOverlay(mode){
+  input.reset();
   $('overlay').classList.toggle('hidden',mode==='playing');if(mode==='playing')return;
   if(mode==='paused'){$('headline').innerHTML='行动<span>暂停</span>';$('sub').textContent='战场时间已冻结';$('bodycopy').textContent='继续行动，或调整设备方向后返回战场。';$('start').innerHTML='继续行动 <span>↗</span>';}
   else if(mode==='win'||mode==='lose'){
@@ -28,6 +29,15 @@ function setOverlay(mode){
   $('stash').textContent='安全屋资产 ¥'+bank.toLocaleString();
 }
 $('start').onclick=()=>{audio.init();if(game.mode==='paused')game.mode='playing';else{game.start();render.cam={x:game.player.x,y:game.player.y};}prior=game.mode;setOverlay(game.mode);};
+$('landscape').onclick=async()=>{
+  const hint=$('rotate-hint');
+  try{
+    if(document.documentElement.requestFullscreen&&!document.fullscreenElement)
+      await document.documentElement.requestFullscreen();
+    if(screen.orientation?.lock)await screen.orientation.lock('landscape');
+  }catch{ /* A browser can require the user to rotate the device. */ }
+  hint.textContent=matchMedia('(orientation: portrait)').matches?'请将手机横放，横屏布局会自动启用。':'';
+};
 $('pause').onclick=()=>{if(game.mode==='playing'){game.mode='paused';prior='paused';setOverlay('paused');}};
 window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(game.mode==='playing')$('pause').click();else if(game.mode==='paused')$('start').click();}});
 function updateHud(){
@@ -39,7 +49,8 @@ function updateHud(){
   const z=ZONES.slice().sort((a,b)=>dist(a,p)-dist(b,p))[0];$('district').textContent=z.name;
   const n=game.near();$('objective').textContent=game.value?'前往撤离点，或继续搜集':'搜集物资，安全撤离';
   $('hint').textContent=game.bossDead?'重装守卫已击败 · 返回撤离点':(DISTRICT_INFO[z.name]||'北部货运区')+(z.name==='北部货运区'?' · 可选挑战':'');
-  $('prompt').textContent=game.mode!=='playing'?'':game.extract>0?'撤离中 '+Math.ceil(game.extract)+' 秒':n.box?'[E] 搜索物资箱':n.exit?'[E] 启动撤离 · 3秒':'';
+  const interactHint=matchMedia('(pointer:coarse)').matches?'点按交互':'[E]';
+  $('prompt').textContent=game.mode!=='playing'?'':game.extract>0?'撤离中 '+Math.ceil(game.extract)+' 秒':n.box?interactHint+' 搜索物资箱':n.exit?interactHint+' 启动撤离 · 3秒':'';
   $('prompt').classList.toggle('visible',!!$('prompt').textContent);render.minimap(game);
 }
 function frame(now){

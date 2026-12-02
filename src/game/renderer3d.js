@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Renderer as LegacyRenderer } from './render.js';
+import { prepareBuilding,updateBuildingFade } from './buildingFade.js';
 import { buildBackdrop } from './cityBackdrop.js';
 import { gateAsset,fitBarracks,fitTower,fitTransport,streetSurface,towerBeam } from './checkpoint.js';
 import { wetStreet } from './wetStreet.js';
@@ -72,7 +73,7 @@ export class Renderer3D {
     for(const p of g.city.surfaces.filter(s=>s.type==='road')){const horizontal=p.w>p.d;for(let k=2;k<(horizontal?p.w:p.d)-2;k+=4)a.box(horizontal?p.x+k:p.x+p.w/2,.037,horizontal?p.y+p.d/2:p.y+k,horizontal?1.5:.075,.013,horizontal?.075:1.5,roadmark);}
     for(let i=0;i<130;i++){const lane=2+Math.floor(r()*5)*16,k=3+r()*78,x=i%2?lane+(r()-.5)*1.5:k,z=i%2?k:lane+(r()-.5)*1.5;a.box(x,.006,z,.4+r()*1.2,.012,.5+r()*1.4,wet,r()*Math.PI);if(i%5===0)a.box(x,.02,z,.45,.10,.25,mat(0x495651),r()*3);}
     this.cityRoot.add(buildBackdrop(),streetSurface(g.city),towerBeam());this.cityRoot.add(groundDetails(g.city.surfaces));this.cityRoot.add(a.finish(false));
-    for(const b of g.city.buildings){const obj=landmarkBuilding(b)||buildingAsset(b);if(b.style==='barracks')fitBarracks(obj,b);this.cityRoot.add(obj);this.buildings.push({b,obj});}
+    for(const b of g.city.buildings){const obj=landmarkBuilding(b)||buildingAsset(b);if(b.style==='barracks')fitBarracks(obj,b);this.cityRoot.add(obj);this.buildings.push({b,...prepareBuilding(obj)});}
     for(const o of g.city.props){const obj=o.kind==='gate'?gateAsset():landmarkProp(o)||propAsset(o);
       if(o.kind==='gate')obj.position.set(o.x,0,o.y);
       if(o.kind==='watchtower')fitTower(obj);
@@ -90,7 +91,12 @@ export class Renderer3D {
   }
   draw(g,dt){
     if(this.city!==g.city)this.resetScene(g);this.t+=dt;const p=g.player;this.cam.x+=(p.x-this.cam.x)*Math.min(1,dt*8);this.cam.y+=(p.y-this.cam.y)*Math.min(1,dt*8);const shift=this.mobile?1.2:0;target.set(this.cam.x+shift,0,this.cam.y+shift);this.camera.position.copy(target).add(new V(36,51,36));this.camera.lookAt(target);this.camera.updateMatrixWorld();this.sun.target.position.set(p.x,0,p.y);this.sun.position.set(p.x-19,32,p.y+12);this.sun.target.updateMatrixWorld();
-    for(const {b,obj} of this.buildings){const d=Math.hypot(b.x+b.w/2-p.x,b.y+b.d/2-p.y);obj.visible=d<(this.mobile?30:42);const behind=p.x<b.x+b.w&&p.y<b.y+b.d&&p.x+p.y<b.x+b.y+b.w+b.d&&d<b.h+6&&p.x>b.x-8&&p.y>b.y-8;const wanted=behind?.24:1;obj.scale.y+=(wanted-obj.scale.y)*Math.min(1,dt*8);}
+    const towardsCamera=this.camera.getWorldDirection(v).negate();
+    for(const building of this.buildings){
+      const {b,obj}=building;
+      obj.visible=Math.hypot(b.x+b.w/2-p.x,b.y+b.d/2-p.y)<(this.mobile?30:42);
+      updateBuildingFade(building,p,towardsCamera,dt);
+    }
     const closest=this.lamps.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);this.localLights.forEach((l,i)=>{const o=closest[i];l.intensity=o&&dist(o,p)<17?51:0;if(o)l.position.set(o.x+.55,3.15,o.y);});
     for(const o of this.crates){o.lid.rotation.x+=((o.b.opened?-1.2:0)-o.lid.rotation.x)*Math.min(1,dt*7);o.s.visible=!o.b.opened&&dist(o.b,p)<2.7;}for(const o of this.markers)o.s.visible=dist(o.z,p)<12;for(const o of this.exits){o.m2.scale.setScalar(1+Math.sin(this.t*2.8)*.035);o.beam.material.opacity=.23+Math.sin(this.t*2)*.08;o.s.visible=dist(o.e,p)<5;}
     updateActor(this.player,p,this.t,dt,this.camera,true);let boss=null;for(const {e,a} of this.actors){a.model.visible=dist(e,p)<35;if(a.model.visible)updateActor(a,e,this.t,dt,this.camera);if(e.type==='boss'&&e.hp>0)boss=e;}

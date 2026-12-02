@@ -27,3 +27,9 @@
 
 ## 0.1.0
 - Original Canvas vertical slice with desktop/mobile movement, shooting, supplies, countdown and extraction.
+
+## V0.4A 横屏操作更新
+
+- 手机横放后启用双拇指布局，增大移动、射击、治疗、换弹、交互与暂停的触控区域，适配屏幕安全边距。开局和暂停面板支持请求横屏。
+- 角色按站立身高校准，玩家约 1.78 米，重装守卫含护具约 2.04 米。建筑在视线遮挡时单独淡化，离开后恢复原材质。
+- [横屏实机图](docs/landscape/landscape.jpg) · [建筑遮挡实机图](docs/landscape/occlusion.jpg)

@@ -33,3 +33,31 @@ test('touch HUD and mobile movement',async({page},testInfo)=>{
   await page.locator('#interact').tap();await expect.poll(async()=>(await snap(page)).value).toBeGreaterThan(0);
   await page.screenshot({path:testInfo.outputPath('mobile-loot.png')});
 });
+
+test('landscape accepts two independent thumb contacts',async({page},testInfo)=>{
+  test.skip(testInfo.project.name!=='mobile','Touchscreen workflow');
+  await page.setViewportSize({width:844,height:390});
+  await start(page);
+  const stick=await page.locator('#stick').boundingBox();
+  const fire=await page.locator('#fire').boundingBox();
+  expect(stick.width).toBeGreaterThanOrEqual(112);
+  expect(fire.height).toBeGreaterThanOrEqual(84);
+  const left={id:1,x:stick.x+stick.width*.72,y:stick.y+stick.height*.28};
+  const right={id:2,x:fire.x+fire.width/2,y:fire.y+fire.height/2};
+  const touch=await page.context().newCDPSession(page);
+  try{
+    await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[left,right]});
+    await expect.poll(async()=>{
+      const {player}=await snap(page);
+      return player.ammo<30&&player.y<74.5;
+    }).toBe(true);
+    // End just the right thumb. The left pointer stays captured by the stick.
+    await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[right]});
+    await expect(page.locator('#fire')).not.toHaveClass(/held/);
+    const {y}= (await snap(page)).player;
+    await expect.poll(async()=>(await snap(page)).player.y).toBeLessThan(y-.2);
+  }finally{
+    await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    await touch.detach();
+  }
+});

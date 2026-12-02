@@ -1,10 +1,11 @@
 import * as THREE from 'three';
+import { actorHeight } from './config.js';
 import { Batch,mat } from './art.js';
 function limb(x,y,z,w,h,d,m){const group=new THREE.Group();group.position.set(x,y,z);const a=new Batch();a.box(0,-h,0,w,h,d,m);group.add(a.finish());return group;}
 export function makeActor(e,player=false){
   const boss=e.type==='boss',heavy=e.type==='guard'||boss,armor=mat(player?0x79b5a9:boss?0xc5a06c:heavy?0x875f50:0xa17c53,.65,.2),cloth=mat(0x293b42),dark=mat(0x17282d,.7,.15),steel=mat(0x657775,.45,.5);
   const a=new Batch(),g=new THREE.Group(),body=new THREE.Group();
-  a.box(0,.82,0,.48,.56,.32,armor);a.box(0,.9,-.21,.37,.38,.15,dark);a.box(0,1.39,0,.33,.32,.33,armor);a.box(0,1.47,.18,.29,.12,.035,mat(player?0x8af0dc:0xffa76b,.3,.15,1.1));a.box(0,.73,0,.48,.12,.36,dark);
+  a.box(0,.82,0,.48,.56,.32,armor);a.box(0,.9,-.21,.37,.38,.15,dark);a.box(0,1.39,0,.265,.29,.27,armor);a.box(0,1.47,.145,.24,.095,.035,mat(player?0x8af0dc:0xffa76b,.3,.15,1.1));a.box(0,.73,0,.48,.12,.36,dark);
   for(const x of [-.16,.16])a.box(x,.93,.19,.13,.19,.12,steel);
   if(heavy){for(const x of [-.32,.32])a.box(x,1.13,0,.28,.25,.38,armor);a.box(0,.91,-.29,.54,.51,.23,dark);if(boss){a.box(0,1.57,-.13,.47,.18,.35,steel);a.box(0,1.06,.19,.28,.29,.08,mat(0xff6841,.4,.1,1.8));}}
   body.add(a.finish());g.add(body);
@@ -23,21 +24,24 @@ export function makeActor(e,player=false){
   if(player){
     const pack=new Batch();pack.box(0,.72,-.25,.5,.55,.27,mat(0x406575));
     for(const x of [-.22,.22])pack.box(x,.83,-.4,.09,.34,.08,mat(0x7bf2db,.4,0,1.2));
-    pack.sphere(0,1.53,0,.25,.16,.24,mat(0xadc5ae));body.add(pack.finish());
+    pack.sphere(0,1.55,0,.173,.116,.178,mat(0xadc5ae));body.add(pack.finish());
   }else if(boss){
     const plates=new Batch();for(const x of [-.36,.36])plates.box(x,1.14,0,.32,.48,.44,armor);
     plates.box(0,.8,-.4,.6,.85,.27,steel);body.add(plates.finish());
   }
-  const model=new THREE.Group();model.add(g);const k=boss?1.85:heavy?1.27:player?1.3:1.14;g.scale.setScalar(k);
+  const model=new THREE.Group();model.add(g);const bounds=new THREE.Box3().setFromObject(g,true);
+  const k=actorHeight(player?'player':e.type)/(bounds.max.y-bounds.min.y);
+  const standingY=-bounds.min.y*k;
+  g.scale.setScalar(k);g.position.y=standingY;
   const ring=new THREE.Mesh(new THREE.RingGeometry(.48,.53,40),new THREE.MeshBasicMaterial({color:player?0x8be9bd:0xd0785f,side:THREE.DoubleSide,transparent:true,opacity:.8,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.035;ring.scale.setScalar(k);model.add(ring);
   const shadow=new THREE.Mesh(new THREE.CircleGeometry(.48,24),new THREE.MeshBasicMaterial({color:0x071017,transparent:true,opacity:.35,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.025;shadow.scale.setScalar(k);model.add(shadow);
   const health=new THREE.Group(),back=new THREE.Mesh(new THREE.PlaneGeometry(1.05,.095),new THREE.MeshBasicMaterial({color:0x16232a,depthTest:false})),fill=new THREE.Mesh(new THREE.PlaneGeometry(1,.06),new THREE.MeshBasicMaterial({color:boss?0xffb763:0xe97760,depthTest:false}));fill.position.z=.01;health.add(back,fill);health.position.y=2.1*k;model.add(health);health.visible=!player;
-  return {model,g,body,legs,arms,gun,muzzle,ring,health,fill,k,lastX:e.x,lastY:e.y,walk:0};
+  return {model,g,body,legs,arms,gun,muzzle,ring,health,fill,k,standingY,lastX:e.x,lastY:e.y,walk:0};
 }
 export function updateActor(a,e,t,dt,camera,player=false){
   a.model.position.set(e.x,.02,e.y);a.model.visible=true;
   if(e.hp<=0){a.g.rotation.z=1.52;a.g.position.y=.2;a.health.visible=false;a.ring.visible=false;return;}
-  a.g.rotation.z=0;a.g.position.y=0;a.ring.visible=true;
+  a.g.rotation.z=0;a.g.position.y=a.standingY;a.ring.visible=true;
   const dx=e.x-a.lastX,dz=e.y-a.lastY,speed=Math.hypot(dx,dz)/Math.max(.001,dt);a.lastX=e.x;a.lastY=e.y;
   const heading=e.angle??(speed>.15?Math.atan2(dz,dx):0);a.g.rotation.y=Math.PI/2-heading;a.walk+=dt*(speed>.1?Math.min(13,speed*3):0);
   const stride=speed>.1?Math.sin(a.walk)*.46:0;a.legs[0].rotation.x=stride;a.legs[1].rotation.x=-stride;a.body.position.y=Math.abs(stride)*.08;const recoil=player?Math.min(1,e.shot/.17):0;
