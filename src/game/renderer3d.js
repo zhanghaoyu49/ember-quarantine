@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { Renderer as LegacyRenderer } from './render.js';
+import {containerAsset} from '../raid/containerArt.js';
+import {tables} from '../raid/containers.js';
 import { prepareBuilding,updateBuildingFade } from './buildingFade.js';
 import { buildBackdrop } from './cityBackdrop.js';
 import { gateAsset,fitBarracks,fitTower,fitTransport,streetSurface,towerBeam } from './checkpoint.js';
@@ -62,6 +64,7 @@ export class Renderer3D {
     // Replays reuse immutable scenery. Bind the new raid state to its models.
     if(this.city){
       this.city=g.city;
+      while(this.crates.length>g.city.boxes.length){const o=this.crates.pop();this.cityRoot.remove(o.group,o.s);o.group.traverse(n=>n.geometry?.dispose());o.s.material.map.dispose();o.s.material.dispose();}
       this.crates.forEach((o,i)=>{o.b=g.city.boxes[i];o.lid.rotation.x=0;});
       this.actors.forEach((o,i)=>{o.e=g.enemies[i];o.a.lastX=o.e.x;o.a.lastY=o.e.y;});
       return;
@@ -80,7 +83,7 @@ export class Renderer3D {
       if(o.kind==='truck')fitTransport(obj);
       this.cityRoot.add(obj);if(o.kind==='lamp'){const s=this.glowSprite(0xffbd67,2.4);s.position.set(o.x+.56,3.25,o.y);this.cityRoot.add(s);this.lamps.push(o);}}
     this.localLights=Array.from({length:3},()=>{const l=new THREE.PointLight(0xffc17d,0,12,2);this.dynamic.add(l);return l;});
-    for(const b of g.city.boxes){const o=crateAsset();o.group.position.set(b.x,.13,b.y);this.cityRoot.add(o.group);const s=label('◆ 物资','#f8cb79',160);s.position.set(b.x,1.35,b.y);s.scale.set(1.6,.55,1);this.cityRoot.add(s);this.crates.push({b,...o,s});}
+    for(const b of g.city.boxes)this.addBox(b);
     for(const e of g.city.exits){const m=ring(2.6,0x8cf4bd);m.position.set(e.x,.08,e.y);this.cityRoot.add(m);const m2=ring(2.95,0x57a88a);m2.position.set(e.x,.07,e.y);this.cityRoot.add(m2);const s=label(e.name,'#a6f7c9');s.position.set(e.x,2.2,e.y);this.cityRoot.add(s);const beam=this.glowSprite(0x63efb3,4);beam.position.set(e.x,1.35,e.y);this.cityRoot.add(beam);this.exits.push({m,m2,beam,s,e});}
     this.localLights.forEach((l,i)=>{
       const o=this.lamps[i];if(o){l.position.set(o.x+.55,3.15,o.y);l.intensity=51;}
@@ -89,6 +92,7 @@ export class Renderer3D {
     for(const e of g.enemies){const a=makeActor(e);this.dynamic.add(a.model);this.actors.push({e,a});}
     this.player=makeActor(g.player,true);this.dynamic.add(this.player.model);this.bossMarker=label('重装守卫 / WARDEN','#ffaf69');this.dynamic.add(this.bossMarker);this.telegraph=ring(1,0xff633f);this.telegraph.visible=false;this.dynamic.add(this.telegraph);
   }
+    addBox(b){const o=containerAsset(b.kind);o.group.position.set(b.x,.13,b.y);this.cityRoot.add(o.group);const s=label(tables[b.kind][0],'#f8cb79',160);s.position.set(b.x,1.35,b.y);s.scale.set(1.6,.55,1);this.cityRoot.add(s);this.crates.push({b,...o,s});}
   draw(g,dt){
     if(this.city!==g.city)this.resetScene(g);this.t+=dt;const p=g.player;this.cam.x+=(p.x-this.cam.x)*Math.min(1,dt*8);this.cam.y+=(p.y-this.cam.y)*Math.min(1,dt*8);const shift=this.mobile?1.2:0;target.set(this.cam.x+shift,0,this.cam.y+shift);this.camera.position.copy(target).add(new V(36,51,36));this.camera.lookAt(target);this.camera.updateMatrixWorld();this.sun.target.position.set(p.x,0,p.y);this.sun.position.set(p.x-19,32,p.y+12);this.sun.target.updateMatrixWorld();
     const towardsCamera=this.camera.getWorldDirection(v).negate();
@@ -98,6 +102,7 @@ export class Renderer3D {
       updateBuildingFade(building,p,towardsCamera,dt);
     }
     const closest=this.lamps.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);this.localLights.forEach((l,i)=>{const o=closest[i];l.intensity=o&&dist(o,p)<17?51:0;if(o)l.position.set(o.x+.55,3.15,o.y);});
+    while(this.crates.length<g.city.boxes.length)this.addBox(g.city.boxes[this.crates.length]);
     for(const o of this.crates){o.lid.rotation.x+=((o.b.opened?-1.2:0)-o.lid.rotation.x)*Math.min(1,dt*7);o.s.visible=!o.b.opened&&dist(o.b,p)<2.7;}for(const o of this.markers)o.s.visible=dist(o.z,p)<12;for(const o of this.exits){o.m2.scale.setScalar(1+Math.sin(this.t*2.8)*.035);o.beam.material.opacity=.23+Math.sin(this.t*2)*.08;o.s.visible=dist(o.e,p)<5;}
     updateActor(this.player,p,this.t,dt,this.camera,true);let boss=null;for(const {e,a} of this.actors){a.model.visible=dist(e,p)<35;if(a.model.visible)updateActor(a,e,this.t,dt,this.camera);if(e.type==='boss'&&e.hp>0)boss=e;}
     this.bossMarker.visible=!!boss&&dist(boss,p)<19;if(boss)this.bossMarker.position.set(boss.x,4.1,boss.y);this.telegraph.visible=!!boss&&boss.wind>0&&dist(boss,p)<20;if(this.telegraph.visible){const point=boss.strike||boss;this.telegraph.position.set(point.x,.07,point.y);this.telegraph.scale.setScalar(boss.strike?3.2:1.4);this.telegraph.material.opacity=.5+.4*Math.sin(this.t*18);}

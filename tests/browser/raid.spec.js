@@ -12,7 +12,7 @@ test('renderer initializes and displays a playable scene',async({page},testInfo)
 });
 test('desktop loot, extraction and local persistence',async({page},testInfo)=>{
   test.skip(testInfo.project.name!=='desktop','Desktop keyboard workflow');
-  await start(page);await walkNorth(page,73.5);await page.keyboard.press('e');await expect.poll(async()=>(await snap(page)).value).toBeGreaterThan(0);
+  await start(page);await walkNorth(page,73.5);await page.keyboard.press('e');await page.locator('[data-take]').first().click({force:true});await expect.poll(async()=>(await snap(page)).value).toBeGreaterThan(0);
   await walkNorth(page,69.6);await page.keyboard.press('e');await expect(page.locator('#headline')).toHaveText('撤离成功',{timeout:30000});
   await page.locator('#start').click();
   await expect.poll(async()=>(await snap(page)).value).toBe(0);
@@ -30,7 +30,7 @@ test('touch HUD and mobile movement',async({page},testInfo)=>{
   const r=await page.locator('#stick').boundingBox();const x=r.x+r.width/2,y=r.y+r.height/2;
   await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+25,y-25);
   try{await expect.poll(async()=>(await snap(page)).player.y,{timeout:30000,intervals:[50,100,200]}).toBeLessThanOrEqual(73.5);}finally{await page.mouse.up();}
-  await page.locator('#interact').tap();await expect.poll(async()=>(await snap(page)).value).toBeGreaterThan(0);
+  await page.locator('#interact').tap();await page.locator('[data-take]').first().click({force:true});await expect.poll(async()=>(await snap(page)).value).toBeGreaterThan(0);
   await page.screenshot({path:testInfo.outputPath('mobile-loot.png')});
 });
 

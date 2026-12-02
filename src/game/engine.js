@@ -1,25 +1,28 @@
-import { DURATION,ENEMY,LOOT,dist,rng } from './config.js';
+import { DURATION,ENEMY,dist,rng } from './config.js';
 import { createCity,move,lineClear } from './city.js';
+import {RaidPack} from '../raid/raidPack.js';
+import {total,healing} from '../raid/items.js';
 export class Game {
   constructor(notify=()=>{}) {this.notify=notify;this.reset();}
-  reset(){
-    this.city=createCity();this.random=rng(812);
+  reset(seed){
+    this.city=createCity();this.seed=seed??crypto.getRandomValues(new Uint32Array(1))[0];this.random=rng(this.seed);
     this.player={x:8,y:75,hp:100,ammo:30,reserve:120,med:2,angle:0,reload:0,shot:0};
-    this.enemies=this.city.enemies.map(e=>({...e,homeX:e.x,homeY:e.y,...ENEMY[e.type],max:ENEMY[e.type].hp,attack:1+this.random(),phase:this.random()*6,wind:0}));
-    this.loot=[];this.kills=0;this.value=0;this.left=DURATION;this.mode='ready';this.fx=[];this.extract=0;this.bossDead=false;this.elapsed=0;
+    this.enemies=this.city.enemies.map(e=>({...e,homeX:e.x,homeY:e.y,...ENEMY[e.type],max:ENEMY[e.type].hp,attack:(e.y>=63&&e.x<16?10:1)+this.random(),phase:this.random()*6,wind:0}));
+    this.pack=new RaidPack(this);this.pack.sync();this.kills=0;this.left=DURATION;this.mode='ready';this.fx=[];this.extract=0;this.bossDead=false;this.elapsed=0;
   }
-  start(){this.reset();this.mode='playing';this.notify('行动开始 · 搜索附近物资箱');}
-  near(){const p=this.player,box=this.city.boxes.find(b=>!b.opened&&dist(b,p)<2.6),exit=this.city.exits.find(e=>dist(e,p)<3.1);return {box,exit};}
+  get loot(){return this.pack.loot;}
+  get value(){return total(this.loot);}
+  start(seed){this.reset(seed);this.mode='playing';this.notify('行动开始 · 搜索附近物资箱');}
+  near(){const p=this.player,box=this.pack.nearest(),exit=this.city.exits.find(e=>dist(e,p)<3.1);return {box,exit};}
   interact(){
     if(this.mode!=='playing')return;
     const {box,exit}=this.near();
-    if(box){box.opened=true;const item=LOOT[Math.floor(this.random()*LOOT.length)];this.collect(item);this.fx.push({kind:'ring',x:box.x,y:box.y,life:.65,max:.65,color:'#f2c66d'});return;}
+    if(box&&(!exit||dist(box,this.player)<dist(exit,this.player))){this.pack.open(box);return;}
     if(exit){if(!this.value){this.notify('背包为空 · 至少带出一件物资');return;}this.extract=3;this.notify('撤离启动 · 留在区域内 3 秒');}
     else this.notify('靠近物资箱或撤离点后再交互');
   }
-  collect(item){this.loot.push(item);this.value+=item[1];if(item[2]==='med')this.player.med++;this.notify('获得 '+item[0]+' · ¥'+item[1]);}
   reload(){const p=this.player;if(this.mode==='playing'&&p.ammo<30&&p.reserve>0&&!p.reload){p.reload=1.15;this.notify('正在换弹');}}
-  heal(){const p=this.player;if(this.mode!=='playing')return;if(p.med>0&&p.hp<100){p.med--;p.hp=Math.min(100,p.hp+45);this.notify('医疗包 +45 HP');}else this.notify(p.hp===100?'生命已满':'医疗包不足');}
+  heal(){const p=this.player;if(this.mode!=='playing')return;if(p.med>0&&p.hp<100){const item=this.pack.bag.items.find(i=>healing[i.type]);this.pack.use(item.type,1);p.hp=Math.min(100,p.hp+healing[item.type]);this.notify('已使用医疗品');}else this.notify(p.hp===100?'生命已满':'医疗包不足');}
   target(){const p=this.player;return this.enemies.filter(e=>e.hp>0&&dist(e,p)<17&&lineClear(this.city,p,e)).sort((a,b)=>dist(a,p)-dist(b,p))[0];}
   shoot(aim,auto=false){
     const p=this.player;if(this.mode!=='playing'||p.shot>0||p.reload)return;if(!p.ammo){this.reload();return;}
@@ -29,13 +32,14 @@ export class Game {
     for(let i=.5;i<reach;i+=.35){const v={x:p.x+dx*i,y:p.y+dy*i};if(!lineClear(this.city,p,v)){reach=i;break;}const e=this.enemies.find(e=>e.hp>0&&dist(e,v)<(e.type==='boss'?1.15:.62));if(e){hit=e;reach=i;break;}}
     this.fx.push({kind:'trace',x:p.x,y:p.y,tx:p.x+dx*reach,ty:p.y+dy*reach,life:.11,max:.11,color:'#ffe0a0'});
     if(hit){hit.hp-=hit.type==='boss'?24:30;hit.flash=.12;this.fx.push({kind:'ring',x:hit.x,y:hit.y,life:.25,max:.25,color:'#ffbc73'});
-      if(hit.hp<=0){this.kills++;if(hit.type==='boss'){this.bossDead=true;this.collect(['守卫核心',3500,'rare']);this.notify('重装守卫已击败');}else{this.collect(['敌方补给',120,'normal']);p.reserve+=12;}}}
+      if(hit.hp<=0){this.kills++;this.pack.corpse(hit);if(hit.type==='boss')this.bossDead=true;this.notify('敌人倒下 · 可搜索战利品');}}
     return true;
   }
   step(dt,input){
     if(this.mode!=='playing')return;const p=this.player;
+    const hpBefore=p.hp;
     this.elapsed+=dt;this.left=Math.max(0,this.left-dt);p.shot=Math.max(0,p.shot-dt);
-    if(p.reload){p.reload=Math.max(0,p.reload-dt);if(!p.reload){const n=Math.min(30-p.ammo,p.reserve);p.ammo+=n;p.reserve-=n;}}
+    if(p.reload){p.reload=Math.max(0,p.reload-dt);if(!p.reload){const n=Math.min(30-p.ammo,p.reserve);p.ammo+=n;this.pack.use('round',n);}}
     const l=Math.hypot(input.x,input.y);
     if(l>.02){const sx=input.x/Math.max(1,l),sy=input.y/Math.max(1,l),dx=(sx+sy)*.7071,dy=(sy-sx)*.7071;move(this.city,p,dx*5.6*dt,dy*5.6*dt);if(!input.fire)p.angle=Math.atan2(dy,dx);}
     if(input.fire)this.shoot(input.aim,input.auto);
@@ -51,6 +55,7 @@ export class Game {
       }else if(e.wind<=0&&d<e.range+2&&visible){p.hp=Math.max(0,p.hp-e.damage);this.fx.push({kind:'trace',x:e.x,y:e.y,tx:p.x,ty:p.y,life:.2,max:.2,color:'#ff6650'});this.notify('受到敌方攻击');}}
       else if(visible&&d<e.range&&e.attack<=0){if(e.type==='boss'&&e.hp<e.max*.55){e.strike={x:p.x,y:p.y};e.wind=1.5;e.attack=3.1;this.notify('重装守卫 · 离开红色预警区');}else{e.wind=e.type==='boss'?1.05:.35;e.attack=e.cd;}}
     }
+    this.pack.tick(dt,input,p.hp<hpBefore);
     if(this.extract>0){if(!this.near().exit){this.extract=0;this.notify('撤离已取消 · 离开了撤离区');}else{this.extract-=dt;if(this.extract<=0){this.mode='win';this.extract=0;}}}
     this.fx=this.fx.filter(f=>(f.life-=dt)>0);if(p.hp<=0||this.left<=0)this.mode='lose';
   }

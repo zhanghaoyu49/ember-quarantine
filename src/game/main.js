@@ -4,6 +4,7 @@ import { createInput } from './input.js';
 import { AudioFx } from './audio.js';
 import { ZONES,dist } from './config.js';
 import { DISTRICT_INFO } from './layout.js';
+import {mountInventory} from '../ui/raidInventory.js';
 const $=id=>document.getElementById(id);
 const audio=new AudioFx();
 let bank=0;try{bank=Number(localStorage.getItem('eq-bank')||0)||0;}catch{}
@@ -14,6 +15,7 @@ const quality=$('quality');
 quality.disabled=!render.setQuality;
 quality.onchange=()=>render.setQuality?.(quality.value);
 const input=createInput($('world'),render,game);
+const refreshPack=mountInventory(game);
 let prior='ready',last=performance.now(),uiTime=0;
 function setOverlay(mode){
   input.reset();
@@ -39,7 +41,7 @@ $('landscape').onclick=async()=>{
   hint.textContent=matchMedia('(orientation: portrait)').matches?'请将手机横放，横屏布局会自动启用。':'';
 };
 $('pause').onclick=()=>{if(game.mode==='playing'){game.mode='paused';prior='paused';setOverlay('paused');}};
-window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(game.mode==='playing')$('pause').click();else if(game.mode==='paused')$('start').click();}});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(game.pack.panel){game.pack.close();return;}if(game.mode==='playing')$('pause').click();else if(game.mode==='paused')$('start').click();}});
 function updateHud(){
   const p=game.player,sec=Math.ceil(game.left);
   $('time').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
@@ -64,7 +66,7 @@ function frame(now){
   if(game.player.ammo<prevAmmo)audio.tone(105,.075,'sawtooth',.035);if(game.player.hp<prevHp)audio.tone(70,.14,'triangle',.08);
   if(game.mode!==prior){prior=game.mode;setOverlay(prior);}
   render.measure?.(now);render.draw(game,dt);feedTime-=dt;$('feed').style.opacity=feedTime>0?'1':'0';
-  uiTime+=dt;if(uiTime>.1){uiTime=0;updateHud();}requestAnimationFrame(frame);
+  refreshPack();uiTime+=dt;if(uiTime>.1){uiTime=0;updateHud();}requestAnimationFrame(frame);
 }
 setOverlay('ready');updateHud();requestAnimationFrame(frame);
 window.gameSnapshot=()=>({mode:game.mode,player:{...game.player},value:game.value,kills:game.kills,left:game.left,bossDead:game.bossDead,renderer:document.documentElement.dataset.renderer,district:ZONES.slice().sort((a,b)=>dist(a,game.player)-dist(b,game.player))[0].name});

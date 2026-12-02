@@ -10,7 +10,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "node tests/verify-map.mjs && node --test tests/game.test.mjs",
+    "test": "node tests/verify-map.mjs && node --test tests/*.test.mjs",
     "test:browser": "playwright test"
   },
   "dependencies": {
