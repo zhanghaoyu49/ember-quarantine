@@ -76,7 +76,7 @@ async function capture(device,viewport,shots){
 }
 try{
   const shots=before?views:views.map(v=>[...v,'high']).concat([['entry-low',8,75,'low'],['entry-medium',8,75,'medium'],['combat',8,70,'high',true]]);
-  await capture('pc',{width:1280,height:800},shots);
+  if(!process.argv.includes('--mobile-only'))await capture('pc',{width:1280,height:800},shots);
   for(const [device,width,height] of [['portrait',390,844],['landscape',844,390]]){
     await capture(device,{width,height},[['entry',8,75,before?null:'low']]);
   }
