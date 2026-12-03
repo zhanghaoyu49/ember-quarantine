@@ -18,7 +18,7 @@ const quality=$('quality');
 quality.disabled=!render.setQuality;
 quality.onchange=()=>render.setQuality?.(quality.value);
 const input=createInput($('world'),render,game);
-const refreshPack=mountInventory(game);
+const refreshPack=mountInventory(game,audio);
 let prior='ready',last=performance.now(),uiTime=0;
 function setOverlay(mode){
   input.reset();

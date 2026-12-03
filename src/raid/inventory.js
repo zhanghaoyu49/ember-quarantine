@@ -10,15 +10,15 @@ export function place(g,i,x,y,r=false){
   if(!fits(g,i,x,y,r))return false;
   Object.assign(i,{x,y,rot:r});if(!g.items.includes(i))g.items.push(i);return true;
 }
-function slot(g,i){for(const r of [false,true])for(let y=0;y<g.h;y++)for(let x=0;x<g.w;x++)if(fits(g,i,x,y,r))return [x,y,r];}
+export function slot(g,i){for(const r of [false,true])for(let y=0;y<g.h;y++)for(let x=0;x<g.w;x++)if(fits(g,i,x,y,r))return [x,y,r];}
 export function insert(g,i){
   if(g.items.some(j=>j.id===i.id)||(g.secure&&!items[i.type].secure))return false;
   const max=items[i.type].stack;
-  const same=g.items.filter(j=>j.type===i.type&&!!j.bound===!!i.bound&&!!j.found===!!i.found&&j.qty<max);
+  const same=g.items.filter(j=>j.type===i.type&&!!j.bound===!!i.bound&&!!j.found===!!i.found&&!!j.locked===!!i.locked&&j.qty<max);
   const spare=same.reduce((s,j)=>s+max-j.qty,0);
   const pos=spare<i.qty?slot(g,i):null;
   if(spare<i.qty&&!pos)return false;
-  for(const j of same){const n=Math.min(i.qty,max-j.qty);j.qty+=n;i.qty-=n;if(!i.qty)return true;}
+  for(const j of same){const n=Math.min(i.qty,max-j.qty);j.qty+=n;j.fresh||=i.fresh;i.qty-=n;if(!i.qty)return true;}
   return place(g,i,...pos);
 }
 export function transfer(list,g,id){
@@ -28,7 +28,7 @@ export function transfer(list,g,id){
 }
 export function split(g,i){
   if(i.qty<2)return false;
-  const n=Math.floor(i.qty/2),part=instance(i.type,n,{bound:i.bound,found:i.found}),pos=slot(g,part);
+  const n=Math.floor(i.qty/2),part=instance(i.type,n,{bound:i.bound,found:i.found,locked:i.locked,fresh:i.fresh}),pos=slot(g,part);
   if(!pos)return false;i.qty-=n;return place(g,part,...pos);
 }
 export function organize(g){
