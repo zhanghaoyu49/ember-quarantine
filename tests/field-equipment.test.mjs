@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Game} from '../src/game/engine.js';
+import {exchange} from '../src/raid/fieldEquipment.js';
+import {instance,gear} from '../src/raid/items.js';
+import {grid,insert} from '../src/raid/inventory.js';
+import {readSave} from '../src/raid/save.js';
+import {depart} from '../src/raid/loadout.js';
+import {settle} from '../src/raid/settlement.js';
+
+function encounter(){
+ const s=readSave({getItem:()=>null}),kit=depart(s),g=new Game();g.start(4,kit);
+ g.pack.corpse(g.enemies.find(e=>e.type==='scout'));
+ const b=g.city.boxes.at(-1);g.pack.open(b);b.opened=true;b.revealed=b.contents.length;
+ return {s,g,b,id:kit.id};
+}
+test('enemy gun exchanges its actual magazine; interrupted reload and cooldown survive correctly',()=>{
+ const {g,b}=encounter();g.shoot();g.reload();
+ const before=g.player.shot,old=g.equipment.weapon,gun=b.contents[0],rounds=g.player.reserve;
+ gun.locked=true;
+ assert(exchange(g,{id:gun.id}).ok);
+ assert.equal(g.equipment.weapon,gun);assert.equal(g.player.ammo,8);assert.equal(g.player.reserve,rounds);
+ assert.equal(g.stats,gear.pulse);assert.equal(g.player.shot,before);assert.equal(g.player.reload,0);
+ assert.equal(g.pack.bag.items.find(i=>i.id===old.id).loaded,29);
+ assert.equal(g.player.outfit.weapon,'pulse');assert(g.value>0);
+ assert(exchange(g,{id:old.id}).ok);assert.equal(g.player.ammo,29);
+ assert.equal(g.pack.bag.items.find(i=>i.id===gun.id).locked,true);
+});
+test('bag equip, helmet and armor update protection; unarmed cannot use phantom rounds',()=>{
+ const {g}=encounter();
+ for(const t of ['plate','visor']){const i=instance(t);assert(insert(g.pack.bag,i));assert(exchange(g,{id:i.id}).ok);}
+ assert.equal(g.protection,.34);assert.equal(g.player.outfit.helmet,'visor');
+ assert(exchange(g,{remove:'weapon',route:'ground'}).ok);assert.equal(g.player.ammo,0);g.reload();assert(!g.shoot());assert(!g.player.reload);
+});
+test('pack resize conserves instances; impossible shrink is atomic even with discard chosen',()=>{
+ const {g,b}=encounter();const pack=instance('haul',1,{found:true});b.contents.unshift(pack);b.revealed++;
+ assert(exchange(g,{id:pack.id}).ok);assert.deepEqual([g.pack.bag.w,g.pack.bag.h],[5,6]);
+ const old=g.pack.bag.items.find(i=>i.type==='sack');
+ while(insert(g.pack.bag,instance('watch'))){}
+ const before=JSON.stringify(g.pack.bag);assert(!exchange(g,{id:old.id,route:'ground'}).ok);
+ assert.equal(JSON.stringify(g.pack.bag),before);assert.equal(g.equipment.pack.id,pack.id);
+ g.pack.bag.items=[old];assert(exchange(g,{id:old.id}).ok);assert.equal(g.pack.bag.w,3);
+});
+test('full bag asks before moving old gear; both return paths preserve old ID and flags',()=>{
+ for(const route of ['container','ground']){
+  const {g,b}=encounter();g.pack.bag=grid(1,1);insert(g.pack.bag,instance('bolt'));
+  const old=g.equipment.weapon,gun=b.contents[0];old.bound=true;
+  assert(exchange(g,{id:gun.id}).decision);assert.equal(g.equipment.weapon,old);
+  assert(exchange(g,{id:gun.id,route}).ok);
+  assert.equal((route==='ground'?g.city.boxes.at(-1):b).contents[0],old);
+ }
+});
+test('field equipment arrives once on extraction and is reported lost on death',()=>{
+ for(const mode of ['win','lose']){
+  const {g,s,id,b}=encounter(),gun=b.contents[0];assert(exchange(g,{id:gun.id}).ok);g.mode=mode;
+  const r=settle(s,id,g);assert.equal(r.found.filter(i=>i.id===gun.id).length,1);
+  assert((mode==='win'?r.kept:r.lost).some(i=>i.id===gun.id));
+  assert.equal(s.stock.filter(i=>i.id===gun.id).length,Number(mode==='win'));assert.equal(settle(s,id,g),null);
+ }
+});

@@ -2,13 +2,19 @@ import { DURATION,ENEMY,dist,rng } from './config.js';
 import { createCity,move,lineClear } from './city.js';
 import {RaidPack} from '../raid/raidPack.js';
 import {total,healing,gear,instance} from '../raid/items.js';
+import {refreshEquipment} from '../raid/fieldEquipment.js';
+export const enemyOutfits={
+  scout:{weapon:'pulse',armor:'vest',helmet:'cap',pack:'sack'},
+  guard:{weapon:'larch',armor:'plate',helmet:'visor',pack:'field'},
+  boss:{weapon:'kiln',armor:'shell',helmet:'visor',pack:'haul'}
+};
 export class Game {
   constructor(notify=()=>{}) {this.notify=notify;this.reset();}
   reset(seed){
     this.city=createCity();this.seed=seed??crypto.getRandomValues(new Uint32Array(1))[0];this.random=rng(this.seed);
     this.player={x:8,y:75,hp:100,ammo:30,reserve:120,med:2,angle:0,reload:0,shot:0};
-    this.enemies=this.city.enemies.map(e=>({...e,homeX:e.x,homeY:e.y,...ENEMY[e.type],max:ENEMY[e.type].hp,attack:(e.y>=63&&e.x<16?10:1)+this.random(),phase:this.random()*6,wind:0}));
-    this.equipment={weapon:instance('reed'),armor:null,pack:null,helmet:null};
+    this.enemies=this.city.enemies.map(e=>({...e,outfit:enemyOutfits[e.type],ammo:e.type==='boss'?5:8,homeX:e.x,homeY:e.y,...ENEMY[e.type],max:ENEMY[e.type].hp,attack:(e.y>=63&&e.x<16?10:1)+this.random(),phase:this.random()*6,wind:0}));
+    this.equipment={weapon:instance('reed',1,{loaded:30,magazine:[{type:'round',qty:30}]}),armor:null,pack:null,helmet:null};
     this.stats=gear.reed;this.protection=0;this.speed=5.6;
     this.pack=new RaidPack(this);this.pack.sync();this.kills=0;this.left=DURATION;this.mode='ready';this.fx=[];this.extract=0;this.bossDead=false;this.elapsed=0;
   }
@@ -17,15 +23,13 @@ export class Game {
   start(seed,kit){this.reset(seed);
     if(kit){
       this.equipment=kit.equipment;this.pack.bag=kit.bag;this.pack.safe=kit.safe;
-      this.stats=gear[this.equipment.weapon.type];const armor=this.equipment.armor.type;
-      this.protection={vest:.12,plate:.26,shell:.4}[armor]+(this.equipment.helmet.type==='visor'?.08:.03);
-      this.speed=5.6*(1-this.protection*.32);this.pack.sync();
+      refreshEquipment(this);
       const gun=this.equipment.weapon;
       this.player.ammo=gun.loaded||0;
       const load=Math.min(this.stats[2]-this.player.ammo,this.player.reserve);
       this.pack.loadAmmo(load);this.player.ammo+=load;gun.loaded=this.player.ammo;
     }
-    this.mode='playing';this.notify('行动开始 · 搜索附近物资箱');}
+    refreshEquipment(this);this.mode='playing';this.notify('行动开始 · 搜索附近物资箱');}
   near(){const p=this.player,box=this.pack.nearest(),exit=this.city.exits.find(e=>dist(e,p)<3.1);return {box,exit,action:box&&(!exit||dist(box,p)<dist(exit,p))?'box':exit?'exit':null};}
   interact(){
     if(this.mode!=='playing')return;
@@ -34,11 +38,11 @@ export class Game {
     if(exit){if(!this.value){this.notify('背包为空 · 至少带出一件物资');return;}this.extract=3;this.notify('撤离启动 · 留在区域内 3 秒');}
     else this.notify('靠近物资箱或撤离点后再交互');
   }
-  reload(){const p=this.player;if(this.mode==='playing'&&p.ammo<this.stats[2]&&p.reserve>0&&!p.reload){p.reload=this.stats[3];this.notify('正在换弹');}}
-  heal(){const p=this.player;if(this.mode!=='playing')return;if(p.med>0&&p.hp<100){const item=this.pack.bag.items.find(i=>healing[i.type]);this.pack.use(item.type,1);p.hp=Math.min(100,p.hp+healing[item.type]);this.notify('已使用医疗品');}else this.notify(p.hp===100?'生命已满':'医疗包不足');}
+  reload(){const p=this.player;if(this.equipment.weapon&&this.mode==='playing'&&p.ammo<this.stats[2]&&p.reserve>0&&!p.reload){p.reload=this.stats[3];this.notify('正在换弹');}}
+  heal(){const p=this.player;if(this.mode!=='playing')return;if(p.med>0&&p.hp<100){const item=this.pack.bag.items.find(i=>i.type===this.pack.medType)||this.pack.bag.items.find(i=>healing[i.type]);this.pack.use(item.type,1);p.hp=Math.min(100,p.hp+healing[item.type]);this.notify('已使用医疗品');}else this.notify(p.hp===100?'生命已满':'医疗包不足');}
   target(){const p=this.player;return this.enemies.filter(e=>e.hp>0&&dist(e,p)<this.stats[4]&&lineClear(this.city,p,e)).sort((a,b)=>dist(a,p)-dist(b,p))[0];}
   shoot(aim,auto=false){
-    const p=this.player;if(this.mode!=='playing'||p.shot>0||p.reload)return;if(!p.ammo){this.reload();return;}
+    const p=this.player;if(!this.equipment.weapon||this.mode!=='playing'||p.shot>0||p.reload)return;if(!p.ammo){this.reload();return;}
     const t=auto?this.target():null;
     const a=t?Math.atan2(t.y-p.y,t.x-p.x):aim?Math.atan2(aim.y-p.y,aim.x-p.x):p.angle;
     p.angle=a;p.ammo--;const magazine=this.equipment.weapon.magazine;

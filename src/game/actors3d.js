@@ -1,3 +1,4 @@
+import {fitOutfit} from './outfitArt.js';
 import * as THREE from 'three';
 import { actorHeight } from './config.js';
 import { Batch,mat } from './art.js';
@@ -11,7 +12,7 @@ export function makeActor(e,player=false){
   body.add(a.finish());g.add(body);
   const legs=[limb(-.14,.8,0,.21,.64,.23,cloth),limb(.14,.8,0,.21,.64,.23,cloth)];legs.forEach(l=>g.add(l));
   const arms=[limb(-.32,1.23,0,.17,.47,.2,armor),limb(.32,1.23,0,.17,.47,.2,armor)];arms.forEach(l=>{l.rotation.x=-.65;g.add(l);});
-  const gun=new THREE.Group();gun.position.set(.25,1.07,.2);const weapon=new Batch();weapon.box(0,0,.25,heavy?.18:.12,.16,heavy?.75:.58,dark);weapon.box(0,.05,.67,.065,.07,.38,steel);weapon.box(0,-.15,.14,.12,.16,.19,dark);gun.add(weapon.finish());g.add(gun);
+  const gun=new THREE.Group();gun.position.set(.25,1.07,.2);g.add(gun);
   let muzzle=null;
   if(player){
     const flash=new Batch();
@@ -21,11 +22,7 @@ export function makeActor(e,player=false){
     muzzle.visible=false;
     gun.add(muzzle);
   }
-  if(player){
-    const pack=new Batch();pack.box(0,.72,-.25,.5,.55,.27,mat(0x406575));
-    for(const x of [-.22,.22])pack.box(x,.83,-.4,.09,.34,.08,mat(0x7bf2db,.4,0,1.2));
-    pack.sphere(0,1.55,0,.173,.116,.178,mat(0xadc5ae));body.add(pack.finish());
-  }else if(boss){
+  if(boss){
     const plates=new Batch();for(const x of [-.36,.36])plates.box(x,1.14,0,.32,.48,.44,armor);
     plates.box(0,.8,-.4,.6,.85,.27,steel);body.add(plates.finish());
   }
@@ -39,6 +36,7 @@ export function makeActor(e,player=false){
   return {model,g,body,legs,arms,gun,muzzle,ring,health,fill,k,standingY,lastX:e.x,lastY:e.y,walk:0};
 }
 export function updateActor(a,e,t,dt,camera,player=false){
+  fitOutfit(a,e.outfit);
   a.model.position.set(e.x,.02,e.y);a.model.visible=true;
   if(e.hp<=0){a.g.rotation.z=1.52;a.g.position.y=.2;a.health.visible=false;a.ring.visible=false;return;}
   a.g.rotation.z=0;a.g.position.y=a.standingY;a.ring.visible=true;

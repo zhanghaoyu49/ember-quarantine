@@ -21,6 +21,7 @@ const quality=$('quality');
 quality.onchange=()=>render?.setQuality?.(quality.value);
 const input=createInput($('world'),{unproject:(x,y)=>render?.unproject(x,y)},game);
 const refreshPack=mountInventory(game,audio);
+game.onEquipmentChanged=()=>{input.reset();updateHud();};
 let prior='ready',last=performance.now(),uiTime=0;
 function setOverlay(mode){
   input.reset();input.syncViewport();
@@ -59,7 +60,7 @@ window.addEventListener('popstate',()=>{if(removingBackEntry){removingBackEntry=
 function updateHud(){
   const p=game.player,sec=Math.ceil(game.left);
   $('time').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
-  $('weapon-name').textContent=items[game.equipment.weapon.type].name;
+  $('weapon-name').textContent=items[game.equipment.weapon?.type]?.name||'未装备主武器';
   $('hp').textContent=Math.ceil(p.hp);$('hpbar').style.width=p.hp+'%';$('ammo').innerHTML=p.ammo+' <em>/ '+p.reserve+'</em>';
   $('reloadHint').textContent=p.reload?'换弹中…':'R 换弹 · Q 医疗 '+p.med;
   $('value').textContent='¥'+game.value.toLocaleString();$('kills').textContent='击败 '+game.kills+' · 医疗 '+p.med;

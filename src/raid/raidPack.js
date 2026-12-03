@@ -14,7 +14,7 @@ export class RaidPack{
       prepare(box,kind,game.random,fixed,districts[region].pool);
     });
   }
-  get loot(){return [...this.bag.items,...this.safe.items,...(this.game.equipment.weapon.magazine||[])].filter(i=>i.found);}
+  get loot(){return [...this.bag.items,...this.safe.items,...Object.values(this.game.equipment).filter(Boolean)].flatMap(i=>i.found?[{...i,magazine:(i.magazine||[]).filter(l=>l.found)}]:(i.magazine||[]).filter(l=>l.found));}
   sync(){const p=this.game.player;p.reserve=this.bag.items.filter(i=>i.type==='round').reduce((n,i)=>n+i.qty,0);
     p.med=this.bag.items.filter(i=>healing[i.type]).reduce((n,i)=>n+i.qty,0);this.revision++;}
   recordSpent(type,qty){const row=this.spent.find(i=>i.type===type);if(row)row.qty+=qty;else this.spent.push({type,qty});}
@@ -43,8 +43,12 @@ export class RaidPack{
   }
   take(id){const b=this.search;if(!b||!b.contents.slice(0,b.revealed).some(i=>i.id===id))return false;
     const picked={...b.contents.find(i=>i.id===id)};
-    if(!transfer(b.contents,this.bag,id)){this.game.notify('背包空间不足');return false;}if(!b.discarded)this.finds.push(picked);b.revealed--;this.sync();return true;}
-  drop(g,i){const b=prepare({x:this.game.player.x,y:this.game.player.y},'loose',this.game.random);b.discarded=true;b.contents=[i];b.opened=true;b.revealed=1;
-    g.items.splice(g.items.indexOf(i),1);this.game.city.boxes.push(b);this.sync();}
-  corpse(enemy){const b=prepare({x:enemy.x,y:enemy.y},'body',this.game.random,enemy.type==='boss'?['core','drive']:['round']);b.boss=enemy.type==='boss';this.game.city.boxes.push(b);}
+    if(!transfer(b.contents,this.bag,id)){this.game.notify('背包空间不足');return false;}this.recordFind(picked);b.revealed--;this.sync();return true;}
+  recordFind(i){if(i.found&&!this.finds.some(row=>row.id===i.id))this.finds.push(structuredClone(i));}
+  drop(g,i){g.items.splice(g.items.indexOf(i),1);this.ground(i);this.sync();}
+  ground(i){const b=prepare({x:this.game.player.x,y:this.game.player.y},'loose',this.game.random);b.discarded=true;b.contents=[i];b.opened=true;b.revealed=1;
+    this.game.city.boxes.push(b);}
+  corpse(enemy){const b=prepare({x:enemy.x,y:enemy.y},'body',this.game.random,enemy.type==='boss'?['core',enemy.outfit.weapon,enemy.outfit.armor,'drive']:[enemy.outfit.weapon,enemy.outfit.armor,enemy.outfit.helmet,'round']);const gun=b.contents.find(i=>i.type===enemy.outfit.weapon);
+    gun.loaded=enemy.ammo??6;gun.magazine=gun.loaded?[{type:'round',qty:gun.loaded,found:true}]:[];
+    b.boss=enemy.type==='boss';this.game.city.boxes.push(b);}
 }
