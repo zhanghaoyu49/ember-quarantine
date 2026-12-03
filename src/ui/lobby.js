@@ -9,7 +9,7 @@ export const button=(op,label,attrs='')=>'<button data-op="'+op+'" '+attrs+'>'+l
 const amount=p=>listPlan(p).reduce((v,[t,n])=>v+items[t].value*n,0);
 const labels={weapon:'主武器',helmet:'头盔',armor:'护甲',pack:'背包',rounds:'弹药',med:'医疗',safe:'安全箱'};
 export function operator(p){
- return '<figure class="operator" aria-label="'+[p.helmet,p.armor,p.weapon,p.pack].map(t=>items[t].name).join('、')+'"><img class="worn-pack" src="'+artUrl('items/'+p.pack)+'" alt=""><img class="body-plate" src="'+artUrl('studio/operator-'+p.armor)+'" alt=""><img class="worn-helmet '+p.helmet+'" src="'+artUrl('items/'+p.helmet)+'" alt=""><img class="slung" src="'+artUrl('items/'+p.weapon)+'" alt=""></figure>';
+ return '<figure class="operator" aria-label="'+[p.helmet,p.armor,p.weapon,p.pack].map(t=>items[t].name).join('、')+'"><img class="worn-pack" src="'+artUrl('items/'+p.pack)+'" alt=""><img class="body-plate" src="'+artUrl('studio/operator-'+p.armor)+'" alt=""><img class="worn-helmet '+p.helmet+'" src="'+artUrl('items/'+p.helmet)+'" alt=""><i class="rifle-strap"></i><img class="slung" src="'+artUrl('items/'+p.weapon)+'" alt=""></figure>';
 }
 function launch(s,home,confirmLoss=false){
  const need=missing(s);
@@ -36,8 +36,12 @@ export function fitting(s,slot='weapon'){
  if(slot==='safe')choices='<p>可保留 '+s.levels.security+' 格物资。仓库可将合规物品预先存入。</p>'+button('stock','管理安全箱');
  else if(slot==='rounds')choices=[30,60,90,120].map(n=>button('equip',n+' 发','data-key="rounds" data-type="'+n+'" aria-pressed="'+(p.rounds===n)+'"')).join('');
  else choices=Object.values(items).filter(d=>slot==='med'?d.use==='heal':d.equip===slot).map(d=>{
-  const own=count(s,d.type),delta=amount({...p,[slot]:d.type})-amount(p);
-  return button('equip',icon(d.type)+'<span><b>'+d.name+'</b><small>'+stats(d.type)+'</small><small>'+(own?'库存 '+own:allowed(s,d.type)?'可购 '+money(price(d.type,s)):'设施尚未解锁')+' · 估值 '+(delta>=0?'+':'')+delta+'</small></span>','data-key="'+slot+'" data-type="'+d.type+'" aria-pressed="'+(p[slot]===d.type)+'"');
+  const own=count(s,d.type),current=p[slot];
+  const difference=slot==='weapon'&&d.type!==current?gear[d.type].map((v,i)=>{
+   const delta=Number((v-gear[current][i]).toFixed(2));return ['伤害','间隔','弹匣','换弹','射程'][i]+(delta>=0?'+':'')+delta;
+  }).join('　'):'';
+  const delta=amount({...p,[slot]:d.type})-amount(p);
+  return button('equip',icon(d.type)+'<span><b>'+d.name+'</b><small>'+stats(d.type)+'</small><small>'+(own?'库存 '+own:allowed(s,d.type)?'可购 '+money(price(d.type,s)):'设施尚未解锁')+' · 估值 '+(delta>=0?'+':'')+delta+'</small>'+(difference?'<small class="compare">对比　'+difference+'</small>':'')+'</span>','data-key="'+slot+'" data-type="'+d.type+'" aria-pressed="'+(p[slot]===d.type)+'"');
  }).join('');
  return '<div class="section-title"><div><small>地下避难所</small><h2>出击配装</h2></div><b>战备估值　'+money(amount(p))+'</b></div><div class="fitting"><aside><h3>快捷方案</h3>'+Object.keys(presets).map(k=>button('preset',k,'data-key="'+k+'" aria-pressed="'+Object.keys(presets[k]).every(v=>p[v]===presets[k][v])+'"')).join('')+'<h3>装备槽位</h3><div class="slots">'+slots+'</div></aside><div class="fitting-portrait">'+operator(p)+'</div><div class="choices"><h3>'+labels[slot]+'选择</h3>'+choices+'</div></div><div class="launch-bar"><span>'+(need.length?'缺少 '+need.map(([t,n])=>items[t].name+' ×'+n).join('、'):'战备已就绪')+'</span>'+button('relief','基础救济')+launch(s,false)+'</div>';
 }

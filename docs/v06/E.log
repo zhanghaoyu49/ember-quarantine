@@ -1,0 +1,98 @@
+
+added 20 packages in 3s
+
+> ember-quarantine@0.6.0 test
+> node tests/verify-map.mjs && node --test tests/*.test.mjs
+
+{
+  "result": "PASS",
+  "buildings": 26,
+  "covers": 26,
+  "props": 50,
+  "cratesReachable": 30,
+  "enemySpawns": 20,
+  "exitsReachable": 2,
+  "bossReachable": true,
+  "tutorialRoute": true,
+  "coverCollisionAndLOS": true,
+  "connectedHalfUnitSamples": 15925
+}
+✔ district caches vary by seed and keep their identity after unlocking (18.356671ms)
+✔ full backpack leaves loose loot on the ground and taking it later conserves ownership (1.394633ms)
+✔ loaded rounds count towards the next departure and bankruptcy relief fills only missing gear (7.300479ms)
+✔ real raid clock expires even if rendering was throttled between two frames (83.151008ms)
+✔ 20 minute countdown; paused time does not advance (17.112685ms)
+✔ starter movement, loot, extraction and replay (4.740876ms)
+✔ empty extraction is blocked and leaving a zone cancels extraction (1.348649ms)
+✔ shooting, reload and healing (3.890388ms)
+✔ patrol kill leaves a searchable body (2.108398ms)
+✔ boss phase two triggers telegraphed strike; moving away avoids it (3.665256ms)
+✔ boss kill gives core; death and timeout end raid (2.188897ms)
+✔ solid cover blocks movement and vision (0.765075ms)
+✔ a building on the camera ray fades independently and restores its original material (41.773107ms)
+✔ grid rotation, bounds, overlap and secure ownership (8.520337ms)
+✔ split and merge conserve quantity (0.426822ms)
+✔ search interruption preserves revealed instances; medicine is consumed (7.871677ms)
+✔ migration reads legacy money only once and leaves the old key intact (6.978038ms)
+✔ departure transfers the original instances, settlement is idempotent and sales credit cash (8.096678ms)
+✔ death retains only the safe pocket; relief cannot be repeatedly sold (4.49355ms)
+✔ full warehouse routes returns to pending; equipment changes combat (13.177401ms)
+✔ construction consumes stock and cash atomically; unlocked recipes produce real inventory (2.211538ms)
+✔ every catalog type has a distinct offline WebP still (17.108988ms)
+✔ migration keeps every instance and overflow, captures the exact source and can restore it (16.066095ms)
+✔ organizing and rotating preserve ownership and locks prevent sale (0.733203ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 776.229529
+
+> ember-quarantine@0.6.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 53 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   3.23 kB │ gzip:   1.69 kB
+dist/assets/index-DH99HBtX.css   36.81 kB │ gzip:   9.30 kB
+dist/assets/index-qve8pMN3.js   637.20 kB │ gzip: 178.37 kB │ map: 2,363.38 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 348ms
+
+> ember-quarantine@0.6.0 test:browser
+> playwright test
+
+[WebServer] (node:15949) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 12 tests using 1 worker
+
+(node:15969) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/browser/interface.spec.js:4:1 › warehouse locking, migration, trading, construction and fitting (15.0s)
+  -   2 [desktop] › tests/browser/interface.spec.js:26:1 › touch inventory preserves combat controls, reveals loot and consumes no shot on UI taps
+  ✓   3 [desktop] › tests/browser/raid.spec.js:5:1 › renderer initializes and displays a playable scene (12.1s)
+  ✓   4 [desktop] › tests/browser/raid.spec.js:13:1 › desktop loot, extraction and local persistence (40.8s)
+  -   5 [desktop] › tests/browser/raid.spec.js:28:1 › touch HUD and mobile movement
+  -   6 [desktop] › tests/browser/raid.spec.js:39:1 › landscape accepts two independent thumb contacts
+(node:16597) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -   7 [mobile] › tests/browser/interface.spec.js:4:1 › warehouse locking, migration, trading, construction and fitting
+  ✓   8 [mobile] › tests/browser/interface.spec.js:26:1 › touch inventory preserves combat controls, reveals loot and consumes no shot on UI taps (18.9s)
+  ✓   9 [mobile] › tests/browser/raid.spec.js:5:1 › renderer initializes and displays a playable scene (16.2s)
+  -  10 [mobile] › tests/browser/raid.spec.js:13:1 › desktop loot, extraction and local persistence
+  ✓  11 [mobile] › tests/browser/raid.spec.js:28:1 › touch HUD and mobile movement (15.6s)
+  ✓  12 [mobile] › tests/browser/raid.spec.js:39:1 › landscape accepts two independent thumb contacts (14.3s)
+
+  5 skipped
+  7 passed (2.4m)

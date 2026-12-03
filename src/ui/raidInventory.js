@@ -13,7 +13,7 @@ export function mountInventory(game,audio){
  function selected(){for(const g of [game.pack.bag,game.pack.safe]){const i=g.items.find(i=>i.id===selection);if(i)return {g,i};}return {};}
  function refresh(){
   const p=game.pack;panel.hidden=game.mode!=='playing'||!p.panel;toggle.hidden=game.mode!=='playing';
-  if(panel.hidden){selection=null;inspect=null;notice='';dropId=null;revision=-1;return;}
+  if(panel.hidden){if(panel.contains(document.activeElement))document.activeElement.blur();selection=null;inspect=null;notice='';dropId=null;revision=-1;return;}
   if(revision===p.revision&&p===oldPack)return;
   revision=p.revision;oldPack=p;
   const b=p.search,{i}=selected(),revealed=b?.contents.slice(0,b.revealed)||[];
@@ -55,7 +55,7 @@ export function mountInventory(game,audio){
    case '丢弃':dropId=i.id;message('再次确认后，将留在当前位置');break;
    case '确认丢弃':p.drop(g,i);selection=null;dropId=null;message('已放在脚边');break;
   }
-  p.sync();refresh();
+  if(e.detail>0&&document.activeElement===t)t.blur();p.sync();refresh();
  };
  panel.ondragstart=e=>{const t=e.target.closest('[data-item],[data-take]');if(!t)return;selection=t.dataset.item||null;rotation=!!selected().i?.rot;e.dataTransfer.setData('text/plain',t.dataset.take||selection);};
  panel.ondragover=e=>e.preventDefault();

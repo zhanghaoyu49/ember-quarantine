@@ -18,7 +18,7 @@ export function trader(){
   return '<div class="section-title"><div><small>地下补给站</small><h2>避难所商人</h2></div></div><div class="stock-tools">'+menu+'</div>'+receipt+'<div class="product-grid">'+cards+'</div>';
  }
  function choose(op,k){if(op==='aisle'){category=k;quote=null;}else if(op==='offer')quote={type:k,qty:1};else quote=null;}
- function quantity(n){if(quote)quote.qty=Math.max(0,Math.min(99,Math.floor(Number(n)||0)));}
- function pay(s){if(!quote?.qty)throw Error('请选择 1 至 99 份');buy(s,quote.type,quote.qty*(quote.type==='round'?30:1));quote=null;}
- return {draw,choose,quantity,pay};
+ function quantity(n){if(quote)quote.qty=Number(n)||0;}
+ function pay(s){if(!quote||!Number.isInteger(quote.qty)||quote.qty<1||quote.qty>99)throw Error('请选择 1 至 99 份');buy(s,quote.type,quote.qty*(quote.type==='round'?30:1));quote=null;}
+ return {draw,choose,quantity,pay,hasQuote:()=>!!quote};
 }

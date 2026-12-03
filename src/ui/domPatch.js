@@ -2,7 +2,7 @@
 function key(node){
  if(node.nodeType!==1)return '';
  for(const name of ['id','data-node','data-item','data-take','data-cell','data-check','data-op']){
-  if(node.hasAttribute(name))return name+':'+node.getAttribute(name)+'/'+(node.dataset.key||node.dataset.type||node.dataset.id||'');
+  if(node.hasAttribute(name))return name+':'+node.getAttribute(name)+'/'+[node.dataset.key,node.dataset.type,node.dataset.id].join('/');
  }
  return '';
 }
@@ -12,7 +12,7 @@ function update(current,next){
  for(const {name,value} of next.attributes)if(current.getAttribute(name)!==value)current.setAttribute(name,value);
  children(current,next);
  if(current.tagName==='INPUT'&&current.type==='checkbox')current.checked=next.checked;
- if(current.tagName==='SELECT'&&current!==document.activeElement)current.value=next.value;
+ if((current.tagName==='SELECT'||current.tagName==='INPUT'&&current.type!=='checkbox')&&current!==document.activeElement&&current.value!==next.value)current.value=next.value;
 }
 function children(parent,next){
  const keyed=new Map([...parent.children].filter(key).map(n=>[key(n),n]));

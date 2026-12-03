@@ -13,11 +13,13 @@ const audio=new AudioFx();
 
 let feedTime=0;
 const game=new Game(msg=>{$('feed').textContent=msg;feedTime=3;if(msg.startsWith('获得'))audio.tone(660,.18);});
-const render=createRenderer($('world'),$('map'));
+let render=null;
+let scheduled=false;
+function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(frame);}}
 const quality=$('quality');
-quality.disabled=!render.setQuality;
-quality.onchange=()=>render.setQuality?.(quality.value);
-const input=createInput($('world'),render,game);
+
+quality.onchange=()=>render?.setQuality?.(quality.value);
+const input=createInput($('world'),{unproject:(x,y)=>render?.unproject(x,y)},game);
 const refreshPack=mountInventory(game,audio);
 let prior='ready',last=performance.now(),uiTime=0;
 function setOverlay(mode){
@@ -26,7 +28,7 @@ function setOverlay(mode){
   if(mode==='paused'){$('headline').innerHTML='行动<span>暂停</span>';$('sub').textContent='战场时间已冻结';$('bodycopy').textContent='继续行动，或调整设备方向后返回战场。';$('resume').innerHTML='继续行动 <span>↗</span>';}
 
 }
-const base=shelter(game,kit=>{audio.init();game.start(import.meta.env.DEV?window.raidQA?.seed:undefined,kit);render.cam={x:game.player.x,y:game.player.y};last=performance.now();prior='playing';setOverlay('playing');});
+const base=shelter(game,kit=>{audio.init();render??=createRenderer($('world'),$('map'));quality.disabled=!render.setQuality;render.setQuality?.(quality.value);schedule();game.start(import.meta.env.DEV?window.raidQA?.seed:undefined,kit);render.cam={x:game.player.x,y:game.player.y};last=performance.now();prior='playing';setOverlay('playing');});
 $('resume').onclick=()=>{game.mode='playing';last=performance.now();prior='playing';setOverlay('playing');};
 $('landscape').onclick=async()=>{
   const hint=$('rotate-hint');
@@ -38,7 +40,22 @@ $('landscape').onclick=async()=>{
   hint.textContent=matchMedia('(orientation: portrait)').matches?'请将手机横放，横屏布局会自动启用。':'';
 };
 $('pause').onclick=()=>{if(game.mode==='playing'){game.mode='paused';prior='paused';setOverlay('paused');}};
-window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(game.pack.panel){game.pack.close();return;}if(game.mode==='playing')$('pause').click();else if(game.mode==='paused')$('resume').click();}});
+function back(){
+  if(base.back())return true;
+  if(game.pack.panel){game.pack.close();return true;}
+  if(game.mode==='playing'){$('pause').click();return true;}
+  if(game.mode==='paused'){$('resume').click();return true;}
+  return false;
+}
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&back()){e.preventDefault();}});
+let armBack=false,removingBackEntry=false;
+function syncBack(){
+ if(removingBackEntry||((game.mode==='win'||game.mode==='lose')&&$('shelter').hidden))return;
+ const active=base.backAvailable()||game.mode==='playing'||game.mode==='paused';
+ if(active&&!armBack){if(!history.state?.eqPanel)history.pushState({eqPanel:true},'');armBack=true;}
+ else if(!active&&armBack){armBack=false;if(history.state?.eqPanel){removingBackEntry=true;history.back();}}
+}
+window.addEventListener('popstate',()=>{if(removingBackEntry){removingBackEntry=false;syncBack();return;}if(armBack){armBack=false;back();syncBack();}});
 function updateHud(){
   const p=game.player,sec=Math.ceil(game.left);
   $('time').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
@@ -51,9 +68,11 @@ function updateHud(){
   $('hint').textContent=game.bossDead?'重装守卫已击败 · 返回撤离点':(DISTRICT_INFO[z.name]||'北部货运区')+(z.name==='北部货运区'?' · 可选挑战':'');
   const interactHint=matchMedia('(pointer:coarse)').matches?'点按交互':'[E]';
   $('prompt').textContent=game.mode!=='playing'?'':game.extract>0?'撤离中 '+Math.ceil(game.extract)+' 秒':n.action==='box'?interactHint+' '+tables[n.box.kind][0]+(n.box.key?' · '+items[n.box.key].name:''):n.exit?interactHint+' 启动撤离 · 3秒':'';
-  $('prompt').classList.toggle('visible',!!$('prompt').textContent);render.minimap(game);
+  $('prompt').classList.toggle('visible',!!$('prompt').textContent);render?.minimap(game);
 }
+window.addEventListener('shelterview',syncBack);
 function frame(now){
+  scheduled=false;
   const realElapsed=Math.max(0,(now-last)/1000);
   if(game.mode==='playing')game.elapse(realElapsed);
   const elapsed=Math.min(.25,realElapsed);
@@ -66,12 +85,12 @@ function frame(now){
   if(game.player.ammo<prevAmmo)audio.tone(105,.075,'sawtooth',.035);if(game.player.hp<prevHp)audio.tone(70,.14,'triangle',.08);
   if(game.mode!==prior){prior=game.mode;setOverlay(prior);}
   if(game.mode==='playing'||game.mode==='paused'){render.measure?.(now);render.draw(game,dt);}feedTime-=dt;$('feed').style.opacity=feedTime>0?'1':'0';
-  base.checkpoint();refreshPack();uiTime+=dt;if(uiTime>.1){uiTime=0;updateHud();}requestAnimationFrame(frame);
+  base.checkpoint();refreshPack();syncBack();uiTime+=dt;if(uiTime>.1&&(game.mode==='playing'||game.mode==='paused')){uiTime=0;updateHud();}if(game.mode==='playing'||game.mode==='paused')schedule();
 }
-setOverlay('ready');updateHud();requestAnimationFrame(frame);
+setOverlay('ready');updateHud();
 window.gameSnapshot=()=>({mode:game.mode,player:{...game.player},value:game.value,kills:game.kills,left:game.left,bossDead:game.bossDead,renderer:document.documentElement.dataset.renderer,district:ZONES.slice().sort((a,b)=>dist(a,game.player)-dist(b,game.player))[0].name});
 
 // Vite removes the inspection handle from production bundles.
 if(import.meta.env.DEV && new URLSearchParams(location.search).has('qa')){
-  window.raidQA={game,render,updateHud};
+  window.raidQA={game,get render(){return render;},updateHud};
 }

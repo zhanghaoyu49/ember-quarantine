@@ -2,7 +2,7 @@ export function createInput(canvas,renderer,game){
   const keys=new Set(),state={x:0,y:0,fire:false,aim:null,auto:false};
   let joy={x:0,y:0},mouse=false,touchFire=false,tapFire=false,fireId=null,jid=null;
   const stick=document.querySelector('#stick'),knob=stick.querySelector('i');
-  window.addEventListener('keydown',e=>{if(game.mode!=='playing')return;const k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys.add(k);if(e.repeat)return;if(k==='e')game.interact();if(k==='r')game.reload();if(k==='q')game.heal();});
+  window.addEventListener('keydown',e=>{if(game.mode!=='playing'||e.target.closest?.('input,select,textarea,[contenteditable=true],#raid-pack button'))return;const k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys.add(k);if(e.repeat)return;if(k==='e')game.interact();if(k==='r')game.reload();if(k==='q')game.heal();});
   window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
   function reset(){
     keys.clear();mouse=false;touchFire=false;tapFire=false;jid=null;fireId=null;

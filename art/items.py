@@ -14,6 +14,19 @@ def weapon(k):
     for x in [-.38,.06]:cyl(x,-.16,.015,.035,.03,'steel','y')
     if i in (2,5):cyl(-.02,0,.29,.09,.65,'rubber','x');cyl(.27,0,.29,.125,.18,'iron','x')
     elif i in (1,4):box(0,0,.24,.25,.17,.16,'iron');box(-.08,-.09,.25,.08,.012,.07,'glass')
+    # Small cast-metal and fabric details retain their silhouettes at inventory scale.
+    box(-.025,-.156,.05,.49,.025,.085,'rubber',.014)
+    box(.045,-.175,.055,.21,.028,.048,'steel',.008)
+    box(-.35,-.161,-.016,.105,.016,.047,'paper',.006)
+    for j in range(8):
+        box(-.36+j*.102,0,.174,.052,.25,.024,'black',.006)
+    for j in range(3):
+        box(-.93+j*.11,-.122,-.058,.034,.017,.135,'rubber',.007,-.16)
+    for j in range(4):
+        box(.143+j*.04,-.118,-.275,.013,.014,.17,'iron',.004)
+    for x in [-.49,-.31,.08,.44]:
+        cyl(x,-.171,.11,.017,.014,'brass','y',sides=8)
+    ring(-.9,-.08,-.19,.047,.012,'steel',True)
     if i==3:cyl(.95,0,-.09,.09,.73,'leather','x')
     if i==4:box(.47,0,-.22,.12,.16,.27,'rubber')
 def pack(k):
@@ -146,5 +159,6 @@ def model(k):
 if __name__=='__main__':
     import json
     init()
-    for k in json.loads((ROOT/'art/catalog.json').read_text()):
+    selection=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else json.loads((ROOT/'art/catalog.json').read_text())
+    for k in selection:
         clear();model(k);camera((0,0,0),2);frame();render('items/'+k+'.webp')

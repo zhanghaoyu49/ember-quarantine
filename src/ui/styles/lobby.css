@@ -12,7 +12,7 @@
 .shelter-shell>output{position:absolute;right:var(--space);bottom:14px;z-index:6;pointer-events:none;padding:9px 16px;background:#202d2df7;border-left:3px solid var(--amber);box-shadow:0 4px 24px #0005}.shelter-shell>output:empty{display:none}
 #shelter[data-tab=home] main{padding:0;position:relative}
 .lobby{height:100%;min-height:420px;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center}
-.lobby-photo,.fitting-portrait{background:#273334 url('../../../public/art/studio/depot.webp') center/cover}
+.lobby-photo,.fitting-portrait{background:#273334 url('/art/studio/depot.webp') center/cover}
 .lobby-photo{position:absolute;inset:0;z-index:-2}.lobby-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0a1519e6,#101a1b55 47%,transparent 70%),linear-gradient(0deg,#0b1416e8,transparent 34%)}
 .lobby-intro{width:43%;margin:0 0 85px max(5vw,30px);position:relative;z-index:1}.lobby-intro>small,.section-title small{color:var(--amber);letter-spacing:.12em}.lobby-intro h1{font-weight:850;font-size:clamp(46px,6.5vw,106px);line-height:1.04;letter-spacing:-.065em;margin:16px 0 35px}.lobby-intro h1 span{display:block;color:#cdd8c8}
 .lobby-intro p{color:#edc993;margin:0 0 6px}.intel-note{max-width:27em;line-height:1.6}.lobby-intro button{margin-top:18px}

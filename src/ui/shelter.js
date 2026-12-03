@@ -3,7 +3,7 @@ import {stockUI} from './warehouseView.js';
 import {reportView} from './reportView.js';
 import {trader} from './tradeView.js';
 import {patch} from './domPatch.js';
-import {total} from '../raid/items.js';
+import {items,total} from '../raid/items.js';
 import {presets,supply,depart,relief} from '../raid/loadout.js';
 import {claim,deposit} from '../raid/economy.js';
 import {readSave,transact,recoverBackup,BACKUP} from '../raid/save.js';
@@ -20,6 +20,18 @@ export function shelter(game,launch){
  let tab='home',status='',activeId=null,lastSafe='',busy=false;
  function current(){return readSave(localStorage);}
  const stock=stockUI(),shop=trader();let station='store';
+ const scroll=new Map();
+ function navigate(to){
+  const main=host.querySelector('main');if(main)scroll.set(tab,main.scrollTop);
+  tab=to;status='';stock.u.quote=null;shop.choose('cancel-buy');confirmLoss=false;
+  draw();host.querySelector('main').scrollTop=scroll.get(tab)||0;
+ }
+ function back(){
+  if(host.hidden||tab==='home'&&!confirmLoss)return false;
+  if(stock.u.quote||shop.hasQuote()||confirmLoss){stock.u.quote=null;shop.choose('cancel-buy');confirmLoss=false;status='';draw();}
+  else navigate('home');
+  return true;
+ }
  let slot='weapon';
  let confirmLoss=false;
  function draw(){
@@ -39,13 +51,13 @@ export function shelter(game,launch){
   }
   host.dataset.tab=tab;
   patch(host,'<div class="shelter-shell"><header><strong class="wordmark"><i></i>余烬封锁区</strong><nav>'+Object.entries(sections).map(([k,v])=>btn(k,v,'aria-current="'+(k===tab)+'"')).join('')+(s.last?btn('report','行动记录'):'')+'</nav><div class="accounts"><span><small>可用现金</small><b id="cash">'+money(s.cash)+'</b></span><span><small>仓库估值</small><b>'+money(total(s.stock))+'</b></span></div></header><main>'+content+'</main><output role="status">'+status+'</output></div>');
+  window.dispatchEvent(new Event('shelterview'));
 
  }
- async function action(fn){if(busy)return;busy=true;try{await transact(fn);status='';}catch(e){status=e.message;}finally{busy=false;draw();}}
+ async function action(fn,success=''){if(busy)return;busy=true;host.setAttribute('aria-busy','true');try{await transact(fn);status=success;}catch(e){status=e.message;}finally{busy=false;host.removeAttribute('aria-busy');draw();}}
  host.onchange=e=>{
   const t=e.target;
   if(t.hasAttribute('data-quality')){const q=document.querySelector('#quality');q.value=t.value;q.dispatchEvent(new Event('change'));}
-  if(t.dataset.slot)action(s=>{s.plan[t.dataset.slot]=t.dataset.slot==='rounds'?Number(t.value):t.value;});
   if(t.hasAttribute('data-filter')){stock.u.filter=t.value;stock.u.quote=null;draw();}
   if(t.hasAttribute('data-order')){stock.u.sort=t.value;draw();}
   if(t.dataset.check){if(t.checked)stock.u.checked.add(t.dataset.check);else stock.u.checked.delete(t.dataset.check);stock.u.quote=null;draw();}
@@ -58,14 +70,15 @@ export function shelter(game,launch){
  host.onclick=async e=>{
   if(tab==='stock'){
    const piece=e.target.closest('[data-item]'),cell=e.target.closest('[data-cell]');
-   if(piece){stock.pick(piece.dataset.item);if(current().stock.find(i=>i.id===stock.u.id)?.fresh)await action(s=>{s.stock.find(i=>i.id===stock.u.id).fresh=false;});else draw();return;}
+   if(piece){stock.pick(piece.dataset.item);draw();if(matchMedia('(max-width:700px)').matches)host.querySelector('.stock-detail').scrollIntoView({block:'start'});if(current().stock.find(i=>i.id===stock.u.id)?.fresh)await action(s=>{const i=s.stock.find(i=>i.id===stock.u.id);if(i)i.fresh=false;});return;}
    if(cell&&stock.u.id){await action(s=>stock.move(s,stock.u.id,Number(cell.dataset.cell)));return;}
   }
   const t=e.target.closest('[data-op]');if(!t||busy)return;const op=t.dataset.op;
+  if(op==='back-grid'){host.querySelector('.stock-surface').scrollIntoView({block:'start'});return;}
   if(['aisle','offer','cancel-buy'].includes(op)){shop.choose(op,t.dataset.key||t.dataset.type);draw();if(op==='offer')host.querySelector('.trade-confirm').scrollIntoView({block:'nearest'});return;}
   if(op==='station'){station=t.dataset.key;draw();return;}
   if(op==='slot'){slot=t.dataset.key;draw();return;}
-  if(op in sections||op==='report'){tab=op;status='';confirmLoss=false;draw();return;}
+  if(op in sections||op==='report'){navigate(op);return;}
   if(op==='recover'&&!confirmLoss){confirmLoss=true;status='上次离开时行动仍在进行。确认后将按撤离失败结算。';draw();return;}
   if(op==='orient'){await document.querySelector('#landscape').onclick();status=document.querySelector('#rotate-hint').textContent;draw();return;}
   if(op==='launch'){let kit;await action(s=>{kit=depart(s);});if(kit&&!status){activeId=kit.id;lastSafe='';host.hidden=true;launch(kit);}return;}
@@ -79,11 +92,11 @@ export function shelter(game,launch){
     case 'supply':supply(s);break;case 'relief':relief(s);break;
     case 'pay':shop.pay(s);break;
     case 'inspect':case 'layout':case 'arrange':case 'select':case 'sell':case 'sell-one':case 'sell-confirm':case 'cancel':case 'rotate':case 'split':case 'lock':stock.operate(s,op,t);break;
-    case 'claim':claim(s);break;
-    case 'pocket':{const i=s.stock.find(i=>i.id===t.dataset.id);const g=makePocket(s);if(!i||!transfer(s.stock,g,i.id))throw Error('安全箱空间不足');s.pocket=g.items;break;}
+    case 'claim':{const before=s.pending.length;claim(s);if(s.pending.length===before)throw Error('仓库缺少连续空位，请先整理或出售');break;}
+    case 'pocket':{const i=s.stock.find(i=>i.id===t.dataset.id);const g=makePocket(s);if(!i)throw Error('物品已移动');if(!items[i.type].secure)throw Error('此物品禁止进入安全箱');if(!transfer(s.stock,g,i.id))throw Error('安全箱内没有连续空位');s.pocket=g.items;break;}
     case 'unpack':{const j=s.pocket.findIndex(i=>i.id===t.dataset.id);if(j>=0)deposit(s,s.pocket.splice(j,1)[0]);break;}
    }
-  });
+  },({upgrade:'设施升级完成',craft:'制造完成',equip:'已更新战备',preset:'预设已装配',supply:'补给已入库',relief:'救济已领取',pay:'购买完成',arrange:'仓库已整理',rotate:'已旋转',split:'已拆分',lock:'物品锁定状态已更新','sell-confirm':'已出售，资金已入账',claim:'已领取可放入仓库的物品',pocket:'已存入安全箱',unpack:'已移回仓储'})[op]||'');
  };
  async function finish(){
   if(!activeId)return;const id=activeId;await transact(s=>settle(s,id,game));activeId=null;tab='report';host.hidden=false;draw();
@@ -97,7 +110,7 @@ export function shelter(game,launch){
    b.onclick=()=>{if(window.confirm('保留当前故障档副本，并恢复迁移前的资产？')){recoverBackup(localStorage);location.reload();}};}
  });
  window.addEventListener('storage',()=>{if(!host.hidden)draw();});
- return {finish,checkpoint};
+ return {finish,checkpoint,back,backAvailable:()=>!host.hidden&&(tab!=='home'||confirmLoss)};
 }
 import {grid,transfer} from '../raid/inventory.js';
 function makePocket(s){return {...grid(s.levels.security,1,true),items:s.pocket};}
