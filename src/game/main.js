@@ -23,7 +23,7 @@ const input=createInput($('world'),{unproject:(x,y)=>render?.unproject(x,y)},gam
 const refreshPack=mountInventory(game,audio);
 let prior='ready',last=performance.now(),uiTime=0;
 function setOverlay(mode){
-  input.reset();
+  input.reset();input.syncViewport();
   $('overlay').classList.toggle('hidden',mode!=='paused');if(mode!=='paused'){if(mode==='win'||mode==='lose')base.finish().catch(e=>{document.querySelector('#shelter').hidden=false;document.querySelector('#shelter').textContent='结算保存失败，请保留此页面 · '+e.message;});return;}
   if(mode==='paused'){$('headline').innerHTML='行动<span>暂停</span>';$('sub').textContent='战场时间已冻结';$('bodycopy').textContent='继续行动，或调整设备方向后返回战场。';$('resume').innerHTML='继续行动 <span>↗</span>';}
 

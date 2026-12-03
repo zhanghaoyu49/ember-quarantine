@@ -1,3 +1,4 @@
+import {protectControls} from './gestures.js';
 export function createInput(canvas,renderer,game){
   const keys=new Set(),state={x:0,y:0,fire:false,aim:null,auto:false};
   let joy={x:0,y:0},mouse=false,touchFire=false,tapFire=false,fireId=null,jid=null;
@@ -5,6 +6,7 @@ export function createInput(canvas,renderer,game){
   window.addEventListener('keydown',e=>{if(game.mode!=='playing'||e.target.closest?.('input,select,textarea,[contenteditable=true],#raid-pack button'))return;const k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys.add(k);if(e.repeat)return;if(k==='e')game.interact();if(k==='r')game.reload();if(k==='q')game.heal();});
   window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
   function reset(){
+    for(const [node,id] of [[stick,jid],[fire,fireId]])if(id!==null&&node.hasPointerCapture(id))node.releasePointerCapture(id);
     keys.clear();mouse=false;touchFire=false;tapFire=false;jid=null;fireId=null;
     joy={x:0,y:0};knob.style.transform='';fire.classList.remove('held');
   }
@@ -25,15 +27,15 @@ export function createInput(canvas,renderer,game){
   }
   stick.addEventListener('pointerdown',e=>{
     if(jid!==null||game.mode!=='playing')return;
-    jid=e.pointerId;stick.setPointerCapture(jid);moveStick(e);
+    e.preventDefault();jid=e.pointerId;stick.setPointerCapture(jid);moveStick(e);
   });
   stick.addEventListener('pointermove',e=>{if(e.pointerId===jid)moveStick(e);});
   function clearStick(e){if(e.pointerId===jid){jid=null;joy={x:0,y:0};knob.style.transform='';}}
   stick.addEventListener('pointerup',clearStick);stick.addEventListener('pointercancel',clearStick);stick.addEventListener('lostpointercapture',clearStick);
-  const fire=document.querySelector('#fire');fire.addEventListener('pointerdown',e=>{if(fireId!==null||game.mode!=='playing')return;fire.classList.add('held');fireId=e.pointerId;fire.setPointerCapture(fireId);touchFire=true;tapFire=true;});
-  const off=e=>{if(e.pointerId===fireId){touchFire=false;fireId=null;fire.classList.remove('held');}};fire.addEventListener('pointerup',off);fire.addEventListener('pointercancel',off);fire.addEventListener('lostpointercapture',off);
+  const fire=document.querySelector('#fire');fire.addEventListener('pointerdown',e=>{if(fireId!==null||game.mode!=='playing')return;e.preventDefault();fire.classList.add('held');fireId=e.pointerId;fire.setPointerCapture(fireId);touchFire=true;tapFire=true;});
+  const off=e=>{if(e.pointerId===fireId){if(e.type!=='pointerup')tapFire=false;touchFire=false;fireId=null;fire.classList.remove('held');}};fire.addEventListener('pointerup',off);fire.addEventListener('pointercancel',off);fire.addEventListener('lostpointercapture',off);
   document.querySelector('#reload').onclick=()=>game.reload();document.querySelector('#heal').onclick=()=>game.heal();document.querySelector('#interact').onclick=()=>game.interact();
   const read=()=>{state.x=joy.x+(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);state.y=joy.y+(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0);state.auto=touchFire||tapFire||keys.has(' ');state.fire=mouse||state.auto;tapFire=false;state.aim=screenAim?renderer.unproject(screenAim.x,screenAim.y):null;return state;};
-  read.reset=reset;
+  read.reset=reset;read.syncViewport=protectControls(reset,()=>['playing','paused'].includes(game.mode));
   return read;
 }
