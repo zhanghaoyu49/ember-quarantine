@@ -1,34 +1,30 @@
 import {lobby,fitting} from './lobby.js';
 import {stockUI} from './warehouseView.js';
+import {reportView} from './reportView.js';
+import {trader} from './tradeView.js';
 import {patch} from './domPatch.js';
-import {items,gear,total,worth,rarity} from '../raid/items.js';
-import {icon,itemTitle,info} from './itemView.js';
-import {presets,missing,shortageCost,supply,listPlan,depart,relief} from '../raid/loadout.js';
-import {capacity,used,price,buy,sell,claim,deposit,allowed} from '../raid/economy.js';
+import {total} from '../raid/items.js';
+import {presets,supply,depart,relief} from '../raid/loadout.js';
+import {claim,deposit} from '../raid/economy.js';
 import {readSave,transact,recoverBackup,BACKUP} from '../raid/save.js';
 import {settle} from '../raid/settlement.js';
 
-import {upgrade,craft,needsFor,requirement} from '../raid/hideout.js';
-import {facilitiesView,intelText} from './facilitiesView.js';
+import {upgrade,craft} from '../raid/hideout.js';
+import {facilitiesView} from './facilitiesView.js';
 const sections={home:'安全屋',stock:'仓库',plan:'出击配装',shop:'商人',facilities:'设施建设'};
 const money=n=>'¥'+Math.round(n).toLocaleString();
 const btn=(key,label,attrs='')=>'<button data-op="'+key+'" '+attrs+'>'+label+'</button>';
 const option=(v,label,sel)=>'<option value="'+v+'" '+(v===sel?'selected':'')+'>'+label+'</option>';
 export function shelter(game,launch){
  const host=document.querySelector('#shelter');
- let tab='home',filter='全部',order='value',status='',checked=new Set(),activeId=null,lastSafe='',busy=false;
+ let tab='home',status='',activeId=null,lastSafe='',busy=false;
  function current(){return readSave(localStorage);}
- const stock=stockUI();
- let slot='weapon',demand={};
+ const stock=stockUI(),shop=trader();let station='store';
+ let slot='weapon';
  let confirmLoss=false;
- function row(i,action,select=false){
-  const d=items[i.type];
-  return '<article class="stock-row tier'+d.tier+'" title="'+info(i)+'">'+(select?'<input type="checkbox" data-check="'+i.id+'" '+(checked.has(i.id)?'checked':'')+'>':'')+icon(i.type)+'<div><b>'+itemTitle(i)+'</b><small>'+d.category+' · '+rarity[d.tier]+(i.bound?' · 救济专用':'')+(demand[i.type]?' · 建设所需':'')+'</small></div><em>'+money(worth(i))+'</em>'+action+'</article>';
- }
- function listText(list){return list.length?list.map(itemTitle).join('、'):'无';}
  function draw(){
-  if(host.hidden)return;const s=current(),p=s.plan,needs=missing(s);
-  demand=needsFor(s);let content='';
+  if(host.hidden)return;const s=current();
+  let content='';
   if(tab==='home'){
    content=lobby(s,confirmLoss);
   content+='<div class="base-settings"><label>画质 <select data-quality>'+['auto','high','medium','low'].map((k,n)=>option(k,['自动','高','中','低'][n],document.querySelector('#quality').value)).join('')+'</select></label>'+btn('orient','切换横屏')+'</div>';
@@ -37,19 +33,14 @@ export function shelter(game,launch){
   }else if(tab==='stock'){
    content=stock.draw(s);
   }else if(tab==='shop'){
-   content='<h2>避难所商人</h2><p>固定价格 · 装备解锁取决于设施等级</p>'+Object.values(items).filter(d=>d.equip||d.use).map(d=>{
-    const n=d.type==='round'?30:1;
-    return row({type:d.type,qty:n},btn('buy',allowed(s,d.type)?'购买 '+money(price(d.type,s)*n):'设施未解锁','data-type="'+d.type+'" '+(!allowed(s,d.type)?'disabled':'')));
-   }).join('');
-  }else if(tab==='facilities'){content=facilitiesView(s);
-  }else if(tab==='report'&&s.last){
-   const r=s.last;content='<h2 id="result-title">'+(r.win?'撤离成功':'行动失败')+'</h2><p>行动 '+Math.floor(r.elapsed/60)+' 分 '+Math.floor(r.elapsed%60)+' 秒 · 击败 '+r.kills+'</p><dl>'+Object.entries({'带入估值':money(r.entry),'搜获物资':listText(r.found),'已消耗':listText(r.spent),'已保留':listText(r.kept),'已损失':listText(r.lost),'资产净变化':money(r.net),'建设材料库存':requirement(s,needsFor(s))}).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>'+btn('stock','查看仓库')+btn('home','返回安全屋');
+   content=shop.draw(s);
+  }else if(tab==='facilities'){content=facilitiesView(s,station);
+  }else if(tab==='report'&&s.last){content=reportView(s);
   }
   host.dataset.tab=tab;
   patch(host,'<div class="shelter-shell"><header><strong class="wordmark"><i></i>余烬封锁区</strong><nav>'+Object.entries(sections).map(([k,v])=>btn(k,v,'aria-current="'+(k===tab)+'"')).join('')+(s.last?btn('report','行动记录'):'')+'</nav><div class="accounts"><span><small>可用现金</small><b id="cash">'+money(s.cash)+'</b></span><span><small>仓库估值</small><b>'+money(total(s.stock))+'</b></span></div></header><main>'+content+'</main><output role="status">'+status+'</output></div>');
 
  }
- function filtered(s){return s.stock.filter(i=>filter==='全部'||items[i.type].category===filter).sort((a,b)=>order==='value'?worth(b)-worth(a):items[a.type].name.localeCompare(items[b.type].name,'zh'));}
  async function action(fn){if(busy)return;busy=true;try{await transact(fn);status='';}catch(e){status=e.message;}finally{busy=false;draw();}}
  host.onchange=e=>{
   const t=e.target;
@@ -59,7 +50,7 @@ export function shelter(game,launch){
   if(t.hasAttribute('data-order')){stock.u.sort=t.value;draw();}
   if(t.dataset.check){if(t.checked)stock.u.checked.add(t.dataset.check);else stock.u.checked.delete(t.dataset.check);stock.u.quote=null;draw();}
  };
- host.oninput=e=>{if(e.target.hasAttribute('data-query')){stock.u.query=e.target.value;draw();}};
+ host.oninput=e=>{if(e.target.hasAttribute('data-qty')){shop.quantity(e.target.value);draw();return;}if(e.target.hasAttribute('data-query')){stock.u.query=e.target.value;draw();}};
  host.ondragstart=e=>{const t=e.target.closest('[data-item]');if(t){stock.pick(t.dataset.item);e.dataTransfer.setData('text/plain',t.dataset.item);}};
  host.ondragover=e=>{if(e.target.closest('[data-grid=stock]'))e.preventDefault();};
  host.ondrop=e=>{const t=e.target.closest('[data-cell],[data-item]'),id=e.dataTransfer.getData('text/plain');if(!t||!id)return;e.preventDefault();
@@ -71,6 +62,8 @@ export function shelter(game,launch){
    if(cell&&stock.u.id){await action(s=>stock.move(s,stock.u.id,Number(cell.dataset.cell)));return;}
   }
   const t=e.target.closest('[data-op]');if(!t||busy)return;const op=t.dataset.op;
+  if(['aisle','offer','cancel-buy'].includes(op)){shop.choose(op,t.dataset.key||t.dataset.type);draw();if(op==='offer')host.querySelector('.trade-confirm').scrollIntoView({block:'nearest'});return;}
+  if(op==='station'){station=t.dataset.key;draw();return;}
   if(op==='slot'){slot=t.dataset.key;draw();return;}
   if(op in sections||op==='report'){tab=op;status='';confirmLoss=false;draw();return;}
   if(op==='recover'&&!confirmLoss){confirmLoss=true;status='上次离开时行动仍在进行。确认后将按撤离失败结算。';draw();return;}
@@ -84,7 +77,7 @@ export function shelter(game,launch){
     case 'equip':s.plan[t.dataset.key]=t.dataset.key==='rounds'?Number(t.dataset.type):t.dataset.type;break;
     case 'preset':s.plan={...presets[t.dataset.key]};break;
     case 'supply':supply(s);break;case 'relief':relief(s);break;
-    case 'buy':buy(s,t.dataset.type,t.dataset.type==='round'?30:1);break;
+    case 'pay':shop.pay(s);break;
     case 'inspect':case 'layout':case 'arrange':case 'select':case 'sell':case 'sell-one':case 'sell-confirm':case 'cancel':case 'rotate':case 'split':case 'lock':stock.operate(s,op,t);break;
     case 'claim':claim(s);break;
     case 'pocket':{const i=s.stock.find(i=>i.id===t.dataset.id);const g=makePocket(s);if(!i||!transfer(s.stock,g,i.id))throw Error('安全箱空间不足');s.pocket=g.items;break;}
