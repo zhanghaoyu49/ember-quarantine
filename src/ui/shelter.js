@@ -1,4 +1,5 @@
-import {drawShelter} from './shelterArt.js';
+import {lobby,fitting} from './lobby.js';
+import {patch} from './domPatch.js';
 import {items,gear,total,worth,rarity} from '../raid/items.js';
 import {icon,itemTitle,info} from './itemView.js';
 import {presets,missing,shortageCost,supply,listPlan,depart,relief} from '../raid/loadout.js';
@@ -16,7 +17,7 @@ export function shelter(game,launch){
  const host=document.querySelector('#shelter');
  let tab='home',filter='全部',order='value',status='',checked=new Set(),activeId=null,lastSafe='',busy=false;
  function current(){return readSave(localStorage);}
- let demand={};
+ let slot='weapon',demand={};
  let confirmLoss=false;
  function row(i,action,select=false){
   const d=items[i.type];
@@ -27,20 +28,10 @@ export function shelter(game,launch){
   if(host.hidden)return;const s=current(),p=s.plan,needs=missing(s);
   demand=needsFor(s);let content='';
   if(tab==='home'){
-   content='<div class="base-hero"><canvas id="base-art" aria-label="地下避难所等距剖面"></canvas><small>第七街区 · 地下应急避难所</small><h1>余烬<span>封锁区</span></h1><p>'+intelText(s)+'</p></div>';
-   content+='<div class="load-strip"><div><small>当前主武器</small><b>'+items[p.weapon].name+'</b></div><div><small>携行弹药</small><b>'+p.rounds+' 发</b></div><div><small>战备估值</small><b>'+money(listPlan(p).reduce((v,[t,n])=>v+items[t].value*n,0))+'</b></div></div>';
-   content+=s.active?btn('recover',confirmLoss?'确认放弃普通战备，保留安全箱':'结算中断的行动'):needs.length?btn('plan','前往战备台 · 缺少 '+needs.length+' 项'):btn('launch','进入封锁区 ↗','id="start" class="primary"');
+   content=lobby(s,confirmLoss);
   content+='<div class="base-settings"><label>画质 <select data-quality>'+['auto','high','medium','low'].map((k,n)=>option(k,['自动','高','中','低'][n],document.querySelector('#quality').value)).join('')+'</select></label>'+btn('orient','切换横屏')+'</div>';
   }else if(tab==='plan'){
-   content='<h2>出击配装</h2><div class="tabbar">'+Object.keys(presets).map(k=>btn('preset',k,'data-key="'+k+'"')).join('')+'</div><div class="kit-select">';
-   for(const [key,label] of Object.entries({weapon:'主武器',helmet:'头盔',armor:'护甲',pack:'背包',med:'医疗用品'})){
-    content+='<label>'+label+'<select data-slot="'+key+'">'+Object.values(items).filter(d=>key==='med'?d.use==='heal':d.equip===key).map(d=>option(d.type,d.name,p[key])).join('')+'</select></label>';
-   }
-   content+='<label>弹药<select data-slot="rounds">'+[30,60,90,120].map(n=>option(n,n+' 发',p.rounds)).join('')+'</select></label><label>安全箱 · '+s.levels.security+' 格</label></div>';
-   const [damage,interval,mag,reload,range]=gear[p.weapon];
-   content+='<p>战备估值 '+money(listPlan(p).reduce((sum,[t,n])=>sum+items[t].value*n,0))+' · '+p.rounds+' 发 · 医疗 '+p.meds+' 件</p><p>伤害 '+damage+' · 间隔 '+interval+' 秒 · 弹匣 '+mag+' · 换弹 '+reload+' 秒 · 射程 '+range+'</p><p>'+ (needs.length?'缺少 '+needs.map(([t,n])=>items[t].name+' ×'+n).join('、'):'仓库已备齐')+'</p>';
-   content+=needs.length?btn('supply','购买缺少物品 '+money(shortageCost(s))):btn('launch','开始行动 ↗','class="primary"');
-   content+=btn('relief','领取基础救济');
+   content=fitting(s,slot);
   }else if(tab==='stock'){
    content='<h2>物资仓库 <small>'+used(s)+' / '+capacity(s)+' 格</small></h2><div class="tabbar"><select data-filter>'+['全部',...new Set(Object.values(items).map(i=>i.category))].map(k=>option(k,k,filter)).join('')+'</select><select data-order>'+option('value','按估值',order)+option('name','按名称',order)+'</select>'+btn('select','选中本页')+btn('sell','出售选中')+'</div>';
    content+=filtered(s).map(i=>row(i,items[i.type].secure?btn('pocket','存入安全箱','data-id="'+i.id+'"'):'',true)).join('')||'<p>当前分类无库存。</p>';
@@ -54,8 +45,9 @@ export function shelter(game,launch){
   }else if(tab==='report'&&s.last){
    const r=s.last;content='<h2 id="result-title">'+(r.win?'撤离成功':'行动失败')+'</h2><p>行动 '+Math.floor(r.elapsed/60)+' 分 '+Math.floor(r.elapsed%60)+' 秒 · 击败 '+r.kills+'</p><dl>'+Object.entries({'带入估值':money(r.entry),'搜获物资':listText(r.found),'已消耗':listText(r.spent),'已保留':listText(r.kept),'已损失':listText(r.lost),'资产净变化':money(r.net),'建设材料库存':requirement(s,needsFor(s))}).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>'+btn('stock','查看仓库')+btn('home','返回安全屋');
   }
-  host.innerHTML='<div class="shelter-shell"><header><strong>地下避难所 <small>／ 07</small></strong><b id="cash">资金 '+money(s.cash)+'</b></header><nav>'+Object.entries(sections).map(([k,v])=>btn(k,v,'aria-current="'+(k===tab)+'"')).join('')+(s.last?btn('report','行动记录'):'')+'</nav><main>'+content+'<output role="status">'+status+'</output></main></div>';
-  drawShelter(host.querySelector('#base-art'),s.levels);
+  host.dataset.tab=tab;
+  patch(host,'<div class="shelter-shell"><header><strong class="wordmark"><i></i>余烬封锁区</strong><nav>'+Object.entries(sections).map(([k,v])=>btn(k,v,'aria-current="'+(k===tab)+'"')).join('')+(s.last?btn('report','行动记录'):'')+'</nav><div class="accounts"><span><small>可用现金</small><b id="cash">'+money(s.cash)+'</b></span><span><small>仓库估值</small><b>'+money(total(s.stock))+'</b></span></div></header><main>'+content+'</main><output role="status">'+status+'</output></div>');
+
  }
  function filtered(s){return s.stock.filter(i=>filter==='全部'||items[i.type].category===filter).sort((a,b)=>order==='value'?worth(b)-worth(a):items[a.type].name.localeCompare(items[b.type].name,'zh'));}
  async function action(fn){if(busy)return;busy=true;try{await transact(fn);status='';}catch(e){status=e.message;}finally{busy=false;draw();}}
@@ -69,6 +61,7 @@ export function shelter(game,launch){
  };
  host.onclick=async e=>{
   const t=e.target.closest('[data-op]');if(!t||busy)return;const op=t.dataset.op;
+  if(op==='slot'){slot=t.dataset.key;draw();return;}
   if(op in sections||op==='report'){tab=op;status='';confirmLoss=false;draw();return;}
   if(op==='recover'&&!confirmLoss){confirmLoss=true;status='上次离开时行动仍在进行。确认后将按撤离失败结算。';draw();return;}
   if(op==='orient'){await document.querySelector('#landscape').onclick();status=document.querySelector('#rotate-hint').textContent;draw();return;}
@@ -78,6 +71,7 @@ export function shelter(game,launch){
    switch(op){
     case 'upgrade':upgrade(s,t.dataset.key);break;case 'craft':craft(s,t.dataset.type);break;
     case 'recover':settle(s,s.active.id,null);confirmLoss=false;tab='report';break;
+    case 'equip':s.plan[t.dataset.key]=t.dataset.key==='rounds'?Number(t.dataset.type):t.dataset.type;break;
     case 'preset':s.plan={...presets[t.dataset.key]};break;
     case 'supply':supply(s);break;case 'relief':relief(s);break;
     case 'buy':buy(s,t.dataset.type,t.dataset.type==='round'?30:1);break;
