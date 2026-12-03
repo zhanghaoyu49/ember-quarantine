@@ -6,3 +6,5 @@ test-results/
 .env.*
 .v02-backup-*/
 .DS_Store
+
+__pycache__/

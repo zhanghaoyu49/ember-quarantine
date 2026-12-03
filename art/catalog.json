@@ -1,0 +1,194 @@
+{
+  "reed": {
+    "name": "芦苇卡宾枪",
+    "path": "art/items/reed.webp"
+  },
+  "pulse": {
+    "name": "脉冲短铳",
+    "path": "art/items/pulse.webp"
+  },
+  "larch": {
+    "name": "落叶巡防枪",
+    "path": "art/items/larch.webp"
+  },
+  "kiln": {
+    "name": "窑火重铳",
+    "path": "art/items/kiln.webp"
+  },
+  "orbit": {
+    "name": "环轨步枪",
+    "path": "art/items/orbit.webp"
+  },
+  "zenith": {
+    "name": "天顶精确枪",
+    "path": "art/items/zenith.webp"
+  },
+  "vest": {
+    "name": "布面护甲",
+    "path": "art/items/vest.webp"
+  },
+  "plate": {
+    "name": "复合护甲",
+    "path": "art/items/plate.webp"
+  },
+  "shell": {
+    "name": "重装外壳",
+    "path": "art/items/shell.webp"
+  },
+  "cap": {
+    "name": "巡逻盔",
+    "path": "art/items/cap.webp"
+  },
+  "visor": {
+    "name": "面罩盔",
+    "path": "art/items/visor.webp"
+  },
+  "sack": {
+    "name": "轻便挎包",
+    "path": "art/items/sack.webp"
+  },
+  "field": {
+    "name": "巡勤背包",
+    "path": "art/items/field.webp"
+  },
+  "haul": {
+    "name": "货运背架",
+    "path": "art/items/haul.webp"
+  },
+  "round": {
+    "name": "通用弹",
+    "path": "art/items/round.webp"
+  },
+  "wrap": {
+    "name": "敷料",
+    "path": "art/items/wrap.webp"
+  },
+  "kit": {
+    "name": "急救包",
+    "path": "art/items/kit.webp"
+  },
+  "trauma": {
+    "name": "创伤包",
+    "path": "art/items/trauma.webp"
+  },
+  "bolt": {
+    "name": "紧固件",
+    "path": "art/items/bolt.webp"
+  },
+  "wire": {
+    "name": "铜线",
+    "path": "art/items/wire.webp"
+  },
+  "spring": {
+    "name": "弹簧",
+    "path": "art/items/spring.webp"
+  },
+  "bearing": {
+    "name": "轴承",
+    "path": "art/items/bearing.webp"
+  },
+  "gear": {
+    "name": "齿轮组",
+    "path": "art/items/gear.webp"
+  },
+  "motor": {
+    "name": "伺服马达",
+    "path": "art/items/motor.webp"
+  },
+  "filter": {
+    "name": "滤芯",
+    "path": "art/items/filter.webp"
+  },
+  "alloy": {
+    "name": "合金板",
+    "path": "art/items/alloy.webp"
+  },
+  "cell": {
+    "name": "干电池",
+    "path": "art/items/cell.webp"
+  },
+  "relay": {
+    "name": "继电器",
+    "path": "art/items/relay.webp"
+  },
+  "board": {
+    "name": "电路板",
+    "path": "art/items/board.webp"
+  },
+  "chip": {
+    "name": "控制芯片",
+    "path": "art/items/chip.webp"
+  },
+  "lens": {
+    "name": "光学镜片",
+    "path": "art/items/lens.webp"
+  },
+  "radio": {
+    "name": "便携电台",
+    "path": "art/items/radio.webp"
+  },
+  "drive": {
+    "name": "加密硬盘",
+    "path": "art/items/drive.webp"
+  },
+  "coil": {
+    "name": "感应线圈",
+    "path": "art/items/coil.webp"
+  },
+  "cloth": {
+    "name": "防水布",
+    "path": "art/items/cloth.webp"
+  },
+  "soap": {
+    "name": "消毒皂",
+    "path": "art/items/soap.webp"
+  },
+  "water": {
+    "name": "净水罐",
+    "path": "art/items/water.webp"
+  },
+  "tea": {
+    "name": "旧城茶叶",
+    "path": "art/items/tea.webp"
+  },
+  "film": {
+    "name": "底片盒",
+    "path": "art/items/film.webp"
+  },
+  "key": {
+    "name": "货站钥匙",
+    "path": "art/items/key.webp"
+  },
+  "card": {
+    "name": "车站门禁卡",
+    "path": "art/items/card.webp"
+  },
+  "watch": {
+    "name": "检疫怀表",
+    "path": "art/items/watch.webp"
+  },
+  "jade": {
+    "name": "旧城玉佩",
+    "path": "art/items/jade.webp"
+  },
+  "coin": {
+    "name": "纪念金币",
+    "path": "art/items/coin.webp"
+  },
+  "map": {
+    "name": "工程蓝图",
+    "path": "art/items/map.webp"
+  },
+  "idol": {
+    "name": "琥珀雕像",
+    "path": "art/items/idol.webp"
+  },
+  "core": {
+    "name": "守卫核心",
+    "path": "art/items/core.webp"
+  },
+  "seal": {
+    "name": "应急金印",
+    "path": "art/items/seal.webp"
+  }
+}

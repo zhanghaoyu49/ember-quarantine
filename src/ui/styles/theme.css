@@ -1,0 +1,9 @@
+:root{--night:#101819;--surface:#1a2526;--surface-raised:#293434;--paper:#e6e6d8;--fog:#a8b5ad;--amber:#edbb71;--mint:#96c3b1;--fault:#ffc1a8;--line:#67736a66;--space:clamp(14px,2.6vw,42px);--motion:140ms;--caption:12px;--body:15px;color-scheme:dark}
+.item-icon{object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 2px #0006)}
+:is(#shelter,#raid-pack) button{transition:background-color var(--motion),border-color var(--motion);font-family:inherit}
+:is(#shelter,#raid-pack) button:focus-visible,:is(#shelter,#raid-pack) input:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+:is(#shelter,#raid-pack) button:disabled{opacity:.52;cursor:default}
+:is(#shelter,#raid-pack) button[aria-pressed=true]{border-color:var(--amber);background:#40392e}
+:is(#shelter,#raid-pack) [role=status]{color:var(--amber)}
+.tier0{--tier:#b9c2b9}.tier1{--tier:#8bbda1}.tier2{--tier:#80b5cc}.tier3{--tier:#ba98d7}.tier4{--tier:#ecc06b}.tier5{--tier:#db816b}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}

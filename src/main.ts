@@ -1,2 +1,3 @@
 import './styles.css';
+import './ui/styles/theme.css';
 import './game/main.js';

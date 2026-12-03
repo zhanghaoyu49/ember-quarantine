@@ -1,0 +1,49 @@
+
+> ember-quarantine@0.5.0 test
+> node tests/verify-map.mjs && node --test tests/*.test.mjs
+
+{
+  "result": "PASS",
+  "buildings": 26,
+  "covers": 26,
+  "props": 50,
+  "cratesReachable": 30,
+  "enemySpawns": 20,
+  "exitsReachable": 2,
+  "bossReachable": true,
+  "tutorialRoute": true,
+  "coverCollisionAndLOS": true,
+  "connectedHalfUnitSamples": 15925
+}
+✔ tests/ecology.test.mjs (152.023468ms)
+✔ tests/game.test.mjs (194.639566ms)
+✔ tests/inventory.test.mjs (98.318143ms)
+✔ tests/shelter.test.mjs (214.137232ms)
+✔ tests/ui-assets.test.mjs (91.467382ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 782.538374
+
+> ember-quarantine@0.5.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 43 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   3.23 kB │ gzip:   1.69 kB
+dist/assets/index-DhsT1rKF.css   20.14 kB │ gzip:   5.48 kB
+dist/assets/index-wYVhlsHS.js   621.12 kB │ gzip: 172.60 kB │ map: 2,323.21 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 480ms
