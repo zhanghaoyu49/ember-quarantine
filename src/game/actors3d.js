@@ -1,4 +1,4 @@
-import {fitOutfit} from './outfitArt.js';
+import {fitOutfit,weaponArt} from './outfitArt.js';
 import * as THREE from 'three';
 import { actorHeight } from './config.js';
 import { Batch,mat } from './art.js';
@@ -42,10 +42,13 @@ export function updateActor(a,e,t,dt,camera,player=false){
   a.g.rotation.z=0;a.g.position.y=a.standingY;a.ring.visible=true;
   const dx=e.x-a.lastX,dz=e.y-a.lastY,speed=Math.hypot(dx,dz)/Math.max(.001,dt);a.lastX=e.x;a.lastY=e.y;
   const heading=e.angle??(speed>.15?Math.atan2(dz,dx):0);a.g.rotation.y=Math.PI/2-heading;a.walk+=dt*(speed>.1?Math.min(13,speed*3):0);
-  const stride=speed>.1?Math.sin(a.walk)*.46:0;a.legs[0].rotation.x=stride;a.legs[1].rotation.x=-stride;a.body.position.y=Math.abs(stride)*.08;const recoil=player?Math.min(1,e.shot/.17):0;
+  const stride=speed>.1?Math.sin(a.walk)*.46:0;a.legs[0].rotation.x=stride;a.legs[1].rotation.x=-stride;a.body.position.y=Math.abs(stride)*.08;const weapon=weaponArt[e.outfit?.weapon],recoil=Math.min(1,(e.kick||0)/.13)*(weapon?.kick||0);
+  const loading=e.reload?Math.sin(Math.min(1,e.reload/(e.reloadDuration||1.5))*Math.PI):0;
+  a.arms[0].rotation.x=-.65-loading*.6;
+  a.arms[1].rotation.x=-.65+loading*.28;
   a.gun.position.z=.2-.12*recoil*recoil;
-  a.gun.rotation.x=-.13*recoil;
-  if(a.muzzle)a.muzzle.visible=e.shot>.11;
+  a.gun.rotation.x=-.13*recoil+.64*loading;
+  if(a.muzzle){a.muzzle.visible=!!weapon&&(e.kick||0)>.064;if(weapon){a.muzzle.position.z=weapon.length+weapon.barrel;a.muzzle.scale.setScalar(weapon.flash);}}
   a.body.rotation.x=-.18*Math.min(1,(e.flash||0)/.12);
   a.ring.material.color.set(e.wind>0?0xff6542:player?0x8be9bd:0xd0785f);a.ring.material.opacity=e.wind>0?.6+.35*Math.sin(t*24):.75;
   a.health.visible=!player&&(e.hp<e.max||e.type==='boss');a.health.quaternion.copy(camera.quaternion);a.fill.scale.x=player?1:Math.max(0,e.hp/e.max);a.fill.position.x=-(1-a.fill.scale.x)/2;

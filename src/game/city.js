@@ -32,7 +32,7 @@ export function createCity(){
     const size=COVER_SIZES[kind],o={x,y,kind,rot};
     if(size){
       const [w,d]=rot?[size[1],size[0]]:size;
-      const rect={x:x-w/2,y:y-d/2,w,d};
+      const rect={x:x-w/2,y:y-d/2,w,d,material:['car','truck','container','bus','crane','kiosk'].includes(kind)?'metal':'wall'};
       if(city.solids.some(b=>intersects(rect,b,.2)))continue;
       if(safe.some(p=>Math.abs(p.x-x)<w/2+1.1&&Math.abs(p.y-y)<d/2+1.1))continue;
       if(boxes.some(p=>Math.abs(p.x-x)<w/2+.5&&Math.abs(p.y-y)<d/2+.5))continue;

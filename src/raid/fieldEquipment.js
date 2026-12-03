@@ -10,6 +10,7 @@ export function refreshEquipment(game) {
   game.stats = gear[weapon?.type] || [0,.25,0,0,0];
   game.protection = (resistance[armor?.type]||0) + (resistance[helmet?.type]||0);
   game.speed = 5.6*(1-game.protection*.32);
+  game.player.reloadDuration=game.stats[3];
   game.player.ammo = weapon?.loaded || 0;
   game.player.outfit = {weapon:weapon?.type,armor:armor?.type,helmet:helmet?.type,pack:pack?.type};
   game.pack.sync();

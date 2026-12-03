@@ -1,3 +1,4 @@
+import {impactPool} from './impacts.js';
 import * as THREE from 'three';
 import { Renderer as LegacyRenderer } from './render.js';
 import {fitRoom} from '../raid/roomArt.js';
@@ -21,7 +22,7 @@ export class Renderer3D {
     this.scene=new THREE.Scene();this.scene.background=new THREE.Color(0x142a36);this.scene.fog=new THREE.Fog(0x324251,67,127);
     this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.32;this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     this.camera=new THREE.OrthographicCamera(-20,20,15,-15,.1,170);this.scene.add(new THREE.HemisphereLight(0xabc8ef,0x6d5051,1.35));this.sun=new THREE.DirectionalLight(0xbcd3f5,1.55);this.sun.castShadow=true;Object.assign(this.sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:95});this.sun.shadow.bias=-.00045;this.sun.shadow.normalBias=.025;this.sun.shadow.radius=3;this.sun.shadow.mapSize.set(1024,1024);this.scene.add(this.sun,this.sun.target);
-    this.cityRoot=new THREE.Group();this.scene.add(this.cityRoot);this.dynamic=new THREE.Group();this.scene.add(this.dynamic);this.fxRoot=new THREE.Group();this.scene.add(this.fxRoot);this.glow=glowTexture();this.city=null;
+    this.cityRoot=new THREE.Group();this.scene.add(this.cityRoot);this.dynamic=new THREE.Group();this.scene.add(this.dynamic);this.fxRoot=new THREE.Group();this.scene.add(this.fxRoot);this.updateImpacts=impactPool(this.fxRoot);this.glow=glowTexture();this.city=null;
     const gl=this.renderer.getContext();
     const debug=gl.getExtension('WEBGL_debug_renderer_info');
     this.softwareGPU=!!debug && /swiftshader|llvmpipe|software/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL));
@@ -95,7 +96,8 @@ export class Renderer3D {
   }
     addBox(b){const o=containerAsset(b.kind);o.group.position.set(b.x,.13,b.y);this.cityRoot.add(o.group);const s=label(b.boss?'重装守卫遗物':tables[b.kind][0],'#f8cb79',160);s.position.set(b.x,1.35,b.y);s.scale.set(1.6,.55,1);this.cityRoot.add(s);this.crates.push({b,...o,s});}
   draw(g,dt){
-    if(this.city!==g.city)this.resetScene(g);this.t+=dt;const p=g.player;this.cam.x+=(p.x-this.cam.x)*Math.min(1,dt*8);this.cam.y+=(p.y-this.cam.y)*Math.min(1,dt*8);const shift=this.mobile?1.2:0;target.set(this.cam.x+shift,0,this.cam.y+shift);this.camera.position.copy(target).add(new V(36,51,36));this.camera.lookAt(target);this.camera.updateMatrixWorld();this.sun.target.position.set(p.x,0,p.y);this.sun.position.set(p.x-19,32,p.y+12);this.sun.target.updateMatrixWorld();
+    if(this.city!==g.city)this.resetScene(g);this.t+=dt;const p=g.player;this.cam.x+=(p.x-this.cam.x)*Math.min(1,dt*8);this.cam.y+=(p.y-this.cam.y)*Math.min(1,dt*8);const shift=this.mobile?1.2:0;target.set(this.cam.x+shift,0,this.cam.y+shift);if(this.shake){const k=(p.kick||0)*.48+(p.flash||0)*.4;target.x+=k*Math.sin(this.t*130);target.z+=k*Math.cos(this.t*97);}
+    this.camera.position.copy(target).add(new V(36,51,36));this.camera.lookAt(target);this.camera.updateMatrixWorld();this.sun.target.position.set(p.x,0,p.y);this.sun.position.set(p.x-19,32,p.y+12);this.sun.target.updateMatrixWorld();
     const towardsCamera=this.camera.getWorldDirection(v).negate();
     for(const building of this.buildings){
       const {b,obj}=building;
@@ -107,6 +109,7 @@ export class Renderer3D {
     for(const o of this.crates){o.group.visible=o.b.kind!=='loose'||o.b.contents.length>0;o.lid.rotation.x+=((o.b.opened?-1.2:0)-o.lid.rotation.x)*Math.min(1,dt*7);o.s.visible=(!o.b.opened||o.b.contents.length>0)&&dist(o.b,p)<2.7;}for(const o of this.markers)o.s.visible=dist(o.z,p)<12;for(const o of this.exits){o.m2.scale.setScalar(1+Math.sin(this.t*2.8)*.035);o.beam.material.opacity=.23+Math.sin(this.t*2)*.08;o.s.visible=dist(o.e,p)<5;}
     updateActor(this.player,p,this.t,dt,this.camera,true);let boss=null;for(const {e,a} of this.actors){a.model.visible=dist(e,p)<35;if(a.model.visible)updateActor(a,e,this.t,dt,this.camera);if(e.type==='boss'&&e.hp>0)boss=e;}
     this.bossMarker.visible=!!boss&&dist(boss,p)<19;if(boss)this.bossMarker.position.set(boss.x,4.1,boss.y);this.telegraph.visible=!!boss&&boss.wind>0&&dist(boss,p)<20;if(this.telegraph.visible){const point=boss.strike||boss;this.telegraph.position.set(point.x,.07,point.y);this.telegraph.scale.setScalar(boss.strike?3.2:1.4);this.telegraph.material.opacity=.5+.4*Math.sin(this.t*18);}
+    this.updateImpacts(g.impact,dt);
     this.traces.forEach(l=>l.visible=false);this.rings.forEach(l=>l.visible=false);let i=0,j=0;for(const f of g.fx){if(f.kind==='trace'&&i<this.traces.length){const l=this.traces[i++],a=l.geometry.attributes.position;l.visible=true;a.setXYZ(0,f.x,.94,f.y);a.setXYZ(1,f.tx,.88,f.ty);a.needsUpdate=true;l.material.color.set(f.color);l.material.opacity=f.life/f.max;}else if(f.kind==='ring'&&j<this.rings.length){const l=this.rings[j++];l.visible=true;l.position.set(f.x,.09,f.y);l.scale.setScalar(.35+(1-f.life/f.max)*1.8);l.material.color.set(f.color);l.material.opacity=f.life/f.max;}}
     const data=this.rainData;this.drops.forEach((d,i)=>{d.y-=dt*d.s;d.x-=dt*1.3;if(d.y<0)d.y+=17;if(d.x< -24)d.x+=48;const k=i*6;data[k]=d.x+p.x;data[k+1]=d.y;data[k+2]=d.z+p.y;data[k+3]=d.x+p.x+.12;data[k+4]=d.y+.7;data[k+5]=d.z+p.y+.03;});this.rain.geometry.attributes.position.needsUpdate=true;this.post.draw(this.scene,this.camera);
   }

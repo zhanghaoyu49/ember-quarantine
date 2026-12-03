@@ -1,3 +1,4 @@
+import {impactSurface} from './impacts.js';
 import { DURATION,ENEMY,dist,rng } from './config.js';
 import { createCity,move,lineClear } from './city.js';
 import {RaidPack} from '../raid/raidPack.js';
@@ -11,7 +12,7 @@ export const enemyOutfits={
 export class Game {
   constructor(notify=()=>{}) {this.notify=notify;this.reset();}
   reset(seed){
-    this.city=createCity();this.seed=seed??crypto.getRandomValues(new Uint32Array(1))[0];this.random=rng(this.seed);
+    this.impact=null;this.shots=0;this.city=createCity();this.seed=seed??crypto.getRandomValues(new Uint32Array(1))[0];this.random=rng(this.seed);
     this.player={x:8,y:75,hp:100,ammo:30,reserve:120,med:2,angle:0,reload:0,shot:0};
     this.enemies=this.city.enemies.map(e=>({...e,outfit:enemyOutfits[e.type],ammo:e.type==='boss'?5:8,homeX:e.x,homeY:e.y,...ENEMY[e.type],max:ENEMY[e.type].hp,attack:(e.y>=63&&e.x<16?10:1)+this.random(),phase:this.random()*6,wind:0}));
     this.equipment={weapon:instance('reed',1,{loaded:30,magazine:[{type:'round',qty:30}]}),armor:null,pack:null,helmet:null};
@@ -47,8 +48,10 @@ export class Game {
     const a=t?Math.atan2(t.y-p.y,t.x-p.x):aim?Math.atan2(aim.y-p.y,aim.x-p.x):p.angle;
     p.angle=a;p.ammo--;const magazine=this.equipment.weapon.magazine;
     if(magazine?.length&&!--magazine[0].qty)magazine.shift();
-    this.equipment.weapon.loaded=p.ammo;this.pack.recordSpent('round',1);p.shot=this.stats[1];let reach=this.stats[4],hit=null;const dx=Math.cos(a),dy=Math.sin(a);
-    for(let i=.5;i<reach;i+=.35){const v={x:p.x+dx*i,y:p.y+dy*i};if(!lineClear(this.city,p,v)){reach=i;break;}const e=this.enemies.find(e=>e.hp>0&&dist(e,v)<(e.type==='boss'?1.15:.62));if(e){hit=e;reach=i;break;}}
+    this.equipment.weapon.loaded=p.ammo;this.pack.recordSpent('round',1);p.shot=this.stats[1];let reach=this.stats[4],hit=null,surface='ground';const dx=Math.cos(a),dy=Math.sin(a);
+    for(let i=.5;i<reach;i+=.35){const v={x:p.x+dx*i,y:p.y+dy*i};if(!lineClear(this.city,p,v)){reach=i;surface=impactSurface(this.city,v.x,v.y);break;}const e=this.enemies.find(e=>e.hp>0&&dist(e,v)<(e.type==='boss'?1.15:.62));if(e){hit=e;reach=i;break;}}
+    p.kick=.13;this.shots++;
+    this.impact={serial:this.shots,x:p.x+dx*reach,y:p.y+dy*reach,surface:hit?'actor':surface};
     this.fx.push({kind:'trace',x:p.x,y:p.y,tx:p.x+dx*reach,ty:p.y+dy*reach,life:.11,max:.11,color:'#ffe0a0'});
     if(hit){hit.hp-=this.stats[0]*(hit.type==='boss'?.8:1);hit.flash=.12;this.fx.push({kind:'ring',x:hit.x,y:hit.y,life:.25,max:.25,color:'#ffbc73'});
       if(hit.hp<=0){this.kills++;this.pack.corpse(hit);if(hit.type==='boss')this.bossDead=true;this.notify('敌人倒下 · 可搜索战利品');}}
@@ -62,6 +65,7 @@ export class Game {
     if(this.mode!=='playing')return;const p=this.player;
     const hpBefore=p.hp;
     if(advanceClock){this.elapse(dt);if(this.mode!=='playing')return;}
+    p.kick=Math.max(0,(p.kick||0)-dt);p.flash=Math.max(0,(p.flash||0)-dt);
     p.shot=Math.max(0,p.shot-dt);
     if(p.reload){p.reload=Math.max(0,p.reload-dt);if(!p.reload){const n=Math.min(this.stats[2]-p.ammo,p.reserve);p.ammo+=n;this.pack.loadAmmo(n);this.equipment.weapon.loaded=p.ammo;}}
     const l=Math.hypot(input.x,input.y);
@@ -79,6 +83,7 @@ export class Game {
       }else if(e.wind<=0&&d<e.range+2&&visible){p.hp=Math.max(0,p.hp-e.damage*(1-this.protection));this.fx.push({kind:'trace',x:e.x,y:e.y,tx:p.x,ty:p.y,life:.2,max:.2,color:'#ff6650'});this.notify('受到敌方攻击');}}
       else if(visible&&d<e.range&&e.attack<=0){if(e.type==='boss'&&e.hp<e.max*.55){e.strike={x:p.x,y:p.y};e.wind=1.5;e.attack=3.1;this.notify('重装守卫 · 离开红色预警区');}else{e.wind=e.type==='boss'?1.05:.35;e.attack=e.cd;}}
     }
+    if(p.hp<hpBefore)p.flash=.22;
     this.pack.tick(dt,input,p.hp<hpBefore);
     if(this.extract>0){if(!this.near().exit){this.extract=0;this.notify('撤离已取消 · 离开了撤离区');}else{this.extract-=dt;if(this.extract<=0){this.mode='win';this.extract=0;}}}
     this.fx=this.fx.filter(f=>(f.life-=dt)>0);if(p.hp<=0||this.left<=0)this.mode='lose';
