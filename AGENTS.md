@@ -36,3 +36,9 @@
 - 复用 src/ui/ 的网格、物品卡、详情和按键更新。修改搜索面板须测试中断、局部提示、触控边界和焦点退出。
 - 原创物品与设施模型的离线工作室位于 art/，浏览器只加载 public/art 内的 WebP。新增物品必须补齐目录映射和独立资源。
 - 在端口 4186 启动开发服，执行 `node tests/v06-journey.mjs`。查看 docs/v06 中的真实截屏，并记录无头软件 WebGL 与物理硬件的差别。
+
+## V0.7 战局验收
+
+- 身上装备、容器与背包互换经 fieldEquipment.exchange，同步重算属性。新功能要覆盖空间不足的取消与确认、弹匣随枪、幂等结算，并检查实机模型。
+- 修改触控后分别在 Chromium 和 WebKit 运行 gestures.spec.js。额外使用 GESTURE_FAST=1 运行 100 连点，记录原生 touch 指针事件、视口和画布。战斗区的手势拦截不得影响安全屋原生滚动。
+- 在 4186 端口启动开发版后运行 tests/v07-journey.mjs 与 tests/v07-shelter.mjs。具有显示器或虚拟显示的机器还应运行 tests/v07-background.mjs。保存的截图和设备范围见 docs/v07/REPORT.md。

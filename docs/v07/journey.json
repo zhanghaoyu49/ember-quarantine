@@ -1,0 +1,173 @@
+{
+  "journey": {
+    "seed": 414,
+    "renderer": "webgl",
+    "kills": 2,
+    "elapsed": 84.99670599999997,
+    "entry": 970,
+    "net": 744,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 6
+      }
+    ],
+    "original": {
+      "weapon": "f69a19c0-7771-4ae1-b08f-e61a638ff537",
+      "armor": "f548e527-4070-4f84-b88c-bb175bb83937",
+      "loot": [
+        {
+          "id": "5b318e2c-ab23-4857-979e-ac656e90c976",
+          "type": "pulse",
+          "loaded": 8
+        },
+        {
+          "id": "444bc0b2-21fc-4a7b-a715-cee05497c16b",
+          "type": "vest"
+        }
+      ],
+      "ammo": 27
+    },
+    "returned": [
+      {
+        "id": "5b318e2c-ab23-4857-979e-ac656e90c976",
+        "type": "pulse",
+        "qty": 1,
+        "loaded": 5
+      },
+      {
+        "id": "444bc0b2-21fc-4a7b-a715-cee05497c16b",
+        "type": "vest",
+        "qty": 1
+      },
+      {
+        "id": "f1eb3b1c-2b05-435b-8ae0-e99e1a40751b",
+        "type": "cap",
+        "qty": 1
+      },
+      {
+        "id": "1f5dbcca-7da8-412b-8ed2-d397b05c382f",
+        "type": "sack",
+        "qty": 1
+      },
+      {
+        "id": "f548e527-4070-4f84-b88c-bb175bb83937",
+        "type": "vest",
+        "qty": 1
+      },
+      {
+        "id": "f69a19c0-7771-4ae1-b08f-e61a638ff537",
+        "type": "reed",
+        "qty": 1,
+        "loaded": 27
+      },
+      {
+        "id": "43b8e832-6d42-4fe7-a7f4-e55af9d7fe6e",
+        "type": "round",
+        "qty": 30
+      },
+      {
+        "id": "58706672-1117-4d13-9713-1dac1d45eda6",
+        "type": "wrap",
+        "qty": 2
+      }
+    ]
+  },
+  "landscape": {
+    "renderer": "webgl",
+    "scale": 1,
+    "buttons": {
+      "fire": [
+        746,
+        288,
+        88,
+        88
+      ],
+      "stick": [
+        14,
+        259,
+        117,
+        117
+      ],
+      "interact": [
+        612,
+        322,
+        127,
+        54
+      ],
+      "heal": [
+        612,
+        261,
+        60,
+        54
+      ],
+      "reload": [
+        679,
+        261,
+        60,
+        54
+      ],
+      "bag-toggle": [
+        734.421875,
+        163.796875,
+        97.578125,
+        44
+      ],
+      "pause": [
+        784,
+        6,
+        48,
+        48
+      ]
+    }
+  },
+  "portrait": {
+    "renderer": "webgl",
+    "scale": 1,
+    "buttons": {
+      "fire": [
+        308,
+        778,
+        68,
+        54
+      ],
+      "stick": [
+        14,
+        720,
+        112,
+        112
+      ],
+      "interact": [
+        241,
+        778,
+        60,
+        54
+      ],
+      "heal": [
+        241,
+        717,
+        60,
+        54
+      ],
+      "reload": [
+        308,
+        717,
+        68,
+        54
+      ],
+      "bag-toggle": [
+        280.421875,
+        354.46875,
+        97.578125,
+        44
+      ],
+      "pause": [
+        330,
+        6,
+        48,
+        48
+      ]
+    }
+  },
+  "errors": []
+}

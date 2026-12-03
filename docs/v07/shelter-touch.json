@@ -1,0 +1,314 @@
+[
+  {
+    "width": 844,
+    "height": 390,
+    "tab": "home",
+    "bodyWidth": 844,
+    "mainScrollable": false,
+    "mainWidth": 844,
+    "contentWidth": 844,
+    "navigation": [
+      [
+        61,
+        47
+      ],
+      [
+        48,
+        47
+      ],
+      [
+        74,
+        47
+      ],
+      [
+        48,
+        47
+      ],
+      [
+        74,
+        47
+      ]
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "tab": "stock",
+    "bodyWidth": 844,
+    "mainScrollable": true,
+    "mainWidth": 844,
+    "contentWidth": 844,
+    "navigation": [
+      [
+        61,
+        47
+      ],
+      [
+        48,
+        47
+      ],
+      [
+        74,
+        47
+      ],
+      [
+        48,
+        47
+      ],
+      [
+        74,
+        47
+      ]
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "tab": "plan",
+    "bodyWidth": 844,
+    "mainScrollable": true,
+    "mainWidth": 844,
+    "contentWidth": 844,
+    "navigation": [
+      [
+        61,
+        47
+      ],
+      [
+        48,
+        47
+      ],
+      [
+        74,
+        47
+      ],
+      [
+        48,
+        47
+      ],
+      [
+        74,
+        47
+      ]
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "tab": "shop",
+    "bodyWidth": 844,
+    "mainScrollable": true,
+    "mainWidth": 844,
+    "contentWidth": 844,
+    "navigation": [
+      [
+        61,
+        47
+      ],
+      [
+        48,
+        47
+      ],
+      [
+        74,
+        47
+      ],
+      [
+        48,
+        47
+      ],
+      [
+        74,
+        47
+      ]
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "tab": "facilities",
+    "bodyWidth": 844,
+    "mainScrollable": true,
+    "mainWidth": 844,
+    "contentWidth": 844,
+    "navigation": [
+      [
+        61,
+        47
+      ],
+      [
+        48,
+        47
+      ],
+      [
+        74,
+        47
+      ],
+      [
+        48,
+        47
+      ],
+      [
+        74,
+        47
+      ]
+    ],
+    "touchScrolled": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "tab": "home",
+    "bodyWidth": 390,
+    "mainScrollable": false,
+    "mainWidth": 390,
+    "contentWidth": 390,
+    "navigation": [
+      [
+        55,
+        48
+      ],
+      [
+        44,
+        48
+      ],
+      [
+        68,
+        48
+      ],
+      [
+        44,
+        48
+      ],
+      [
+        68,
+        48
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "tab": "stock",
+    "bodyWidth": 390,
+    "mainScrollable": true,
+    "mainWidth": 390,
+    "contentWidth": 390,
+    "navigation": [
+      [
+        55,
+        48
+      ],
+      [
+        44,
+        48
+      ],
+      [
+        68,
+        48
+      ],
+      [
+        44,
+        48
+      ],
+      [
+        68,
+        48
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "tab": "plan",
+    "bodyWidth": 390,
+    "mainScrollable": true,
+    "mainWidth": 390,
+    "contentWidth": 390,
+    "navigation": [
+      [
+        55,
+        48
+      ],
+      [
+        44,
+        48
+      ],
+      [
+        68,
+        48
+      ],
+      [
+        44,
+        48
+      ],
+      [
+        68,
+        48
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "tab": "shop",
+    "bodyWidth": 390,
+    "mainScrollable": true,
+    "mainWidth": 390,
+    "contentWidth": 390,
+    "navigation": [
+      [
+        55,
+        48
+      ],
+      [
+        44,
+        48
+      ],
+      [
+        68,
+        48
+      ],
+      [
+        44,
+        48
+      ],
+      [
+        68,
+        48
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "tab": "facilities",
+    "bodyWidth": 390,
+    "mainScrollable": true,
+    "mainWidth": 390,
+    "contentWidth": 390,
+    "navigation": [
+      [
+        55,
+        48
+      ],
+      [
+        44,
+        48
+      ],
+      [
+        68,
+        48
+      ],
+      [
+        44,
+        48
+      ],
+      [
+        68,
+        48
+      ]
+    ],
+    "touchScrolled": true
+  }
+]

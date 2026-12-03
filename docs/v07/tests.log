@@ -1,0 +1,168 @@
+
+added 20 packages in 3s
+
+> ember-quarantine@0.7.0 test
+> node tests/verify-map.mjs && node --test tests/*.test.mjs
+
+{
+  "result": "PASS",
+  "buildings": 26,
+  "covers": 26,
+  "props": 50,
+  "cratesReachable": 30,
+  "enemySpawns": 20,
+  "exitsReachable": 2,
+  "bossReachable": true,
+  "tutorialRoute": true,
+  "coverCollisionAndLOS": true,
+  "connectedHalfUnitSamples": 15925
+}
+✔ district caches vary by seed and keep their identity after unlocking (16.339218ms)
+✔ full backpack leaves loose loot on the ground and taking it later conserves ownership (3.367454ms)
+✔ loaded rounds count towards the next departure and bankruptcy relief fills only missing gear (4.483627ms)
+✔ real raid clock expires even if rendering was throttled between two frames (2.179429ms)
+✔ guards telegraph and spend an actual round before dropping the remaining magazine (13.097204ms)
+✔ all weapon signatures are distinct and solid material controls hit effects (0.292283ms)
+✔ enemy gun exchanges its actual magazine; interrupted reload and cooldown survive correctly (15.737913ms)
+✔ bag equip, helmet and armor update protection; unarmed cannot use phantom rounds (3.054913ms)
+✔ pack resize conserves instances; impossible shrink is atomic even with discard chosen (8.893077ms)
+✔ full bag asks before moving old gear; both return paths preserve old ID and flags (5.066575ms)
+✔ field equipment arrives once on extraction and is reported lost on death (4.012806ms)
+✔ swapped weapon damages a target at the new cadence and uses its actual reload time (2.287742ms)
+✔ medical shortcut consumes the selected type and locked rejected gear retains its owner (1.54358ms)
+✔ 20 minute countdown; paused time does not advance (21.140721ms)
+✔ starter movement, loot, extraction and replay (5.056367ms)
+✔ empty extraction is blocked and leaving a zone cancels extraction (2.651719ms)
+✔ shooting, reload and healing (3.927253ms)
+✔ patrol kill leaves a searchable body (2.939037ms)
+✔ boss phase two triggers telegraphed strike; moving away avoids it (3.690782ms)
+✔ boss kill gives core; death and timeout end raid (2.259524ms)
+✔ solid cover blocks movement and vision (1.859447ms)
+✔ a building on the camera ray fades independently and restores its original material (8.673234ms)
+✔ grid rotation, bounds, overlap and secure ownership (45.695009ms)
+✔ split and merge conserve quantity (3.177946ms)
+✔ search interruption preserves revealed instances; medicine is consumed (40.341089ms)
+✔ migration reads legacy money only once and leaves the old key intact (6.2634ms)
+✔ departure transfers the original instances, settlement is idempotent and sales credit cash (9.125562ms)
+✔ death retains only the safe pocket; relief cannot be repeatedly sold (5.259877ms)
+✔ full warehouse routes returns to pending; equipment changes combat (12.268891ms)
+✔ construction consumes stock and cash atomically; unlocked recipes produce real inventory (2.335852ms)
+✔ every catalog type has a distinct offline WebP still (7.712138ms)
+✔ migration keeps every instance and overflow, captures the exact source and can restore it (16.419398ms)
+✔ organizing and rotating preserve ownership and locks prevent sale (0.666379ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1290.542221
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+✔ district caches vary by seed and keep their identity after unlocking (14.735713ms)
+✔ full backpack leaves loose loot on the ground and taking it later conserves ownership (1.185223ms)
+✔ loaded rounds count towards the next departure and bankruptcy relief fills only missing gear (3.667581ms)
+✔ real raid clock expires even if rendering was throttled between two frames (4.409426ms)
+✔ guards telegraph and spend an actual round before dropping the remaining magazine (1.576832ms)
+✔ all weapon signatures are distinct and solid material controls hit effects (0.241429ms)
+✔ enemy gun exchanges its actual magazine; interrupted reload and cooldown survive correctly (2.649606ms)
+✔ bag equip, helmet and armor update protection; unarmed cannot use phantom rounds (1.973171ms)
+✔ pack resize conserves instances; impossible shrink is atomic even with discard chosen (5.429739ms)
+✔ full bag asks before moving old gear; both return paths preserve old ID and flags (5.818984ms)
+✔ field equipment arrives once on extraction and is reported lost on death (3.800831ms)
+✔ swapped weapon damages a target at the new cadence and uses its actual reload time (2.108818ms)
+✔ medical shortcut consumes the selected type and locked rejected gear retains its owner (1.751751ms)
+✔ 20 minute countdown; paused time does not advance (6.893738ms)
+✔ starter movement, loot, extraction and replay (5.331073ms)
+✔ empty extraction is blocked and leaving a zone cancels extraction (0.919471ms)
+✔ shooting, reload and healing (4.122282ms)
+✔ patrol kill leaves a searchable body (1.871889ms)
+✔ boss phase two triggers telegraphed strike; moving away avoids it (4.476843ms)
+✔ boss kill gives core; death and timeout end raid (5.57087ms)
+✔ solid cover blocks movement and vision (0.663682ms)
+✔ a building on the camera ray fades independently and restores its original material (9.080113ms)
+✔ grid rotation, bounds, overlap and secure ownership (0.120921ms)
+✔ split and merge conserve quantity (1.660423ms)
+✔ search interruption preserves revealed instances; medicine is consumed (2.386765ms)
+✔ migration reads legacy money only once and leaves the old key intact (0.382214ms)
+✔ departure transfers the original instances, settlement is idempotent and sales credit cash (3.082727ms)
+✔ death retains only the safe pocket; relief cannot be repeatedly sold (2.282613ms)
+✔ full warehouse routes returns to pending; equipment changes combat (8.818899ms)
+✔ construction consumes stock and cash atomically; unlocked recipes produce real inventory (1.752637ms)
+✔ every catalog type has a distinct offline WebP still (2.06669ms)
+✔ migration keeps every instance and overflow, captures the exact source and can restore it (3.7855ms)
+✔ organizing and rotating preserve ownership and locks prevent sale (0.277106ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 224.194455
+
+> ember-quarantine@0.7.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 61 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   3.44 kB │ gzip:   1.78 kB
+dist/assets/index-BlYoIAfb.css   41.11 kB │ gzip:  10.19 kB
+dist/assets/index-cQf2ONE5.js   653.31 kB │ gzip: 184.30 kB │ map: 2,406.82 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 406ms
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> ember-quarantine@0.7.0 test:browser
+> playwright test
+
+
+Running 16 tests using 1 worker
+
+(node:26697) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/browser/interface.spec.js:4:1 › warehouse locking, migration, trading, construction and fitting (14.1s)
+  -   2 [desktop] › tests/browser/interface.spec.js:26:1 › touch inventory preserves combat controls, reveals loot and consumes no shot on UI taps
+  ✓   3 [desktop] › tests/browser/raid.spec.js:5:1 › renderer initializes and displays a playable scene (13.0s)
+  ✓   4 [desktop] › tests/browser/raid.spec.js:13:1 › desktop loot, extraction and local persistence (35.7s)
+  -   5 [desktop] › tests/browser/raid.spec.js:28:1 › touch HUD and mobile movement
+  -   6 [desktop] › tests/browser/raid.spec.js:39:1 › landscape accepts two independent thumb contacts
+(node:27331) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [mobile] › tests/browser/gestures.spec.js:4:1 › 100 rapid touchscreen taps keep the camera surface and viewport stable (1.2m)
+  ✓   8 [mobile] › tests/browser/gestures.spec.js:54:1 › hold, release, two thumbs, freeze, rotate and restore the combat viewport (36.7s)
+  -   9 [mobile] › tests/browser/interface.spec.js:4:1 › warehouse locking, migration, trading, construction and fitting
+  ✓  10 [mobile] › tests/browser/interface.spec.js:26:1 › touch inventory preserves combat controls, reveals loot and consumes no shot on UI taps (20.0s)
+  ✓  11 [mobile] › tests/browser/raid.spec.js:5:1 › renderer initializes and displays a playable scene (13.6s)
+  -  12 [mobile] › tests/browser/raid.spec.js:13:1 › desktop loot, extraction and local persistence
+  ✓  13 [mobile] › tests/browser/raid.spec.js:28:1 › touch HUD and mobile movement (17.5s)
+  ✓  14 [mobile] › tests/browser/raid.spec.js:39:1 › landscape accepts two independent thumb contacts (12.8s)
+(node:27944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  ✓  15 [webkit-touch] › tests/browser/gestures.spec.js:4:1 › 100 rapid touchscreen taps keep the camera surface and viewport stable (19.7s)
+  -  16 [webkit-touch] › tests/browser/gestures.spec.js:54:1 › hold, release, two thumbs, freeze, rotate and restore the combat viewport
+
+  6 skipped
+  10 passed (4.5m)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

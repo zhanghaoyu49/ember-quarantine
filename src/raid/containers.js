@@ -5,7 +5,7 @@ export const tables={
  tools:['工具箱',.55,4,['bolt','wire','bearing','spring','gear','alloy']],
  terminal:['电子设备',.8,3,['cell','relay','board','chip','drive','coil']],
  locker:['民用储物柜',.5,3,['cloth','tea','water','watch','key','card']],
- body:['敌人战利品',.4,3,['round','kit','cap','wire','pulse']],
+ body:['敌人战利品',.4,3,['round','kit','wrap','wire','cloth']],
  vault:['加密保险柜',1.1,3,['coin','jade','chip','orbit','seal','lens']],
  loose:['散落物资',0,1,['wire','bolt','cloth']]
 };

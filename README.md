@@ -1,8 +1,16 @@
-# 余烬封锁区 · Ember Quarantine V0.6
+# 余烬封锁区 · Ember Quarantine V0.7
 
 [进入封锁区](https://zhanghaoyu49.github.io/ember-quarantine/)
 
 雨夜废城中的单人 PvE 搜打撤。沿南侧检查站出发，在同一张地图搜索物资、对付巡逻队，或挑战货运区的重装守卫。每局最多 20 分钟。带上至少一件物资，在绿色撤离点交互并停留三秒。成功撤离会将普通物品收入仓库，出售后才增加现金。阵亡或超时保留安全箱内的物品。
+
+## 战局内换装与手机操作
+
+打开敌人遗物或物资箱，点物品卡拾取，点「详情」对比装备，点「装备」直接穿戴。打开自己的背包也能装备、选定医疗品或点身上的槽位卸下。旧装备会先收入背包，空间不足时可取消、放回打开的容器，或确认放在脚边。枪内子弹随原枪保留。脱下背包后可使用 2×2 衣袋。
+
+手机横屏时，装备、背包和外部容器并排显示。竖屏可点顶部页签切换。暂停中的「操作设置」可调摇杆、自动瞄准、按键大小、边距、透明度和镜头震动。浏览器意外放大时点「恢复视野」。
+
+[战局实拍、触屏手势记录及真机待测项](docs/v07/REPORT.md)
 
 ## 第一次出击
 
@@ -37,7 +45,7 @@ npm ci
 npm run dev
 npm test
 npm run build
-npx playwright install chromium
+npx playwright install --with-deps chromium webkit
 REQUIRE_WEBGL=1 npm run test:browser
 ```
 

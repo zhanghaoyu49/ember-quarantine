@@ -38,6 +38,7 @@ function rebuild(bag, dimensions, exclude) {
 export function exchange(game, {id,remove,route='bag'}) {
   const p=game.pack, box=p.search;
   if(game.mode!=='playing'||!p.panel)return {text:'请重新打开背包'};
+  if(box&&Math.hypot(box.x-game.player.x,box.y-game.player.y)>=2.6){p.close();return {text:'已离开容器'};}
   const external=box?.contents.slice(0,box.revealed).find(i=>i.id===id);
   const incoming=external||p.bag.items.find(i=>i.id===id);
   const key=remove || items[incoming?.type]?.equip;

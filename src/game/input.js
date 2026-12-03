@@ -1,5 +1,5 @@
 import {protectControls} from './gestures.js';
-export function createInput(canvas,renderer,game,settings){
+export function createInput(renderer,game,settings){
   const keys=new Set(),state={x:0,y:0,fire:false,aim:null,auto:false};
   let joy={x:0,y:0},mouse=false,touchFire=false,tapFire=false,fireId=null,jid=null;
   const stick=document.querySelector('#stick'),knob=stick.querySelector('i');
@@ -14,16 +14,16 @@ export function createInput(canvas,renderer,game,settings){
   window.addEventListener('orientationchange',reset);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)reset();});
   let screenAim=null;
-  canvas.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')screenAim={x:e.clientX,y:e.clientY};});
-  canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0){mouse=true;screenAim={x:e.clientX,y:e.clientY};}});
+  document.addEventListener('pointermove',e=>{if(e.target.id==='world'&&e.pointerType==='mouse')screenAim={x:e.clientX,y:e.clientY};});
+  document.addEventListener('pointerdown',e=>{if(e.target.id==='world'&&e.pointerType==='mouse'&&e.button===0){mouse=true;screenAim={x:e.clientX,y:e.clientY};}});
   window.addEventListener('pointerup',()=>{mouse=false;});
   function moveStick(e){
-    const r=stick.getBoundingClientRect(),radius=(r.width-knob.offsetWidth)/2;
+    const r=stick.getBoundingClientRect(),radius=(r.width-knob.getBoundingClientRect().width)/2;
     const dx=(e.clientX-r.left-r.width/2)/radius,dy=(e.clientY-r.top-r.height/2)/radius;
     const length=Math.hypot(dx,dy),limited=Math.max(1,length);
     const strength=Math.max(0,(Math.min(length,1)-.09)/.91);
     joy=length?{x:dx/length*strength,y:dy/length*strength}:{x:0,y:0};
-    knob.style.transform='translate('+dx/limited*radius+'px,'+dy/limited*radius+'px)';
+    knob.style.transform='translate('+dx/limited*radius*stick.offsetWidth/r.width+'px,'+dy/limited*radius*stick.offsetWidth/r.width+'px)';
   }
   function startStick(e){
 
@@ -42,7 +42,7 @@ export function createInput(canvas,renderer,game,settings){
   const fire=document.querySelector('#fire');fire.addEventListener('pointerdown',e=>{if(fireId!==null||game.mode!=='playing')return;e.preventDefault();fire.classList.add('held');fireId=e.pointerId;fire.setPointerCapture(fireId);touchFire=true;tapFire=true;});
   const off=e=>{if(e.pointerId===fireId){if(e.type!=='pointerup')tapFire=false;touchFire=false;fireId=null;fire.classList.remove('held');}};fire.addEventListener('pointerup',off);fire.addEventListener('pointercancel',off);fire.addEventListener('lostpointercapture',off);
   document.querySelector('#reload').onclick=()=>game.reload();document.querySelector('#heal').onclick=()=>game.heal();document.querySelector('#interact').onclick=()=>game.interact();
-  const read=()=>{state.x=joy.x+(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);state.y=joy.y+(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0);state.fire=mouse||touchFire||tapFire||keys.has(' ');state.auto=keys.has(' ')||((touchFire||tapFire)&&settings.aim==='on');tapFire=false;state.aim=screenAim?renderer.unproject(screenAim.x,screenAim.y):null;return state;};
+  const read=()=>{state.x=joy.x+(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);state.y=joy.y+(keys.has('s')||keys.has('arrowdown')?1:0)-(keys.has('w')||keys.has('arrowup')?1:0);state.pulseOnly=tapFire&&!touchFire&&!mouse&&!keys.has(' ');state.fire=mouse||touchFire||tapFire||keys.has(' ');state.auto=keys.has(' ')||((touchFire||tapFire)&&settings.aim==='on');tapFire=false;state.aim=screenAim?renderer.unproject(screenAim.x,screenAim.y):null;return state;};
   read.reset=reset;read.syncViewport=protectControls(reset,()=>['playing','paused'].includes(game.mode));
   return read;
 }

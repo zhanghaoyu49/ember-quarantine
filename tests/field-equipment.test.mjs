@@ -11,7 +11,7 @@ import {settle} from '../src/raid/settlement.js';
 function encounter(){
  const s=readSave({getItem:()=>null}),kit=depart(s),g=new Game();g.start(4,kit);
  g.pack.corpse(g.enemies.find(e=>e.type==='scout'));
- const b=g.city.boxes.at(-1);g.pack.open(b);b.opened=true;b.revealed=b.contents.length;
+ const b=g.city.boxes.at(-1);Object.assign(g.player,{x:b.x,y:b.y});g.pack.open(b);b.opened=true;b.revealed=b.contents.length;
  return {s,g,b,id:kit.id};
 }
 test('enemy gun exchanges its actual magazine; interrupted reload and cooldown survive correctly',()=>{
@@ -57,4 +57,18 @@ test('field equipment arrives once on extraction and is reported lost on death',
   assert((mode==='win'?r.kept:r.lost).some(i=>i.id===gun.id));
   assert.equal(s.stock.filter(i=>i.id===gun.id).length,Number(mode==='win'));assert.equal(settle(s,id,g),null);
  }
+});
+test('swapped weapon damages a target at the new cadence and uses its actual reload time',()=>{
+ const {g,b}=encounter(),gun=b.contents[0];assert(exchange(g,{id:gun.id}).ok);
+ const enemy=g.enemies[0];g.enemies=[enemy];Object.assign(g.player,{x:8,y:75});Object.assign(enemy,{x:8,y:69,hp:90});
+ assert(g.shoot(null,true));assert.equal(enemy.hp,70);assert.equal(g.player.shot,gear.pulse[1]);assert.equal(g.player.ammo,7);
+ assert(!g.shoot(null,true));g.reload();assert.equal(g.player.reload,gear.pulse[3]);
+ enemy.y=59;assert.equal(g.target(),undefined);
+});
+test('medical shortcut consumes the selected type and locked rejected gear retains its owner',()=>{
+ const {g,b}=encounter();const med=instance('kit',1,{found:true});insert(g.pack.bag,med);
+ g.player.hp=30;g.pack.medType='kit';g.pack.sync();g.heal();assert.equal(g.player.hp,75);
+ assert(!g.pack.bag.items.some(i=>i.id===med.id));assert.equal(g.pack.bag.items.find(i=>i.type==='wrap').qty,2);
+ const hidden=b.contents[0];hidden.locked=true;b.revealed=0;
+ assert(!exchange(g,{id:hidden.id}).ok);assert.equal(b.contents[0].id,hidden.id);assert(hidden.locked);
 });

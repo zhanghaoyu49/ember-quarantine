@@ -22,7 +22,7 @@ const quality=$('quality');
 
 quality.onchange=()=>render?.setQuality?.(quality.value);
 const settings=controlSettings();
-const input=createInput($('world'),{unproject:(x,y)=>render?.unproject(x,y)},game,settings);
+const input=createInput({unproject:(x,y)=>render?.unproject(x,y)},game,settings);
 const refreshPack=mountInventory(game,audio);
 game.onEquipmentChanged=()=>{input.reset();updateHud();};
 let prior='ready',last=performance.now(),uiTime=0;
@@ -91,7 +91,10 @@ function frame(now){
   const prevShots=game.shots,prevHp=game.player.hp;
   const controls=input();
   const steps=Math.max(1,Math.ceil(elapsed/.05));
-  for(let i=0;i<steps;i++)game.step(elapsed/steps,controls,false);
+  for(let i=0;i<steps;i++){
+    game.step(elapsed/steps,controls,false);
+    if(controls.pulseOnly&&game.shots>prevShots)controls.fire=false;
+  }
   if(game.shots>prevShots)audio.tone(...weaponArt[game.equipment.weapon.type].sound,.035);if(game.player.hp<prevHp)audio.tone(70,.14,'triangle',.08);
   if(game.mode!==prior){prior=game.mode;setOverlay(prior);}
   if(game.mode==='playing'||game.mode==='paused'){render.shake=settings.shake==='on';render.measure?.(now);render.draw(game,dt);}feedTime-=dt;$('feed').style.opacity=feedTime>0?'1':'0';

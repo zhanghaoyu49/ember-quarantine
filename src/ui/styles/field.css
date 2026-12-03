@@ -34,3 +34,11 @@
  #raid-pack:not([data-tab=gear]) .field-slots,#raid-pack:not([data-tab=bag]) .pack-pair,#raid-pack:not([data-tab=loot]) .search-results{display:none}
  #raid-pack .pack-pair{flex-wrap:wrap}#raid-pack footer{position:sticky;bottom:0;background:#1a2a2b}
 }
+@media(pointer:fine) and (min-width:900px){
+ #raid-pack{width:clamp(425px,41vw,640px)}
+ #raid-pack .pack-scroll{display:grid;grid-template-columns:minmax(175px,1fr) minmax(170px,1fr);gap:8px 12px}
+ .field-slots,.pack-pair{grid-column:1}.field-slots{grid-row:1;align-self:start}.pack-pair{grid-row:2;flex-wrap:wrap}
+ .search-results{grid-column:2;grid-row:1/4}.finds>div{flex-wrap:wrap;padding:3px 0;gap:3px}
+ #raid-pack footer,.gear-compare,#raid-pack .item-detail{grid-column:1/-1}
+ #raid-pack[data-search=false] .pack-pair{grid-column:2;grid-row:1}
+}

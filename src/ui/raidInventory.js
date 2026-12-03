@@ -20,7 +20,7 @@ export function mountInventory(game,audio){
   revision=p.revision;oldPack=p;
   const b=p.search,{i}=selected(),revealed=b?.contents.slice(0,b.revealed)||[];
   const loot=b?'<section class="search-results"><h4>'+tables[b.kind][0]+' · '+(b.opened?'搜索完成':'正在辨认')+'</h4><div class="finds">'+revealed.map(o=>'<div data-node="find-'+o.id+'">'+card(o,'data-take="'+o.id+'" draggable="true" title="快捷拾取"')+'<button data-info="'+o.id+'" aria-label="查看'+items[o.type].name+'详情">详情</button>'+(items[o.type].equip?'<button data-equip="'+o.id+'">装备</button>':'')+'</div>').join('')+(!b.opened?'<span class="unknown">辨认中…</span>':!revealed.length?'已清空':'')+'</div></section>':'';
-  const equipped=worn&&game.equipment[worn];
+  const equipped=worn&&game.equipment[worn];panel.dataset.search=String(!!b);
   const inspected=inspect&&(revealed.find(o=>o.id===inspect)||i?.id===inspect&&i);
   tab??=b?'loot':'bag';panel.dataset.tab=tab;
   const tabs='<nav class="pack-tabs">'+[['gear','装备'],['bag','携行'],...(b?[['loot','搜索']]:[])].map(([k,v])=>'<button data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+v+'</button>').join('')+'</nav>';

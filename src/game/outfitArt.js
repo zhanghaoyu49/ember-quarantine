@@ -1,4 +1,3 @@
-import * as THREE from 'three';
 import {Batch,mat} from './art.js';
 
 const models = new Map();
@@ -17,7 +16,7 @@ function build(type){
   const coat=mat(w.tint,.58,.35),nose=w.length+w.barrel;
   b.box(0,0,w.length/2,.14,.14,w.length,coat);b.box(0,-.065,-w.stock/2,.14,.13,w.stock,rubber);
   b.box(0,.03,w.length+w.barrel/2,w.twin?.16:.06,.07,w.barrel,metal);
-  b.box(0,-w.mag,.16,.10,w.mag,.13,rubber);b.box(0,-.13,.01,.09,.15,.10,metal);
+  b.box(0,-.13,.01,.09,.15,.10,metal);
   if(w.scope)b.box(0,.15,.29,.09,.09,.26,rubber);
   if(w.twin)b.box(.075,.07,nose-.07,.065,.06,.23,metal);
   if(w.rail)for(let i=0;i<4;i++)b.box(0,.1,.22+i*.075,.18,.03,.035,metal);
@@ -32,7 +31,13 @@ function build(type){
   b.box(0,.84,-.23,.44*scale,.47*scale,.29*scale,cloth);
   for(const x of [-.13,.13])b.box(x,.85,-.39,.10,.31*scale,.08,rubber);
  }
- return b.finish();
+ const object=b.finish();
+ if(w){
+  const clip=new Batch();clip.box(0,-w.mag,.16,.1,w.mag,.13,rubber);
+  if(w.twin)clip.cylinder(0,-.16,.16,.14,.14,metal);
+  const magazine=clip.finish();magazine.name='magazine';object.add(magazine);
+ }
+ return object;
 }
 function model(type){if(!models.has(type))models.set(type,build(type));return models.get(type).clone();}
 export function fitOutfit(actor,outfit={}){
@@ -41,6 +46,7 @@ export function fitOutfit(actor,outfit={}){
   const type=outfit[key],prior=actor.fitted[key];
   if(prior?.name===type)continue;
   prior?.removeFromParent();delete actor.fitted[key];
-  if(type){const part=model(type);part.name=type;(key==='weapon'?actor.gun:actor.body).add(part);actor.fitted[key]=part;}
+  if(key==='weapon')actor.magazine=null;
+  if(type){const part=model(type);if(key==='weapon')actor.magazine=part.getObjectByName('magazine');part.name=type;(key==='weapon'?actor.gun:actor.body).add(part);actor.fitted[key]=part;}
  }
 }

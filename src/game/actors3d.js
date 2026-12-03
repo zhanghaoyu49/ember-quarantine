@@ -44,13 +44,14 @@ export function updateActor(a,e,t,dt,camera,player=false){
   const heading=e.angle??(speed>.15?Math.atan2(dz,dx):0);a.g.rotation.y=Math.PI/2-heading;a.walk+=dt*(speed>.1?Math.min(13,speed*3):0);
   const stride=speed>.1?Math.sin(a.walk)*.46:0;a.legs[0].rotation.x=stride;a.legs[1].rotation.x=-stride;a.body.position.y=Math.abs(stride)*.08;const weapon=weaponArt[e.outfit?.weapon],recoil=Math.min(1,(e.kick||0)/.13)*(weapon?.kick||0);
   const loading=e.reload?Math.sin(Math.min(1,e.reload/(e.reloadDuration||1.5))*Math.PI):0;
+  if(a.magazine){a.magazine.position.y=-.23*loading;a.magazine.rotation.z=.24*loading;}
   a.arms[0].rotation.x=-.65-loading*.6;
   a.arms[1].rotation.x=-.65+loading*.28;
   a.gun.position.z=.2-.12*recoil*recoil;
   a.gun.rotation.x=-.13*recoil+.64*loading;
   if(a.muzzle){a.muzzle.visible=!!weapon&&(e.kick||0)>.064;if(weapon){a.muzzle.position.z=weapon.length+weapon.barrel;a.muzzle.scale.setScalar(weapon.flash);}}
   const brace=e.wind>0?Math.min(1,e.wind*2):0;
-  a.body.rotation.x=-.18*Math.min(1,(e.flash||0)/.12)+brace*(e.strike?.x!=null?.29:.13);
+  a.body.rotation.x=-.18*Math.min(1,(e.flash||0)/.12)+brace*(e.strike ? .29 : .13);
   a.arms[1].rotation.x-=brace*.33;
   if(!player)a.ring.scale.setScalar(a.k*(e.wind>0?1.3+.21*Math.sin(t*12):1));
   a.ring.material.color.set(e.wind>0?0xff6542:player?0x8be9bd:0xd0785f);a.ring.material.opacity=e.wind>0?.6+.35*Math.sin(t*24):.75;
