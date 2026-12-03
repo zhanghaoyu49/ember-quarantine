@@ -1,3 +1,4 @@
+import {controlSettings} from './controlSettings.js';
 import { Game } from './engine.js';
 import { createRenderer } from './renderer3d.js';
 import { createInput } from './input.js';
@@ -19,7 +20,8 @@ function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(frame);}
 const quality=$('quality');
 
 quality.onchange=()=>render?.setQuality?.(quality.value);
-const input=createInput($('world'),{unproject:(x,y)=>render?.unproject(x,y)},game);
+const settings=controlSettings();
+const input=createInput($('world'),{unproject:(x,y)=>render?.unproject(x,y)},game,settings);
 const refreshPack=mountInventory(game,audio);
 game.onEquipmentChanged=()=>{input.reset();updateHud();};
 let prior='ready',last=performance.now(),uiTime=0;
@@ -67,6 +69,12 @@ function updateHud(){
   const z=ZONES.slice().sort((a,b)=>dist(a,p)-dist(b,p))[0];$('district').textContent=z.name;
   const n=game.near();$('objective').textContent=game.value?'前往撤离点，或继续搜集':'搜集物资，安全撤离';
   $('hint').textContent=game.bossDead?'重装守卫已击败 · 返回撤离点':(DISTRICT_INFO[z.name]||'北部货运区')+(z.name==='北部货运区'?' · 可选挑战':'');
+  const bag=game.pack.bag,used=bag.items.reduce((n,i)=>n+items[i.type].w*items[i.type].h,0);
+  $('bag-toggle').textContent='背包 '+used+'/'+bag.w*bag.h;
+  $('interact').textContent=n.action==='box'?(n.box.kind==='loose'?'拾取':'搜索'):n.action==='exit'?'撤离':'交互';
+  $('heal').textContent='治疗 '+p.med;
+  $('reload').textContent=p.reload?Math.ceil(100*(1-p.reload/game.stats[3]))+'%':p.ammo===0?'空仓':'换弹';
+  $('fire').classList.toggle('empty',p.ammo===0);
   const interactHint=matchMedia('(pointer:coarse)').matches?'点按交互':'[E]';
   $('prompt').textContent=game.mode!=='playing'?'':game.extract>0?'撤离中 '+Math.ceil(game.extract)+' 秒':n.action==='box'?interactHint+' '+tables[n.box.kind][0]+(n.box.key?' · '+items[n.box.key].name:''):n.exit?interactHint+' 启动撤离 · 3秒':'';
   $('prompt').classList.toggle('visible',!!$('prompt').textContent);render?.minimap(game);

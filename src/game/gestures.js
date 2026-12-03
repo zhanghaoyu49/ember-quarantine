@@ -8,7 +8,7 @@ export function protectControls(reset, active) {
   const lock = original + ', maximum-scale=1';
   let restoring = 0;
   const prevent = event => { if (event.cancelable) event.preventDefault(); };
-  for (const zone of document.querySelectorAll('#fire,#stick,#world')) {
+  for (const zone of document.querySelectorAll('#fire,#stick,#stick-zone,#world')) {
     for (const event of ['touchstart','touchmove','touchend','gesturestart','gesturechange','dblclick','contextmenu']) {
       zone.addEventListener(event, prevent, {passive:false});
     }
