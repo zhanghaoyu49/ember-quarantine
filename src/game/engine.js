@@ -1,3 +1,4 @@
+import {advanceEnemies} from './enemyCombat.js';
 import {impactSurface} from './impacts.js';
 import { DURATION,ENEMY,dist,rng } from './config.js';
 import { createCity,move,lineClear } from './city.js';
@@ -71,18 +72,7 @@ export class Game {
     const l=Math.hypot(input.x,input.y);
     if(l>.02){const sx=input.x/Math.max(1,l),sy=input.y/Math.max(1,l),dx=(sx+sy)*.7071,dy=(sy-sx)*.7071;move(this.city,p,dx*this.speed*dt,dy*this.speed*dt);if(!input.fire)p.angle=Math.atan2(dy,dx);}
     if(input.fire)this.shoot(input.aim,input.auto);
-    for(const e of this.enemies){
-      if(e.hp<=0)continue;e.flash=Math.max(0,(e.flash||0)-dt);e.attack-=dt;
-      const d=dist(e,p),visible=d<15&&lineClear(this.city,e,p);
-      if(visible)e.angle=Math.atan2(p.y-e.y,p.x-e.x);
-      if(visible&&d>e.range*.68)move(this.city,e,(p.x-e.x)/d*e.speed*dt,(p.y-e.y)/d*e.speed*dt);
-      if(!visible&&dist(e,{x:e.homeX,y:e.homeY})>.8){const h=Math.hypot(e.homeX-e.x,e.homeY-e.y);move(this.city,e,(e.homeX-e.x)/h*e.speed*.5*dt,(e.homeY-e.y)/h*e.speed*.5*dt);}
-      if(e.wind>0){e.wind-=dt;if(e.wind<=0&&e.strike){
-        this.fx.push({kind:'ring',x:e.strike.x,y:e.strike.y,life:.6,max:.6,color:'#ff633f'});
-        if(dist(e.strike,p)<3.2){p.hp=Math.max(0,p.hp-24*(1-this.protection));this.notify('重装守卫 · 冲击波命中');}e.strike=null;
-      }else if(e.wind<=0&&d<e.range+2&&visible){p.hp=Math.max(0,p.hp-e.damage*(1-this.protection));this.fx.push({kind:'trace',x:e.x,y:e.y,tx:p.x,ty:p.y,life:.2,max:.2,color:'#ff6650'});this.notify('受到敌方攻击');}}
-      else if(visible&&d<e.range&&e.attack<=0){if(e.type==='boss'&&e.hp<e.max*.55){e.strike={x:p.x,y:p.y};e.wind=1.5;e.attack=3.1;this.notify('重装守卫 · 离开红色预警区');}else{e.wind=e.type==='boss'?1.05:.35;e.attack=e.cd;}}
-    }
+    advanceEnemies(this,dt);
     if(p.hp<hpBefore)p.flash=.22;
     this.pack.tick(dt,input,p.hp<hpBefore);
     if(this.extract>0){if(!this.near().exit){this.extract=0;this.notify('撤离已取消 · 离开了撤离区');}else{this.extract-=dt;if(this.extract<=0){this.mode='win';this.extract=0;}}}

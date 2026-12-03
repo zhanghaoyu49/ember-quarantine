@@ -14,7 +14,7 @@ export function makeActor(e,player=false){
   const arms=[limb(-.32,1.23,0,.17,.47,.2,armor),limb(.32,1.23,0,.17,.47,.2,armor)];arms.forEach(l=>{l.rotation.x=-.65;g.add(l);});
   const gun=new THREE.Group();gun.position.set(.25,1.07,.2);g.add(gun);
   let muzzle=null;
-  if(player){
+  {
     const flash=new Batch();
     flash.sphere(0,-.075,.08,.09,.15,.22,mat(0xffbe60,.6,0,2.4));
     muzzle=flash.finish(false);
@@ -38,8 +38,8 @@ export function makeActor(e,player=false){
 export function updateActor(a,e,t,dt,camera,player=false){
   fitOutfit(a,e.outfit);
   a.model.position.set(e.x,.02,e.y);a.model.visible=true;
-  if(e.hp<=0){a.g.rotation.z=1.52;a.g.position.y=.2;a.health.visible=false;a.ring.visible=false;return;}
-  a.g.rotation.z=0;a.g.position.y=a.standingY;a.ring.visible=true;
+  if(e.hp<=0){a.fall=Math.min(1,(a.fall||0)+dt*5);a.g.rotation.z=1.52*a.fall;a.g.position.y=a.standingY+(.2-a.standingY)*a.fall;a.health.visible=false;a.ring.visible=false;return;}
+  a.fall=0;a.g.rotation.z=0;a.g.position.y=a.standingY;a.ring.visible=true;
   const dx=e.x-a.lastX,dz=e.y-a.lastY,speed=Math.hypot(dx,dz)/Math.max(.001,dt);a.lastX=e.x;a.lastY=e.y;
   const heading=e.angle??(speed>.15?Math.atan2(dz,dx):0);a.g.rotation.y=Math.PI/2-heading;a.walk+=dt*(speed>.1?Math.min(13,speed*3):0);
   const stride=speed>.1?Math.sin(a.walk)*.46:0;a.legs[0].rotation.x=stride;a.legs[1].rotation.x=-stride;a.body.position.y=Math.abs(stride)*.08;const weapon=weaponArt[e.outfit?.weapon],recoil=Math.min(1,(e.kick||0)/.13)*(weapon?.kick||0);
@@ -49,7 +49,10 @@ export function updateActor(a,e,t,dt,camera,player=false){
   a.gun.position.z=.2-.12*recoil*recoil;
   a.gun.rotation.x=-.13*recoil+.64*loading;
   if(a.muzzle){a.muzzle.visible=!!weapon&&(e.kick||0)>.064;if(weapon){a.muzzle.position.z=weapon.length+weapon.barrel;a.muzzle.scale.setScalar(weapon.flash);}}
-  a.body.rotation.x=-.18*Math.min(1,(e.flash||0)/.12);
+  const brace=e.wind>0?Math.min(1,e.wind*2):0;
+  a.body.rotation.x=-.18*Math.min(1,(e.flash||0)/.12)+brace*(e.strike?.x!=null?.29:.13);
+  a.arms[1].rotation.x-=brace*.33;
+  if(!player)a.ring.scale.setScalar(a.k*(e.wind>0?1.3+.21*Math.sin(t*12):1));
   a.ring.material.color.set(e.wind>0?0xff6542:player?0x8be9bd:0xd0785f);a.ring.material.opacity=e.wind>0?.6+.35*Math.sin(t*24):.75;
   a.health.visible=!player&&(e.hp<e.max||e.type==='boss');a.health.quaternion.copy(camera.quaternion);a.fill.scale.x=player?1:Math.max(0,e.hp/e.max);a.fill.position.x=-(1-a.fill.scale.x)/2;
 }

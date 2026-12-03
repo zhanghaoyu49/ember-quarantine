@@ -1,0 +1,57 @@
+import {dist} from './config.js';
+import {move,lineClear} from './city.js';
+
+function approach(city,e,x,y,step){
+  const dx=x-e.x,dy=y-e.y,length=Math.hypot(dx,dy);
+  if(length<.12)return;
+  const speed=Math.min(step,length)/length;
+  move(city,e,dx*speed,dy*speed);
+}
+function damage(game,amount){
+  game.player.hp=Math.max(0,game.player.hp-amount*(1-game.protection));
+}
+export function advanceEnemies(game,dt){
+  const p=game.player;
+  for(const e of game.enemies){
+    if(e.hp<=0)continue;
+    const boss=e.type==='boss',guard=e.type==='guard';
+    e.flash=Math.max(0,(e.flash||0)-dt);e.kick=Math.max(0,(e.kick||0)-dt);e.attack-=dt;
+    const d=dist(e,p),visible=d<15&&lineClear(game.city,p,e);
+    if(boss&&e.hp<e.max*.55&&!e.enraged){e.enraged=true;if(visible)game.notify('守卫进入强攻阶段 · 留意地面红圈');}
+    if(visible)e.angle=Math.atan2(p.y-e.y,p.x-e.x);
+    if(e.reload>0){
+      e.reload=Math.max(0,e.reload-dt);if(!e.reload)e.ammo=boss?5:8;
+      continue;
+    }
+    if(e.wind>0){
+      e.wind-=dt;
+      if(e.wind>0)continue;
+      if(e.strike){
+        const point=e.strike;e.strike=null;
+        game.fx.push({kind:'ring',x:point.x,y:point.y,life:.6,max:.6,color:'#ff633f'});
+        if(dist(point,p)<3.2){damage(game,24);game.notify('重装守卫 · 冲击波命中');}
+      }else if(visible&&d<e.range+2){
+        e.kick=.13;e.ammo--;damage(game,e.damage);
+        game.fx.push({kind:'trace',x:e.x,y:e.y,tx:p.x,ty:p.y,life:.2,max:.2,color:'#ff6650'});
+        game.notify('受到敌方攻击');
+      }
+      continue;
+    }
+    if(!e.ammo){e.reloadDuration=boss?2.2:1.7;e.reload=e.reloadDuration;continue;}
+    if(visible&&d<e.range&&e.attack<=0){
+      if(boss&&e.enraged){e.strike={x:p.x,y:p.y};e.wind=1.5;e.attack=3.1;game.notify('重装守卫 · 离开红色预警区');}
+      else {e.wind=boss?1.05:guard?.8:.35;e.attack=e.cd;}
+      continue;
+    }
+    if(!visible){
+      const a=e.phase+game.elapsed*.36,r=boss?.6:guard?1:1.9;
+      const x=e.homeX+Math.cos(a)*r,y=e.homeY+Math.sin(a)*r;
+      e.angle=Math.atan2(y-e.y,x-e.x);approach(game.city,e,x,y,e.speed*.45*dt);
+    }else if(d>e.range*.78)approach(game.city,e,p.x,p.y,e.speed*dt);
+    else if(d<e.range*.43&&d>.1&&!boss)approach(game.city,e,e.x+(e.x-p.x),e.y+(e.y-p.y),e.speed*.65*dt);
+    else if(guard&&e.attack>.85){
+      const side=Math.sin(e.phase+game.elapsed*.75)>0?1:-1;
+      move(game.city,e,-Math.sin(e.angle)*side*dt*.55,Math.cos(e.angle)*side*dt*.55);
+    }
+  }
+}
