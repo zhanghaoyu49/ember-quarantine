@@ -77,12 +77,12 @@ function updateHud(){
   $('hint').textContent=game.bossDead?'重装守卫已击败 · 返回撤离点':(DISTRICT_INFO[z.name]||'北部货运区')+(z.name==='北部货运区'?' · 可选挑战':'');
   const bag=game.pack.bag,used=bag.items.reduce((n,i)=>n+items[i.type].w*items[i.type].h,0);
   $('bag-toggle').textContent='背包 '+used+'/'+bag.w*bag.h;
-  $('interact').textContent=n.action==='box'?(n.box.kind==='loose'?'拾取':'搜索'):n.action==='exit'?'撤离':n.action==='stairs'?(p.layer==='platform'?'上楼':'下楼'):'交互';
+  $('interact').textContent=n.action==='gate'?'解锁':n.action==='box'?(n.box.kind==='loose'?'拾取':'搜索'):n.action==='exit'?'撤离':n.action==='stairs'?(p.layer==='platform'?'上楼':'下楼'):'交互';
   $('heal').textContent='治疗 '+p.med;
   $('reload').textContent=p.reload?Math.ceil(100*(1-p.reload/game.stats[3]))+'%':p.ammo===0?'空仓':'换弹';
   $('fire').classList.toggle('empty',p.ammo===0);
   const interactHint=matchMedia('(pointer:coarse)').matches?'点按交互':'[E]';
-  $('prompt').textContent=game.mode!=='playing'?'':game.extract>0?'撤离中 '+Math.ceil(game.extract)+' 秒':n.action==='box'?interactHint+' '+tables[n.box.kind][0]+(n.box.key?' · '+items[n.box.key].name:''):n.action==='stairs'?interactHint+' '+n.stair.name:n.exit?interactHint+' 启动撤离 · 3秒':'';
+  $('prompt').textContent=game.mode!=='playing'?'':game.extract>0?'撤离中 '+Math.ceil(game.extract)+' 秒':n.action==='gate'?interactHint+' 解锁 · '+items[n.gate.box.key].name:n.action==='box'?interactHint+' '+tables[n.box.kind][0]+(n.box.key?' · '+items[n.box.key].name:''):n.action==='stairs'?interactHint+' '+n.stair.name:n.exit?interactHint+' 启动撤离 · 3秒':'';
   $('prompt').classList.toggle('visible',!!$('prompt').textContent);render?.minimap(game);
 }
 window.addEventListener('shelterview',syncBack);
@@ -106,7 +106,7 @@ function frame(now){
   base.checkpoint();refreshPack();syncBack();uiTime+=dt;if(uiTime>.1&&(game.mode==='playing'||game.mode==='paused')){uiTime=0;updateHud();}if(game.mode==='playing'||game.mode==='paused')schedule();
 }
 setOverlay('ready');updateHud();
-window.gameSnapshot=()=>({mode:game.mode,player:{...game.player},value:game.value,kills:game.kills,left:game.left,bossDead:game.bossDead,renderer:document.documentElement.dataset.renderer,district:regions[regionAt(game.player.x,game.player.y)].name});
+window.gameSnapshot=()=>({mode:game.mode,player:{...game.player},value:game.value,kills:game.kills,left:game.left,bossDead:game.bossDead,renderer:document.documentElement.dataset.renderer,district:game.player.layer==='platform'?'地下维修线':regions[regionAt(game.player.x,game.player.y)].name});
 
 // Vite removes the inspection handle from production bundles.
 if(import.meta.env.DEV && new URLSearchParams(location.search).has('qa')){

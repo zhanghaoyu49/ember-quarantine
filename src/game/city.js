@@ -1,10 +1,12 @@
+import {lockedAt,sideWalls,vaultGates} from '../world/access.js';
 import {metroLayer,inTransit,stairs,layerOf} from '../world/transit.js';
 import { SIZE, EXITS, SPAWN } from './config.js';
 import {COVER_SIZES} from './layout.js';
 import * as plan from '../world/plan.js';
+import {collisionIndex} from '../world/spatial.js';
 export function blocked(city,x,y,r=.45,layer){
   if(layer===metroLayer)return !inTransit(x,y,r);
-  return x<r||y<r||x>SIZE-r||y>SIZE-r||city.solids.some(b=>x>b.x-r&&x<b.x+b.w+r&&y>b.y-r&&y<b.y+b.d+r);
+  return lockedAt(city,x,y,r)||x<r||y<r||x>SIZE-r||y>SIZE-r||(city.solidIndex?.(x,y,r)||city.solids).some(b=>x>b.x-r&&x<b.x+b.w+r&&y>b.y-r&&y<b.y+b.d+r);
 }
 function intersects(a,b,pad=.1){
   return a.x<b.x+b.w+pad&&a.x+a.w+pad>b.x&&a.y<b.y+b.d+pad&&a.y+a.d+pad>b.y;
@@ -23,7 +25,7 @@ export function createCity(random=()=>0){
   for(const b of buildings.filter(b=>b.recess)){
     const back=b.d-b.recess;
     city.solids=city.solids.filter(s=>s!==b);
-    city.solids.push({...b,d:back},{x:b.x,y:b.y+back,w:.2,d:b.recess},{x:b.x+b.w-.2,y:b.y+back,w:.2,d:b.recess});
+    city.solids.push({...b,d:back},...sideWalls(b));
   }
   const safe=[SPAWN,...EXITS,...stairs];
   for(const [x,y,kind,rot=0] of plan.props){
@@ -38,6 +40,7 @@ export function createCity(random=()=>0){
     }else if(blocked(city,x,y,.05))continue;
     city.props.push(o);
   }
+  city.solidIndex=collisionIndex(city.solids);
   city.boxes=boxes.map(b=>{
     const choices=[b,...b.alternates],position=choices[Math.floor(random()*choices.length)];
     const point=nearbyFree(city,{...b,x:position.x,y:position.y});
@@ -50,7 +53,7 @@ export function createCity(random=()=>0){
     if(e.id==='medical-patrol-3'){const b=buildings.find(b=>b.uid==='medical-1-0');return {...e,x:b.x+b.w/2,y:b.y+b.d-2};}
     return nearbyFree(city,{...e,x:e.x+(random()-.5)*3,y:e.y+(random()-.5)*3});
   }).filter(Boolean);
-  return city;
+  city.gates=vaultGates(city);return city;
 }
 export function move(city,o,dx,dy){
   if(!blocked(city,o.x+dx,o.y,.45,o.layer))o.x+=dx;

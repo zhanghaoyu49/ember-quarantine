@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 export function impactSurface(city,x,y){
-  const solid=city.solids.find(b=>x>=b.x-.08&&x<=b.x+b.w+.08&&y>=b.y-.08&&y<=b.y+b.d+.08);
+  const solid=(city.solidIndex?.(x,y,.08)||city.solids).find(b=>x>=b.x-.08&&x<=b.x+b.w+.08&&y>=b.y-.08&&y<=b.y+b.d+.08);
   return solid?.material|| (solid?'wall':'ground');
 }
 

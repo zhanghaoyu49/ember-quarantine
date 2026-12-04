@@ -1,0 +1,40 @@
+import {chromium} from 'playwright';
+import {writeFile} from 'node:fs/promises';
+const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-background-timer-throttling','--disable-renderer-backgrounding']});
+const results=[];
+try{for(const index of (process.env.ROUTE==null?[0,1,2]:[Number(process.env.ROUTE)])){
+ const page=await browser.newPage({viewport:{width:960,height:600}});
+ page.on('pageerror',e=>console.error(e.message));
+ await page.goto(process.env.QA_URL||'http://127.0.0.1:4186/?qa');
+ await page.evaluate(async i=>{
+  const {transact}=await import('/src/raid/save.js'),{fitTestSave}=await import('/tests/v08-pilot.mjs');
+  await transact(s=>fitTestSave(s,i));
+ },index);
+ await page.reload();await page.locator('#start').waitFor();
+ await page.evaluate(i=>{raidQA.seed=806+i;document.querySelector('#quality').value='low';},index);
+ await page.locator('#start').click();
+ const result=await page.evaluate(async index=>{
+  const {playRoute}=await import('/tests/v08-pilot.mjs');
+  const g=raidQA.game,renderer=raidQA.render;
+  if(!renderer.renderer?.getContext())throw Error('WebGL required');
+  const pilot=playRoute(g,index,true),original=g.step.bind(g),clock=g.elapse.bind(g);
+  let pilotTick=false;
+  // Substitute the QA player's decisions on an elapsed-time clock; leave frames, UI and settlement running.
+  g.step=(...args)=>{if(pilotTick)original(...args);};g.elapse=(...args)=>{if(pilotTick)clock(...args);};
+  const start=performance.now();let t=start,wallet=JSON.parse(localStorage.getItem('ember-shelter-v5')).cash;
+  try{return await new Promise((resolve,reject)=>{
+   function frame(now){try{
+    while(t+50<=now){pilotTick=true;const next=pilot.next();pilotTick=false;t+=50;
+     if(next.done){resolve({...next.value,wallSeconds:+((performance.now()-start)/1000).toFixed(2),wallet});return;}
+    }
+    requestAnimationFrame(frame);
+   }catch(e){reject(e);}}
+   requestAnimationFrame(frame);
+  });}finally{g.step=original;g.elapse=clock;}
+ },index);
+ await page.waitForFunction(()=>!!JSON.parse(localStorage.getItem('ember-shelter-v5')).last?.win);
+ const settlement=await page.evaluate(()=>JSON.parse(localStorage.getItem('ember-shelter-v5')));
+ results.push({...result,seed:806+index,entry:settlement.last.entry,net:settlement.last.net,cashAfter:settlement.cash,spent:settlement.last.spent,kept:settlement.last.kept.map(({type,qty})=>({type,qty}))});
+ await page.screenshot({path:'docs/v08/route-'+index+'-extraction.jpg',quality:83});
+ await writeFile(process.env.ROUTE==null?'docs/v08/routes.json':'/tmp/eq8-route-'+index+'.json',JSON.stringify(results,null,2));console.log(index,result.timeSeconds,result.kills,result.core);await page.close();
+}}finally{await browser.close();}

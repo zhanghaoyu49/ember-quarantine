@@ -1,7 +1,7 @@
 export const SIZE=252;
 export const SPAWN={x:8,y:243};
 export const EXITS=[
- {id:'ambulance',x:8,y:201,name:'西岸救护渡口'},
+ {id:'ambulance',x:8,y:156,name:'西岸救护渡口'},
  {id:'courtyard',x:244,y:192,name:'东堤疏散桥'},
  {id:'rail',x:239,y:5,name:'北线货运闸'}
 ];

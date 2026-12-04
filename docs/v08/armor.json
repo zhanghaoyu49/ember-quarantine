@@ -1,0 +1,23 @@
+[
+  {
+    "name": "拾荒",
+    "guardHitsToDown": 14,
+    "seconds": 27.7,
+    "protection": 0.15,
+    "mode": "lose"
+  },
+  {
+    "name": "战术",
+    "guardHitsToDown": 17,
+    "seconds": 34.32,
+    "protection": 0.34,
+    "mode": "lose"
+  },
+  {
+    "name": "重装",
+    "guardHitsToDown": 22,
+    "seconds": 44.45,
+    "protection": 0.48000000000000004,
+    "mode": "lose"
+  }
+]

@@ -7,13 +7,13 @@ import { rng } from './config.js';
 export function wetStreet(renderer,scene){
   const target=new THREE.WebGLCubeRenderTarget(96,{type:THREE.HalfFloatType});
   const probe=new THREE.CubeCamera(.2,45,target);
-  probe.position.set(8,.5,72);probe.update(renderer,scene);
+  probe.position.set(8,.5,240);probe.update(renderer,scene);
   const random=rng(510),shapes=[];
   for(const [x,z,w,d] of [[6.5,74.4,1.25,2.8],[9.2,69,1.35,2],[13.5,72,.7,2.2],[4,80,1.1,1.8],[11,65,.7,1.4]]){
     const shape=new THREE.Shape();
     for(let i=0;i<32;i++){
       const angle=i*Math.PI/16,r=.81+random()*.19;
-      const px=x+Math.cos(angle)*w*r,pz=z+Math.sin(angle)*d*r;
+      const px=x+Math.cos(angle)*w*r,pz=168+z+Math.sin(angle)*d*r;
       if(i===0)shape.moveTo(px,-pz);else shape.lineTo(px,-pz);
     }
     const g=new THREE.ShapeGeometry(shape);g.rotateX(-Math.PI/2);shapes.push(g);

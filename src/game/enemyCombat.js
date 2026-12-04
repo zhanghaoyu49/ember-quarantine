@@ -11,15 +11,20 @@ function approach(city,e,x,y,step){
 function damage(game,amount){
   game.player.hp=Math.max(0,game.player.hp-amount*(1-game.protection));
 }
-export function advanceEnemies(game,dt){
+export function advanceEnemies(game,frameDt){
   const p=game.player;
   const contacts=game.enemies.filter(e=>e.hp>0&&layerOf(e)===layerOf(p)&&dist(e,p)<15&&Math.hypot(p.x-e.homeX,p.y-e.homeY)<(e.type==='boss'?24:19)&&lineClear(game.city,p,e))
     .sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);
   for(const e of game.enemies){
     if(e.hp<=0)continue;
+    let dt=frameDt;
+    if(dist(e,p)>35||layerOf(p)!==layerOf(e)){
+      e.aiDebt=(e.aiDebt||0)+dt;if(e.aiDebt<.65)continue;
+      dt=Math.min(.75,e.aiDebt);e.aiDebt=0;
+    }else e.aiDebt=0;
     const boss=e.type==='boss',guard=e.type==='guard';
     e.flash=Math.max(0,(e.flash||0)-dt);e.kick=Math.max(0,(e.kick||0)-dt);e.attack-=dt;
-    const d=dist(e,p),visible=d<15&&lineClear(game.city,p,e);
+    const d=dist(e,p),visible=contacts.includes(e);
     if(boss&&e.hp<e.max*.55&&!e.enraged){e.enraged=true;if(visible)game.notify('守卫进入强攻阶段 · 留意地面红圈');}
     if(visible)e.angle=Math.atan2(p.y-e.y,p.x-e.x);
     if(e.reload>0){

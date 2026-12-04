@@ -1,0 +1,1113 @@
+[
+  {
+    "distance": 278,
+    "maxStep": 0.267,
+    "searches": [
+      "triage-counter",
+      "mechanics-locker",
+      "south-4-0-supply",
+      "south-4-1-supply",
+      "south-3-0-supply",
+      "south-2-2-supply",
+      "south-1-0-supply"
+    ],
+    "rooms": [
+      "south-4-1",
+      "south-2-2",
+      "south-1-0"
+    ],
+    "districts": [
+      "south"
+    ],
+    "stairs": [],
+    "stops": [
+      "triage-counter",
+      "mechanics-locker",
+      "south-4-0-supply",
+      "south-4-1-supply",
+      "south-3-0-supply",
+      "south-2-2-supply",
+      "south-1-0-supply",
+      "exit0"
+    ],
+    "samples": [
+      [
+        25,
+        7,
+        233,
+        "street"
+      ],
+      [
+        29,
+        19,
+        230,
+        "street"
+      ],
+      [
+        33,
+        33.8,
+        230,
+        "street"
+      ],
+      [
+        37,
+        46,
+        227,
+        "street"
+      ],
+      [
+        41,
+        37,
+        229.2,
+        "street"
+      ],
+      [
+        45,
+        37,
+        209.2,
+        "street"
+      ],
+      [
+        49,
+        22,
+        207.2,
+        "street"
+      ],
+      [
+        53,
+        29,
+        194.2,
+        "street"
+      ],
+      [
+        57,
+        41.8,
+        187,
+        "street"
+      ],
+      [
+        61,
+        61.8,
+        187,
+        "street"
+      ],
+      [
+        65,
+        72,
+        185,
+        "street"
+      ],
+      [
+        69,
+        64,
+        183,
+        "street"
+      ],
+      [
+        73,
+        60,
+        167,
+        "street"
+      ],
+      [
+        77,
+        40,
+        167,
+        "street"
+      ],
+      [
+        81,
+        23,
+        164,
+        "street"
+      ],
+      [
+        85,
+        12,
+        166,
+        "street"
+      ],
+      [
+        89,
+        9,
+        156,
+        "street"
+      ]
+    ],
+    "timeSeconds": 90.27,
+    "mode": "win",
+    "kills": 4,
+    "shots": 16,
+    "medical": [],
+    "damageTaken": 0,
+    "healthAtExit": 100,
+    "boss": false,
+    "core": false,
+    "lootEstimate": 1129,
+    "wallSeconds": 69.89,
+    "wallet": 0,
+    "seed": 806,
+    "entry": 0,
+    "net": 1129,
+    "cashAfter": 0,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 16
+      }
+    ],
+    "kept": [
+      {
+        "type": "reed",
+        "qty": 1
+      },
+      {
+        "type": "vest",
+        "qty": 1
+      },
+      {
+        "type": "cap",
+        "qty": 1
+      },
+      {
+        "type": "sack",
+        "qty": 1
+      },
+      {
+        "type": "round",
+        "qty": 14
+      },
+      {
+        "type": "wrap",
+        "qty": 2
+      },
+      {
+        "type": "wrap",
+        "qty": 4
+      },
+      {
+        "type": "wire",
+        "qty": 2
+      },
+      {
+        "type": "bolt",
+        "qty": 2
+      },
+      {
+        "type": "reed",
+        "qty": 1
+      },
+      {
+        "type": "alloy",
+        "qty": 1
+      },
+      {
+        "type": "bearing",
+        "qty": 1
+      },
+      {
+        "type": "round",
+        "qty": 12
+      }
+    ]
+  },
+  {
+    "distance": 992.15,
+    "maxStep": 0.25,
+    "searches": [
+      "triage-counter",
+      "south-4-1-supply",
+      "market-4-1-supply",
+      "market-2-2-supply",
+      "platform-locker",
+      "platform-signal",
+      "metro-4-0-supply",
+      "medical-2-2-supply",
+      "medical-1-0-supply",
+      "metro-1-0-supply",
+      "homes-1-0-supply",
+      "homes-2-2-supply"
+    ],
+    "rooms": [
+      "south-4-1",
+      "market-4-1",
+      "market-2-2",
+      "medical-2-2",
+      "medical-1-0",
+      "metro-1-0",
+      "homes-1-0",
+      "homes-2-2"
+    ],
+    "districts": [
+      "south",
+      "market",
+      "platform",
+      "metro",
+      "medical",
+      "homes"
+    ],
+    "stairs": [
+      "market-steps",
+      "signal-steps"
+    ],
+    "stops": [
+      "triage-counter",
+      "south-4-1-supply",
+      "market-4-1-supply",
+      "market-2-2-supply",
+      "stairs0",
+      "platform-locker",
+      "platform-signal",
+      "stairs1",
+      "metro-4-0-supply",
+      "medical-2-2-supply",
+      "medical-1-0-supply",
+      "metro-1-0-supply",
+      "homes-1-0-supply",
+      "homes-2-2-supply",
+      "exit1"
+    ],
+    "samples": [
+      [
+        26,
+        10,
+        230,
+        "street"
+      ],
+      [
+        30,
+        30,
+        230,
+        "street"
+      ],
+      [
+        34,
+        46,
+        227,
+        "street"
+      ],
+      [
+        38,
+        55,
+        230,
+        "street"
+      ],
+      [
+        42,
+        73,
+        228,
+        "street"
+      ],
+      [
+        46,
+        92.9,
+        228,
+        "street"
+      ],
+      [
+        50,
+        112.9,
+        228,
+        "street"
+      ],
+      [
+        54,
+        129,
+        226,
+        "street"
+      ],
+      [
+        58,
+        137,
+        224,
+        "street"
+      ],
+      [
+        62,
+        141,
+        208,
+        "street"
+      ],
+      [
+        66,
+        141,
+        188.1,
+        "street"
+      ],
+      [
+        70,
+        155,
+        182,
+        "street"
+      ],
+      [
+        74,
+        148,
+        181,
+        "street"
+      ],
+      [
+        78,
+        148,
+        161,
+        "street"
+      ],
+      [
+        82,
+        141,
+        148,
+        "street"
+      ],
+      [
+        86,
+        121.1,
+        148,
+        "street"
+      ],
+      [
+        90,
+        101.1,
+        148,
+        "street"
+      ],
+      [
+        94,
+        87,
+        144,
+        "platform"
+      ],
+      [
+        98,
+        87,
+        130.3,
+        "platform"
+      ],
+      [
+        102,
+        87,
+        110.3,
+        "platform"
+      ],
+      [
+        106,
+        94.7,
+        98,
+        "platform"
+      ],
+      [
+        110,
+        114.7,
+        98,
+        "platform"
+      ],
+      [
+        114,
+        115,
+        87,
+        "platform"
+      ],
+      [
+        118,
+        116,
+        102.7,
+        "street"
+      ],
+      [
+        122,
+        104,
+        103,
+        "street"
+      ],
+      [
+        126,
+        94,
+        95.8,
+        "street"
+      ],
+      [
+        130,
+        94,
+        75.8,
+        "street"
+      ],
+      [
+        134,
+        89.8,
+        60,
+        "street"
+      ],
+      [
+        138,
+        73,
+        57,
+        "street"
+      ],
+      [
+        142,
+        64,
+        59.8,
+        "street"
+      ],
+      [
+        146,
+        63.8,
+        40,
+        "street"
+      ],
+      [
+        150,
+        43.8,
+        40,
+        "street"
+      ],
+      [
+        154,
+        25,
+        38.8,
+        "street"
+      ],
+      [
+        158,
+        20.2,
+        40,
+        "street"
+      ],
+      [
+        162,
+        40.2,
+        40,
+        "street"
+      ],
+      [
+        166,
+        60.2,
+        40,
+        "street"
+      ],
+      [
+        170,
+        80.1,
+        40,
+        "street"
+      ],
+      [
+        174,
+        98.2,
+        38,
+        "street"
+      ],
+      [
+        178,
+        102,
+        43.7,
+        "street"
+      ],
+      [
+        182,
+        111,
+        54.7,
+        "street"
+      ],
+      [
+        186,
+        114,
+        71.7,
+        "street"
+      ],
+      [
+        190,
+        114,
+        91.7,
+        "street"
+      ],
+      [
+        194,
+        116,
+        109.7,
+        "street"
+      ],
+      [
+        198,
+        116,
+        129.7,
+        "street"
+      ],
+      [
+        202,
+        116,
+        149.6,
+        "street"
+      ],
+      [
+        206,
+        134.7,
+        151,
+        "street"
+      ],
+      [
+        210,
+        142.7,
+        163,
+        "street"
+      ],
+      [
+        214,
+        162.7,
+        163,
+        "street"
+      ],
+      [
+        218,
+        182,
+        162.3,
+        "street"
+      ],
+      [
+        222,
+        187,
+        163.7,
+        "street"
+      ],
+      [
+        226,
+        192,
+        178.7,
+        "street"
+      ],
+      [
+        230,
+        206.7,
+        184,
+        "street"
+      ],
+      [
+        234,
+        226.7,
+        184,
+        "street"
+      ],
+      [
+        238,
+        240,
+        182,
+        "street"
+      ],
+      [
+        242,
+        243,
+        192,
+        "street"
+      ]
+    ],
+    "timeSeconds": 244.02,
+    "mode": "win",
+    "kills": 19,
+    "shots": 125,
+    "medical": [],
+    "damageTaken": 0,
+    "healthAtExit": 100,
+    "boss": false,
+    "core": false,
+    "lootEstimate": 3555,
+    "wallSeconds": 222.42,
+    "wallet": 27033,
+    "seed": 807,
+    "entry": 2193,
+    "net": 3305,
+    "cashAfter": 27033,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 125
+      }
+    ],
+    "kept": [
+      {
+        "type": "pulse",
+        "qty": 1
+      },
+      {
+        "type": "plate",
+        "qty": 1
+      },
+      {
+        "type": "visor",
+        "qty": 1
+      },
+      {
+        "type": "field",
+        "qty": 1
+      },
+      {
+        "type": "kit",
+        "qty": 3
+      },
+      {
+        "type": "wrap",
+        "qty": 1
+      },
+      {
+        "type": "alloy",
+        "qty": 1
+      },
+      {
+        "type": "gear",
+        "qty": 2
+      },
+      {
+        "type": "bearing",
+        "qty": 2
+      },
+      {
+        "type": "radio",
+        "qty": 1
+      },
+      {
+        "type": "wire",
+        "qty": 2
+      },
+      {
+        "type": "bolt",
+        "qty": 2
+      },
+      {
+        "type": "drive",
+        "qty": 1
+      },
+      {
+        "type": "card",
+        "qty": 2
+      },
+      {
+        "type": "key",
+        "qty": 1
+      },
+      {
+        "type": "lens",
+        "qty": 1
+      },
+      {
+        "type": "drive",
+        "qty": 1
+      },
+      {
+        "type": "coil",
+        "qty": 1
+      },
+      {
+        "type": "soap",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "distance": 654.3,
+    "maxStep": 0.237,
+    "searches": [
+      "mechanics-locker",
+      "south-2-0-supply",
+      "market-1-0-supply",
+      "platform-locker",
+      "platform-relay",
+      "freight-2-2-supply",
+      "freight-1-0-supply",
+      "core"
+    ],
+    "rooms": [
+      "market-1-0",
+      "freight-2-2",
+      "freight-1-0"
+    ],
+    "districts": [
+      "south",
+      "market",
+      "platform",
+      "freight"
+    ],
+    "stairs": [
+      "market-steps",
+      "depot-steps"
+    ],
+    "stops": [
+      "mechanics-locker",
+      "south-2-0-supply",
+      "market-1-0-supply",
+      "stairs0",
+      "platform-locker",
+      "platform-relay",
+      "stairs2",
+      "freight-2-2-supply",
+      "freight-1-0-supply",
+      "warden",
+      "core",
+      "exit2"
+    ],
+    "samples": [
+      [
+        11,
+        8,
+        229.8,
+        "street"
+      ],
+      [
+        15,
+        8,
+        211,
+        "street"
+      ],
+      [
+        19,
+        8,
+        192.2,
+        "street"
+      ],
+      [
+        23,
+        20,
+        189,
+        "street"
+      ],
+      [
+        27,
+        28.9,
+        183.5,
+        "street"
+      ],
+      [
+        31,
+        31.4,
+        167,
+        "street"
+      ],
+      [
+        35,
+        50.2,
+        167,
+        "street"
+      ],
+      [
+        39,
+        67.1,
+        165,
+        "street"
+      ],
+      [
+        43,
+        85,
+        164,
+        "street"
+      ],
+      [
+        47,
+        101.9,
+        162,
+        "street"
+      ],
+      [
+        51,
+        94,
+        162.3,
+        "street"
+      ],
+      [
+        55,
+        90,
+        147.5,
+        "platform"
+      ],
+      [
+        59,
+        87,
+        136.7,
+        "platform"
+      ],
+      [
+        63,
+        87,
+        117.9,
+        "platform"
+      ],
+      [
+        67,
+        87.9,
+        100,
+        "platform"
+      ],
+      [
+        71,
+        105,
+        98,
+        "platform"
+      ],
+      [
+        75,
+        115,
+        89.1,
+        "platform"
+      ],
+      [
+        79,
+        115,
+        70.2,
+        "platform"
+      ],
+      [
+        83,
+        115,
+        51.4,
+        "platform"
+      ],
+      [
+        87,
+        127.5,
+        45,
+        "platform"
+      ],
+      [
+        91,
+        146.3,
+        45,
+        "platform"
+      ],
+      [
+        95,
+        163.9,
+        45,
+        "platform"
+      ],
+      [
+        99,
+        173.4,
+        50,
+        "street"
+      ],
+      [
+        103,
+        192.2,
+        50,
+        "street"
+      ],
+      [
+        107,
+        199,
+        62.3,
+        "street"
+      ],
+      [
+        111,
+        217.1,
+        63,
+        "street"
+      ],
+      [
+        115,
+        234.2,
+        61.1,
+        "street"
+      ],
+      [
+        119,
+        242,
+        61,
+        "street"
+      ],
+      [
+        123,
+        232,
+        56.2,
+        "street"
+      ],
+      [
+        127,
+        226.3,
+        43,
+        "street"
+      ],
+      [
+        131,
+        207.5,
+        43,
+        "street"
+      ],
+      [
+        135,
+        191.2,
+        40,
+        "street"
+      ],
+      [
+        139,
+        193.4,
+        42,
+        "street"
+      ],
+      [
+        143,
+        201,
+        30.5,
+        "street"
+      ],
+      [
+        147,
+        211.4,
+        22,
+        "street"
+      ],
+      [
+        151,
+        225.9,
+        22,
+        "street"
+      ],
+      [
+        155,
+        225.9,
+        22,
+        "street"
+      ],
+      [
+        159,
+        225.9,
+        22,
+        "street"
+      ],
+      [
+        163,
+        225.9,
+        22,
+        "street"
+      ],
+      [
+        167,
+        225.9,
+        22,
+        "street"
+      ],
+      [
+        171,
+        225.1,
+        23,
+        "street"
+      ],
+      [
+        175,
+        227.6,
+        18,
+        "street"
+      ],
+      [
+        179,
+        233.6,
+        5,
+        "street"
+      ],
+      [
+        183,
+        238,
+        5,
+        "street"
+      ]
+    ],
+    "timeSeconds": 182.79,
+    "mode": "win",
+    "kills": 8,
+    "shots": 41,
+    "medical": [
+      {
+        "type": "trauma",
+        "qty": 2
+      }
+    ],
+    "damageTaken": 98,
+    "healthAtExit": 75,
+    "boss": true,
+    "core": true,
+    "lootEstimate": 6934,
+    "wallSeconds": 176.51,
+    "wallet": 24890,
+    "seed": 808,
+    "entry": 3820,
+    "net": 6412,
+    "cashAfter": 24890,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 41
+      },
+      {
+        "type": "trauma",
+        "qty": 2
+      }
+    ],
+    "kept": [
+      {
+        "type": "kiln",
+        "qty": 1
+      },
+      {
+        "type": "shell",
+        "qty": 1
+      },
+      {
+        "type": "visor",
+        "qty": 1
+      },
+      {
+        "type": "haul",
+        "qty": 1
+      },
+      {
+        "type": "round",
+        "qty": 11
+      },
+      {
+        "type": "round",
+        "qty": 60
+      },
+      {
+        "type": "trauma",
+        "qty": 2
+      },
+      {
+        "type": "wire",
+        "qty": 4
+      },
+      {
+        "type": "key",
+        "qty": 2
+      },
+      {
+        "type": "chip",
+        "qty": 2
+      },
+      {
+        "type": "kiln",
+        "qty": 1
+      },
+      {
+        "type": "motor",
+        "qty": 1
+      },
+      {
+        "type": "motor",
+        "qty": 1
+      },
+      {
+        "type": "core",
+        "qty": 1
+      },
+      {
+        "type": "drive",
+        "qty": 1
+      },
+      {
+        "type": "wrap",
+        "qty": 2
+      },
+      {
+        "type": "round",
+        "qty": 12
+      }
+    ]
+  }
+]

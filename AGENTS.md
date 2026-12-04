@@ -42,3 +42,10 @@
 - 身上装备、容器与背包互换经 fieldEquipment.exchange，同步重算属性。新功能要覆盖空间不足的取消与确认、弹匣随枪、幂等结算，并检查实机模型。
 - 修改触控后分别在 Chromium 和 WebKit 运行 gestures.spec.js。额外使用 GESTURE_FAST=1 运行 100 连点，记录原生 touch 指针事件、视口和画布。战斗区的手势拦截不得影响安全屋原生滚动。
 - 在 4186 端口启动开发版后运行 tests/v07-journey.mjs 与 tests/v07-shelter.mjs。具有显示器或虚拟显示的机器还应运行 tests/v07-background.mjs。保存的截图和设备范围见 docs/v07/REPORT.md。
+
+## V0.8 城市、战斗和性能验收
+
+- 城市范围、各区主题、人数和出口在 src/world/districts.js。建筑、道路、敌人驻点和带稳定 ID 的容器在 plan.js。地下通路在 transit.js。墙体与侧门几何共用 access.js。
+- 修改点位后执行 npm test，以半米采样分别验证上锁与开锁后的通行。不得把物资、门禁或敌人状态放到可卸载的渲染区块。
+- 本地开发服开启 ?qa 后，可指定 raidQA.seed 和 raidQA.tuning 的 hp、count。发布构建不暴露该接口。测路线运行 node tests/v08-routes.mjs，QA_URL 可指定本地地址。脚本在新的浏览器上下文使用独立测试档。
+- 地图区截图使用 tests/v08-visual.mjs。路线脚本只经移动、搜索、装备和结算接口推进，截图取景与路线计时分开。性能用 SAMPLE=expanded node tests/v08-performance.mjs 测量，在相同设备、窗口和画质对照。

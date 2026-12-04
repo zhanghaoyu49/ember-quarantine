@@ -17,6 +17,7 @@ export function prepare(box,kind,random,guaranteed=[],regional=[],rule){
     const source=regional.length&&random()<(rule?.regional??.35)?regional:pool;
     types.push(source[Math.floor(random()*source.length)]);
   }
+  if(box.drawLimit!=null)types.length=Math.min(types.length,guaranteed.length+box.drawLimit);
   return Object.assign(box,{kind,delay,contents:types.map(t=>instance(t,t==='round'?12:1,{found:true})),revealed:0,progress:0,opened:false});
 }
 export function reveal(box,dt){

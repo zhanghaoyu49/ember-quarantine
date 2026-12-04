@@ -15,6 +15,10 @@ for(const [region,d] of Object.entries(regions)){
    const room=[3,8,13].includes(i),id=region+'-'+row+'-'+col;
    const b={id:buildings.length,uid:id,region,x,y,w,d:depth,h:3+(dense?3:1)+variant*.85,style:d.styles[(i+row)%3],sign:d.names[variant],c:d.color,kind:i%3,recess:room?Math.min(depth-3,6.5):0};
    buildings.push(b);
+   if(room){
+    const type={medical:'plaza',homes:'plaza',market:'market',freight:'cargo',metro:'plaza',south:'checkpoint'}[region];
+    surfaces.push({x:x-.9,y:y+depth-.1,w:w+1.8,d:3.1,type});
+   }
    if(col===0)surfaces.push({x:d.x+3,y:street,w:d.road,d:21,type:'road'});
    if(i%6!==5){
     const kind=i===13&&['metro','freight'].includes(region)?'vault':i===4?'loose':d.kinds[(i+row)%3];
@@ -34,7 +38,7 @@ for(const [region,d] of Object.entries(regions)){
 }
 encounters.push({id:'warden',region:'freight',type:'boss',x:225,y:23});
 props.push([8,233,'gate'],[3.2,246,'truck'],[12.7,247,'watchtower'],[5.5,239,'lamp'],[11.5,244,'car'],[239,5,'gate']);
-supply('triage-counter','south',6.2,243,'medical',{fixed:['wrap']});
-supply('mechanics-locker','south',8,240,'tools',{fixed:['bolt','wire']});
+supply('triage-counter','south',6.2,243,'medical',{fixed:['wrap'],drawLimit:0});
+supply('mechanics-locker','south',8,240,'tools',{fixed:['bolt','wire'],drawLimit:0});
 for(const [id,x,y,kind] of [['platform-signal',115,86,'terminal'],['platform-locker',86,144,'locker'],['platform-relay',165,45,'tools']])
  supply(id,'metro',x,y,kind,{layer:'platform',fixed:kind==='terminal'?['relay']:[]});

@@ -12,3 +12,15 @@ test('all subway landings open on both layers, preserving the same raid and gear
 test('discovery is per raid and basement supplies stay hidden on the street',()=>{
  const g=new Game();g.start(42);const b=g.city.boxes.find(b=>b.layer);Object.assign(g.player,{x:b.x,y:b.y});g.pack.discover(1);assert(!b.discovered);g.player.layer='platform';g.pack.discover(1);assert(b.discovered);assert(g.pack.nearest());g.start(42);assert(!g.city.boxes.find(o=>o.id===b.id).discovered);
 });
+test('a vault consumes its credential once, then stays open for the raid',async()=>{
+ const {instance}=await import('../src/raid/items.js'),{insert}=await import('../src/raid/inventory.js');
+ const g=new Game();g.start(847);
+ for(const gate of g.city.gates){
+  const key=gate.box.key;Object.assign(g.player,gate.handle);
+  assert.equal(g.near().action,'gate');g.interact();assert.equal(gate.box.key,key);
+  assert(blocked(g.city,gate.handle.x,gate.y+.1));
+  assert(insert(g.pack.safe,instance(key)));g.interact();assert.equal(gate.box.key,null);
+  assert(!blocked(g.city,gate.handle.x,gate.y+.1));assert.equal(g.pack.safe.items.length,0);
+  g.interact();assert.equal(g.pack.spent.find(i=>i.type===key).qty,1);
+ }
+});

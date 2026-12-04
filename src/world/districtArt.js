@@ -58,6 +58,22 @@ export function furnishRoom(group,b){
  default:
   for(let n=0;n<3;n++){a.box(x+n*1.2,.12,z,1.05,.8,1,pine);a.box(x+n*1.2,.92,z,.12,.04,1,iron);}break;
  }
+ const lane=mat(0xbdb99b),entrance=b.d-.1;
+ for(let n=1;n<b.w-1;n+=1.3)a.box(n,.098,entrance,.8,.018,.12,lane);
+ if(b.region==='medical'){
+  const guide=mat(0x438979),cross=mat(0xe3e3c5);
+  a.box(b.w*.5,.097,back+b.recess*.5,.28,.025,b.recess,guide);
+  for(const px of [b.w*.18,b.w*.82]){
+   a.box(px,.3,back+.25,2.25,1.8,.2,guide);
+   a.box(px,1.12,back+.38,1.15,.24,.07,cross);
+   a.box(px,.73,back+.39,.24,1.02,.07,cross);
+  }
+ }else if(b.region==='market'){
+  const wire=mat(0x484338),bulb=mat(0xf4ae66,.3,.1,1.9);
+  for(const px of [1,b.w-1])a.cylinder(px,.1,entrance-.45,.065,2.9,iron);
+  a.box(b.w/2,2.94,entrance-.45,b.w-1.9,.05,.05,wire);
+  for(let px=1.65;px<b.w-1;px+=1.15){a.cylinder(px,2.7,entrance-.45,.025,.24,wire);a.sphere(px,2.48,entrance-.45,.16,.24,.16,bulb);}
+ }
  const lamp=mat(regions[b.region].color,.45,.1,1.3);a.box(b.w/2,2.55,back+.23,b.w*.48,.085,.23,lamp);
  group.add(a.finish());
 }

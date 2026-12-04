@@ -1,0 +1,56 @@
+import * as THREE from 'three';
+import {CityStream} from './spatial.js';
+import {regionalShell,furnishFacade,furnishRoom} from './districtArt.js';
+import {landmarkBuilding,landmarkProp} from '../game/landmarks.js';
+import {fitRoom} from '../raid/roomArt.js';
+import {prepareBuilding} from '../game/buildingFade.js';
+import {buildingAsset,propAsset} from '../game/art.js';
+import {gateAsset,fitBarracks,fitTower,fitTransport} from '../game/checkpoint.js';
+
+export function releaseNode(root){
+ root.removeFromParent();
+ root.traverse(n=>{
+  if(n.isSprite){n.material.map?.dispose();n.material.dispose();}
+  else if(n.isInstancedMesh)n.dispose();
+  else n.geometry?.dispose();
+ });
+}
+function shell(b){
+ const footprint=b.recess?{...b,d:b.d-b.recess}:b;
+ const obj=regionalShell(footprint)||landmarkBuilding(footprint)||buildingAsset(footprint);
+ furnishFacade(obj,footprint);
+ if(b.recess){fitRoom(obj,b);furnishRoom(obj,b);}
+ if(b.style==='barracks')fitBarracks(obj,b);
+ return {...prepareBuilding(obj),b};
+}
+function furniture(o){
+ const obj=o.kind==='gate'?gateAsset():landmarkProp(o)||propAsset(o);
+ if(o.kind==='gate')obj.position.set(o.x,0,o.y);
+ if(o.kind==='watchtower')fitTower(obj);
+ if(o.kind==='truck')fitTransport(obj);
+ return obj;
+}
+export function cityScenery(root,city){
+ const fixture=propAsset({kind:'lamp',x:0,y:0}),matrix=new THREE.Matrix4();
+ return new CityStream([...city.buildings,...city.props],records=>{
+  const group=new THREE.Group(),buildings=[],lamps=[];
+  for(const r of records){
+   if(r.uid){const b=shell(r);group.add(b.obj);buildings.push(b);}
+   else if(r.kind==='lamp')lamps.push(r);
+   else group.add(furniture(r));
+  }
+  if(lamps.length)fixture.traverse(n=>{
+   if(!n.isMesh)return;
+   const cluster=new THREE.InstancedMesh(n.geometry,n.material,lamps.length);
+   lamps.forEach((p,i)=>cluster.setMatrixAt(i,matrix.makeTranslation(p.x,0,p.y)));
+   cluster.computeBoundingSphere();group.add(cluster);
+  });
+  root.add(group);return {group,buildings};
+ },({group,buildings})=>{
+  for(const b of buildings){
+   for(const {node,original} of b.surfaces)node.material=original;
+   b.variants?.forEach(m=>m.dispose());
+  }
+  releaseNode(group);
+ });
+}

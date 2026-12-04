@@ -35,12 +35,14 @@ export class RaidPack{
     }
   }
   nearest(){const p=this.game.player;return this.game.city.boxes.filter(b=>layerOf(b)===layerOf(p)&&available(b)&&dist(b,p)<2.6&&lineClear(this.game.city,p,b)).sort((a,b)=>dist(a,p)-dist(b,p))[0];}
+  unlock(b){
+    if(!b.key)return true;
+    const owner=[this.bag,this.safe].find(g=>g.items.some(i=>i.type===b.key));
+    if(!owner){this.game.notify('需要'+items[b.key].name);return false;}
+    consume(owner.items,b.key,1);this.recordSpent(b.key,1);b.key=null;this.sync();return true;
+  }
   open(b){
-    if(b.key){
-      const owner=[this.bag,this.safe].find(g=>g.items.some(i=>i.type===b.key));
-      if(!owner){this.game.notify('需要'+items[b.key].name);return;}
-      consume(owner.items,b.key,1);this.recordSpent(b.key,1);b.key=null;this.sync();
-    }
+    if(!this.unlock(b))return;
     this.search=b;this.panel=true;this.revision++;if(b.kind==='loose'){b.revealed=b.contents.length;b.opened=true;this.take(b.contents[0]?.id);this.close();}}
   close(){if(this.panel){this.search=null;this.panel=false;this.revision++;}}
   tick(dt,input,hurt){if(!this.panel)return;

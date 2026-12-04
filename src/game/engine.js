@@ -38,12 +38,14 @@ export class Game {
     refreshEquipment(this);this.mode='playing';this.notify('行动开始 · 搜索附近物资箱');}
   near(){
     const p=this.player,box=this.pack.nearest(),stair=stairs.find(s=>dist(s,p)<2.25),exit=layerOf(p)==='street'&&this.city.exits.find(e=>dist(e,p)<3.1);
-    const action=[[box,'box'],[stair,'stairs'],[exit,'exit']].filter(([target])=>target).sort(([a],[b])=>dist(a,p)-dist(b,p))[0]?.[1];
-    return {box,stair,exit,action};
+    const gate=layerOf(p)==='street'&&this.city.gates.find(g=>g.box.key&&dist(p,g.handle)<2.5&&lineClear(this.city,p,g.handle));
+    const action=[[gate?.handle,'gate'],[box,'box'],[stair,'stairs'],[exit,'exit']].filter(([target])=>target).sort(([a],[b])=>dist(a,p)-dist(b,p))[0]?.[1];
+    return {box,stair,exit,gate,action};
   }
   interact(){
     if(this.mode!=='playing')return;
-    const {box,exit,action}=this.near();
+    const {box,exit,gate,action}=this.near();
+    if(action==='gate'){if(this.pack.unlock(gate.box))this.notify('门禁已解锁');return;}
     if(action==='stairs'){this.pack.close();this.extract=0;this.player.layer=layerOf(this.player)===metroLayer?'street':metroLayer;this.notify(this.player.layer===metroLayer?'已进入地下维修线':'已返回地面');return;}
     if(action==='box'){this.pack.open(box);return;}
     if(exit){if(!this.value){this.notify('背包为空 · 至少带出一件物资');return;}this.extract=3;this.notify('撤离启动 · 留在区域内 3 秒');}

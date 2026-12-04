@@ -2,11 +2,11 @@
   "seeds": 80,
   "byRegion": {
     "south": {
-      "value": 282954,
+      "value": 248547,
       "count": 1360,
       "boxes": 17,
-      "average": 208,
-      "averageDistrict": 3537
+      "average": 183,
+      "averageDistrict": 3107
     },
     "market": {
       "value": 611824,
@@ -48,23 +48,23 @@
     "medical": {
       "samples": 1200,
       "empty": 48,
-      "units": 2493,
+      "units": 2349,
       "types": {
-        "wrap": 463,
-        "filter": 332,
-        "soap": 416,
-        "cap": 58,
-        "round": 41,
+        "wrap": 431,
+        "filter": 322,
+        "soap": 389,
+        "cap": 48,
+        "round": 37,
         "water": 29,
         "key": 43,
         "wire": 34,
-        "kit": 418,
+        "kit": 392,
         "watch": 42,
-        "trauma": 384,
+        "trauma": 355,
         "coil": 83,
         "cell": 70,
-        "bolt": 38,
-        "cloth": 42
+        "cloth": 42,
+        "bolt": 32
       }
     },
     "military": {
@@ -111,20 +111,20 @@
     "tools": {
       "samples": 1900,
       "empty": 17,
-      "units": 5643,
+      "units": 5439,
       "types": {
-        "kit": 111,
-        "wrap": 53,
-        "cap": 47,
-        "gear": 635,
-        "bolt": 668,
-        "spring": 507,
-        "alloy": 667,
-        "bearing": 541,
+        "kit": 103,
+        "wrap": 38,
+        "cap": 37,
+        "gear": 612,
+        "bolt": 639,
+        "spring": 479,
+        "alloy": 644,
+        "bearing": 508,
         "jade": 40,
         "soap": 114,
         "watch": 100,
-        "wire": 686,
+        "wire": 660,
         "water": 55,
         "coil": 162,
         "cell": 62,
@@ -142,7 +142,7 @@
         "cloth": 57,
         "trauma": 64,
         "relay": 73,
-        "round": 45,
+        "round": 36,
         "lens": 69,
         "tea": 36,
         "filter": 42

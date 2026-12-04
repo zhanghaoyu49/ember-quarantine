@@ -84,7 +84,7 @@ export function streetSurface(city){
     }
   }
   for(let i=0;i<8500;i++){
-    const x=r()*15,z=63+r()*21;
+    const x=r()*15,z=231+r()*21;
     ctx.fillStyle=i%4?'rgba(19,27,33,.18)':'rgba(215,210,184,.2)';
     ctx.fillRect(x,z,.023+r()*.16,.022+r()*.055);
   }

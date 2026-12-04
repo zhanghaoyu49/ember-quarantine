@@ -13,7 +13,7 @@ test('renderer initializes and displays a playable scene',async({page},testInfo)
 test('desktop loot, extraction and local persistence',async({page},testInfo)=>{
   test.skip(testInfo.project.name!=='desktop','Desktop keyboard workflow');
   test.setTimeout(180000);await start(page);await walkNorth(page,241.5);await page.keyboard.press('e');await page.locator('[data-take]').first().click({force:true});await expect.poll(async()=>(await snap(page)).value).toBeGreaterThan(0);
-  await walkNorth(page,202.5);await page.keyboard.press('e');await expect(page.locator('#result-title')).toHaveText('撤离成功',{timeout:30000});
+  await walkNorth(page,157.5);await page.keyboard.press('e');await expect(page.locator('#result-title')).toHaveText('撤离成功',{timeout:30000});
   await page.locator('[data-op=plan]').first().click();
   if(await page.locator('[data-op=supply]').count())await page.locator('[data-op=supply]').click();
   await page.locator('[data-op=launch]').click();
