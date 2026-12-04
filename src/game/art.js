@@ -1,13 +1,16 @@
+import {regionAt} from '../world/districts.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rng } from './config.js';
 export const DISTRICTS={
+  residential:{wall:0x958879,trim:0x526457,roof:0x615b57,glass:0x344542,glow:0xfbc77a},
+  medical:{wall:0xb3b6a8,trim:0x54847b,roof:0x637977,glass:0x36565a,glow:0xb2f2c8},
   checkpoint:{wall:0x677676,trim:0x344a4c,roof:0x4b5956,glass:0x243a40,glow:0xffbd69},
   commercial:{wall:0x6c797c,trim:0x31404b,roof:0x47545d,glass:0x193944,glow:0x50dfd4},
   metro:{wall:0x777d73,trim:0x374a45,roof:0x54615b,glass:0x24433e,glow:0x9ccfbb},
   freight:{wall:0x817464,trim:0x4f4942,roof:0x514b45,glass:0x323d3e,glow:0xffa451}
 };
-export function districtAt(x,z){if(z>62)return 'checkpoint';if(z<28&&x>47)return 'freight';if(x<36)return 'commercial';return 'metro';}
+export function districtAt(x,z){return {south:'checkpoint',market:'commercial',homes:'residential',medical:'medical',metro:'metro',freight:'freight'}[regionAt(x,z)];}
 const mats=new Map();
 export function mat(color,roughness=.82,metalness=.03,emission=0){
   const key=[color,roughness,metalness,emission].join('/');

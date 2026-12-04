@@ -1,3 +1,5 @@
+import {regionalShell,furnishFacade,furnishRoom} from '../world/districtArt.js';
+import {regions,regionAt} from '../world/districts.js';
 import {impactPool} from './impacts.js';
 import * as THREE from 'three';
 import { Renderer as LegacyRenderer } from './render.js';
@@ -104,14 +106,15 @@ export class Renderer3D {
       if(!building.obj){
         if(Math.hypot(b.x+b.w/2-p.x,b.y+b.d/2-p.y)>52)continue;
         const shell=b.recess?{...b,d:b.d-b.recess}:b;
-        const obj=landmarkBuilding(shell)||buildingAsset(shell);
-        if(b.recess)fitRoom(obj,b);if(b.style==='barracks')fitBarracks(obj,b);
+        const obj=regionalShell(shell)||landmarkBuilding(shell)||buildingAsset(shell);
+        furnishFacade(obj,shell);
+        if(b.recess){fitRoom(obj,b);furnishRoom(obj,b);}if(b.style==='barracks')fitBarracks(obj,b);
         this.cityRoot.add(obj);Object.assign(building,prepareBuilding(obj));
       }
       building.obj.visible=Math.hypot(b.x+b.w/2-p.x,b.y+b.d/2-p.y)<(this.mobile?30:42);
       updateBuildingFade(building,p,towardsCamera,dt);
     }
-    const closest=this.lamps.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);this.localLights.forEach((l,i)=>{const o=closest[i];l.intensity=o&&dist(o,p)<17?51:0;if(o)l.position.set(o.x+.55,3.15,o.y);});
+    const closest=this.lamps.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);this.localLights.forEach((l,i)=>{const o=closest[i];l.intensity=o&&dist(o,p)<17?51:0;if(o){l.position.set(o.x+.55,3.15,o.y);l.color.set(regions[regionAt(o.x,o.y)].color);}});
     while(this.crates.length<g.city.boxes.length)this.addBox(g.city.boxes[this.crates.length]);
     for(const o of this.crates){o.group.visible=o.b.kind!=='loose'||o.b.contents.length>0;o.lid.rotation.x+=((o.b.opened?-1.2:0)-o.lid.rotation.x)*Math.min(1,dt*7);o.s.visible=(!o.b.opened||o.b.contents.length>0)&&dist(o.b,p)<2.7;}for(const o of this.markers)o.s.visible=dist(o.z,p)<12;for(const o of this.exits){o.m2.scale.setScalar(1+Math.sin(this.t*2.8)*.035);o.beam.material.opacity=.23+Math.sin(this.t*2)*.08;o.s.visible=dist(o.e,p)<5;}
     updateActor(this.player,p,this.t,dt,this.camera,true);let boss=null;for(const {e,a} of this.actors){a.model.visible=dist(e,p)<35;if(a.model.visible)updateActor(a,e,this.t,dt,this.camera);if(e.type==='boss'&&e.hp>0)boss=e;}
