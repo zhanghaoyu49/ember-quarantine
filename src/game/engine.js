@@ -1,6 +1,6 @@
 import {advanceEnemies} from './enemyCombat.js';
 import {impactSurface} from './impacts.js';
-import { DURATION,ENEMY,dist,rng } from './config.js';
+import { DURATION,SPAWN,ENEMY,dist,rng } from './config.js';
 import { createCity,move,lineClear } from './city.js';
 import {RaidPack} from '../raid/raidPack.js';
 import {total,healing,gear,instance} from '../raid/items.js';
@@ -14,7 +14,7 @@ export class Game {
   constructor(notify=()=>{}) {this.notify=notify;this.reset();}
   reset(seed){
     this.impact=null;this.shots=0;this.city=createCity();this.seed=seed??crypto.getRandomValues(new Uint32Array(1))[0];this.random=rng(this.seed);
-    this.player={x:8,y:75,hp:100,ammo:30,reserve:120,med:2,angle:0,reload:0,shot:0};
+    this.player={...SPAWN,hp:100,ammo:30,reserve:120,med:2,angle:0,reload:0,shot:0};
     this.enemies=this.city.enemies.map(e=>({...e,outfit:enemyOutfits[e.type],ammo:e.type==='boss'?5:8,homeX:e.x,homeY:e.y,...ENEMY[e.type],max:ENEMY[e.type].hp,attack:(e.y>=63&&e.x<16?10:1)+this.random(),phase:this.random()*6,wind:0}));
     this.equipment={weapon:instance('reed',1,{loaded:30,magazine:[{type:'round',qty:30}]}),armor:null,pack:null,helmet:null};
     this.stats=gear.reed;this.protection=0;this.speed=5.6;

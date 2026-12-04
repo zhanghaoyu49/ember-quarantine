@@ -1,3 +1,4 @@
+import {regionAt,regions} from '../world/districts.js';
 import {weaponArt} from './outfitArt.js';
 import {controlSettings} from './controlSettings.js';
 import { Game } from './engine.js';
@@ -67,7 +68,7 @@ function updateHud(){
   $('hp').textContent=Math.ceil(p.hp);$('hpbar').style.width=p.hp+'%';$('ammo').innerHTML=p.ammo+' <em>/ '+p.reserve+'</em>';
   $('reloadHint').textContent=p.reload?'换弹中…':'R 换弹 · Q 医疗 '+p.med;
   $('value').textContent='¥'+game.value.toLocaleString();$('kills').textContent='击败 '+game.kills+' · 医疗 '+p.med;
-  const z=ZONES.slice().sort((a,b)=>dist(a,p)-dist(b,p))[0];$('district').textContent=z.name;
+  const z=regions[regionAt(p.x,p.y)];$('district').textContent=z.name;
   const n=game.near();$('objective').textContent=game.value?'前往撤离点，或继续搜集':'搜集物资，安全撤离';
   $('hint').textContent=game.bossDead?'重装守卫已击败 · 返回撤离点':(DISTRICT_INFO[z.name]||'北部货运区')+(z.name==='北部货运区'?' · 可选挑战':'');
   const bag=game.pack.bag,used=bag.items.reduce((n,i)=>n+items[i.type].w*items[i.type].h,0);
@@ -101,7 +102,7 @@ function frame(now){
   base.checkpoint();refreshPack();syncBack();uiTime+=dt;if(uiTime>.1&&(game.mode==='playing'||game.mode==='paused')){uiTime=0;updateHud();}if(game.mode==='playing'||game.mode==='paused')schedule();
 }
 setOverlay('ready');updateHud();
-window.gameSnapshot=()=>({mode:game.mode,player:{...game.player},value:game.value,kills:game.kills,left:game.left,bossDead:game.bossDead,renderer:document.documentElement.dataset.renderer,district:ZONES.slice().sort((a,b)=>dist(a,game.player)-dist(b,game.player))[0].name});
+window.gameSnapshot=()=>({mode:game.mode,player:{...game.player},value:game.value,kills:game.kills,left:game.left,bossDead:game.bossDead,renderer:document.documentElement.dataset.renderer,district:regions[regionAt(game.player.x,game.player.y)].name});
 
 // Vite removes the inspection handle from production bundles.
 if(import.meta.env.DEV && new URLSearchParams(location.search).has('qa')){

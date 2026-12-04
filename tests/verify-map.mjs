@@ -1,43 +1,35 @@
-import { mkdtemp,copyFile,writeFile,rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { fileURLToPath,pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
-const here=fileURLToPath(new URL('.',import.meta.url));
-const dir=await mkdtemp(join(tmpdir(),'ember-v03-'));
-try {
-  for (const f of ['city.js','layout.js','config.js']) await copyFile(join(here,'../src/game',f),join(dir,f));
-  await writeFile(join(dir,'package.json'),'{"type":"module"}');
-  const {createCity,blocked,move,lineClear}=await import(pathToFileURL(join(dir,'city.js')).href);
-  const city=createCity(),start={x:8,y:75},N=169,seen=new Uint8Array(N*N),queue=[[16,150]];
-  assert.equal(blocked(city,start.x,start.y),false);
-  seen[150*N+16]=1;
-  for(let i=0;i<queue.length;i++){
-    const [x,y]=queue[i];
-    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
-      const a=x+dx,b=y+dy;
-      if(a<0||b<0||a>=N||b>=N||seen[b*N+a]||blocked(city,a/2,b/2))continue;
-      seen[b*N+a]=1;queue.push([a,b]);
-    }
-  }
-  function reachable(p,r=1){
-    for(let a=Math.max(0,Math.floor((p.x-r)*2));a<=Math.min(N-1,Math.ceil((p.x+r)*2));a++)
-      for(let b=Math.max(0,Math.floor((p.y-r)*2));b<=Math.min(N-1,Math.ceil((p.y+r)*2));b++)
-        if(seen[b*N+a]&&Math.hypot(a/2-p.x,b/2-p.y)<=r)return true;
-    return false;
-  }
-  assert.equal(city.buildings.length,26);
-  assert.equal(city.boxes.length,30);
-  assert.equal(city.enemies.length,20);
-  assert(city.boxes.every(b=>reachable(b,2.6)));
-  assert(city.exits.every(e=>reachable(e,1)));
-  assert(reachable(city.enemies.find(e=>e.type==='boss'),2));
-  assert(city.enemies.every(e=>!blocked(city,e.x,e.y)));
-  const p={...start};for(let i=0;i<12;i++)move(city,p,0,-.2);
-  assert(Math.hypot(p.x-8,p.y-72)<2.6);
-  for(let i=0;i<22;i++)move(city,p,0,-.2);
-  assert(Math.hypot(p.x-8,p.y-68)<3.1);
-  const cover=city.covers[0];assert(blocked(city,cover.x+cover.w/2,cover.y+cover.d/2));
-  assert(!lineClear(city,{x:cover.x-.8,y:cover.y+cover.d/2},{x:cover.x+cover.w+.8,y:cover.y+cover.d/2}));
-  console.log(JSON.stringify({result:'PASS',buildings:city.buildings.length,covers:city.covers.length,props:city.props.length,cratesReachable:city.boxes.length,enemySpawns:city.enemies.length,exitsReachable:city.exits.length,bossReachable:true,tutorialRoute:true,coverCollisionAndLOS:true,connectedHalfUnitSamples:queue.length},null,2));
-} finally {await rm(dir,{recursive:true,force:true});}
+import {createCity,blocked,lineClear} from '../src/game/city.js';
+import {SIZE,SPAWN} from '../src/game/config.js';
+import {searchPoints} from '../src/world/plan.js';
+
+const city=createCity(),n=SIZE*2+1,seen=new Uint8Array(n*n),queue=new Int32Array(n*n);
+const start=Math.round(SPAWN.y*2)*n+Math.round(SPAWN.x*2);
+assert(!blocked(city,SPAWN.x,SPAWN.y));queue[0]=start;seen[start]=1;
+let end=1;
+for(let i=0;i<end;i++){
+ const at=queue[i];
+ for(const next of [at-1,at+1,at-n,at+n]){
+  if(next<0||next>=seen.length||seen[next])continue;
+  const x=next%n/2,y=Math.floor(next/n)/2;
+  if(blocked(city,x,y))continue;
+  seen[next]=1;queue[end++]=next;
+ }
+}
+function reachable(p){
+ const x=Math.round(p.x*2),y=Math.round(p.y*2);
+ for(let dx=-2;dx<=2;dx++)for(let dy=-2;dy<=2;dy++){
+  const a=(x+dx)/2,b=(y+dy)/2;
+  if(seen[(y+dy)*n+x+dx]&&lineClear(city,{x:a,y:b},p))return true;
+ }
+ return false;
+}
+assert(city.buildings.length>=90&&city.buildings.length<=120);assert.equal(city.exits.length,3);
+assert.equal(new Set(searchPoints.map(p=>p.id)).size,searchPoints.length);
+assert.equal(city.boxes.length,searchPoints.length);
+for(const p of [...city.exits,...city.enemies,...city.boxes]){assert(!blocked(city,p.x,p.y),p.id);assert(reachable(p),p.id);}
+for(const b of city.buildings.filter(b=>b.recess)){
+ const x=b.x+b.w/2;assert(reachable({x,y:b.y+b.d+1}),b.uid);assert(reachable({x,y:b.y+b.d-b.recess+1}),b.uid);
+}
+for(const p of [-1,SIZE+1])assert(blocked(city,p,42)&&blocked(city,42,p));
+console.log(JSON.stringify({size:SIZE,buildings:city.buildings.length,rooms:city.buildings.filter(b=>b.recess).length,searchPoints:city.boxes.length,enemies:city.enemies.length,exits:city.exits.length,connectedHalfMetreCells:end}));

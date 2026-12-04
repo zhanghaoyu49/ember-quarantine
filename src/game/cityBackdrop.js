@@ -9,7 +9,7 @@ export function buildBackdrop(){
   const marking=mat(0x9f9582), rail=mat(0x5e7376,.42,.3);
   a.box(SIZE/2,-.23,SIZE/2,span,.16,span,road);
   const group=new Group(),tiles=new Map();
-  for(let i=-5;i<=11;i++)for(let j=-5;j<=11;j++){
+  for(let i=-5;i<=Math.ceil(SIZE/14)+4;i++)for(let j=-5;j<=Math.ceil(SIZE/14)+4;j++){
     const x=i*14+7,z=j*14+7;
     if(x>0 && x<SIZE && z>0 && z<SIZE)continue;
     const dx=Math.max(0,-x,x-SIZE),dz=Math.max(0,-z,z-SIZE),distance=Math.max(dx,dz);

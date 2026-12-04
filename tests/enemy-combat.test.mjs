@@ -7,7 +7,7 @@ import {weaponArt} from '../src/game/outfitArt.js';
 import {gear} from '../src/raid/items.js';
 test('guards telegraph and spend an actual round before dropping the remaining magazine',()=>{
  const g=new Game();g.start(7);const e=g.enemies.find(e=>e.type==='guard');g.enemies=[e];
- Object.assign(e,{x:8,y:70,attack:0});advanceEnemies(g,.04);assert.equal(e.wind,.8);
+ Object.assign(e,{x:g.player.x,y:g.player.y-5,attack:0});advanceEnemies(g,.04);assert.equal(e.wind,.8);
  const hp=g.player.hp;advanceEnemies(g,.3);assert.equal(g.player.hp,hp);
  advanceEnemies(g,.51);assert(g.player.hp<hp);g.pack.corpse(e);
  const gun=g.city.boxes.at(-1).contents[0];assert.equal(gun.type,e.outfit.weapon);assert.equal(gun.loaded,7);

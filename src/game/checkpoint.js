@@ -10,6 +10,7 @@ function plate(text,w,h){
   ctx.strokeStyle='#d2af76';ctx.lineWidth=5;ctx.strokeRect(6,6,500,116);
   ctx.font='bold 85px sans-serif';ctx.fillStyle='#ffe5ab';ctx.textAlign='center';
   ctx.fillText(text,256,97,470);
+  ctx.restore();
   const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
   return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));
 }
@@ -88,6 +89,7 @@ export function streetSurface(city){
     ctx.fillRect(x,z,.023+r()*.16,.022+r()*.055);
   }
   ctx.fillStyle='rgba(200,167,104,.7)';
+  ctx.save();ctx.translate(0,168);
   for(let z=64;z<84;z+=1.5)for(const x of [4.3,11.8])ctx.fillRect(x,z,.11,.96);
   for(let x=4.4;x<11.5;x+=.75)ctx.fillRect(x,67.6,.34,.84);
   ctx.save();ctx.translate(5.2,80);ctx.fillStyle='rgba(223,206,152,.72)';
@@ -99,6 +101,7 @@ export function streetSurface(city){
   }
   for(let z=64;z<83;z+=.19)for(const x of [3,4.38]){ctx.fillStyle='rgba(20,27,29,.4)';ctx.fillRect(x,z,.22,.08);}
   for(const z of [65.3,74,80.4])for(let k=0;k<8;k++){ctx.fillStyle='#35434a';ctx.fillRect(12.8+k*.12,z,.07,.44);}
+  ctx.restore();
   const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
   const mesh=new THREE.Mesh(new THREE.PlaneGeometry(SIZE,SIZE),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
   mesh.rotation.x=-Math.PI/2;mesh.position.set(SIZE/2,.063,SIZE/2);return mesh;
@@ -115,5 +118,5 @@ export function towerBeam(){
     fragmentShader:'varying vec2 q;void main(){gl_FragColor=vec4(.98,.60,.25,.06*pow(q.y,.7)*(1.-smoothstep(.88,1.,q.y)));}'});
   const beam=new THREE.Mesh(geo,material);beam.position.copy(start).addScaledVector(delta,.5);
   beam.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),delta.normalize());
-  const group=new THREE.Group();group.add(spot,spot.target,beam);return group;
+  const group=new THREE.Group();group.position.z=168;group.add(spot,spot.target,beam);return group;
 }

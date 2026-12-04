@@ -9,7 +9,7 @@ import { buildBackdrop } from './cityBackdrop.js';
 import { gateAsset,fitBarracks,fitTower,fitTransport,streetSurface,towerBeam } from './checkpoint.js';
 import { wetStreet } from './wetStreet.js';
 import { PostProcess,presets } from './postProcess.js';
-import { SIZE,dist,rng } from './config.js';
+import { SIZE,SPAWN,dist,rng } from './config.js';
 import { Batch,mat,texture,label,buildingAsset,propAsset,crateAsset } from './art.js';
 import { makeActor,updateActor } from './actors3d.js';
 import { landmarkBuilding,landmarkProp,groundDetails } from './landmarks.js';
@@ -18,7 +18,7 @@ function ring(radius,color){const m=new THREE.Mesh(new THREE.RingGeometry(radius
 function glowTexture(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.16,'rgba(255,255,255,.5)');g.addColorStop(.5,'rgba(255,255,255,.1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);}
 export class Renderer3D {
   constructor(canvas,map){
-    this.canvas=canvas;this.map=map;this.mc=map.getContext('2d');this.cam={x:8,y:75};this.t=0;
+    this.canvas=canvas;this.map=map;this.mc=map.getContext('2d');this.cam={...SPAWN};this.t=0;
     this.scene=new THREE.Scene();this.scene.background=new THREE.Color(0x142a36);this.scene.fog=new THREE.Fog(0x324251,67,127);
     this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.32;this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     this.camera=new THREE.OrthographicCamera(-20,20,15,-15,.1,170);this.scene.add(new THREE.HemisphereLight(0xabc8ef,0x6d5051,1.35));this.sun=new THREE.DirectionalLight(0xbcd3f5,1.55);this.sun.castShadow=true;Object.assign(this.sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:95});this.sun.shadow.bias=-.00045;this.sun.shadow.normalBias=.025;this.sun.shadow.radius=3;this.sun.shadow.mapSize.set(1024,1024);this.scene.add(this.sun,this.sun.target);
@@ -78,7 +78,7 @@ export class Renderer3D {
     for(const p of g.city.surfaces.filter(s=>s.type==='road')){const horizontal=p.w>p.d;for(let k=2;k<(horizontal?p.w:p.d)-2;k+=4)a.box(horizontal?p.x+k:p.x+p.w/2,.037,horizontal?p.y+p.d/2:p.y+k,horizontal?1.5:.075,.013,horizontal?.075:1.5,roadmark);}
     for(let i=0;i<130;i++){const lane=2+Math.floor(r()*5)*16,k=3+r()*78,x=i%2?lane+(r()-.5)*1.5:k,z=i%2?k:lane+(r()-.5)*1.5;a.box(x,.006,z,.4+r()*1.2,.012,.5+r()*1.4,wet,r()*Math.PI);if(i%5===0)a.box(x,.02,z,.45,.10,.25,mat(0x495651),r()*3);}
     this.cityRoot.add(buildBackdrop(),streetSurface(g.city),towerBeam());this.cityRoot.add(groundDetails(g.city.surfaces));this.cityRoot.add(a.finish(false));
-    for(const b of g.city.buildings){const shell=b.recess?{...b,d:b.d-b.recess}:b;const obj=landmarkBuilding(shell)||buildingAsset(shell);if(b.recess)fitRoom(obj,b);if(b.style==='barracks')fitBarracks(obj,b);this.cityRoot.add(obj);this.buildings.push({b,...prepareBuilding(obj)});}
+    this.buildings=g.city.buildings.map(b=>({b}));
     for(const o of g.city.props){const obj=o.kind==='gate'?gateAsset():landmarkProp(o)||propAsset(o);
       if(o.kind==='gate')obj.position.set(o.x,0,o.y);
       if(o.kind==='watchtower')fitTower(obj);
@@ -100,8 +100,15 @@ export class Renderer3D {
     this.camera.position.copy(target).add(new V(36,51,36));this.camera.lookAt(target);this.camera.updateMatrixWorld();this.sun.target.position.set(p.x,0,p.y);this.sun.position.set(p.x-19,32,p.y+12);this.sun.target.updateMatrixWorld();
     const towardsCamera=this.camera.getWorldDirection(v).negate();
     for(const building of this.buildings){
-      const {b,obj}=building;
-      obj.visible=Math.hypot(b.x+b.w/2-p.x,b.y+b.d/2-p.y)<(this.mobile?30:42);
+      const {b}=building;
+      if(!building.obj){
+        if(Math.hypot(b.x+b.w/2-p.x,b.y+b.d/2-p.y)>52)continue;
+        const shell=b.recess?{...b,d:b.d-b.recess}:b;
+        const obj=landmarkBuilding(shell)||buildingAsset(shell);
+        if(b.recess)fitRoom(obj,b);if(b.style==='barracks')fitBarracks(obj,b);
+        this.cityRoot.add(obj);Object.assign(building,prepareBuilding(obj));
+      }
+      building.obj.visible=Math.hypot(b.x+b.w/2-p.x,b.y+b.d/2-p.y)<(this.mobile?30:42);
       updateBuildingFade(building,p,towardsCamera,dt);
     }
     const closest=this.lamps.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);this.localLights.forEach((l,i)=>{const o=closest[i];l.intensity=o&&dist(o,p)<17?51:0;if(o)l.position.set(o.x+.55,3.15,o.y);});

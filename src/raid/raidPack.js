@@ -1,17 +1,15 @@
 import {grid,insert,transfer,consume} from './inventory.js';
 import {items,instance,healing,total} from './items.js';
 import {prepare,tables,reveal,available} from './containers.js';
-import {districts,placements} from './ecology.js';
+import {districts} from './ecology.js';
 import {lineClear} from '../game/city.js';
 import {dist} from '../game/config.js';
 export class RaidPack{
   constructor(game){
     this.game=game;this.bag=grid(3,4);this.safe=grid(1,1,true);this.search=null;this.panel=false;this.revision=0;this.spent=[];this.finds=[];
     insert(this.bag,instance('round',60));insert(this.bag,instance('round',60));insert(this.bag,instance('kit',2));
-    game.city.boxes.forEach((box,index)=>{
-      const [region,kind,key]=placements[index];box.region=region;box.key=key;
-      const fixed=index===0?['bolt','wire']:index===27?['wrap']:kind==='vault'?['drive']:[];
-      prepare(box,kind,game.random,fixed,districts[region].pool);
+    game.city.boxes.forEach(box=>{
+      prepare(box,box.table,game.random,box.fixed,districts[box.region].pool);
     });
   }
   get loot(){return [...this.bag.items,...this.safe.items,...Object.values(this.game.equipment).filter(Boolean)].flatMap(i=>i.found?[{...i,magazine:(i.magazine||[]).filter(l=>l.found)}]:(i.magazine||[]).filter(l=>l.found));}

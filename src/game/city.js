@@ -1,5 +1,6 @@
-import { SIZE, EXITS } from './config.js';
-import { STRUCTURES, PROPS, CRATES, HOSTILES, COVER_SIZES, SURFACES } from './layout.js';
+import { SIZE, EXITS, SPAWN } from './config.js';
+import {COVER_SIZES} from './layout.js';
+import * as plan from '../world/plan.js';
 export function blocked(city,x,y,r=.45){
   return x<r||y<r||x>SIZE-r||y>SIZE-r||city.solids.some(b=>x>b.x-r&&x<b.x+b.w+r&&y>b.y-r&&y<b.y+b.d+r);
 }
@@ -15,20 +16,15 @@ function nearbyFree(city,o){
   return null;
 }
 export function createCity(){
-  const buildings=STRUCTURES.map(([x,y,w,d,h,style,sign],id)=>({id,x,y,w,d,h,style,sign,c:'#45565a',kind:id%3}));
-  const boxes=CRATES.map(([x,y])=>({x,y,kind:'crate',opened:false}));
-  const city={buildings,props:[],boxes,enemies:[],exits:EXITS,covers:[],solids:[...buildings],surfaces:SURFACES};
-  const rooms={'药局':'医疗柜','便利店':'储物柜'};
-  for(const b of buildings.filter(b=>rooms[b.sign])){
-    b.recess=3;
+  const buildings=plan.buildings.map(b=>({...b})),boxes=plan.searchPoints.map(b=>({...b}));
+  const city={buildings,props:[],boxes,enemies:[],exits:EXITS,covers:[],solids:[...buildings],surfaces:plan.surfaces};
+  for(const b of buildings.filter(b=>b.recess)){
     const back=b.d-b.recess;
     city.solids=city.solids.filter(s=>s!==b);
     city.solids.push({...b,d:back},{x:b.x,y:b.y+back,w:.2,d:b.recess},{x:b.x+b.w-.2,y:b.y+back,w:.2,d:b.recess});
-    boxes.push({x:b.x+b.w/2,y:b.y+b.d-1.3,opened:false});
   }
-  boxes.push({x:6,y:76,opened:false},{x:4.4,y:73,opened:false},{x:47.5,y:46,opened:false});
-  const safe=[{x:8,y:75},{x:8,y:72},{x:8,y:68},...EXITS];
-  for(const [x,y,kind,rot=0] of PROPS){
+  const safe=[SPAWN,...EXITS];
+  for(const [x,y,kind,rot=0] of plan.props){
     const size=COVER_SIZES[kind],o={x,y,kind,rot};
     if(size){
       const [w,d]=rot?[size[1],size[0]]:size;
@@ -41,7 +37,7 @@ export function createCity(){
     city.props.push(o);
   }
   city.boxes=boxes.map(b=>nearbyFree(city,b)).filter(Boolean);
-  city.enemies=HOSTILES.map(([x,y,type])=>nearbyFree(city,{x,y,type})).filter(Boolean);
+  city.enemies=plan.encounters.map(e=>nearbyFree(city,e)).filter(Boolean);
   return city;
 }
 export function move(city,o,dx,dy){

@@ -1,8 +1,8 @@
 // Canvas fallback: preserves the same world and combat state when WebGL is unavailable.
-import {actorHeight,SIZE,ZONES,dist,rng} from './config.js';
+import {actorHeight,SIZE,SPAWN,ZONES,dist,rng} from './config.js';
 const PI=Math.PI;
 export class Renderer {
-  constructor(canvas,map){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.map=map;this.mc=map.getContext('2d');this.cam={x:8,y:75};this.t=0;const r=rng(9);this.rain=Array.from({length:95},()=>[r(),r(),.4+r()]);this.resize();window.addEventListener('resize',()=>this.resize());}
+  constructor(canvas,map){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.map=map;this.mc=map.getContext('2d');this.cam={...SPAWN};this.t=0;const r=rng(9);this.rain=Array.from({length:95},()=>[r(),r(),.4+r()]);this.resize();window.addEventListener('resize',()=>this.resize());}
   resize(){this.w=this.canvas.clientWidth;this.h=this.canvas.clientHeight;const d=Math.min(devicePixelRatio||1,1.6);this.canvas.width=Math.round(this.w*d);this.canvas.height=Math.round(this.h*d);this.ctx.setTransform(d,0,0,d,0,0);this.scale=this.w<620?17:23;}
   project(x,y,z=0){return [(x-y-this.cam.x+this.cam.y)*this.scale+this.w/2,(x+y-this.cam.x-this.cam.y)*this.scale*.5+this.h*.51-z*this.scale*.84];}
   unproject(x,y){const a=(x-this.w/2)/this.scale,b=(y-this.h*.51)/(this.scale*.5);return {x:this.cam.x+(a+b)/2,y:this.cam.y+(b-a)/2};}

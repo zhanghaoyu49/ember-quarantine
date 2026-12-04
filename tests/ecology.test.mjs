@@ -15,7 +15,7 @@ test('district caches vary by seed and keep their identity after unlocking',()=>
  insert(g.pack.safe,instance('card'));g.pack.open(vault);assert.equal(g.pack.safe.items.length,0);g.pack.close();g.pack.open(vault);
  assert.deepEqual(vault.contents.map(i=>i.id),ids);assert.deepEqual(g.pack.spent,[{type:'card',qty:1}]);
  const drops=()=>g.city.boxes.map(b=>b.contents.map(i=>i.type));const before=drops();g.start(5);assert.deepEqual(drops(),before);g.start(6);assert.notDeepEqual(drops(),before);
- assert.equal(g.city.buildings.filter(b=>b.recess).length,2);
+ assert.equal(g.city.buildings.filter(b=>b.recess).length,18);
 });
 test('full backpack leaves loose loot on the ground and taking it later conserves ownership',()=>{
  const g=new Game();g.start(414);const b=g.city.boxes.find(b=>b.kind==='loose');g.pack.bag=grid(1,1);insert(g.pack.bag,instance('chip'));
