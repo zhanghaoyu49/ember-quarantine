@@ -1,3 +1,4 @@
+import {activate} from '../operations/events.js';
 import {stairs,layerOf,metroLayer} from '../world/transit.js';
 import {advanceEnemies} from './enemyCombat.js';
 import {impactSurface} from './impacts.js';
@@ -14,7 +15,7 @@ export const enemyOutfits={
 export class Game {
   constructor(notify=()=>{}) {this.notify=notify;this.reset();}
   reset(seed,tuning={}){
-    this.impact=null;this.shots=0;this.seed=seed??crypto.getRandomValues(new Uint32Array(1))[0];this.random=rng(this.seed);this.city=createCity(this.random);this.intel=1;
+    this.impact=null;this.shots=0;this.seed=seed??crypto.getRandomValues(new Uint32Array(1))[0];this.random=rng(this.seed);this.city=createCity(this.random);activate(this.city,this.seed);this.intel=1;
     this.player={...SPAWN,hp:100,ammo:30,reserve:120,med:2,angle:0,reload:0,shot:0};
     const counts={};
     this.enemies=this.city.enemies.filter(e=>{
@@ -26,7 +27,7 @@ export class Game {
   }
   get loot(){return this.pack.loot;}
   get value(){return total(this.loot);}
-  start(seed,kit,tuning){this.reset(seed,tuning);
+  start(seed,kit,tuning){this.reset(seed??kit?.seed,tuning);
     if(kit){
       this.intel=kit.intel||1;this.equipment=kit.equipment;this.pack.bag=kit.bag;this.pack.safe=kit.safe;
       refreshEquipment(this);

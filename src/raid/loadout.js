@@ -1,3 +1,4 @@
+import {newSeed} from '../operations/events.js';
 import {instance,items,gear,packs,total} from './items.js';
 import {grid,insert} from './inventory.js';
 import {buy,price,deposit} from './economy.js';
@@ -42,6 +43,6 @@ export function depart(s){
  for(const [t,n] of [['round',Math.max(0,p.rounds-(equipment.weapon.loaded||0))],[p.med,p.meds]])for(const i of withdraw(s,t,n))if(!insert(bag,i))throw Error('携行空间不足');
  for(const i of s.pocket.splice(0))if(!insert(safe,i))throw Error('安全箱空间不足');
  const entry=total([...Object.values(equipment),...bag.items,...safe.items]);
- const id=crypto.randomUUID();s.active={id,entry,carried:structuredClone([...Object.values(equipment),...bag.items]),safe:structuredClone(safe.items)};
- return {id,entry,equipment,bag,safe,intel:s.levels.intel};
+ const id=crypto.randomUUID(),seed=s.offer??newSeed();s.offer=newSeed();s.active={id,seed,entry,carried:structuredClone([...Object.values(equipment),...bag.items]),safe:structuredClone(safe.items)};
+ return {id,seed,entry,equipment,bag,safe,intel:s.levels.intel};
 }

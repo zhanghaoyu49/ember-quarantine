@@ -1,3 +1,4 @@
+import {eventMarker} from '../operations/eventArt.js';
 import {cityScenery,releaseNode} from '../world/cityScenery.js';
 import {stairs,layerOf} from '../world/transit.js';
 import {stairArt,passageArt} from '../world/transitArt.js';
@@ -66,6 +67,8 @@ export class Renderer3D {
   unproject(x,y){const rect=this.canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((x-rect.left)/rect.width*2-1,1-(y-rect.top)/rect.height*2),this.camera);return ray.ray.intersectPlane(plane,v)?{x:v.x,y:v.z}:{x:this.cam.x,y:this.cam.y};}
   glowSprite(color,size){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:this.glow,color,blending:THREE.AdditiveBlending,transparent:true,opacity:.38,depthWrite:false,toneMapped:false}));s.scale.set(size,size,1);return s;}
   resetScene(g){
+    for(const obj of this.eventNodes||[])releaseNode(obj);
+    this.eventNodes=g.city.operations.map(e=>{const obj=eventMarker(e);this.cityRoot.add(obj);return obj;});
     // Replays reuse immutable scenery. Bind the new raid state to its models.
     if(this.city){
       this.city=g.city;
@@ -115,6 +118,7 @@ export class Renderer3D {
     const below=layerOf(p)==='platform';this.underground.visible=below;this.cityRoot.visible=!below;this.rain.visible=!below;
     this.scene.fog.color.set(below?0x1a2529:0x324251);this.scene.background.set(below?0x19252a:0x142a36);
     const towardsCamera=this.camera.getWorldDirection(v).negate();
+    this.eventNodes.forEach((obj,i)=>obj.visible=!below&&dist(p,g.city.operations[i])<32);
     this.gateArt.forEach((obj,i)=>obj.visible=!!g.city.gates[i].box.key);
     if(!below)this.scenery.update(p,this.mobile?28:38);
     for(const cell of this.scenery.active.values())for(const building of cell.buildings){

@@ -34,3 +34,4 @@
 .operator .worn-pack{left:29%;top:11%;width:73%;filter:brightness(.58)}
 .operator .worn-helmet.cap{top:-5.5%}.operator .slung{width:93%;left:2%;top:28%}
 .launch-bar{position:sticky;bottom:0;z-index:2;box-shadow:0 -8px 20px #10181955}
+.ops-intel{max-width:58rem;margin:1rem auto;display:grid;gap:1rem}.ops-intel>header,.ops-intel article{padding:clamp(16px,3vw,32px);background:linear-gradient(108deg,#223738,#152328);border-left:4px solid #c4a26c}.ops-intel h2,.ops-intel h3{margin:.25em 0}.ops-intel small{color:#e2bc82}.ops-intel p{color:#c1d2c9}

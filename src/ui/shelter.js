@@ -1,3 +1,4 @@
+import {operationsView} from './operationsView.js';
 import {lobby,fitting} from './lobby.js';
 import {stockUI} from './warehouseView.js';
 import {reportView} from './reportView.js';
@@ -11,7 +12,7 @@ import {settle} from '../raid/settlement.js';
 
 import {upgrade,craft} from '../raid/hideout.js';
 import {facilitiesView} from './facilitiesView.js';
-const sections={home:'安全屋',stock:'仓库',plan:'出击配装',shop:'商人',facilities:'设施建设'};
+const sections={home:'安全屋',stock:'仓库',plan:'出击配装',shop:'商人',facilities:'设施建设',intel:'行动情报'};
 const money=n=>'¥'+Math.round(n).toLocaleString();
 const btn=(key,label,attrs='')=>'<button data-op="'+key+'" '+attrs+'>'+label+'</button>';
 const option=(v,label,sel)=>'<option value="'+v+'" '+(v===sel?'selected':'')+'>'+label+'</option>';
@@ -39,11 +40,13 @@ export function shelter(game,launch){
   let content='';
   if(tab==='home'){
    content=lobby(s,confirmLoss);
+   content+=btn('intel','收听本局行动情报');
   content+='<div class="base-settings"><label>画质 <select data-quality>'+['auto','high','medium','low'].map((k,n)=>option(k,['自动','高','中','低'][n],document.querySelector('#quality').value)).join('')+'</select></label>'+btn('orient','切换横屏')+'</div>';
   }else if(tab==='plan'){
    content=fitting(s,slot);
   }else if(tab==='stock'){
    content=stock.draw(s);
+  }else if(tab==='intel'){content=operationsView(s)+btn('plan','准备战备 →');
   }else if(tab==='shop'){
    content=shop.draw(s);
   }else if(tab==='facilities'){content=facilitiesView(s,station);

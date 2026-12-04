@@ -31,8 +31,10 @@ export class RaidPack{
   use(type,n){const used=consume(this.bag.items,type,n);if(used)this.recordSpent(type,used);this.sync();return used;}
   discover(dt){
     this.discoveryIn=(this.discoveryIn||0)-dt;if(this.discoveryIn>0)return;this.discoveryIn=.3;
-    const g=this.game,p=g.player;for(const b of g.city.boxes){
-      if(!b.discovered&&layerOf(p)===layerOf(b)&&dist(p,b)<5+g.intel*2&&lineClear(g.city,p,b))b.discovered=true;
+    const g=this.game,p=g.player;
+    const lit=g.city.operations?.some(e=>e.kind==='power'&&dist(e,p)<15);
+    for(const b of g.city.boxes){
+      if(!b.discovered&&layerOf(p)===layerOf(b)&&dist(p,b)<5+g.intel*2+(lit?5:0)&&lineClear(g.city,p,b))b.discovered=true;
     }
   }
   nearest(){const p=this.game.player;return this.game.city.boxes.filter(b=>layerOf(b)===layerOf(p)&&available(b)&&dist(b,p)<2.6&&lineClear(this.game.city,p,b)).sort((a,b)=>dist(a,p)-dist(b,p))[0];}
