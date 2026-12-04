@@ -19,9 +19,14 @@ function spend(s,cash,parts){
  if(s.cash<cash||Object.entries(parts).some(([t,n])=>count(s,t)<n))throw Error('资金或仓库材料不足');
  s.cash-=cash;for(const [t,n] of Object.entries(parts))consume(s.stock,t,n);
 }
+export const dependencies={shop:'store',security:'shop',intel:'med',med:'store',store:'intel'};
+export function prerequisite(s,key){
+ const other=dependencies[key];return s.levels[key]===2&&s.levels[other]<2?'需要'+facilities[other].name+' 2 级':'';
+}
 export function upgrade(s,key){
  const f=facilities[key],level=s.levels[key],cost=f?.cost[level-1];
  if(!cost)throw Error('设施已达最高等级');
+ const reason=prerequisite(s,key);if(reason)throw Error(reason);
  spend(s,...cost);s.levels[key]++;
 }
 export function craft(s,type){

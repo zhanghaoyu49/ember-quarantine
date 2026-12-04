@@ -1,3 +1,5 @@
+import {archiveView} from './archiveView.js';
+import {objectives} from '../operations/archive.js';
 import {operationsView} from './operationsView.js';
 import {lobby,fitting} from './lobby.js';
 import {stockUI} from './warehouseView.js';
@@ -12,7 +14,7 @@ import {settle} from '../raid/settlement.js';
 
 import {upgrade,craft} from '../raid/hideout.js';
 import {facilitiesView} from './facilitiesView.js';
-const sections={home:'安全屋',stock:'仓库',plan:'出击配装',shop:'商人',facilities:'设施建设',intel:'行动情报'};
+const sections={home:'安全屋',stock:'仓库',plan:'出击配装',shop:'商人',facilities:'设施建设',intel:'行动情报',archive:'档案'};
 const money=n=>'¥'+Math.round(n).toLocaleString();
 const btn=(key,label,attrs='')=>'<button data-op="'+key+'" '+attrs+'>'+label+'</button>';
 const option=(v,label,sel)=>'<option value="'+v+'" '+(v===sel?'selected':'')+'>'+label+'</option>';
@@ -46,6 +48,7 @@ export function shelter(game,launch){
    content=fitting(s,slot);
   }else if(tab==='stock'){
    content=stock.draw(s);
+  }else if(tab==='archive'){content=archiveView(s);
   }else if(tab==='intel'){content=operationsView(s)+btn('plan','准备战备 →');
   }else if(tab==='shop'){
    content=shop.draw(s);
@@ -88,6 +91,7 @@ export function shelter(game,launch){
   await action(s=>{
    if(s.active&&op!=='recover')throw Error('请先结算上次行动');
    switch(op){
+    case 'track':if(objectives[t.dataset.key])s.archive.selected=t.dataset.key;break;
     case 'upgrade':upgrade(s,t.dataset.key);break;case 'craft':craft(s,t.dataset.type);break;
     case 'recover':settle(s,s.active.id,null);confirmLoss=false;tab='report';break;
     case 'equip':s.plan[t.dataset.key]=t.dataset.key==='rounds'?Number(t.dataset.type):t.dataset.type;break;

@@ -1,3 +1,4 @@
+import {regionAt} from '../world/districts.js';
 import {activate} from '../operations/events.js';
 import {stairs,layerOf,metroLayer} from '../world/transit.js';
 import {advanceEnemies} from './enemyCombat.js';
@@ -15,7 +16,7 @@ export const enemyOutfits={
 export class Game {
   constructor(notify=()=>{}) {this.notify=notify;this.reset();}
   reset(seed,tuning={}){
-    this.impact=null;this.shots=0;this.seed=seed??crypto.getRandomValues(new Uint32Array(1))[0];this.random=rng(this.seed);this.city=createCity(this.random);activate(this.city,this.seed);this.intel=1;
+    this.impact=null;this.visited=new Set();this.defeats={};this.shots=0;this.seed=seed??crypto.getRandomValues(new Uint32Array(1))[0];this.random=rng(this.seed);this.city=createCity(this.random);activate(this.city,this.seed);this.intel=1;
     this.player={...SPAWN,hp:100,ammo:30,reserve:120,med:2,angle:0,reload:0,shot:0};
     const counts={};
     this.enemies=this.city.enemies.filter(e=>{
@@ -67,7 +68,7 @@ export class Game {
     this.impact={serial:this.shots,x:p.x+dx*reach,y:p.y+dy*reach,surface:hit?'actor':surface};
     this.fx.push({kind:'trace',x:p.x,y:p.y,tx:p.x+dx*reach,ty:p.y+dy*reach,life:.11,max:.11,color:'#ffe0a0'});
     if(hit){hit.hp-=this.stats[0]*(hit.type==='boss'?.8:1);hit.flash=.12;this.fx.push({kind:'ring',x:hit.x,y:hit.y,life:.25,max:.25,color:'#ffbc73'});
-      if(hit.hp<=0){this.kills++;this.pack.corpse(hit);if(hit.type==='boss')this.bossDead=true;this.notify('敌人倒下 · 可搜索战利品');}}
+      if(hit.hp<=0){this.kills++;this.defeats[hit.type]=(this.defeats[hit.type]||0)+1;this.pack.corpse(hit);if(hit.type==='boss')this.bossDead=true;this.notify('敌人倒下 · 可搜索战利品');}}
     return true;
   }
   elapse(dt){
@@ -76,6 +77,7 @@ export class Game {
   }
   step(dt,input,advanceClock=true){
     if(this.mode!=='playing')return;const p=this.player;
+    this.visited.add(p.layer===metroLayer?metroLayer:regionAt(p.x,p.y));
     const hpBefore=p.hp;
     if(advanceClock){this.elapse(dt);if(this.mode!=='playing')return;}
     p.kick=Math.max(0,(p.kick||0)-dt);p.flash=Math.max(0,(p.flash||0)-dt);

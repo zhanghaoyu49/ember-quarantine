@@ -1,3 +1,4 @@
+import {archiveDefaults} from '../operations/archive.js';
 import {newSeed} from '../operations/events.js';
 import {instance} from './items.js';
 import {deposit} from './economy.js';
@@ -7,13 +8,13 @@ export const BACKUP='ember-shelter-before-v6';
 export const SAVE='ember-shelter-v5';
 export function readSave(storage){
  const raw=storage.getItem(SAVE);
- if(raw){const s=JSON.parse(raw);if(s.version===5)return {...migrateWarehouse(s),offer:newSeed()};
- if(s.version!==6||!Array.isArray(s.stock))throw Error('存档版本不兼容，请保留本站数据');s.offer??=newSeed();return s;}
+ if(raw){const s=JSON.parse(raw);if(s.version===5)return archiveDefaults({...migrateWarehouse(s),offer:newSeed()});
+ if(s.version!==6||!Array.isArray(s.stock))throw Error('存档版本不兼容，请保留本站数据');s.offer??=newSeed();return archiveDefaults(s);}
  const old=storage.getItem('eq-bank'),cash=old===null?1200:Number(old);
  if(!Number.isFinite(cash)||cash<0)throw Error('旧存档金额无效，未写入新档');
  const s={version:6,offer:newSeed(),cash,stock:[],pending:[],pocket:[],plan:{...presets['拾荒']},levels:{store:1,shop:1,med:1,intel:1,security:1},active:null,last:null};
  for(const [t,n] of listPlan(s.plan))deposit(s,instance(t,n));
- return s;
+ return archiveDefaults(s);
 }
 // All purchases, departures and returns replace a single complete document.
 // Re-read inside the cross-tab lock so a stale tab cannot settle a raid twice.
@@ -25,6 +26,7 @@ export function transact(fn){
 export function commit(storage,fn){
  const raw=storage.getItem(SAVE),s=readSave(storage);
  if(raw&&JSON.parse(raw).version===5&&!storage.getItem(BACKUP))storage.setItem(BACKUP,raw);
+ if(raw&&!JSON.parse(raw).archive&&!storage.getItem('ember-shelter-before-v09'))storage.setItem('ember-shelter-before-v09',raw);
  const result=fn(s);storage.setItem(SAVE,JSON.stringify(s));return result;
 }
 export function recoverBackup(storage){
