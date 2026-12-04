@@ -17,6 +17,9 @@ export function prepare(box,kind,random,guaranteed=[],regional=[],rule){
     const source=regional.length&&random()<(rule?.regional??.35)?regional:pool;
     types.push(source[Math.floor(random()*source.length)]);
   }
+  if(rule&&box.drawLimit==null&&['military','tools','terminal','vault'].includes(kind)&&random()<.18){
+    const pool=kind==='vault'?['drumCell','duskSight','quickGrip','frostTip']:kind==='terminal'?['pinSight','prismSight']:['emberTip','slimCell','weaveGrip','braceGrip','kilnTip','fieldCell'];types.push(pool[Math.floor(random()*pool.length)]);
+  }
   if(box.drawLimit!=null)types.length=Math.min(types.length,guaranteed.length+box.drawLimit);
   return Object.assign(box,{kind,delay,contents:types.map(t=>instance(t,t==='round'?12:1,{found:true})),revealed:0,progress:0,opened:false});
 }

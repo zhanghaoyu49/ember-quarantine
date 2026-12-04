@@ -1,3 +1,4 @@
+import {modules} from './modules.js';
 import {buildCosts} from './balance.js';
 import {items,instance} from './items.js';
 import {consume} from './inventory.js';
@@ -14,6 +15,10 @@ export const recipes={
  field:['shop',2,65,{cloth:2,bolt:2},1],orbit:['shop',3,560,{alloy:1,chip:1,gear:1},1],
  shell:['shop',3,180,{core:1},1],cell:['shop',1,8,{wire:1},2]
 };
+for(const [type,[,socket,level,value]] of Object.entries(modules)){
+ const material={optic:'lens',nose:'alloy',grip:'cloth',mag:'spring'}[socket];
+ recipes[type]=['shop',level,Math.ceil(value*.28),{[material]:1,bolt:level},1];
+}
 export const count=(s,t)=>s.stock.filter(i=>i.type===t).reduce((v,i)=>v+i.qty,0);
 function spend(s,cash,parts){
  if(s.cash<cash||Object.entries(parts).some(([t,n])=>count(s,t)<n))throw Error('资金或仓库材料不足');

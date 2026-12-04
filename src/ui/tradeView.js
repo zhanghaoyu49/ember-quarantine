@@ -7,7 +7,7 @@ import {button} from './lobby.js';
 export function trader(){
  let category='全部',quote=null;
  function draw(s){
-  const goods=Object.values(items).filter(d=>d.equip||d.use),tabs=['全部',...new Set(goods.map(d=>d.category))];
+  const goods=Object.values(items).filter(d=>d.equip||d.use||d.socket),tabs=['全部',...new Set(goods.map(d=>d.category))];
   const menu=tabs.map(k=>button('aisle',k,'data-key="'+k+'" aria-pressed="'+(k===category)+'"')).join('');
   const cards=goods.filter(d=>category==='全部'||d.category===category).map(d=>{
    const n=d.type==='round'?30:1,ok=allowed(s,d.type);

@@ -190,5 +190,53 @@
   "seal": {
     "name": "应急金印",
     "path": "art/items/seal.webp"
+  },
+  "emberTip": {
+    "name": "余辉套筒",
+    "path": "art/items/emberTip.webp"
+  },
+  "kilnTip": {
+    "name": "热流导帽",
+    "path": "art/items/kilnTip.webp"
+  },
+  "frostTip": {
+    "name": "冷弧罩",
+    "path": "art/items/frostTip.webp"
+  },
+  "pinSight": {
+    "name": "针点镜",
+    "path": "art/items/pinSight.webp"
+  },
+  "prismSight": {
+    "name": "棱光镜",
+    "path": "art/items/prismSight.webp"
+  },
+  "duskSight": {
+    "name": "暮光镜",
+    "path": "art/items/duskSight.webp"
+  },
+  "slimCell": {
+    "name": "轻型弹盒",
+    "path": "art/items/slimCell.webp"
+  },
+  "fieldCell": {
+    "name": "巡勤弹盒",
+    "path": "art/items/fieldCell.webp"
+  },
+  "drumCell": {
+    "name": "长时弹盒",
+    "path": "art/items/drumCell.webp"
+  },
+  "weaveGrip": {
+    "name": "织纹握把",
+    "path": "art/items/weaveGrip.webp"
+  },
+  "braceGrip": {
+    "name": "撑架握把",
+    "path": "art/items/braceGrip.webp"
+  },
+  "quickGrip": {
+    "name": "快拔握把",
+    "path": "art/items/quickGrip.webp"
   }
 }

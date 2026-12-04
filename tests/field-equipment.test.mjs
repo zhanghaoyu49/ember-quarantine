@@ -20,7 +20,7 @@ test('enemy gun exchanges its actual magazine; interrupted reload and cooldown s
  gun.locked=true;
  assert(exchange(g,{id:gun.id}).ok);
  assert.equal(g.equipment.weapon,gun);assert.equal(g.player.ammo,8);assert.equal(g.player.reserve,rounds);
- assert.equal(g.stats,gear.pulse);assert.equal(g.player.shot,before);assert.equal(g.player.reload,0);
+ assert.deepEqual(g.stats.slice(0,3),gear.pulse.slice(0,3));assert(g.stats[3]>gear.pulse[3]);assert.equal(g.player.shot,before);assert.equal(g.player.reload,0);
  assert.equal(g.pack.bag.items.find(i=>i.id===old.id).loaded,29);
  assert.equal(g.player.outfit.weapon,'pulse');assert(g.value>0);
  assert(exchange(g,{id:old.id}).ok);assert.equal(g.player.ammo,29);
@@ -62,7 +62,7 @@ test('swapped weapon damages a target at the new cadence and uses its actual rel
  const {g,b}=encounter(),gun=b.contents[0];assert(exchange(g,{id:gun.id}).ok);
  const enemy=g.enemies[0];g.enemies=[enemy];Object.assign(g.player,{x:8,y:75});Object.assign(enemy,{x:8,y:69,hp:90});
  assert(g.shoot(null,true));assert.equal(enemy.hp,70);assert.equal(g.player.shot,gear.pulse[1]);assert.equal(g.player.ammo,7);
- assert(!g.shoot(null,true));g.reload();assert.equal(g.player.reload,gear.pulse[3]);
+ assert(!g.shoot(null,true));g.reload();assert.equal(g.player.reload,g.stats[3]);
  enemy.y=59;assert.equal(g.target(),undefined);
 });
 test('medical shortcut consumes the selected type and locked rejected gear retains its owner',()=>{

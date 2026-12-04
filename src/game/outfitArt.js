@@ -1,3 +1,4 @@
+import {modules} from '../raid/modules.js';
 import {Batch,mat} from './art.js';
 
 const models = new Map();
@@ -44,9 +45,16 @@ export function fitOutfit(actor,outfit={}){
  actor.fitted??={};
  for(const key of ['weapon','helmet','armor','pack']){
   const type=outfit[key],prior=actor.fitted[key];
-  if(prior?.name===type)continue;
+  const extras=key==='weapon'?(outfit.mods||[]):[],signature=extras.join('/');
+  if(prior?.name===type&&(!type||prior.userData.signature===signature))continue;
   prior?.removeFromParent();delete actor.fitted[key];
   if(key==='weapon')actor.magazine=null;
-  if(type){const part=model(type);if(key==='weapon')actor.magazine=part.getObjectByName('magazine');part.name=type;(key==='weapon'?actor.gun:actor.body).add(part);actor.fitted[key]=part;}
+  if(type){const part=model(type);part.userData.signature=signature;
+   for(const id of extras){
+    const [,,tier]=modules[id],slot=modules[id][1];
+    if(!models.has(id)){const b=new Batch(),z=slot==='nose'?.69:slot==='grip'?-.05:.27,y=slot==='optic'?.16:slot==='mag'?-.21:0;
+     b.box(0,y,z,.09+tier*.018,.09+(slot==='mag'?.16:0),.12+tier*.045,metal);models.set(id,b.finish());}
+    part.add(models.get(id).clone());
+   }if(key==='weapon')actor.magazine=part.getObjectByName('magazine');part.name=type;(key==='weapon'?actor.gun:actor.body).add(part);actor.fitted[key]=part;}
  }
 }

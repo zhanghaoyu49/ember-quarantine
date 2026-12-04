@@ -1,3 +1,5 @@
+import {workshopView} from './workshopView.js';
+import {changeModule,repair} from '../raid/workshop.js';
 import {archiveView} from './archiveView.js';
 import {objectives} from '../operations/archive.js';
 import {operationsView} from './operationsView.js';
@@ -14,7 +16,7 @@ import {settle} from '../raid/settlement.js';
 
 import {upgrade,craft} from '../raid/hideout.js';
 import {facilitiesView} from './facilitiesView.js';
-const sections={home:'安全屋',stock:'仓库',plan:'出击配装',shop:'商人',facilities:'设施建设',intel:'行动情报',archive:'档案'};
+const sections={home:'安全屋',stock:'仓库',plan:'出击配装',shop:'商人',facilities:'设施建设',intel:'行动情报',archive:'档案',bench:'保养台'};
 const money=n=>'¥'+Math.round(n).toLocaleString();
 const btn=(key,label,attrs='')=>'<button data-op="'+key+'" '+attrs+'>'+label+'</button>';
 const option=(v,label,sel)=>'<option value="'+v+'" '+(v===sel?'selected':'')+'>'+label+'</option>';
@@ -35,7 +37,7 @@ export function shelter(game,launch){
   else navigate('home');
   return true;
  }
- let slot='weapon';
+ let slot='weapon',benchId=null,socket='nose';
  let confirmLoss=false;
  function draw(){
   if(host.hidden)return;const s=current();
@@ -48,6 +50,7 @@ export function shelter(game,launch){
    content=fitting(s,slot);
   }else if(tab==='stock'){
    content=stock.draw(s);
+  }else if(tab==='bench'){content=workshopView(s,benchId,socket);
   }else if(tab==='archive'){content=archiveView(s);
   }else if(tab==='intel'){content=operationsView(s)+btn('plan','准备战备 →');
   }else if(tab==='shop'){
@@ -82,6 +85,8 @@ export function shelter(game,launch){
   const t=e.target.closest('[data-op]');if(!t||busy)return;const op=t.dataset.op;
   if(op==='back-grid'){host.querySelector('.stock-surface').scrollIntoView({block:'start'});return;}
   if(['aisle','offer','cancel-buy'].includes(op)){shop.choose(op,t.dataset.key||t.dataset.type);draw();if(op==='offer')host.querySelector('.trade-confirm').scrollIntoView({block:'nearest'});return;}
+  if(op==='bench-item'){benchId=t.dataset.id;draw();return;}
+  if(op==='bench-slot'){socket=t.dataset.key;draw();return;}
   if(op==='station'){station=t.dataset.key;draw();return;}
   if(op==='slot'){slot=t.dataset.key;draw();return;}
   if(op in sections||op==='report'){navigate(op);return;}
@@ -91,6 +96,9 @@ export function shelter(game,launch){
   await action(s=>{
    if(s.active&&op!=='recover')throw Error('请先结算上次行动');
    switch(op){
+    case 'install':changeModule(s,t.dataset.id,socket,t.dataset.key);break;
+    case 'remove-mod':changeModule(s,t.dataset.id,socket,null);break;
+    case 'repair':repair(s,t.dataset.id);break;
     case 'track':if(objectives[t.dataset.key])s.archive.selected=t.dataset.key;break;
     case 'upgrade':upgrade(s,t.dataset.key);break;case 'craft':craft(s,t.dataset.type);break;
     case 'recover':settle(s,s.active.id,null);confirmLoss=false;tab='report';break;
@@ -103,7 +111,7 @@ export function shelter(game,launch){
     case 'pocket':{const i=s.stock.find(i=>i.id===t.dataset.id);const g=makePocket(s);if(!i)throw Error('物品已移动');if(!items[i.type].secure)throw Error('此物品禁止进入安全箱');if(!transfer(s.stock,g,i.id))throw Error('安全箱内没有连续空位');s.pocket=g.items;break;}
     case 'unpack':{const j=s.pocket.findIndex(i=>i.id===t.dataset.id);if(j>=0)deposit(s,s.pocket.splice(j,1)[0]);break;}
    }
-  },({upgrade:'设施升级完成',craft:'制造完成',equip:'已更新战备',preset:'预设已装配',supply:'补给已入库',relief:'救济已领取',pay:'购买完成',arrange:'仓库已整理',rotate:'已旋转',split:'已拆分',lock:'物品锁定状态已更新','sell-confirm':'已出售，资金已入账',claim:'已领取可放入仓库的物品',pocket:'已存入安全箱',unpack:'已移回仓储'})[op]||'');
+  },({install:'配件已安装','remove-mod':'配件已卸下',repair:'已修复至完好状态',upgrade:'设施升级完成',craft:'制造完成',equip:'已更新战备',preset:'预设已装配',supply:'补给已入库',relief:'救济已领取',pay:'购买完成',arrange:'仓库已整理',rotate:'已旋转',split:'已拆分',lock:'物品锁定状态已更新','sell-confirm':'已出售，资金已入账',claim:'已领取可放入仓库的物品',pocket:'已存入安全箱',unpack:'已移回仓储'})[op]||'');
  };
  async function finish(){
   if(!activeId)return;const id=activeId;await transact(s=>settle(s,id,game));activeId=null;tab='report';host.hidden=false;draw();

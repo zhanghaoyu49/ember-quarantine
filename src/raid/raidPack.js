@@ -60,7 +60,7 @@ export class RaidPack{
   ground(i){const b=prepare({x:this.game.player.x,y:this.game.player.y,layer:this.game.player.layer},'loose',this.game.random);b.discarded=true;b.contents=[i];b.opened=true;b.revealed=1;
     this.game.city.boxes.push(b);}
   corpse(enemy){const b=prepare({x:enemy.x,y:enemy.y,layer:enemy.layer},'body',this.game.random,enemy.type==='boss'?['core',enemy.outfit.weapon,enemy.outfit.armor,'drive']:[enemy.outfit.weapon,enemy.outfit.armor,enemy.outfit.helmet,'round']);const gun=b.contents.find(i=>i.type===enemy.outfit.weapon);
-    for(const i of b.contents)if(items[i.type].equip)i.salvageRate=salvageRates[enemy.type];
+    for(const i of b.contents)if(items[i.type].equip){i.salvageRate=salvageRates[enemy.type];i.condition=enemy.type==='boss'?.85:enemy.type==='guard'?.75:.64;}
     if(b.boss||enemy.type==='boss')b.contents.find(i=>i.type==='core').salvageRate=recoveredCoreRate;
     gun.loaded=enemy.ammo??6;gun.magazine=gun.loaded?[{type:'round',qty:gun.loaded,found:true}]:[];
     b.boss=enemy.type==='boss';this.game.city.boxes.push(b);}

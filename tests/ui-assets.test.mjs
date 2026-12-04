@@ -10,5 +10,5 @@ test('every catalog type has a distinct offline WebP still',()=>{
   const bytes=readFileSync('public/'+asset.path);assert.equal(bytes.toString('ascii',8,12),'WEBP');assert.equal(asset.name,items[id].name);
   hashes.add(createHash('sha256').update(bytes).digest('hex'));
  }
- assert.equal(hashes.size,48);
+ assert.equal(hashes.size,60);
 });

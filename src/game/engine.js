@@ -1,3 +1,5 @@
+import {wear} from '../raid/workshop.js';
+import {service} from '../raid/balance.js';
 import {regionAt} from '../world/districts.js';
 import {activate} from '../operations/events.js';
 import {stairs,layerOf,metroLayer} from '../world/transit.js';
@@ -64,7 +66,7 @@ export class Game {
     if(magazine?.length&&!--magazine[0].qty)magazine.shift();
     this.equipment.weapon.loaded=p.ammo;this.pack.recordSpent('round',1);p.shot=this.stats[1];let reach=this.stats[4],hit=null,surface='ground';const dx=Math.cos(a),dy=Math.sin(a);
     for(let i=.5;i<reach;i+=.35){const v={x:p.x+dx*i,y:p.y+dy*i};if(!lineClear(this.city,p,v)){reach=i;surface=impactSurface(this.city,v.x,v.y);break;}const e=this.enemies.find(e=>e.hp>0&&layerOf(e)===layerOf(p)&&dist(e,v)<(e.type==='boss'?1.15:.62));if(e){hit=e;reach=i;break;}}
-    p.kick=.13;this.shots++;
+    wear(this.equipment.weapon,service.wearPerShot);p.kick=.13;this.shots++;
     this.impact={serial:this.shots,x:p.x+dx*reach,y:p.y+dy*reach,surface:hit?'actor':surface};
     this.fx.push({kind:'trace',x:p.x,y:p.y,tx:p.x+dx*reach,ty:p.y+dy*reach,life:.11,max:.11,color:'#ffe0a0'});
     if(hit){hit.hp-=this.stats[0]*(hit.type==='boss'?.8:1);hit.flash=.12;this.fx.push({kind:'ring',x:hit.x,y:hit.y,life:.25,max:.25,color:'#ffbc73'});
@@ -87,7 +89,7 @@ export class Game {
     if(l>.02){const sx=input.x/Math.max(1,l),sy=input.y/Math.max(1,l),dx=(sx+sy)*.7071,dy=(sy-sx)*.7071;move(this.city,p,dx*this.speed*dt,dy*this.speed*dt);if(!input.fire)p.angle=Math.atan2(dy,dx);}
     if(input.fire)this.shoot(input.aim,input.auto);
     advanceEnemies(this,dt);
-    if(p.hp<hpBefore)p.flash=.22;
+    if(p.hp<hpBefore){p.flash=.22;wear(this.equipment.armor,(hpBefore-p.hp)*service.wearPerDamage);wear(this.equipment.helmet,(hpBefore-p.hp)*service.wearPerDamage*.3);refreshEquipment(this);}
     this.pack.discover(dt);this.pack.tick(dt,input,p.hp<hpBefore);
     if(this.extract>0){if(!this.near().exit){this.extract=0;this.notify('撤离已取消 · 离开了撤离区');}else{this.extract-=dt;if(this.extract<=0){this.mode='win';this.extract=0;}}}
     this.fx=this.fx.filter(f=>(f.life-=dt)>0);if(p.hp<=0||this.left<=0)this.mode='lose';

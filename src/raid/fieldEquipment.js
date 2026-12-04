@@ -1,3 +1,4 @@
+import {condition,tuned} from './modules.js';
 import { items, gear, packs } from './items.js';
 import { grid, slot, place } from './inventory.js';
 
@@ -7,12 +8,12 @@ export const pockets = [2,2];
 
 export function refreshEquipment(game) {
   const {weapon,armor,helmet,pack} = game.equipment;
-  game.stats = gear[weapon?.type] || [0,.25,0,0,0];
-  game.protection = (resistance[armor?.type]||0) + (resistance[helmet?.type]||0);
+  game.stats = weapon?tuned(gear[weapon.type],weapon):[0,.25,0,0,0];
+  game.protection = (resistance[armor?.type]||0)*condition(armor) + (resistance[helmet?.type]||0)*condition(helmet);
   game.speed = 5.6*(1-game.protection*.32);
   game.player.reloadDuration=game.stats[3];
   game.player.ammo = weapon?.loaded || 0;
-  game.player.outfit = {weapon:weapon?.type,armor:armor?.type,helmet:helmet?.type,pack:pack?.type};
+  game.player.outfit = {weapon:weapon?.type,armor:armor?.type,helmet:helmet?.type,pack:pack?.type,mods:Object.values(weapon?.mods||{}).map(i=>i.type)};
   game.pack.sync();
 }
 
