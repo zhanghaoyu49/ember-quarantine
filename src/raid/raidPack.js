@@ -1,3 +1,4 @@
+import {recoveredCoreRate} from './balance.js';
 import {yieldRules,salvageRates} from './districtEconomy.js';
 import {layerOf} from '../world/transit.js';
 import {grid,insert,transfer,consume} from './inventory.js';
@@ -58,6 +59,7 @@ export class RaidPack{
     this.game.city.boxes.push(b);}
   corpse(enemy){const b=prepare({x:enemy.x,y:enemy.y,layer:enemy.layer},'body',this.game.random,enemy.type==='boss'?['core',enemy.outfit.weapon,enemy.outfit.armor,'drive']:[enemy.outfit.weapon,enemy.outfit.armor,enemy.outfit.helmet,'round']);const gun=b.contents.find(i=>i.type===enemy.outfit.weapon);
     for(const i of b.contents)if(items[i.type].equip)i.salvageRate=salvageRates[enemy.type];
+    if(b.boss||enemy.type==='boss')b.contents.find(i=>i.type==='core').salvageRate=recoveredCoreRate;
     gun.loaded=enemy.ammo??6;gun.magazine=gun.loaded?[{type:'round',qty:gun.loaded,found:true}]:[];
     b.boss=enemy.type==='boss';this.game.city.boxes.push(b);}
 }
