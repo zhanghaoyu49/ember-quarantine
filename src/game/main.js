@@ -33,7 +33,7 @@ function setOverlay(mode){
   if(mode==='paused'){$('headline').innerHTML='行动<span>暂停</span>';$('sub').textContent='战场时间已冻结';$('bodycopy').textContent='继续行动，或调整设备方向后返回战场。';$('resume').innerHTML='继续行动 <span>↗</span>';}
 
 }
-const base=shelter(game,kit=>{audio.init();render??=createRenderer($('world'),$('map'));quality.disabled=!render.setQuality;render.setQuality?.(quality.value);schedule();game.start(import.meta.env.DEV?window.raidQA?.seed:undefined,kit);render.cam={x:game.player.x,y:game.player.y};last=performance.now();prior='playing';setOverlay('playing');});
+const base=shelter(game,kit=>{audio.init();render??=createRenderer($('world'),$('map'));quality.disabled=!render.setQuality;render.setQuality?.(quality.value);schedule();game.start(import.meta.env.DEV?window.raidQA?.seed:undefined,kit,import.meta.env.DEV?window.raidQA?.tuning:undefined);render.cam={x:game.player.x,y:game.player.y};last=performance.now();prior='playing';setOverlay('playing');});
 $('resume').onclick=()=>{game.mode='playing';last=performance.now();prior='playing';setOverlay('playing');};
 $('landscape').onclick=async()=>{
   const hint=$('rotate-hint');

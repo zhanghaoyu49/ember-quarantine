@@ -12,6 +12,8 @@ function damage(game,amount){
 }
 export function advanceEnemies(game,dt){
   const p=game.player;
+  const contacts=game.enemies.filter(e=>e.hp>0&&dist(e,p)<15&&Math.hypot(p.x-e.homeX,p.y-e.homeY)<(e.type==='boss'?24:19)&&lineClear(game.city,p,e))
+    .sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);
   for(const e of game.enemies){
     if(e.hp<=0)continue;
     const boss=e.type==='boss',guard=e.type==='guard';
@@ -44,7 +46,7 @@ export function advanceEnemies(game,dt){
       continue;
     }
     if(!visible){
-      const a=e.phase+game.elapsed*.36,r=boss?.6:guard?1:1.9;
+      const a=e.phase+game.elapsed*.36,r=boss?2:guard?2.6:4.4;
       const x=e.homeX+Math.cos(a)*r,y=e.homeY+Math.sin(a)*r;
       e.angle=Math.atan2(y-e.y,x-e.x);approach(game.city,e,x,y,e.speed*.45*dt);
     }else if(d>e.range*.78)approach(game.city,e,p.x,p.y,e.speed*dt);

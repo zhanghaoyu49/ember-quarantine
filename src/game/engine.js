@@ -12,17 +12,20 @@ export const enemyOutfits={
 };
 export class Game {
   constructor(notify=()=>{}) {this.notify=notify;this.reset();}
-  reset(seed){
+  reset(seed,tuning={}){
     this.impact=null;this.shots=0;this.city=createCity();this.seed=seed??crypto.getRandomValues(new Uint32Array(1))[0];this.random=rng(this.seed);
     this.player={...SPAWN,hp:100,ammo:30,reserve:120,med:2,angle:0,reload:0,shot:0};
-    this.enemies=this.city.enemies.map(e=>({...e,outfit:enemyOutfits[e.type],ammo:e.type==='boss'?5:8,homeX:e.x,homeY:e.y,...ENEMY[e.type],max:ENEMY[e.type].hp,attack:(e.y>=63&&e.x<16?10:1)+this.random(),phase:this.random()*6,wind:0}));
+    const counts={};
+    this.enemies=this.city.enemies.filter(e=>{
+      counts[e.type]=(counts[e.type]||0)+1;return counts[e.type]<=(tuning.count?.[e.type]??Infinity);
+    }).map(e=>({...e,outfit:enemyOutfits[e.type],ammo:e.type==='boss'?5:8,homeX:e.x,homeY:e.y,...ENEMY[e.type],hp:tuning.hp?.[e.type]??ENEMY[e.type].hp,max:tuning.hp?.[e.type]??ENEMY[e.type].hp,attack:(e.y>=63&&e.x<16?10:1)+this.random(),phase:this.random()*6,wind:0}));
     this.equipment={weapon:instance('reed',1,{loaded:30,magazine:[{type:'round',qty:30}]}),armor:null,pack:null,helmet:null};
     this.stats=gear.reed;this.protection=0;this.speed=5.6;
     this.pack=new RaidPack(this);this.pack.sync();this.kills=0;this.left=DURATION;this.mode='ready';this.fx=[];this.extract=0;this.bossDead=false;this.elapsed=0;
   }
   get loot(){return this.pack.loot;}
   get value(){return total(this.loot);}
-  start(seed,kit){this.reset(seed);
+  start(seed,kit,tuning){this.reset(seed,tuning);
     if(kit){
       this.equipment=kit.equipment;this.pack.bag=kit.bag;this.pack.safe=kit.safe;
       refreshEquipment(this);
