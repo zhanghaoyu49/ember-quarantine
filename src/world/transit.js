@@ -7,6 +7,7 @@ export const stairs=[
 ];
 export const track=[[89,148],[89,100],[117,100],[117,87],[117,45],[173,45]];
 export const platforms=[
+ {x:96,y:70,w:12,d:11},{x:106,y:73,w:12,d:4.5},
  {x:82,y:139,w:14,d:12},{x:110,y:82,w:14,d:12},{x:161,y:39,w:16,d:12}
 ];
 export function inTransit(x,y,r=.45){

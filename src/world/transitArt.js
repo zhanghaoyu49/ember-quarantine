@@ -1,3 +1,4 @@
+import {lineEquipment} from './setpieces.js';
 import {Batch,mat,label} from '../game/art.js';
 import {stairs,track,platforms} from './transit.js';
 const concrete=mat(0x677177),rail=mat(0x49565c,.45,.55),tile=mat(0x788382),light=mat(0xffc174,.5,.1,1.6);
@@ -19,7 +20,7 @@ export function passageArt(){
   a.box(p.x+p.w/2,-.04,p.y+p.d/2,p.w,.1,p.d,tile);
   for(let n=1;n<p.w;n+=3)a.box(p.x+n,.06,p.y+.4,.9,.04,.35,light);
  }
- const group=a.finish();for(const s of stairs){const sign=label(s.name+' ↑','#c7dccd');sign.position.set(s.x,2.6,s.y);sign.scale.set(3.4,.64,1);group.add(sign);}return group;
+ lineEquipment(a);const group=a.finish();for(const s of stairs){const sign=label(s.name+' ↑','#c7dccd');sign.position.set(s.x,2.6,s.y);sign.scale.set(3.4,.64,1);group.add(sign);}return group;
 }
 export function stairArt(s){
  const a=new Batch();for(let n=0;n<6;n++)a.box(0,.04,n*.35-1,2.3,.12+n*.055,.36,concrete);

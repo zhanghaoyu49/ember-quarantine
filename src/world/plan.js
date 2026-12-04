@@ -10,8 +10,11 @@ for(const [region,d] of Object.entries(regions)){
   surfaces.push({x:d.x,y:street,w:84,d:d.road,type:'road'});
   for(let col=0;col<3;col++){
    const i=row*3+col,variant=(row*5+col*7+d.x/84)%6;
-   const x=d.x+11+col*27+(dense?row%2*2:0),y=street+d.road+1;
-   const w=(special?16:dense?12:14)+variant%4,depth=10+(row+col)%3;
+   let x=d.x+11+col*27+(dense?row%2*2:0),y=street+d.road+1;
+   let w=(special?16:dense?12:14)+variant%4,depth=10+(row+col)%3;
+   if(special&&col===2&&row<2){x=row===0?242:241;w=8;}
+   if(region==='market'&&col===1&&row%2){x+=3;w-=2;}
+   if(region==='homes'&&row%2===0&&col===0){x+=3;w-=2;}
    const room=[3,8,13].includes(i),id=region+'-'+row+'-'+col;
    const b={id:buildings.length,uid:id,region,x,y,w,d:depth,h:3+(dense?3:1)+variant*.85,style:d.styles[(i+row)%3],sign:d.names[variant],c:d.color,kind:i%3,recess:room?Math.min(depth-3,6.5):0};
    buildings.push(b);
@@ -37,8 +40,12 @@ for(const [region,d] of Object.entries(regions)){
  }
 }
 encounters.push({id:'warden',region:'freight',type:'boss',x:225,y:23});
+surfaces.push({x:216,y:10,w:24,d:24,type:'cargo'});
+props.push([216,18,'container'],[234,25,'container',1],[220,32,'sandbags'],[237,16,'barrier']);
 props.push([8,233,'gate'],[3.2,246,'truck'],[12.7,247,'watchtower'],[5.5,239,'lamp'],[11.5,244,'car'],[239,5,'gate']);
 supply('triage-counter','south',6.2,243,'medical',{fixed:['wrap'],drawLimit:0});
 supply('mechanics-locker','south',8,240,'tools',{fixed:['bolt','wire'],drawLimit:0});
 for(const [id,x,y,kind] of [['platform-signal',115,86,'terminal'],['platform-locker',86,144,'locker'],['platform-relay',165,45,'tools']])
  supply(id,'metro',x,y,kind,{layer:'platform',fixed:kind==='terminal'?['relay']:[]});
+
+supply('platform-control','metro',100,75,'terminal',{layer:'platform',fixed:['wire']});

@@ -62,6 +62,11 @@ export function furnishRoom(group,b){
  for(let n=1;n<b.w-1;n+=1.3)a.box(n,.098,entrance,.8,.018,.12,lane);
  if(b.region==='medical'){
   const guide=mat(0x438979),cross=mat(0xe3e3c5);
+  for(let shelf=0;shelf<3;shelf++){a.box(b.w*.12,.45+shelf*.49,back+.46,b.w*.17,.1,.64,cream);
+   for(let n=0;n<6;n++)a.box(b.w*.055+n*.34,.56+shelf*.49,back+.48,.22,.22+(n%2)*.12,.19,n%2?tile:pine);}
+  a.box(b.w*.78,.12,back+2.8,.7,.85,.7,iron);a.box(b.w*.78,1.02,back+2.8,.82,.64,.18,cream);
+  a.box(b.w*.78,1.13,back+2.92,.62,.36,.06,glass);a.box(b.w*.78,1.24,back+2.96,.35,.055,.04,neon);
+  for(const [px,t] of [[.14,'药房'],[.5,'诊疗'],[.82,'病房']]){const sign=label(t,'#c0e9d1');sign.position.set(b.w*px,2.25,back+.48);sign.scale.set(1.4,.45,1);group.add(sign);}
   a.box(b.w*.5,.097,back+b.recess*.5,.28,.025,b.recess,guide);
   for(const px of [b.w*.18,b.w*.82]){
    a.box(px,.3,back+.25,2.25,1.8,.2,guide);

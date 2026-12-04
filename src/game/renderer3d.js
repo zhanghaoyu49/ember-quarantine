@@ -1,3 +1,4 @@
+import {freightHall} from '../world/setpieces.js';
 import {eventMarker} from '../operations/eventArt.js';
 import {cityScenery,releaseNode} from '../world/cityScenery.js';
 import {stairs,layerOf} from '../world/transit.js';
@@ -82,7 +83,7 @@ export class Renderer3D {
     for(const b of g.city.buildings){const x=b.x-.4,z=b.y-.4;a.box(x+(b.w+.8)/2,-.012,z+(b.d+.8)/2,b.w+.8,.08,b.d+.8,pave);a.box(x+(b.w+.8)/2,.065,z+b.d+.8,b.w+.8,.07,.13,curb);a.box(x+b.w+.8,.065,z+(b.d+.8)/2,.13,.07,b.d+.8,curb);}
     for(const p of g.city.surfaces.filter(s=>s.type==='road')){const horizontal=p.w>p.d;for(let k=2;k<(horizontal?p.w:p.d)-2;k+=4)a.box(horizontal?p.x+k:p.x+p.w/2,.037,horizontal?p.y+p.d/2:p.y+k,horizontal?1.5:.075,.013,horizontal?.075:1.5,roadmark);}
     for(let i=0;i<130;i++){const lane=3+Math.floor(r()*12)*21,k=3+r()*246,x=i%2?lane+(r()-.5)*1.5:k,z=i%2?k:lane+(r()-.5)*1.5;a.box(x,.006,z,.4+r()*1.2,.012,.5+r()*1.4,wet,r()*Math.PI);if(i%5===0)a.box(x,.02,z,.45,.10,.25,mat(0x495651),r()*3);}
-    this.cityRoot.add(buildBackdrop(),streetSurface(g.city),towerBeam());this.cityRoot.add(groundDetails(g.city.surfaces));this.cityRoot.add(a.finish(false));
+    this.cityRoot.add(freightHall(),buildBackdrop(),streetSurface(g.city),towerBeam());this.cityRoot.add(groundDetails(g.city.surfaces));this.cityRoot.add(a.finish(false));
     this.gateArt=g.city.gates.map(gate=>{
       const frame=new Batch(),steel=mat(0x677676,.45,.5),amber=mat(0xf1ac5b,.5,0,1);
       for(let x=.3;x<gate.w;x+=.5)frame.box(x,.08,.12,.075,2.55,.1,steel);

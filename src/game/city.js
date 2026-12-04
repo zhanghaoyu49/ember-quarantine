@@ -1,3 +1,4 @@
+import {legs} from '../world/yard.js';
 import {lockedAt,sideWalls,vaultGates} from '../world/access.js';
 import {metroLayer,inTransit,stairs,layerOf} from '../world/transit.js';
 import { SIZE, EXITS, SPAWN } from './config.js';
@@ -27,6 +28,7 @@ export function createCity(random=()=>0){
     city.solids=city.solids.filter(s=>s!==b);
     city.solids.push({...b,d:back},...sideWalls(b));
   }
+  city.solids.push(...legs.map(p=>({...p,material:'metal'})));
   const safe=[SPAWN,...EXITS,...stairs];
   for(const [x,y,kind,rot=0] of plan.props){
     const size=COVER_SIZES[kind],o={x,y,kind,rot};
@@ -49,6 +51,7 @@ export function createCity(random=()=>0){
     return point;
   });
   city.enemies=plan.encounters.map(e=>{
+    if(e.id==='metro-patrol-7')return {...e,x:116.5,y:72,layer:metroLayer};
     if(e.id==='metro-patrol-2')return {...e,x:117,y:92,layer:metroLayer};
     if(e.id==='medical-patrol-3'){const b=buildings.find(b=>b.uid==='medical-1-0');return {...e,x:b.x+b.w/2,y:b.y+b.d-2};}
     return nearbyFree(city,{...e,x:e.x+(random()-.5)*3,y:e.y+(random()-.5)*3});
