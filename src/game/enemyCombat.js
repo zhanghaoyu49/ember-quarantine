@@ -1,3 +1,4 @@
+import {updateWarden} from './engagement.js';
 import {layerOf} from '../world/transit.js';
 import {dist} from './config.js';
 import {move,lineClear} from './city.js';
@@ -13,7 +14,7 @@ function damage(game,amount){
 }
 export function advanceEnemies(game,frameDt){
   const p=game.player;
-  const contacts=game.enemies.filter(e=>e.hp>0&&layerOf(e)===layerOf(p)&&dist(e,p)<15&&Math.hypot(p.x-e.homeX,p.y-e.homeY)<(e.type==='boss'?24:19)&&lineClear(game.city,p,e))
+  const contacts=game.enemies.filter(e=>e.hp>0&&layerOf(e)===layerOf(p)&&dist(e,p)<(e.type==='boss'?22:15)&&Math.hypot(p.x-e.homeX,p.y-e.homeY)<(e.type==='boss'?24:19)&&lineClear(game.city,p,e))
     .sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);
   for(const e of game.enemies){
     if(e.hp<=0)continue;
@@ -25,7 +26,7 @@ export function advanceEnemies(game,frameDt){
     const boss=e.type==='boss',guard=e.type==='guard';
     e.flash=Math.max(0,(e.flash||0)-dt);e.kick=Math.max(0,(e.kick||0)-dt);e.attack-=dt;
     const d=dist(e,p),visible=contacts.includes(e);
-    if(boss&&e.hp<e.max*.55&&!e.enraged){e.enraged=true;if(visible)game.notify('守卫进入强攻阶段 · 留意地面红圈');}
+    if(boss&&updateWarden(game,e,dt,visible))continue;
     if(visible)e.angle=Math.atan2(p.y-e.y,p.x-e.x);
     if(e.reload>0){
       e.reload=Math.max(0,e.reload-dt);if(!e.reload)e.ammo=boss?5:8;
@@ -35,7 +36,7 @@ export function advanceEnemies(game,frameDt){
       e.wind-=dt;
       if(e.wind>0)continue;
       if(e.strike){
-        const point=e.strike;e.strike=null;
+        const point=e.strike;e.strike=null;if(e.stage===3){e.vent=3.6;game.notify('守卫散热 · 核心暴露');}
         game.fx.push({kind:'ring',x:point.x,y:point.y,life:.6,max:.6,color:'#ff633f'});
         if(layerOf(e)===layerOf(p)&&dist(point,p)<3.2){damage(game,24);game.notify('重装守卫 · 冲击波命中');}
       }else if(visible&&d<e.range+2){
@@ -46,9 +47,10 @@ export function advanceEnemies(game,frameDt){
       continue;
     }
     if(!e.ammo){e.reloadDuration=boss?2.2:1.7;e.reload=e.reloadDuration;continue;}
-    if(visible&&d<e.range&&e.attack<=0){
+    if(visible&&d<(boss?20:e.range)&&e.attack<=0){
       if(boss&&e.enraged){e.strike={x:p.x,y:p.y};e.wind=1.5;e.attack=3.1;game.notify('重装守卫 · 离开红色预警区');}
-      else {e.wind=boss?1.05:guard?.8:.35;e.attack=e.cd;}
+      else if(boss){e.strike={x:p.x,y:p.y};e.wind=1.22;e.attack=3.8;game.notify('压制落点已锁定');}
+      else {e.wind=guard?.8:.35;e.attack=e.cd;}
       continue;
     }
     if(!visible){

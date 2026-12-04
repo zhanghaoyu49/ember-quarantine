@@ -1,3 +1,4 @@
+import {profiles,hitDamage} from './engagement.js';
 import {wear} from '../raid/workshop.js';
 import {service} from '../raid/balance.js';
 import {regionAt} from '../world/districts.js';
@@ -61,7 +62,8 @@ export class Game {
   shoot(aim,auto=false){
     const p=this.player;if(!this.equipment.weapon||this.mode!=='playing'||p.shot>0||p.reload)return;if(!p.ammo){this.reload();return;}
     const t=auto?this.target():null;
-    const a=t?Math.atan2(t.y-p.y,t.x-p.x):aim?Math.atan2(aim.y-p.y,aim.x-p.x):p.angle;
+    const heading=t?Math.atan2(t.y-p.y,t.x-p.x):aim?Math.atan2(aim.y-p.y,aim.x-p.x):p.angle;
+    const a=heading+Math.sin((this.shots+1)*2.39996)*profiles[this.equipment.weapon.type].bloom*(p.moving?1:.35);
     p.angle=a;p.ammo--;const magazine=this.equipment.weapon.magazine;
     if(magazine?.length&&!--magazine[0].qty)magazine.shift();
     this.equipment.weapon.loaded=p.ammo;this.pack.recordSpent('round',1);p.shot=this.stats[1];let reach=this.stats[4],hit=null,surface='ground';const dx=Math.cos(a),dy=Math.sin(a);
@@ -69,7 +71,7 @@ export class Game {
     wear(this.equipment.weapon,service.wearPerShot);p.kick=.13;this.shots++;
     this.impact={serial:this.shots,x:p.x+dx*reach,y:p.y+dy*reach,surface:hit?'actor':surface};
     this.fx.push({kind:'trace',x:p.x,y:p.y,tx:p.x+dx*reach,ty:p.y+dy*reach,life:.11,max:.11,color:'#ffe0a0'});
-    if(hit){hit.hp-=this.stats[0]*(hit.type==='boss'?.8:1);hit.flash=.12;this.fx.push({kind:'ring',x:hit.x,y:hit.y,life:.25,max:.25,color:'#ffbc73'});
+    if(hit){hit.hp-=hitDamage(this.equipment.weapon.type,this.stats[0],dist(hit,p),this.stats[4],hit);hit.flash=.12;this.fx.push({kind:'ring',x:hit.x,y:hit.y,life:.25,max:.25,color:'#ffbc73'});
       if(hit.hp<=0){this.kills++;this.defeats[hit.type]=(this.defeats[hit.type]||0)+1;this.pack.corpse(hit);if(hit.type==='boss')this.bossDead=true;this.notify('敌人倒下 · 可搜索战利品');}}
     return true;
   }
@@ -85,7 +87,7 @@ export class Game {
     p.kick=Math.max(0,(p.kick||0)-dt);p.flash=Math.max(0,(p.flash||0)-dt);
     p.shot=Math.max(0,p.shot-dt);
     if(p.reload){p.reload=Math.max(0,p.reload-dt);if(!p.reload){const n=Math.min(this.stats[2]-p.ammo,p.reserve);p.ammo+=n;this.pack.loadAmmo(n);this.equipment.weapon.loaded=p.ammo;}}
-    const l=Math.hypot(input.x,input.y);
+    const l=Math.hypot(input.x,input.y);p.moving=l>.02;
     if(l>.02){const sx=input.x/Math.max(1,l),sy=input.y/Math.max(1,l),dx=(sx+sy)*.7071,dy=(sy-sx)*.7071;move(this.city,p,dx*this.speed*dt,dy*this.speed*dt);if(!input.fire)p.angle=Math.atan2(dy,dx);}
     if(input.fire)this.shoot(input.aim,input.auto);
     advanceEnemies(this,dt);

@@ -1,0 +1,290 @@
+[
+  {
+    "weapon": "reed",
+    "type": "scout",
+    "rangeRatio": 0.35,
+    "hp": 100,
+    "rounds": 4,
+    "seconds": 0.56
+  },
+  {
+    "weapon": "reed",
+    "type": "scout",
+    "rangeRatio": 0.85,
+    "hp": 100,
+    "rounds": 4,
+    "seconds": 0.56
+  },
+  {
+    "weapon": "reed",
+    "type": "guard",
+    "rangeRatio": 0.35,
+    "hp": 210,
+    "rounds": 7,
+    "seconds": 1.1
+  },
+  {
+    "weapon": "reed",
+    "type": "guard",
+    "rangeRatio": 0.85,
+    "hp": 210,
+    "rounds": 8,
+    "seconds": 1.28
+  },
+  {
+    "weapon": "reed",
+    "type": "boss",
+    "rangeRatio": 0.35,
+    "hp": 1200,
+    "rounds": 93,
+    "seconds": 20.06
+  },
+  {
+    "weapon": "reed",
+    "type": "boss",
+    "rangeRatio": 0.85,
+    "hp": 1200,
+    "rounds": 101,
+    "seconds": 21.5
+  },
+  {
+    "weapon": "pulse",
+    "type": "scout",
+    "rangeRatio": 0.35,
+    "hp": 100,
+    "rounds": 5,
+    "seconds": 0.42
+  },
+  {
+    "weapon": "pulse",
+    "type": "scout",
+    "rangeRatio": 0.85,
+    "hp": 100,
+    "rounds": 8,
+    "seconds": 0.72
+  },
+  {
+    "weapon": "pulse",
+    "type": "guard",
+    "rangeRatio": 0.35,
+    "hp": 210,
+    "rounds": 12,
+    "seconds": 1.12
+  },
+  {
+    "weapon": "pulse",
+    "type": "guard",
+    "rangeRatio": 0.85,
+    "hp": 210,
+    "rounds": 17,
+    "seconds": 1.62
+  },
+  {
+    "weapon": "pulse",
+    "type": "boss",
+    "rangeRatio": 0.35,
+    "hp": 1200,
+    "rounds": 156,
+    "seconds": 21.12
+  },
+  {
+    "weapon": "pulse",
+    "type": "boss",
+    "rangeRatio": 0.85,
+    "hp": 1200,
+    "rounds": 224,
+    "seconds": 30.72
+  },
+  {
+    "weapon": "larch",
+    "type": "scout",
+    "rangeRatio": 0.35,
+    "hp": 100,
+    "rounds": 3,
+    "seconds": 0.7
+  },
+  {
+    "weapon": "larch",
+    "type": "scout",
+    "rangeRatio": 0.85,
+    "hp": 100,
+    "rounds": 3,
+    "seconds": 0.7
+  },
+  {
+    "weapon": "larch",
+    "type": "guard",
+    "rangeRatio": 0.35,
+    "hp": 210,
+    "rounds": 4,
+    "seconds": 1.04
+  },
+  {
+    "weapon": "larch",
+    "type": "guard",
+    "rangeRatio": 0.85,
+    "hp": 210,
+    "rounds": 4,
+    "seconds": 1.04
+  },
+  {
+    "weapon": "larch",
+    "type": "boss",
+    "rangeRatio": 0.35,
+    "hp": 1200,
+    "rounds": 48,
+    "seconds": 19.32
+  },
+  {
+    "weapon": "larch",
+    "type": "boss",
+    "rangeRatio": 0.85,
+    "hp": 1200,
+    "rounds": 48,
+    "seconds": 19.32
+  },
+  {
+    "weapon": "kiln",
+    "type": "scout",
+    "rangeRatio": 0.35,
+    "hp": 100,
+    "rounds": 2,
+    "seconds": 0.68
+  },
+  {
+    "weapon": "kiln",
+    "type": "scout",
+    "rangeRatio": 0.85,
+    "hp": 100,
+    "rounds": 2,
+    "seconds": 0.68
+  },
+  {
+    "weapon": "kiln",
+    "type": "guard",
+    "rangeRatio": 0.35,
+    "hp": 210,
+    "rounds": 3,
+    "seconds": 1.34
+  },
+  {
+    "weapon": "kiln",
+    "type": "guard",
+    "rangeRatio": 0.85,
+    "hp": 210,
+    "rounds": 4,
+    "seconds": 2
+  },
+  {
+    "weapon": "kiln",
+    "type": "boss",
+    "rangeRatio": 0.35,
+    "hp": 1200,
+    "rounds": 39,
+    "seconds": 32.54
+  },
+  {
+    "weapon": "kiln",
+    "type": "boss",
+    "rangeRatio": 0.85,
+    "hp": 1200,
+    "rounds": 52,
+    "seconds": 44.84
+  },
+  {
+    "weapon": "orbit",
+    "type": "scout",
+    "rangeRatio": 0.35,
+    "hp": 100,
+    "rounds": 3,
+    "seconds": 0.3
+  },
+  {
+    "weapon": "orbit",
+    "type": "scout",
+    "rangeRatio": 0.85,
+    "hp": 100,
+    "rounds": 3,
+    "seconds": 0.3
+  },
+  {
+    "weapon": "orbit",
+    "type": "guard",
+    "rangeRatio": 0.35,
+    "hp": 210,
+    "rounds": 6,
+    "seconds": 0.72
+  },
+  {
+    "weapon": "orbit",
+    "type": "guard",
+    "rangeRatio": 0.85,
+    "hp": 210,
+    "rounds": 6,
+    "seconds": 0.72
+  },
+  {
+    "weapon": "orbit",
+    "type": "boss",
+    "rangeRatio": 0.35,
+    "hp": 1200,
+    "rounds": 72,
+    "seconds": 12.48
+  },
+  {
+    "weapon": "orbit",
+    "type": "boss",
+    "rangeRatio": 0.85,
+    "hp": 1200,
+    "rounds": 78,
+    "seconds": 14.58
+  },
+  {
+    "weapon": "zenith",
+    "type": "scout",
+    "rangeRatio": 0.35,
+    "hp": 100,
+    "rounds": 2,
+    "seconds": 0.88
+  },
+  {
+    "weapon": "zenith",
+    "type": "scout",
+    "rangeRatio": 0.85,
+    "hp": 100,
+    "rounds": 2,
+    "seconds": 0.88
+  },
+  {
+    "weapon": "zenith",
+    "type": "guard",
+    "rangeRatio": 0.35,
+    "hp": 210,
+    "rounds": 2,
+    "seconds": 0.88
+  },
+  {
+    "weapon": "zenith",
+    "type": "guard",
+    "rangeRatio": 0.85,
+    "hp": 210,
+    "rounds": 2,
+    "seconds": 0.88
+  },
+  {
+    "weapon": "zenith",
+    "type": "boss",
+    "rangeRatio": 0.35,
+    "hp": 1200,
+    "rounds": 22,
+    "seconds": 24.38
+  },
+  {
+    "weapon": "zenith",
+    "type": "boss",
+    "rangeRatio": 0.85,
+    "hp": 1200,
+    "rounds": 22,
+    "seconds": 24.38
+  }
+]

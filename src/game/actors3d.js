@@ -22,9 +22,10 @@ export function makeActor(e,player=false){
     muzzle.visible=false;
     gun.add(muzzle);
   }
+  let panels=null;
   if(boss){
     const plates=new Batch();for(const x of [-.36,.36])plates.box(x,1.14,0,.32,.48,.44,armor);
-    plates.box(0,.8,-.4,.6,.85,.27,steel);body.add(plates.finish());
+    plates.box(0,.8,-.4,.6,.85,.27,steel);panels=plates.finish();body.add(panels);
   }
   const model=new THREE.Group();model.add(g);const bounds=new THREE.Box3().setFromObject(g,true);
   const k=actorHeight(player?'player':e.type)/(bounds.max.y-bounds.min.y);
@@ -33,7 +34,7 @@ export function makeActor(e,player=false){
   const ring=new THREE.Mesh(new THREE.RingGeometry(.48,.53,40),new THREE.MeshBasicMaterial({color:player?0x8be9bd:0xd0785f,side:THREE.DoubleSide,transparent:true,opacity:.8,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.035;ring.scale.setScalar(k);model.add(ring);
   const shadow=new THREE.Mesh(new THREE.CircleGeometry(.48,24),new THREE.MeshBasicMaterial({color:0x071017,transparent:true,opacity:.35,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.025;shadow.scale.setScalar(k);model.add(shadow);
   const health=new THREE.Group(),back=new THREE.Mesh(new THREE.PlaneGeometry(1.05,.095),new THREE.MeshBasicMaterial({color:0x16232a,depthTest:false})),fill=new THREE.Mesh(new THREE.PlaneGeometry(1,.06),new THREE.MeshBasicMaterial({color:boss?0xffb763:0xe97760,depthTest:false}));fill.position.z=.01;health.add(back,fill);health.position.y=2.1*k;model.add(health);health.visible=!player;
-  return {model,g,body,legs,arms,gun,muzzle,ring,health,fill,k,standingY,lastX:e.x,lastY:e.y,walk:0};
+  return {model,g,panels,body,legs,arms,gun,muzzle,ring,health,fill,k,standingY,lastX:e.x,lastY:e.y,walk:0};
 }
 export function updateActor(a,e,t,dt,camera,player=false){
   fitOutfit(a,e.outfit);
@@ -55,5 +56,6 @@ export function updateActor(a,e,t,dt,camera,player=false){
   a.arms[1].rotation.x-=brace*.33;
   if(!player)a.ring.scale.setScalar(a.k*(e.wind>0?1.3+.21*Math.sin(t*12):1));
   a.ring.material.color.set(e.wind>0?0xff6542:player?0x8be9bd:0xd0785f);a.ring.material.opacity=e.wind>0?.6+.35*Math.sin(t*24):.75;
+  if(a.panels){a.panels.visible=e.stage!==3;a.panels.rotation.z=e.stage===2?.32:0;a.body.rotation.x=e.vent>0?.38:e.wind>0?-.18:0;a.fill.material.color.set(e.vent>0?0x95e9d2:e.stage===2?0xe67e4b:0xffbd69);}
   a.health.visible=!player&&(e.hp<e.max||e.type==='boss');a.health.quaternion.copy(camera.quaternion);a.fill.scale.x=player?1:Math.max(0,e.hp/e.max);a.fill.position.x=-(1-a.fill.scale.x)/2;
 }
