@@ -28,7 +28,7 @@ const refreshPack=mountInventory(game,audio);
 game.onEquipmentChanged=()=>{input.reset();updateHud();};
 let prior='ready',last=performance.now(),uiTime=0;
 function setOverlay(mode){
-  input.reset();input.syncViewport();
+  input.reset();input.syncViewport();if(mode!=='playing')document.querySelector('.mapbox').classList.remove('expanded');
   $('overlay').classList.toggle('hidden',mode!=='paused');if(mode!=='paused'){if(mode==='win'||mode==='lose')base.finish().catch(e=>{document.querySelector('#shelter').hidden=false;document.querySelector('#shelter').textContent='结算保存失败，请保留此页面 · '+e.message;});return;}
   if(mode==='paused'){$('headline').innerHTML='行动<span>暂停</span>';$('sub').textContent='战场时间已冻结';$('bodycopy').textContent='继续行动，或调整设备方向后返回战场。';$('resume').innerHTML='继续行动 <span>↗</span>';}
 
@@ -45,7 +45,11 @@ $('landscape').onclick=async()=>{
   hint.textContent=matchMedia('(orientation: portrait)').matches?'请将手机横放，横屏布局会自动启用。':'';
 };
 $('pause').onclick=()=>{if(game.mode==='playing'){game.mode='paused';prior='paused';setOverlay('paused');}};
+const mapBox=document.querySelector('.mapbox');
+function toggleMap(){if(game.mode==='playing'){mapBox.classList.toggle('expanded');mapBox.setAttribute('aria-expanded',String(mapBox.classList.contains('expanded')));render?.minimap(game);}}
+mapBox.onclick=toggleMap;mapBox.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.stopPropagation();e.preventDefault();toggleMap();}};
 function back(){
+  if(mapBox.classList.contains('expanded')){toggleMap();return true;}
   if(base.back())return true;
   if(game.pack.panel){game.pack.close();return true;}
   if(game.mode==='playing'){$('pause').click();return true;}
@@ -68,17 +72,17 @@ function updateHud(){
   $('hp').textContent=Math.ceil(p.hp);$('hpbar').style.width=p.hp+'%';$('ammo').innerHTML=p.ammo+' <em>/ '+p.reserve+'</em>';
   $('reloadHint').textContent=p.reload?'换弹中…':'R 换弹 · Q 医疗 '+p.med;
   $('value').textContent='¥'+game.value.toLocaleString();$('kills').textContent='击败 '+game.kills+' · 医疗 '+p.med;
-  const z=regions[regionAt(p.x,p.y)];$('district').textContent=z.name;
+  const z=regions[regionAt(p.x,p.y)];$('district').textContent=p.layer==='platform'?'地下维修线':z.name;
   const n=game.near();$('objective').textContent=game.value?'前往撤离点，或继续搜集':'搜集物资，安全撤离';
   $('hint').textContent=game.bossDead?'重装守卫已击败 · 返回撤离点':(DISTRICT_INFO[z.name]||'北部货运区')+(z.name==='北部货运区'?' · 可选挑战':'');
   const bag=game.pack.bag,used=bag.items.reduce((n,i)=>n+items[i.type].w*items[i.type].h,0);
   $('bag-toggle').textContent='背包 '+used+'/'+bag.w*bag.h;
-  $('interact').textContent=n.action==='box'?(n.box.kind==='loose'?'拾取':'搜索'):n.action==='exit'?'撤离':'交互';
+  $('interact').textContent=n.action==='box'?(n.box.kind==='loose'?'拾取':'搜索'):n.action==='exit'?'撤离':n.action==='stairs'?(p.layer==='platform'?'上楼':'下楼'):'交互';
   $('heal').textContent='治疗 '+p.med;
   $('reload').textContent=p.reload?Math.ceil(100*(1-p.reload/game.stats[3]))+'%':p.ammo===0?'空仓':'换弹';
   $('fire').classList.toggle('empty',p.ammo===0);
   const interactHint=matchMedia('(pointer:coarse)').matches?'点按交互':'[E]';
-  $('prompt').textContent=game.mode!=='playing'?'':game.extract>0?'撤离中 '+Math.ceil(game.extract)+' 秒':n.action==='box'?interactHint+' '+tables[n.box.kind][0]+(n.box.key?' · '+items[n.box.key].name:''):n.exit?interactHint+' 启动撤离 · 3秒':'';
+  $('prompt').textContent=game.mode!=='playing'?'':game.extract>0?'撤离中 '+Math.ceil(game.extract)+' 秒':n.action==='box'?interactHint+' '+tables[n.box.kind][0]+(n.box.key?' · '+items[n.box.key].name:''):n.action==='stairs'?interactHint+' '+n.stair.name:n.exit?interactHint+' 启动撤离 · 3秒':'';
   $('prompt').classList.toggle('visible',!!$('prompt').textContent);render?.minimap(game);
 }
 window.addEventListener('shelterview',syncBack);

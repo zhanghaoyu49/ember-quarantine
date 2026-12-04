@@ -1,3 +1,4 @@
+import {layerOf} from '../world/transit.js';
 import {grid,insert,transfer,consume} from './inventory.js';
 import {items,instance,healing,total} from './items.js';
 import {prepare,tables,reveal,available} from './containers.js';
@@ -26,7 +27,13 @@ export class RaidPack{
     this.sync();
   }
   use(type,n){const used=consume(this.bag.items,type,n);if(used)this.recordSpent(type,used);this.sync();return used;}
-  nearest(){const p=this.game.player;return this.game.city.boxes.filter(b=>available(b)&&dist(b,p)<2.6&&lineClear(this.game.city,p,b)).sort((a,b)=>dist(a,p)-dist(b,p))[0];}
+  discover(dt){
+    this.discoveryIn=(this.discoveryIn||0)-dt;if(this.discoveryIn>0)return;this.discoveryIn=.3;
+    const g=this.game,p=g.player;for(const b of g.city.boxes){
+      if(!b.discovered&&layerOf(p)===layerOf(b)&&dist(p,b)<5+g.intel*2&&lineClear(g.city,p,b))b.discovered=true;
+    }
+  }
+  nearest(){const p=this.game.player;return this.game.city.boxes.filter(b=>layerOf(b)===layerOf(p)&&available(b)&&dist(b,p)<2.6&&lineClear(this.game.city,p,b)).sort((a,b)=>dist(a,p)-dist(b,p))[0];}
   open(b){
     if(b.key){
       const owner=[this.bag,this.safe].find(g=>g.items.some(i=>i.type===b.key));
@@ -44,9 +51,9 @@ export class RaidPack{
     if(!transfer(b.contents,this.bag,id)){this.game.notify('背包空间不足');return false;}this.recordFind(picked);b.revealed--;this.sync();return true;}
   recordFind(i){if(i.found&&!this.finds.some(row=>row.id===i.id))this.finds.push(structuredClone(i));}
   drop(g,i){g.items.splice(g.items.indexOf(i),1);this.ground(i);this.sync();}
-  ground(i){const b=prepare({x:this.game.player.x,y:this.game.player.y},'loose',this.game.random);b.discarded=true;b.contents=[i];b.opened=true;b.revealed=1;
+  ground(i){const b=prepare({x:this.game.player.x,y:this.game.player.y,layer:this.game.player.layer},'loose',this.game.random);b.discarded=true;b.contents=[i];b.opened=true;b.revealed=1;
     this.game.city.boxes.push(b);}
-  corpse(enemy){const b=prepare({x:enemy.x,y:enemy.y},'body',this.game.random,enemy.type==='boss'?['core',enemy.outfit.weapon,enemy.outfit.armor,'drive']:[enemy.outfit.weapon,enemy.outfit.armor,enemy.outfit.helmet,'round']);const gun=b.contents.find(i=>i.type===enemy.outfit.weapon);
+  corpse(enemy){const b=prepare({x:enemy.x,y:enemy.y,layer:enemy.layer},'body',this.game.random,enemy.type==='boss'?['core',enemy.outfit.weapon,enemy.outfit.armor,'drive']:[enemy.outfit.weapon,enemy.outfit.armor,enemy.outfit.helmet,'round']);const gun=b.contents.find(i=>i.type===enemy.outfit.weapon);
     gun.loaded=enemy.ammo??6;gun.magazine=gun.loaded?[{type:'round',qty:gun.loaded,found:true}]:[];
     b.boss=enemy.type==='boss';this.game.city.boxes.push(b);}
 }

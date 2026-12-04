@@ -36,3 +36,5 @@ encounters.push({id:'warden',region:'freight',type:'boss',x:225,y:23});
 props.push([8,233,'gate'],[3.2,246,'truck'],[12.7,247,'watchtower'],[5.5,239,'lamp'],[11.5,244,'car'],[239,5,'gate']);
 supply('triage-counter','south',6.2,243,'medical',{fixed:['wrap']});
 supply('mechanics-locker','south',8,240,'tools',{fixed:['bolt','wire']});
+for(const [id,x,y,kind] of [['platform-signal',115,86,'terminal'],['platform-locker',86,144,'locker'],['platform-relay',165,45,'tools']])
+ supply(id,'metro',x,y,kind,{layer:'platform',fixed:kind==='terminal'?['relay']:[]});

@@ -1,21 +1,23 @@
+import {metroLayer,inTransit,stairs,layerOf} from '../world/transit.js';
 import { SIZE, EXITS, SPAWN } from './config.js';
 import {COVER_SIZES} from './layout.js';
 import * as plan from '../world/plan.js';
-export function blocked(city,x,y,r=.45){
+export function blocked(city,x,y,r=.45,layer){
+  if(layer===metroLayer)return !inTransit(x,y,r);
   return x<r||y<r||x>SIZE-r||y>SIZE-r||city.solids.some(b=>x>b.x-r&&x<b.x+b.w+r&&y>b.y-r&&y<b.y+b.d+r);
 }
 function intersects(a,b,pad=.1){
   return a.x<b.x+b.w+pad&&a.x+a.w+pad>b.x&&a.y<b.y+b.d+pad&&a.y+a.d+pad>b.y;
 }
 function nearbyFree(city,o){
-  if(!blocked(city,o.x,o.y))return {...o};
+  if(!blocked(city,o.x,o.y,.45,o.layer))return {...o};
   for(let r=.5;r<9;r+=.5)for(let i=0;i<24;i++){
     const angle=i*Math.PI/12,x=o.x+Math.cos(angle)*r,y=o.y+Math.sin(angle)*r;
-    if(!blocked(city,x,y))return {...o,x,y};
+    if(!blocked(city,x,y,.45,o.layer))return {...o,x,y};
   }
   return null;
 }
-export function createCity(){
+export function createCity(random=()=>0){
   const buildings=plan.buildings.map(b=>({...b})),boxes=plan.searchPoints.map(b=>({...b}));
   const city={buildings,props:[],boxes,enemies:[],exits:EXITS,covers:[],solids:[...buildings],surfaces:plan.surfaces};
   for(const b of buildings.filter(b=>b.recess)){
@@ -23,7 +25,7 @@ export function createCity(){
     city.solids=city.solids.filter(s=>s!==b);
     city.solids.push({...b,d:back},{x:b.x,y:b.y+back,w:.2,d:b.recess},{x:b.x+b.w-.2,y:b.y+back,w:.2,d:b.recess});
   }
-  const safe=[SPAWN,...EXITS];
+  const safe=[SPAWN,...EXITS,...stairs];
   for(const [x,y,kind,rot=0] of plan.props){
     const size=COVER_SIZES[kind],o={x,y,kind,rot};
     if(size){
@@ -36,16 +38,27 @@ export function createCity(){
     }else if(blocked(city,x,y,.05))continue;
     city.props.push(o);
   }
-  city.boxes=boxes.map(b=>nearbyFree(city,b)).filter(Boolean);
-  city.enemies=plan.encounters.map(e=>nearbyFree(city,e)).filter(Boolean);
+  city.boxes=boxes.map(b=>{
+    const choices=[b,...b.alternates],position=choices[Math.floor(random()*choices.length)];
+    const point=nearbyFree(city,{...b,x:position.x,y:position.y});
+    if(!point)throw Error('物资点与建筑冲突 '+b.id);
+    if(!b.key&&b.region!=='south'&&b.table==='tools'&&random()<.15){point.kind='military';point.table='military';}
+    return point;
+  });
+  city.enemies=plan.encounters.map(e=>{
+    if(e.id==='metro-patrol-2')return {...e,x:117,y:92,layer:metroLayer};
+    if(e.id==='medical-patrol-3'){const b=buildings.find(b=>b.uid==='medical-1-0');return {...e,x:b.x+b.w/2,y:b.y+b.d-2};}
+    return nearbyFree(city,{...e,x:e.x+(random()-.5)*3,y:e.y+(random()-.5)*3});
+  }).filter(Boolean);
   return city;
 }
 export function move(city,o,dx,dy){
-  if(!blocked(city,o.x+dx,o.y))o.x+=dx;
-  if(!blocked(city,o.x,o.y+dy))o.y+=dy;
+  if(!blocked(city,o.x+dx,o.y,.45,o.layer))o.x+=dx;
+  if(!blocked(city,o.x,o.y+dy,.45,o.layer))o.y+=dy;
 }
 export function lineClear(city,a,b){
+  if(b.layer&&layerOf(a)!==layerOf(b))return false;
   const n=Math.ceil(Math.hypot(a.x-b.x,a.y-b.y)*3);
-  for(let i=1;i<=n;i++)if(blocked(city,a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n,.05))return false;
+  for(let i=1;i<=n;i++)if(blocked(city,a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n,.05,a.layer))return false;
   return true;
 }

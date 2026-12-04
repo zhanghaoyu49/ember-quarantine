@@ -27,7 +27,7 @@ function reachable(p){
 assert(city.buildings.length>=90&&city.buildings.length<=120);assert.equal(city.exits.length,3);
 assert.equal(new Set(searchPoints.map(p=>p.id)).size,searchPoints.length);
 assert.equal(city.boxes.length,searchPoints.length);
-for(const p of [...city.exits,...city.enemies,...city.boxes]){assert(!blocked(city,p.x,p.y),p.id);assert(reachable(p),p.id);}
+for(const p of [...city.exits,...city.enemies,...city.boxes].filter(p=>!p.layer)){assert(!blocked(city,p.x,p.y),p.id);assert(reachable(p),p.id);}
 for(const b of city.buildings.filter(b=>b.recess)){
  const x=b.x+b.w/2;assert(reachable({x,y:b.y+b.d+1}),b.uid);assert(reachable({x,y:b.y+b.d-b.recess+1}),b.uid);
 }

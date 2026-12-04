@@ -43,5 +43,5 @@ export function depart(s){
  for(const i of s.pocket.splice(0))if(!insert(safe,i))throw Error('安全箱空间不足');
  const entry=total([...Object.values(equipment),...bag.items,...safe.items]);
  const id=crypto.randomUUID();s.active={id,entry,carried:structuredClone([...Object.values(equipment),...bag.items]),safe:structuredClone(safe.items)};
- return {id,entry,equipment,bag,safe};
+ return {id,entry,equipment,bag,safe,intel:s.levels.intel};
 }

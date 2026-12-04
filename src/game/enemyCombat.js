@@ -1,3 +1,4 @@
+import {layerOf} from '../world/transit.js';
 import {dist} from './config.js';
 import {move,lineClear} from './city.js';
 
@@ -12,7 +13,7 @@ function damage(game,amount){
 }
 export function advanceEnemies(game,dt){
   const p=game.player;
-  const contacts=game.enemies.filter(e=>e.hp>0&&dist(e,p)<15&&Math.hypot(p.x-e.homeX,p.y-e.homeY)<(e.type==='boss'?24:19)&&lineClear(game.city,p,e))
+  const contacts=game.enemies.filter(e=>e.hp>0&&layerOf(e)===layerOf(p)&&dist(e,p)<15&&Math.hypot(p.x-e.homeX,p.y-e.homeY)<(e.type==='boss'?24:19)&&lineClear(game.city,p,e))
     .sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);
   for(const e of game.enemies){
     if(e.hp<=0)continue;
@@ -31,7 +32,7 @@ export function advanceEnemies(game,dt){
       if(e.strike){
         const point=e.strike;e.strike=null;
         game.fx.push({kind:'ring',x:point.x,y:point.y,life:.6,max:.6,color:'#ff633f'});
-        if(dist(point,p)<3.2){damage(game,24);game.notify('重装守卫 · 冲击波命中');}
+        if(layerOf(e)===layerOf(p)&&dist(point,p)<3.2){damage(game,24);game.notify('重装守卫 · 冲击波命中');}
       }else if(visible&&d<e.range+2){
         e.kick=.13;e.ammo--;damage(game,e.damage);
         game.fx.push({kind:'trace',x:e.x,y:e.y,tx:p.x,ty:p.y,life:.2,max:.2,color:'#ff6650'});

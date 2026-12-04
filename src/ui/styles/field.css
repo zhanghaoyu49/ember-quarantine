@@ -42,3 +42,6 @@
  #raid-pack footer,.gear-compare,#raid-pack .item-detail{grid-column:1/-1}
  #raid-pack[data-search=false] .pack-pair{grid-column:2;grid-row:1}
 }
+
+.mapbox{cursor:pointer;pointer-events:auto}.mapbox.expanded{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(76vw,76dvh,600px);z-index:3;background:#18292b;box-shadow:0 6px 25px #0009}
+.mapbox.expanded canvas{width:100%;height:auto}.mapbox.expanded small{display:block}
