@@ -1,0 +1,289 @@
+{
+  "seeds": 80,
+  "byRegion": {
+    "south": {
+      "value": 282954,
+      "count": 1360,
+      "boxes": 17,
+      "average": 208,
+      "averageDistrict": 3537
+    },
+    "market": {
+      "value": 611824,
+      "count": 1200,
+      "boxes": 15,
+      "average": 510,
+      "averageDistrict": 7648
+    },
+    "homes": {
+      "value": 355051,
+      "count": 1200,
+      "boxes": 15,
+      "average": 296,
+      "averageDistrict": 4438
+    },
+    "medical": {
+      "value": 342048,
+      "count": 1200,
+      "boxes": 15,
+      "average": 285,
+      "averageDistrict": 4276
+    },
+    "metro": {
+      "value": 859084,
+      "count": 1440,
+      "boxes": 18,
+      "average": 597,
+      "averageDistrict": 10739
+    },
+    "freight": {
+      "value": 1303995,
+      "count": 1200,
+      "boxes": 15,
+      "average": 1087,
+      "averageDistrict": 16300
+    }
+  },
+  "containers": {
+    "medical": {
+      "samples": 1200,
+      "empty": 48,
+      "units": 2493,
+      "types": {
+        "wrap": 463,
+        "filter": 332,
+        "soap": 416,
+        "cap": 58,
+        "round": 41,
+        "water": 29,
+        "key": 43,
+        "wire": 34,
+        "kit": 418,
+        "watch": 42,
+        "trauma": 384,
+        "coil": 83,
+        "cell": 70,
+        "bolt": 38,
+        "cloth": 42
+      }
+    },
+    "military": {
+      "samples": 1460,
+      "empty": 28,
+      "units": 3269,
+      "types": {
+        "vest": 369,
+        "spring": 335,
+        "wrap": 434,
+        "kit": 51,
+        "reed": 354,
+        "coil": 104,
+        "cell": 9,
+        "lens": 87,
+        "board": 83,
+        "drive": 75,
+        "card": 79,
+        "chip": 86,
+        "motor": 96,
+        "kiln": 82,
+        "round": 390,
+        "cap": 35,
+        "gear": 91,
+        "orbit": 88,
+        "shell": 101,
+        "relay": 80,
+        "alloy": 84,
+        "bolt": 40,
+        "cloth": 12,
+        "wire": 16,
+        "soap": 16,
+        "key": 11,
+        "radio": 5,
+        "watch": 10,
+        "film": 7,
+        "tea": 4,
+        "water": 9,
+        "filter": 12,
+        "trauma": 9,
+        "jade": 5
+      }
+    },
+    "tools": {
+      "samples": 1900,
+      "empty": 17,
+      "units": 5643,
+      "types": {
+        "kit": 111,
+        "wrap": 53,
+        "cap": 47,
+        "gear": 635,
+        "bolt": 668,
+        "spring": 507,
+        "alloy": 667,
+        "bearing": 541,
+        "jade": 40,
+        "soap": 114,
+        "watch": 100,
+        "wire": 686,
+        "water": 55,
+        "coil": 162,
+        "cell": 62,
+        "card": 68,
+        "chip": 78,
+        "board": 67,
+        "drive": 77,
+        "motor": 79,
+        "kiln": 66,
+        "orbit": 92,
+        "shell": 77,
+        "key": 88,
+        "radio": 56,
+        "film": 61,
+        "cloth": 57,
+        "trauma": 64,
+        "relay": 73,
+        "round": 45,
+        "lens": 69,
+        "tea": 36,
+        "filter": 42
+      }
+    },
+    "loose": {
+      "samples": 480,
+      "empty": 0,
+      "units": 480,
+      "types": {
+        "kit": 12,
+        "cloth": 92,
+        "soap": 11,
+        "chip": 12,
+        "wire": 100,
+        "bolt": 118,
+        "trauma": 7,
+        "alloy": 10,
+        "kiln": 10,
+        "relay": 4,
+        "film": 3,
+        "wrap": 2,
+        "filter": 6,
+        "orbit": 6,
+        "radio": 2,
+        "card": 4,
+        "cap": 5,
+        "jade": 4,
+        "coil": 11,
+        "shell": 4,
+        "round": 3,
+        "watch": 10,
+        "gear": 8,
+        "board": 4,
+        "lens": 8,
+        "tea": 6,
+        "key": 8,
+        "water": 4,
+        "motor": 3,
+        "cell": 2,
+        "drive": 1
+      }
+    },
+    "locker": {
+      "samples": 880,
+      "empty": 39,
+      "units": 1803,
+      "types": {
+        "card": 219,
+        "film": 54,
+        "tea": 234,
+        "key": 267,
+        "watch": 278,
+        "wire": 42,
+        "cloth": 242,
+        "water": 238,
+        "chip": 13,
+        "jade": 47,
+        "radio": 59,
+        "soap": 46,
+        "lens": 17,
+        "relay": 16,
+        "drive": 16,
+        "board": 15
+      }
+    },
+    "terminal": {
+      "samples": 1520,
+      "empty": 27,
+      "units": 3557,
+      "types": {
+        "relay": 491,
+        "board": 415,
+        "drive": 415,
+        "key": 43,
+        "coil": 396,
+        "watch": 58,
+        "cell": 391,
+        "filter": 72,
+        "chip": 415,
+        "soap": 68,
+        "trauma": 68,
+        "card": 90,
+        "motor": 48,
+        "kiln": 41,
+        "jade": 57,
+        "tea": 39,
+        "kit": 60,
+        "lens": 97,
+        "shell": 42,
+        "film": 43,
+        "radio": 66,
+        "gear": 46,
+        "orbit": 45,
+        "alloy": 51
+      }
+    },
+    "vault": {
+      "samples": 160,
+      "empty": 0,
+      "units": 559,
+      "types": {
+        "drive": 178,
+        "lens": 51,
+        "coil": 23,
+        "kiln": 14,
+        "board": 17,
+        "motor": 17,
+        "shell": 19,
+        "relay": 16,
+        "coin": 39,
+        "orbit": 58,
+        "jade": 29,
+        "seal": 26,
+        "alloy": 9,
+        "chip": 37,
+        "gear": 12,
+        "card": 14
+      }
+    }
+  },
+  "body": {
+    "scout": {
+      "count": 80,
+      "value": 30102,
+      "mean": 376
+    },
+    "guard": {
+      "count": 80,
+      "value": 83300,
+      "mean": 1041
+    },
+    "boss": {
+      "count": 80,
+      "value": 450651,
+      "mean": 5633
+    }
+  },
+  "plans": {
+    "拾荒": 970,
+    "战术": 2085,
+    "重装": 3320
+  }
+}

@@ -9,10 +9,12 @@ export const tables={
  vault:['加密保险柜',1.1,3,['coin','jade','chip','orbit','seal','lens']],
  loose:['散落物资',0,1,['wire','bolt','cloth']]
 };
-export function prepare(box,kind,random,guaranteed=[],regional=[]){
+export function prepare(box,kind,random,guaranteed=[],regional=[],rule){
   const [,delay,max,pool]=tables[kind],types=[...guaranteed];
-  for(let n=kind==='loose'?1:Math.floor(random()*(max+1));n>0;n--){
-    const source=regional.length&&random()<.35?regional:pool;
+  const draws=kind==='loose'?1:rule?max:Math.floor(random()*(max+1));
+  for(let n=0;n<draws;n++){
+    if(rule&&kind!=='loose'&&random()>rule.fill)continue;
+    const source=regional.length&&random()<(rule?.regional??.35)?regional:pool;
     types.push(source[Math.floor(random()*source.length)]);
   }
   return Object.assign(box,{kind,delay,contents:types.map(t=>instance(t,t==='round'?12:1,{found:true})),revealed:0,progress:0,opened:false});

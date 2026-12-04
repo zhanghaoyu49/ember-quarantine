@@ -1,3 +1,4 @@
+import {yieldRules,salvageRates} from './districtEconomy.js';
 import {layerOf} from '../world/transit.js';
 import {grid,insert,transfer,consume} from './inventory.js';
 import {items,instance,healing,total} from './items.js';
@@ -10,7 +11,7 @@ export class RaidPack{
     this.game=game;this.bag=grid(3,4);this.safe=grid(1,1,true);this.search=null;this.panel=false;this.revision=0;this.spent=[];this.finds=[];
     insert(this.bag,instance('round',60));insert(this.bag,instance('round',60));insert(this.bag,instance('kit',2));
     game.city.boxes.forEach(box=>{
-      prepare(box,box.table,game.random,box.fixed,districts[box.region].pool);
+      prepare(box,box.table,game.random,box.fixed,districts[box.region].pool,yieldRules[box.region]);
     });
   }
   get loot(){return [...this.bag.items,...this.safe.items,...Object.values(this.game.equipment).filter(Boolean)].flatMap(i=>i.found?[{...i,magazine:(i.magazine||[]).filter(l=>l.found)}]:(i.magazine||[]).filter(l=>l.found));}
@@ -54,6 +55,7 @@ export class RaidPack{
   ground(i){const b=prepare({x:this.game.player.x,y:this.game.player.y,layer:this.game.player.layer},'loose',this.game.random);b.discarded=true;b.contents=[i];b.opened=true;b.revealed=1;
     this.game.city.boxes.push(b);}
   corpse(enemy){const b=prepare({x:enemy.x,y:enemy.y,layer:enemy.layer},'body',this.game.random,enemy.type==='boss'?['core',enemy.outfit.weapon,enemy.outfit.armor,'drive']:[enemy.outfit.weapon,enemy.outfit.armor,enemy.outfit.helmet,'round']);const gun=b.contents.find(i=>i.type===enemy.outfit.weapon);
+    for(const i of b.contents)if(items[i.type].equip)i.salvageRate=salvageRates[enemy.type];
     gun.loaded=enemy.ammo??6;gun.magazine=gun.loaded?[{type:'round',qty:gun.loaded,found:true}]:[];
     b.boss=enemy.type==='boss';this.game.city.boxes.push(b);}
 }

@@ -35,5 +35,5 @@ export function instance(type,qty=1,extra={}){
   if(!items[type]||!Number.isInteger(qty)||qty<1||qty>items[type].stack)throw Error('物品数量无效');
   return {id:crypto.randomUUID(),type,qty,...extra};
 }
-export const worth=i=>(i.bound?0:items[i.type].value*i.qty)+(i.magazine||[]).reduce((v,lot)=>v+(lot.bound?0:lot.qty*items.round.value),0);
+export const worth=i=>(i.bound?0:Math.round(items[i.type].value*i.qty*(i.salvageRate??1)))+(i.magazine||[]).reduce((v,lot)=>v+(lot.bound?0:lot.qty*items.round.value),0);
 export const total=list=>list.reduce((s,i)=>s+worth(i),0);
