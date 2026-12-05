@@ -31,13 +31,14 @@ function path(g,to){
  const steps=[];for(let i=end;i!==start;i=prev[i])steps.push({x:i%size,y:Math.floor(i/size)});
  return steps.reverse();
 }
-export function* playRoute(g,index,perTick=false){
+export function* playRoute(g,index,perTick=false,observer=null){
  const p=g.player,dt=.05,visited=new Set(),log={distance:0,maxStep:0,searches:[],rooms:[],districts:[],stairs:[],stops:[],samples:[]};
  let ticks=0,damage=0;
  function* step(input={}){
   const x=p.x,y=p.y,hp=p.hp;
   if(p.hp<69&&p.med)g.heal();
   const danger=g.target();
+  observer?.(g,log,danger);
   if(!input.quiet&&danger&&(p.ammo||p.reserve)){input.fire=true;input.auto=true;}
   if(!danger&&p.ammo<g.stats[2]*.5&&p.reserve)g.reload();
   g.step(dt,{x:0,y:0,...input});
@@ -87,7 +88,21 @@ export function* playRoute(g,index,perTick=false){
   }else if(id.startsWith('stairs')){
    const before=layerOf(p);g.interact();if(before===layerOf(p))throw Error('Stair missed '+id);log.stairs.push(place.id);
   }else if(id==='warden'){
-   while(!g.bossDead)yield* step();
+   while(!g.bossDead){
+    const boss=g.enemies.find(e=>e.type==='boss');
+    if(boss.strike&&dist(boss.strike,p)<3.5){
+     let evade=null;
+     for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const end={x:p.x+dx*3.8,y:p.y+dy*3.8};
+      if(!blocked(g.city,end.x,end.y,.55)&&lineClear(g.city,p,end)&&(!evade||dist(end,boss.strike)>evade.score))
+       evade={score:dist(end,boss.strike),x:(dx-dy)*Math.SQRT1_2,y:(dx+dy)*Math.SQRT1_2};
+     }if(evade){yield* step(evade);continue;}
+    }
+    if(!g.target()){
+     const near=path(g,boss)[0];if(near){const dx=near.x-p.x,dy=near.y-p.y,n=Math.hypot(dx,dy);yield* step({x:(dx-dy)*Math.SQRT1_2/n,y:(dx+dy)*Math.SQRT1_2/n});continue;}
+    }
+    yield* step();
+   }
   }else{
    g.interact();if(!g.extract)throw Error('Extraction missed '+id);
    while(g.mode==='playing')yield* step();

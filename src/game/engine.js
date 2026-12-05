@@ -1,3 +1,4 @@
+import {tuned} from '../raid/modules.js';
 import {profiles,hitDamage} from './engagement.js';
 import {wear} from '../raid/workshop.js';
 import {service} from '../raid/balance.js';
@@ -37,7 +38,7 @@ export class Game {
       refreshEquipment(this);
       const gun=this.equipment.weapon;
       this.player.ammo=gun.loaded||0;
-      const load=Math.min(this.stats[2]-this.player.ammo,this.player.reserve);
+      const load=Math.max(0,Math.min(this.stats[2]-this.player.ammo,this.player.reserve));
       this.pack.loadAmmo(load);this.player.ammo+=load;gun.loaded=this.player.ammo;
     }
     refreshEquipment(this);this.mode='playing';this.notify('行动开始 · 搜索附近物资箱');}
@@ -56,7 +57,7 @@ export class Game {
     if(exit){if(!this.value){this.notify('背包为空 · 至少带出一件物资');return;}this.extract=3;this.notify('撤离启动 · 留在区域内 3 秒');}
     else this.notify('靠近物资箱或撤离点后再交互');
   }
-  reload(){const p=this.player;if(this.equipment.weapon&&this.mode==='playing'&&p.ammo<this.stats[2]&&p.reserve>0&&!p.reload){p.reload=this.stats[3];this.notify('正在换弹');}}
+  reload(){const p=this.player;if(this.equipment.weapon&&this.mode==='playing'&&p.ammo<this.stats[2]&&p.reserve>0&&!p.reload){this.stats=tuned(gear[this.equipment.weapon.type],this.equipment.weapon);p.reloadDuration=this.stats[3];p.reload=this.stats[3];this.notify('正在换弹');}}
   heal(){const p=this.player;if(this.mode!=='playing')return;if(p.med>0&&p.hp<100){const item=this.pack.bag.items.find(i=>i.type===this.pack.medType)||this.pack.bag.items.find(i=>healing[i.type]);this.pack.use(item.type,1);p.hp=Math.min(100,p.hp+healing[item.type]);this.notify('已使用医疗品');}else this.notify(p.hp===100?'生命已满':'医疗包不足');}
   target(){const p=this.player;return this.enemies.filter(e=>e.hp>0&&layerOf(e)===layerOf(p)&&dist(e,p)<this.stats[4]&&lineClear(this.city,p,e)).sort((a,b)=>dist(a,p)-dist(b,p))[0];}
   shoot(aim,auto=false){

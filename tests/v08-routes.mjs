@@ -1,7 +1,7 @@
 import {chromium} from 'playwright';
 import {writeFile} from 'node:fs/promises';
 const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-background-timer-throttling','--disable-renderer-backgrounding']});
-const results=[];
+const results=[],outputDir=process.env.EVIDENCE_DIR||'docs/v08';
 try{for(const index of (process.env.ROUTE==null?[0,1,2]:[Number(process.env.ROUTE)])){
  const page=await browser.newPage({viewport:{width:960,height:600}});
  page.on('pageerror',e=>console.error(e.message));
@@ -35,6 +35,6 @@ try{for(const index of (process.env.ROUTE==null?[0,1,2]:[Number(process.env.ROUT
  await page.waitForFunction(()=>!!JSON.parse(localStorage.getItem('ember-shelter-v5')).last?.win);
  const settlement=await page.evaluate(()=>JSON.parse(localStorage.getItem('ember-shelter-v5')));
  results.push({...result,seed:806+index,entry:settlement.last.entry,net:settlement.last.net,cashAfter:settlement.cash,spent:settlement.last.spent,kept:settlement.last.kept.map(({type,qty})=>({type,qty}))});
- await page.screenshot({path:'docs/v08/route-'+index+'-extraction.jpg',quality:83});
- await writeFile(process.env.ROUTE==null?'docs/v08/routes.json':'/tmp/eq8-route-'+index+'.json',JSON.stringify(results,null,2));console.log(index,result.timeSeconds,result.kills,result.core);await page.close();
+ await page.screenshot({path:outputDir+'/route-'+index+'-extraction.jpg',quality:83});
+ await writeFile(process.env.ROUTE==null?outputDir+'/browser-routes.json':outputDir+'/browser-route-'+index+'.json',JSON.stringify(results,null,2));console.log(index,result.timeSeconds,result.kills,result.core);await page.close();
 }}finally{await browser.close();}

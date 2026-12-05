@@ -1,0 +1,822 @@
+[
+  {
+    "width": 1280,
+    "height": 800,
+    "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "ms": 361.65,
+    "fps": 2.765104382690447,
+    "frames": [
+      116.60000000000036,
+      16.699999999999818,
+      333.39999999999964,
+      499.90000000000055,
+      633.3999999999996,
+      316.60000000000036,
+      333.2999999999993,
+      416.60000000000036,
+      450,
+      83.39999999999964,
+      633.3000000000011,
+      316.59999999999854,
+      50,
+      350,
+      383.3000000000011,
+      383.2999999999993,
+      383.3000000000011,
+      400.09999999999854,
+      333.2000000000007,
+      800
+    ],
+    "spawn": {
+      "geometries": 213,
+      "textures": 10,
+      "calls": 100,
+      "triangles": 39372,
+      "heap": 81021422
+    },
+    "laps": [
+      [
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 4.6,
+          "nextFrameMs": 449.9,
+          "geometries": 213,
+          "textures": 10,
+          "calls": 96,
+          "triangles": 39244,
+          "heap": 61086291
+        },
+        {
+          "x": 117,
+          "y": 86,
+          "layer": "platform",
+          "submitMs": 1058.6,
+          "nextFrameMs": 33.2,
+          "geometries": 249,
+          "textures": 11,
+          "calls": 69,
+          "triangles": 4580,
+          "heap": 65096400
+        },
+        {
+          "x": 224,
+          "y": 25,
+          "layer": "street",
+          "submitMs": 836.4,
+          "nextFrameMs": 16.7,
+          "geometries": 299,
+          "textures": 10,
+          "calls": 156,
+          "triangles": 46810,
+          "heap": 83251165
+        },
+        {
+          "x": 48,
+          "y": 106,
+          "layer": "street",
+          "submitMs": 120.2,
+          "nextFrameMs": 516.6,
+          "geometries": 294,
+          "textures": 14,
+          "calls": 85,
+          "triangles": 42058,
+          "heap": 57587638
+        },
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 1245.3,
+          "nextFrameMs": 33.3,
+          "geometries": 294,
+          "textures": 12,
+          "calls": 96,
+          "triangles": 39244,
+          "heap": 68027122
+        }
+      ],
+      [
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 1.4,
+          "nextFrameMs": 400.1,
+          "geometries": 294,
+          "textures": 12,
+          "calls": 96,
+          "triangles": 39244,
+          "heap": 70140523
+        },
+        {
+          "x": 117,
+          "y": 86,
+          "layer": "platform",
+          "submitMs": 10.4,
+          "nextFrameMs": 299.9,
+          "geometries": 288,
+          "textures": 12,
+          "calls": 69,
+          "triangles": 4580,
+          "heap": 71244639
+        },
+        {
+          "x": 224,
+          "y": 25,
+          "layer": "street",
+          "submitMs": 85,
+          "nextFrameMs": 383.3,
+          "geometries": 299,
+          "textures": 10,
+          "calls": 156,
+          "triangles": 46810,
+          "heap": 62367295
+        },
+        {
+          "x": 48,
+          "y": 106,
+          "layer": "street",
+          "submitMs": 83.4,
+          "nextFrameMs": 983.3,
+          "geometries": 294,
+          "textures": 14,
+          "calls": 85,
+          "triangles": 42058,
+          "heap": 70848039
+        },
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 1286.2,
+          "nextFrameMs": 16.7,
+          "geometries": 294,
+          "textures": 12,
+          "calls": 96,
+          "triangles": 39244,
+          "heap": 83894443
+        }
+      ],
+      [
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 2.6,
+          "nextFrameMs": 333.3,
+          "geometries": 292,
+          "textures": 12,
+          "calls": 94,
+          "triangles": 39196,
+          "heap": 86604331
+        },
+        {
+          "x": 117,
+          "y": 86,
+          "layer": "platform",
+          "submitMs": 5.8,
+          "nextFrameMs": 299.9,
+          "geometries": 288,
+          "textures": 12,
+          "calls": 69,
+          "triangles": 4580,
+          "heap": 87658703
+        },
+        {
+          "x": 224,
+          "y": 25,
+          "layer": "street",
+          "submitMs": 89.4,
+          "nextFrameMs": 166.6,
+          "geometries": 299,
+          "textures": 10,
+          "calls": 156,
+          "triangles": 46810,
+          "heap": 60474447
+        },
+        {
+          "x": 48,
+          "y": 106,
+          "layer": "street",
+          "submitMs": 90.7,
+          "nextFrameMs": 416.6,
+          "geometries": 294,
+          "textures": 14,
+          "calls": 85,
+          "triangles": 42058,
+          "heap": 70622299
+        },
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 1334.3,
+          "nextFrameMs": 16.8,
+          "geometries": 292,
+          "textures": 12,
+          "calls": 94,
+          "triangles": 39196,
+          "heap": 83611895
+        }
+      ],
+      [
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 33.4,
+          "nextFrameMs": 1033.3,
+          "geometries": 292,
+          "textures": 12,
+          "calls": 94,
+          "triangles": 39196,
+          "heap": 62661306
+        },
+        {
+          "x": 117,
+          "y": 86,
+          "layer": "platform",
+          "submitMs": 11.7,
+          "nextFrameMs": 300,
+          "geometries": 288,
+          "textures": 12,
+          "calls": 69,
+          "triangles": 4580,
+          "heap": 54437014
+        },
+        {
+          "x": 224,
+          "y": 25,
+          "layer": "street",
+          "submitMs": 89,
+          "nextFrameMs": 150,
+          "geometries": 299,
+          "textures": 10,
+          "calls": 156,
+          "triangles": 46810,
+          "heap": 70945834
+        },
+        {
+          "x": 48,
+          "y": 106,
+          "layer": "street",
+          "submitMs": 69.6,
+          "nextFrameMs": 483.3,
+          "geometries": 294,
+          "textures": 14,
+          "calls": 85,
+          "triangles": 42058,
+          "heap": 86254746
+        },
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 1302.8,
+          "nextFrameMs": 16.7,
+          "geometries": 292,
+          "textures": 12,
+          "calls": 94,
+          "triangles": 39196,
+          "heap": 99037443
+        }
+      ],
+      [
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 1.6,
+          "nextFrameMs": 333.3,
+          "geometries": 292,
+          "textures": 12,
+          "calls": 94,
+          "triangles": 39196,
+          "heap": 55099835
+        },
+        {
+          "x": 117,
+          "y": 86,
+          "layer": "platform",
+          "submitMs": 3.7,
+          "nextFrameMs": 316.6,
+          "geometries": 288,
+          "textures": 12,
+          "calls": 69,
+          "triangles": 4580,
+          "heap": 56087903
+        },
+        {
+          "x": 224,
+          "y": 25,
+          "layer": "street",
+          "submitMs": 103.8,
+          "nextFrameMs": 166.7,
+          "geometries": 303,
+          "textures": 11,
+          "calls": 161,
+          "triangles": 47572,
+          "heap": 72626995
+        },
+        {
+          "x": 48,
+          "y": 106,
+          "layer": "street",
+          "submitMs": 86.5,
+          "nextFrameMs": 433.3,
+          "geometries": 298,
+          "textures": 15,
+          "calls": 85,
+          "triangles": 42058,
+          "heap": 87828607
+        },
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 1279.4,
+          "nextFrameMs": 16.7,
+          "geometries": 296,
+          "textures": 13,
+          "calls": 94,
+          "triangles": 39196,
+          "heap": 100423328
+        }
+      ],
+      [
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 8.9,
+          "nextFrameMs": 350,
+          "geometries": 292,
+          "textures": 12,
+          "calls": 94,
+          "triangles": 39196,
+          "heap": 55209503
+        },
+        {
+          "x": 117,
+          "y": 86,
+          "layer": "platform",
+          "submitMs": 5.2,
+          "nextFrameMs": 166.7,
+          "geometries": 288,
+          "textures": 12,
+          "calls": 69,
+          "triangles": 4580,
+          "heap": 56191739
+        },
+        {
+          "x": 224,
+          "y": 25,
+          "layer": "street",
+          "submitMs": 100.1,
+          "nextFrameMs": 66.7,
+          "geometries": 299,
+          "textures": 10,
+          "calls": 156,
+          "triangles": 46810,
+          "heap": 72335539
+        },
+        {
+          "x": 48,
+          "y": 106,
+          "layer": "street",
+          "submitMs": 48.7,
+          "nextFrameMs": 50,
+          "geometries": 294,
+          "textures": 14,
+          "calls": 85,
+          "triangles": 42058,
+          "heap": 63090489
+        },
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 1322,
+          "nextFrameMs": 16.7,
+          "geometries": 292,
+          "textures": 12,
+          "calls": 94,
+          "triangles": 39196,
+          "heap": 68055697
+        }
+      ]
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "ms": 135.825,
+    "fps": 7.362414872078042,
+    "frames": [
+      333.3000000000002,
+      50,
+      233.29999999999927,
+      50,
+      133.30000000000018,
+      200,
+      16.699999999999818,
+      133.30000000000018,
+      133.30000000000018,
+      133.30000000000018,
+      150,
+      116.69999999999982,
+      133.30000000000018,
+      150.09999999999945,
+      133.30000000000018,
+      116.60000000000036,
+      150,
+      100,
+      116.69999999999982,
+      133.30000000000018
+    ],
+    "spawn": {
+      "geometries": 218,
+      "textures": 10,
+      "calls": 110,
+      "triangles": 41798,
+      "heap": 97712140
+    },
+    "laps": [
+      [
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 4.9,
+          "nextFrameMs": 99.9,
+          "geometries": 218,
+          "textures": 10,
+          "calls": 106,
+          "triangles": 41670,
+          "heap": 99851850
+        },
+        {
+          "x": 117,
+          "y": 86,
+          "layer": "platform",
+          "submitMs": 365.3,
+          "nextFrameMs": 16.6,
+          "geometries": 232,
+          "textures": 11,
+          "calls": 52,
+          "triangles": 4176,
+          "heap": 103672030
+        },
+        {
+          "x": 224,
+          "y": 25,
+          "layer": "street",
+          "submitMs": 139.7,
+          "nextFrameMs": 16.6,
+          "geometries": 290,
+          "textures": 10,
+          "calls": 155,
+          "triangles": 47590,
+          "heap": 122008691
+        },
+        {
+          "x": 48,
+          "y": 106,
+          "layer": "street",
+          "submitMs": 52,
+          "nextFrameMs": 200.1,
+          "geometries": 286,
+          "textures": 11,
+          "calls": 85,
+          "triangles": 42594,
+          "heap": 109168769
+        },
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 491.1,
+          "nextFrameMs": 16.7,
+          "geometries": 290,
+          "textures": 12,
+          "calls": 106,
+          "triangles": 41670,
+          "heap": 115700137
+        }
+      ],
+      [
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 6.8,
+          "nextFrameMs": 100,
+          "geometries": 285,
+          "textures": 12,
+          "calls": 101,
+          "triangles": 41598,
+          "heap": 117747619
+        },
+        {
+          "x": 117,
+          "y": 86,
+          "layer": "platform",
+          "submitMs": 12.2,
+          "nextFrameMs": 166.8,
+          "geometries": 279,
+          "textures": 12,
+          "calls": 52,
+          "triangles": 4176,
+          "heap": 118818519
+        },
+        {
+          "x": 224,
+          "y": 25,
+          "layer": "street",
+          "submitMs": 74.7,
+          "nextFrameMs": 16.7,
+          "geometries": 293,
+          "textures": 10,
+          "calls": 158,
+          "triangles": 47626,
+          "heap": 105289683
+        },
+        {
+          "x": 48,
+          "y": 106,
+          "layer": "street",
+          "submitMs": 88.6,
+          "nextFrameMs": 200.1,
+          "geometries": 286,
+          "textures": 11,
+          "calls": 85,
+          "triangles": 42594,
+          "heap": 115697499
+        },
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 415.9,
+          "nextFrameMs": 33.3,
+          "geometries": 285,
+          "textures": 12,
+          "calls": 101,
+          "triangles": 41598,
+          "heap": 122197707
+        }
+      ],
+      [
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 10.9,
+          "nextFrameMs": 149.9,
+          "geometries": 287,
+          "textures": 12,
+          "calls": 103,
+          "triangles": 41610,
+          "heap": 124826783
+        },
+        {
+          "x": 117,
+          "y": 86,
+          "layer": "platform",
+          "submitMs": 3.4,
+          "nextFrameMs": 116.6,
+          "geometries": 279,
+          "textures": 12,
+          "calls": 52,
+          "triangles": 4176,
+          "heap": 125797935
+        },
+        {
+          "x": 224,
+          "y": 25,
+          "layer": "street",
+          "submitMs": 121.3,
+          "nextFrameMs": 16.6,
+          "geometries": 290,
+          "textures": 10,
+          "calls": 155,
+          "triangles": 47590,
+          "heap": 111990083
+        },
+        {
+          "x": 48,
+          "y": 106,
+          "layer": "street",
+          "submitMs": 110.9,
+          "nextFrameMs": 183.3,
+          "geometries": 286,
+          "textures": 11,
+          "calls": 85,
+          "triangles": 42594,
+          "heap": 122234591
+        },
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 556.3,
+          "nextFrameMs": 16.6,
+          "geometries": 287,
+          "textures": 12,
+          "calls": 103,
+          "triangles": 41610,
+          "heap": 128701631
+        }
+      ],
+      [
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 3.3,
+          "nextFrameMs": 150.1,
+          "geometries": 282,
+          "textures": 12,
+          "calls": 98,
+          "triangles": 41538,
+          "heap": 131028799
+        },
+        {
+          "x": 117,
+          "y": 86,
+          "layer": "platform",
+          "submitMs": 8.6,
+          "nextFrameMs": 83.4,
+          "geometries": 279,
+          "textures": 12,
+          "calls": 52,
+          "triangles": 4176,
+          "heap": 131978655
+        },
+        {
+          "x": 224,
+          "y": 25,
+          "layer": "street",
+          "submitMs": 154.6,
+          "nextFrameMs": 16.6,
+          "geometries": 293,
+          "textures": 10,
+          "calls": 158,
+          "triangles": 47626,
+          "heap": 117925011
+        },
+        {
+          "x": 48,
+          "y": 106,
+          "layer": "street",
+          "submitMs": 138.2,
+          "nextFrameMs": 183.3,
+          "geometries": 286,
+          "textures": 11,
+          "calls": 85,
+          "triangles": 42594,
+          "heap": 128011955
+        },
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 515,
+          "nextFrameMs": 16.7,
+          "geometries": 282,
+          "textures": 12,
+          "calls": 98,
+          "triangles": 41538,
+          "heap": 134316651
+        }
+      ],
+      [
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 2.8,
+          "nextFrameMs": 166.7,
+          "geometries": 287,
+          "textures": 12,
+          "calls": 103,
+          "triangles": 41610,
+          "heap": 136693416
+        },
+        {
+          "x": 117,
+          "y": 86,
+          "layer": "platform",
+          "submitMs": 8.3,
+          "nextFrameMs": 116.8,
+          "geometries": 279,
+          "textures": 12,
+          "calls": 52,
+          "triangles": 4176,
+          "heap": 137641856
+        },
+        {
+          "x": 224,
+          "y": 25,
+          "layer": "street",
+          "submitMs": 183.9,
+          "nextFrameMs": 16.6,
+          "geometries": 294,
+          "textures": 12,
+          "calls": 161,
+          "triangles": 48354,
+          "heap": 124010256
+        },
+        {
+          "x": 48,
+          "y": 106,
+          "layer": "street",
+          "submitMs": 49.6,
+          "nextFrameMs": 216.6,
+          "geometries": 290,
+          "textures": 13,
+          "calls": 85,
+          "triangles": 42594,
+          "heap": 69566018
+        },
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 500.8,
+          "nextFrameMs": 16.6,
+          "geometries": 291,
+          "textures": 14,
+          "calls": 103,
+          "triangles": 41610,
+          "heap": 75866195
+        }
+      ],
+      [
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 5.9,
+          "nextFrameMs": 116.6,
+          "geometries": 282,
+          "textures": 12,
+          "calls": 98,
+          "triangles": 41538,
+          "heap": 78626326
+        },
+        {
+          "x": 117,
+          "y": 86,
+          "layer": "platform",
+          "submitMs": 5.8,
+          "nextFrameMs": 150,
+          "geometries": 279,
+          "textures": 12,
+          "calls": 52,
+          "triangles": 4176,
+          "heap": 79579299
+        },
+        {
+          "x": 224,
+          "y": 25,
+          "layer": "street",
+          "submitMs": 120.9,
+          "nextFrameMs": 33.3,
+          "geometries": 293,
+          "textures": 10,
+          "calls": 158,
+          "triangles": 47626,
+          "heap": 65876275
+        },
+        {
+          "x": 48,
+          "y": 106,
+          "layer": "street",
+          "submitMs": 91.1,
+          "nextFrameMs": 266.7,
+          "geometries": 286,
+          "textures": 11,
+          "calls": 85,
+          "triangles": 42594,
+          "heap": 76061059
+        },
+        {
+          "x": 8,
+          "y": 243,
+          "layer": "street",
+          "submitMs": 496.7,
+          "nextFrameMs": 16.7,
+          "geometries": 282,
+          "textures": 12,
+          "calls": 98,
+          "triangles": 41538,
+          "heap": 82376699
+        }
+      ]
+    ]
+  }
+]

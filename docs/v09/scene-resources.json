@@ -1,0 +1,101 @@
+{
+  "memory": [
+    {
+      "scene": "convoy",
+      "geometry": 257,
+      "textures": 11,
+      "drawCalls": 140,
+      "triangles": 57272,
+      "heap": 60385754
+    },
+    {
+      "scene": "drop",
+      "geometry": 281,
+      "textures": 12,
+      "drawCalls": 94,
+      "triangles": 61704,
+      "heap": 66632352
+    },
+    {
+      "scene": "power",
+      "geometry": 244,
+      "textures": 11,
+      "drawCalls": 98,
+      "triangles": 43092,
+      "heap": 57170683
+    },
+    {
+      "scene": "cache",
+      "geometry": 259,
+      "textures": 11,
+      "drawCalls": 100,
+      "triangles": 57376,
+      "heap": 71621271
+    },
+    {
+      "scene": "elite",
+      "geometry": 265,
+      "textures": 11,
+      "drawCalls": 110,
+      "triangles": 42396,
+      "heap": 73450222
+    },
+    {
+      "scene": "hospital",
+      "geometry": 288,
+      "textures": 15,
+      "drawCalls": 89,
+      "triangles": 43122,
+      "heap": 56890727
+    },
+    {
+      "scene": "platform",
+      "geometry": 314,
+      "textures": 16,
+      "drawCalls": 69,
+      "triangles": 4580,
+      "heap": 58400610
+    },
+    {
+      "scene": "control",
+      "geometry": 315,
+      "textures": 16,
+      "drawCalls": 50,
+      "triangles": 4086,
+      "heap": 59192106
+    },
+    {
+      "scene": "warden1",
+      "geometry": 361,
+      "textures": 11,
+      "drawCalls": 158,
+      "triangles": 47066,
+      "heap": 58876465
+    },
+    {
+      "scene": "warden2",
+      "geometry": 361,
+      "textures": 11,
+      "drawCalls": 158,
+      "triangles": 47066,
+      "heap": 56445640
+    },
+    {
+      "scene": "warden3",
+      "geometry": 361,
+      "textures": 11,
+      "drawCalls": 154,
+      "triangles": 46774,
+      "heap": 56249579
+    },
+    {
+      "scene": "mobile",
+      "geometry": 268,
+      "textures": 10,
+      "drawCalls": 153,
+      "triangles": 47554,
+      "heap": 102654621
+    }
+  ],
+  "errors": []
+}

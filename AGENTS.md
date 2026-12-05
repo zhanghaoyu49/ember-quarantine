@@ -49,3 +49,11 @@
 - 修改点位后执行 npm test，以半米采样分别验证上锁与开锁后的通行。不得把物资、门禁或敌人状态放到可卸载的渲染区块。
 - 本地开发服开启 ?qa 后，可指定 raidQA.seed 和 raidQA.tuning 的 hp、count。发布构建不暴露该接口。测路线运行 node tests/v08-routes.mjs，QA_URL 可指定本地地址。脚本在新的浏览器上下文使用独立测试档。
 - 地图区截图使用 tests/v08-visual.mjs。路线脚本只经移动、搜索、装备和结算接口推进，截图取景与路线计时分开。性能用 SAMPLE=expanded node tests/v08-performance.mjs 测量，在相同设备、窗口和画质对照。
+
+## V0.9 战局、经济与回归
+
+- 局前种子保存在 offer，出击转入 active.seed。界面和地图共用 src/operations/events.js。事件的搜索结果归本局容器所有，切换渲染区块须保留实例。
+- 配件实例随主武器存放。改变容量后按原弹药批次退还余额，保留绑定和搜获标记。结算只经 settle，档案只登记，首次迁移前备份旧档。
+- 设施成本、样本补货及损耗参数在 src/raid/balance.js。改平衡后运行 node tests/v09-economy.mjs、node tests/v09-combat.mjs 和 node tests/v09-routes.mjs。
+- 浏览器路线、取景、性能脚本分别为 tests/v08-routes.mjs、tests/v09-gallery.mjs 和 tests/v09-performance.mjs。启动开发服，QA_URL 指向带 ?qa 的地址，浏览器路线另设 EVIDENCE_DIR=docs/v09。性能测量应独占渲染环境。
+- 发布前执行 npm ci、npm test、npm run build、npm run test:browser，并验证公网版本号和 WebGL 出击。软件渲染、自动玩家、实物设备与真人游玩分别记录。

@@ -2,7 +2,7 @@ import {workshopView} from './workshopView.js';
 import {changeModule,repair} from '../raid/workshop.js';
 import {archiveView} from './archiveView.js';
 import {objectives} from '../operations/archive.js';
-import {operationsView} from './operationsView.js';
+import {operationsView,paintBrief} from './operationsView.js';
 import {lobby,fitting} from './lobby.js';
 import {stockUI} from './warehouseView.js';
 import {reportView} from './reportView.js';
@@ -11,7 +11,7 @@ import {patch} from './domPatch.js';
 import {items,total} from '../raid/items.js';
 import {presets,supply,depart,relief} from '../raid/loadout.js';
 import {claim,deposit} from '../raid/economy.js';
-import {readSave,transact,recoverBackup,BACKUP} from '../raid/save.js';
+import {readSave,transact,recoverBackup,recoverV09,V09_BACKUP,BACKUP} from '../raid/save.js';
 import {settle} from '../raid/settlement.js';
 
 import {upgrade,craft} from '../raid/hideout.js';
@@ -52,7 +52,7 @@ export function shelter(game,launch){
    content=stock.draw(s);
   }else if(tab==='bench'){content=workshopView(s,benchId,socket);
   }else if(tab==='archive'){content=archiveView(s);
-  }else if(tab==='intel'){content=operationsView(s)+btn('plan','准备战备 →');
+  }else if(tab==='intel'){content=operationsView(s);
   }else if(tab==='shop'){
    content=shop.draw(s);
   }else if(tab==='facilities'){content=facilitiesView(s,station);
@@ -60,6 +60,7 @@ export function shelter(game,launch){
   }
   host.dataset.tab=tab;
   patch(host,'<div class="shelter-shell"><header><strong class="wordmark"><i></i>余烬封锁区</strong><nav>'+Object.entries(sections).map(([k,v])=>btn(k,v,'aria-current="'+(k===tab)+'"')).join('')+(s.last?btn('report','行动记录'):'')+'</nav><div class="accounts"><span><small>可用现金</small><b id="cash">'+money(s.cash)+'</b></span><span><small>仓库估值</small><b>'+money(total(s.stock))+'</b></span></div></header><main>'+content+'</main><output role="status">'+status+'</output></div>');
+  if(tab==='intel')paintBrief(host.querySelector('.brief-atlas'),s);
   window.dispatchEvent(new Event('shelterview'));
 
  }
@@ -121,7 +122,8 @@ export function shelter(game,launch){
  host.hidden=false;
  transact(()=>{}).then(draw).catch(e=>{
   host.textContent='存档读取失败 · '+e.message;
-  if(localStorage.getItem(BACKUP)){const b=document.createElement('button');b.textContent='从 V0.5 备份恢复';host.append(b);
+  if(localStorage.getItem(V09_BACKUP)){const b=document.createElement('button');b.textContent='恢复进入 V0.9 前的资产';host.append(b);b.onclick=()=>{if(window.confirm('保留当前故障档副本并恢复原档？')){recoverV09(localStorage);location.reload();}};}
+  else if(localStorage.getItem(BACKUP)){const b=document.createElement('button');b.textContent='从 V0.5 备份恢复';host.append(b);
    b.onclick=()=>{if(window.confirm('保留当前故障档副本，并恢复迁移前的资产？')){recoverBackup(localStorage);location.reload();}};}
  });
  window.addEventListener('storage',()=>{if(!host.hidden)draw();});

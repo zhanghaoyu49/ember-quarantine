@@ -25,6 +25,7 @@ export function activate(city,seed){
  city.operations=operations(seed).map(e=>{
   const b=city.boxes.find(b=>b.id===e.site),s=eventTypes[e.kind];
   Object.assign(b,{eventId:e.id,table:s.table,kind:s.table,fixed:[...s.goods],key:e.kind==='cache'?'key':b.key});
+  if(e.kind==='cache')b.fixed.push(seed%2?'map':'idol');
   if(e.kind==='elite'){
    const guard=city.enemies.find(a=>a.type==='guard'&&a.region===e.region);
    if(guard)Object.assign(guard,{x:b.x,y:b.y,elite:true});
@@ -38,4 +39,16 @@ export function brief(seed,intel){
   return {...e,title:intel>1?spec.name:spec.signal,where:regions[e.region].name,
    note:intel>2?spec.detail+' · 参考坐标 '+Math.round(b.x)+' / '+Math.round(b.y):intel===2?spec.detail:'区域内发现异常活动'};
  });
+}
+
+// Locate the parked convoy on open pavement adjacent to its searchable load.
+export function stagingArea(city,e){
+ if(e.kind!=='convoy')return e;
+ for(const r of [0,2,4,6,8,10,14])for(const [u,v] of [[0,1],[1,0],[-1,0],[0,-1],[1,1],[-1,-1]]){
+  const x=e.x+u*r,y=e.y+v*r;
+  if(x<3||x>248||y<4||y>245)continue;
+  if(city.solids.some(b=>x+.32<b.x+b.w&&x+2.42>b.x&&y-3<b.y+b.d&&y+5.8>b.y))continue;
+  return {x,y};
+ }
+ return e;
 }

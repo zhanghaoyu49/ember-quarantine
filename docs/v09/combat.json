@@ -85,7 +85,7 @@
     "rangeRatio": 0.35,
     "hp": 1200,
     "rounds": 156,
-    "seconds": 21.12
+    "seconds": 21.2
   },
   {
     "weapon": "pulse",
@@ -93,7 +93,7 @@
     "rangeRatio": 0.85,
     "hp": 1200,
     "rounds": 224,
-    "seconds": 30.72
+    "seconds": 30.88
   },
   {
     "weapon": "larch",
@@ -277,7 +277,7 @@
     "rangeRatio": 0.35,
     "hp": 1200,
     "rounds": 22,
-    "seconds": 24.38
+    "seconds": 24.44
   },
   {
     "weapon": "zenith",
@@ -285,6 +285,6 @@
     "rangeRatio": 0.85,
     "hp": 1200,
     "rounds": 22,
-    "seconds": 24.38
+    "seconds": 24.44
   }
 ]

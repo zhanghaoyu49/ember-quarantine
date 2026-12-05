@@ -10,7 +10,7 @@ export const objectives={
  signal:['应急现场','搜索一处动态事件物资点',r=>r.event]
 };
 export function archiveDefaults(s){
- s.archive??={raids:0,wins:0,areas:{},relics:{},jobs:{},history:[],selected:'return'};return s;
+ s.archive??={raids:0,wins:0,areas:{},relics:{},jobs:{},history:[],selected:'return'};s.archive.samples??={};return s;
 }
 export function record(s,id,g,summary){
  const a=archiveDefaults(s).archive;
@@ -20,6 +20,7 @@ export function record(s,id,g,summary){
   vault:!!g?.city?.boxes.some(b=>b.discovered&&b.table==='vault'),event:!!g?.city?.boxes.some(b=>b.eventId&&b.opened)};
  a.raids++;if(r.win)a.wins++;
  for(const area of r.areas)a.areas[area]=(a.areas[area]||0)+1;
+ for(const t of r.types)if(items[t].material)a.samples[t]=true;
  for(const t of r.types)if(items[t].category==='收藏')a.relics[t]??=a.raids;
  if(objectives[a.selected]?.[2](r)){r.completed=a.selected;a.jobs[a.selected]=(a.jobs[a.selected]||0)+1;}
  a.history.unshift(r);a.history.length=Math.min(a.history.length,60);

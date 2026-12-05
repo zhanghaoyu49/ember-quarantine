@@ -1,3 +1,4 @@
+import {stagingArea} from '../operations/events.js';
 import {freightHall} from '../world/setpieces.js';
 import {eventMarker} from '../operations/eventArt.js';
 import {cityScenery,releaseNode} from '../world/cityScenery.js';
@@ -69,7 +70,7 @@ export class Renderer3D {
   glowSprite(color,size){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:this.glow,color,blending:THREE.AdditiveBlending,transparent:true,opacity:.38,depthWrite:false,toneMapped:false}));s.scale.set(size,size,1);return s;}
   resetScene(g){
     for(const obj of this.eventNodes||[])releaseNode(obj);
-    this.eventNodes=g.city.operations.map(e=>{const obj=eventMarker(e);this.cityRoot.add(obj);return obj;});
+    this.eventNodes=g.city.operations.map(e=>{const obj=eventMarker(e),site=stagingArea(g.city,e);obj.position.set(site.x,0,site.y);this.cityRoot.add(obj);return obj;});
     // Replays reuse immutable scenery. Bind the new raid state to its models.
     if(this.city){
       this.city=g.city;

@@ -1,5 +1,5 @@
 import {modules} from './modules.js';
-import {trade} from './balance.js';
+import {trade,sampleSupplies} from './balance.js';
 import {items,instance,worth} from './items.js';
 import {warehouse} from './warehouse.js';
 import {slot,place} from './inventory.js';
@@ -7,7 +7,7 @@ export const capacity=s=>[0,64,108,168][s.levels.store];
 export const used=s=>s.stock.reduce((n,i)=>n+items[i.type].w*items[i.type].h,0);
 export const price=(type,s)=>Math.ceil(items[type].value*(items[type].use==='heal'?trade.medical[s.levels.med]:type==='round'?trade.round:items[type].equip==='weapon'?trade.weapon:trade.standard));
 export const unlock={larch:2,kiln:2,orbit:3,zenith:3,shell:3,trauma:2};
-export function allowed(s,type){return (modules[type]?.[2]||unlock[type]||1)<=s.levels[type==='trauma'?'med':'shop'];}
+export function allowed(s,type){if(sampleSupplies.includes(type))return !!s.archive?.samples?.[type];return (modules[type]?.[2]||unlock[type]||1)<=s.levels[type==='trauma'?'med':'shop'];}
 export function deposit(s,i){
  i.fresh||=!!i.found;i.found=false;for(const lot of i.magazine||[])lot.found=false;
  for(const j of s.stock.filter(j=>j.type===i.type&&!!j.bound===!!i.bound&&!!j.locked===!!i.locked)){

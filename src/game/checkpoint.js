@@ -10,9 +10,10 @@ function plate(text,w,h){
   ctx.strokeStyle='#d2af76';ctx.lineWidth=5;ctx.strokeRect(6,6,500,116);
   ctx.font='bold 85px sans-serif';ctx.fillStyle='#ffe5ab';ctx.textAlign='center';
   ctx.fillText(text,256,97,470);
-  ctx.restore();
   const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
-  return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));
+  sign.userData.ownsSignMaterial=true;
+  return sign;
 }
 
 export function gateAsset(){

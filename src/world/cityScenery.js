@@ -12,7 +12,10 @@ export function releaseNode(root){
  root.traverse(n=>{
   if(n.isSprite){n.material.map?.dispose();n.material.dispose();}
   else if(n.isInstancedMesh)n.dispose();
-  else n.geometry?.dispose();
+  else {
+   n.geometry?.dispose();
+   if(n.userData.ownsSignMaterial){n.material.map.dispose();n.material.dispose();}
+  }
  });
 }
 function shell(b){

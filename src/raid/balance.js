@@ -13,4 +13,6 @@ export const yields={
 };
 export const salvage={scout:.27,guard:.49,boss:.62};
 export const recoveredCoreRate=.36;
-export const service={cashPerPoint:.012,wearPerShot:.00035,wearPerDamage:.0014,minCondition:.35};
+export const service={repairFraction:.58,wearPerShot:.00035,wearPerDamage:.0014,minCondition:.35};
+// Suppliers can reproduce construction samples previously brought out alive.
+export const sampleSupplies=['bolt','wire','spring','bearing','gear','motor','filter','alloy','cell','relay','board','chip','drive','coil','cloth','soap','water'];

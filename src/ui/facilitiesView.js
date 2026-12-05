@@ -10,7 +10,7 @@ function source(t){
  return t==='core'?'北部货运区 · 重装守卫':point?districts[point.region].name+' · '+tables[point.table][0]:'城市搜索';
 }
 function requirements(s,parts){
- return Object.entries(parts).map(([t,n])=>{const have=count(s,t);return '<div class="material '+(have<n?'short':'')+'">'+icon(t)+'<span>'+items[t].name+'　'+have+' / '+n+'<small>'+(have<n?'缺 '+(n-have)+' · '+source(t):'已备齐')+'</small></span></div>';}).join('');
+ return Object.entries(parts).map(([t,n])=>{const have=count(s,t);return '<div class="material '+(have<n?'short':'')+'">'+icon(t)+'<span>'+items[t].name+'　'+have+' / '+n+'<small>'+(have<n?'缺 '+(n-have)+' · '+source(t)+(s.archive?.samples?.[t]?' · 商人可补购':''):'已备齐')+'</small></span></div>';}).join('');
 }
 export function facilitiesView(s,selected='store'){
  const key=selected,f=facilities[key],lv=s.levels[key],cost=f.cost[lv-1];

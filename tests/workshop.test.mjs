@@ -12,3 +12,8 @@ test('existing v8 document receives a backup without changing any stock instance
  const raw=JSON.stringify(s),m=new Map([[SAVE,raw]]),storage={getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)};
  commit(storage,()=>{});assert.equal(m.get('ember-shelter-before-v09'),raw);assert.deepEqual(readSave(storage).stock,s.stock);
 });
+test('recovery restores pre-v9 stock and keeps the damaged document for inspection',async()=>{
+ const {recoverV09}=await import('../src/raid/save.js');const data=readSave({getItem:()=>null});delete data.archive;
+ const m=new Map([[SAVE,'damaged'],['ember-shelter-before-v09',JSON.stringify(data)]]),storage={getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)};
+ recoverV09(storage);assert.equal(m.get(SAVE+'-recovery-copy'),'damaged');assert.deepEqual(readSave(storage).stock,data.stock);
+});

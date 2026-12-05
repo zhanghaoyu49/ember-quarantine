@@ -5,9 +5,9 @@ import {items,worth,total} from '../src/raid/items.js';
 import {readSave} from '../src/raid/save.js';
 import {presets,depart,supply,shortageCost,relief,listPlan} from '../src/raid/loadout.js';
 import {insert,consume} from '../src/raid/inventory.js';
-import {facilities,upgrade,needsFor,count} from '../src/raid/hideout.js';
+import {facilities,upgrade,needsFor,count,prerequisite} from '../src/raid/hideout.js';
 import {settle} from '../src/raid/settlement.js';
-import {sell,claim} from '../src/raid/economy.js';
+import {sell,claim,buy,price,allowed} from '../src/raid/economy.js';
 const plans=['拾荒','战术','重装'],regions=[['south'],['market','metro','medical','homes'],['metro','freight']];
 const samples=[],seeds=128,mean=a=>a.reduce((v,n)=>v+n,0)/a.length;
 const median=a=>[...a].sort((a,b)=>a-b)[Math.floor(a.length/2)];
@@ -19,11 +19,12 @@ for(let seed=0;seed<seeds;seed++){
 }
 const wealth=s=>s.cash+total([...s.stock,...s.pending,...s.pocket]);
 const output=[];
-for(let strategy=0;strategy<3;strategy++)for(const risk of [-.12,.08]){
- const trips=[],end=[],example=[],milestones=[];
+for(let policy=0;policy<4;policy++)for(const risk of [-.12,.08]){
+ const trips=[],end=[],example=[],milestones=[],completed=[];
  for(let seed=0;seed<seeds;seed++){
   const random=rng(3000+seed),s=readSave({getItem:()=>null});let wins=0,first=0,top=0;
   for(let n=1;n<=30;n++){
+   const strategy=policy<3?policy:wins<3?0:n%4===0?2:1;
    const before=wealth(s),desired=strategy===2&&s.levels.shop<3?1:strategy;
    s.plan={...presets[plans[desired]]};if(s.levels.med<2&&s.plan.med==='trauma')s.plan.med='kit';
    if(shortageCost(s)>s.cash)s.plan={...presets['拾荒']};
@@ -36,10 +37,13 @@ for(let strategy=0;strategy<3;strategy++)for(const risk of [-.12,.08]){
    const rngIndex=l=>Math.floor(random()*l),sample=samples[rngIndex(samples.length)],pool=sample.pools[strategy];
    const shots=consume(kit.bag.items,'round',Math.round([19,63,77][strategy]*(.65+random()*.7)));
    const meds=consume(kit.bag.items,s.plan.med,Math.floor(random()*[1.4,2.4,3][strategy]));
-   const finds=[];for(let k=0;k<[5,9,7][strategy];k++)finds.push(...pool[rngIndex(pool.length)]);
-   const win=random()<[.90,.77,.62][strategy]+risk;
+   const finds=[],available=[...pool];for(let k=0;k<[5,9,7][strategy];k++)finds.push(...available.splice(rngIndex(available.length),1)[0]);
+   const chance=[.90,.77,.62][strategy]+risk-(strategy===2&&kit.equipment.armor.type!=='shell'?.12:0);
+   const win=random()<chance;
    if(strategy===2&&win)finds.push(...sample.bodies[2]);else if(random()<.64)finds.push(...sample.bodies[Number(strategy>0)]);
-   const taken=[];for(const source of [...finds].sort((a,b)=>worth(b)/(items[b.type].w*items[b.type].h)-worth(a)/(items[a.type].w*items[a.type].h))){
+   const wanted=needsFor(s);
+   const priority=i=>worth(i)/(items[i.type].w*items[i.type].h)+(policy===3&&wanted[i.type]&&!s.archive.samples[i.type]?2500:0);
+   const taken=[];for(const source of [...finds].sort((a,b)=>priority(b)-priority(a))){
     const i={...structuredClone(source),id:crypto.randomUUID()};
     if(items[i.type].secure&&!kit.safe.items.length?insert(kit.safe,i):insert(kit.bag,i))taken.push(source);
    }
@@ -54,15 +58,21 @@ for(let strategy=0;strategy<3;strategy++)for(const risk of [-.12,.08]){
    });
    sell(s,sellable.map(i=>i.id));claim(s);
    for(const [k,f] of Object.entries(facilities)){
-    const cost=f.cost[s.levels[k]-1];if(cost&&s.cash>=cost[0]+300&&Object.entries(cost[1]).every(([t,v])=>count(s,t)>=v)){
+    const cost=f.cost[s.levels[k]-1];
+    if(cost&&policy===3&&!prerequisite(s,k)){
+     const missing=Object.entries(cost[1]).map(([t,n])=>[t,Math.max(0,n-count(s,t))]).filter(([,qty])=>qty);
+     if(missing.every(([t])=>allowed(s,t))&&s.cash>cost[0]+1000+missing.reduce((v,[t,n])=>v+price(t,s)*n,0))
+      for(const [t,qty] of missing)buy(s,t,qty);
+    }
+    if(cost&&s.cash>=cost[0]+300&&Object.entries(cost[1]).every(([t,v])=>count(s,t)>=v)){
      try{upgrade(s,k);}catch{continue;}if(!first)first=wins;if(!top&&s.levels[k]===3)top=wins;
     }
    }
    trips.push({net:operatingNet,win,minutes,shots,meds});
    if(seed===0)example.push({raid:n,wins,cash:s.cash,stock:total(s.stock),assets:wealth(s),levels:{...s.levels}});
   }
-  end.push(wealth(s));milestones.push([first||null,top||null]);
+  end.push(wealth(s));milestones.push([first||null,top||null]);completed.push(Object.values(s.levels).every(n=>n===3));
  }
- output.push({strategy:plans[strategy],assumedSuccess:[.90,.77,.62][strategy]+risk,samples:trips.length,failRate:1-mean(trips.map(t=>Number(t.win))),meanNet:mean(trips.map(t=>t.net)),medianNet:median(trips.map(t=>t.net)),netPerMinute:mean(trips.map(t=>t.net))/mean(trips.map(t=>t.minutes)),meanShots:mean(trips.map(t=>t.shots)),meanMeds:mean(trips.map(t=>t.meds)),medianAssetsAfter30:median(end),upgraded:milestones.filter(m=>m[0]!=null).length,level3:milestones.filter(m=>m[1]!=null).length,firstUpgradeMedian:median(milestones.flatMap(m=>m[0]?[m[0]]:[])),example});
+ output.push({strategy:plans[policy]||'轮换建设',assumedSuccess:policy<3?[.90,.77,.62][policy]+risk:null,risk,samples:trips.length,failRate:1-mean(trips.map(t=>Number(t.win))),meanNet:mean(trips.map(t=>t.net)),medianNet:median(trips.map(t=>t.net)),netPerMinute:mean(trips.map(t=>t.net))/mean(trips.map(t=>t.minutes)),meanShots:mean(trips.map(t=>t.shots)),meanMeds:mean(trips.map(t=>t.meds)),medianAssetsAfter30:median(end),allMax:completed.filter(Boolean).length,firstLevel3Median:median(milestones.flatMap(m=>m[1]?[m[1]]:[]))??null,upgraded:milestones.filter(m=>m[0]!=null).length,level3:milestones.filter(m=>m[1]!=null).length,firstUpgradeMedian:median(milestones.flatMap(m=>m[0]?[m[0]]:[])),example});
 }
 writeFileSync('docs/v09/economy.json',JSON.stringify({seeds,raidsPerSave:30,output},null,2)+'\n');

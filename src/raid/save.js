@@ -4,6 +4,7 @@ import {instance} from './items.js';
 import {deposit} from './economy.js';
 import {listPlan,presets} from './loadout.js';
 import {migrateWarehouse} from './warehouse.js';
+export const V09_BACKUP='ember-shelter-before-v09';
 export const BACKUP='ember-shelter-before-v6';
 export const SAVE='ember-shelter-v5';
 export function readSave(storage){
@@ -26,12 +27,20 @@ export function transact(fn){
 export function commit(storage,fn){
  const raw=storage.getItem(SAVE),s=readSave(storage);
  if(raw&&JSON.parse(raw).version===5&&!storage.getItem(BACKUP))storage.setItem(BACKUP,raw);
- if(raw&&!JSON.parse(raw).archive&&!storage.getItem('ember-shelter-before-v09'))storage.setItem('ember-shelter-before-v09',raw);
+ if(raw&&!JSON.parse(raw).archive&&!storage.getItem(V09_BACKUP))storage.setItem(V09_BACKUP,raw);
  const result=fn(s);storage.setItem(SAVE,JSON.stringify(s));return result;
 }
 export function recoverBackup(storage){
  const raw=storage.getItem(BACKUP);if(!raw)throw Error('未找到迁移备份');
  const restored=migrateWarehouse(JSON.parse(raw));
  const previous=storage.getItem(SAVE);if(previous)storage.setItem(SAVE+'-recovery-copy',previous);
+ storage.setItem(SAVE,JSON.stringify(restored));
+}
+
+export function recoverV09(storage){
+ const raw=storage.getItem(V09_BACKUP);
+ if(!raw)throw Error('未找到原始存档');
+ const restored=readSave({getItem:k=>k===SAVE?raw:null});
+ const current=storage.getItem(SAVE);if(current)storage.setItem(SAVE+'-recovery-copy',current);
  storage.setItem(SAVE,JSON.stringify(restored));
 }
