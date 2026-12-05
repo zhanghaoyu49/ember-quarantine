@@ -57,3 +57,9 @@
 - 设施成本、样本补货及损耗参数在 src/raid/balance.js。改平衡后运行 node tests/v09-economy.mjs、node tests/v09-combat.mjs 和 node tests/v09-routes.mjs。
 - 浏览器路线、取景、性能脚本分别为 tests/v08-routes.mjs、tests/v09-gallery.mjs 和 tests/v09-performance.mjs。启动开发服，QA_URL 指向带 ?qa 的地址，浏览器路线另设 EVIDENCE_DIR=docs/v09。性能测量应独占渲染环境。
 - 发布前执行 npm ci、npm test、npm run build、npm run test:browser，并验证公网版本号和 WebGL 出击。软件渲染、自动玩家、实物设备与真人游玩分别记录。
+
+## V1.0A 滨河城市关卡
+
+- 在 `src/world/geography.js` 维护区域边界、河道、桥梁、道路和公共用地。小地图、情报地图、地面纹理和 Canvas 回退共用这些坐标。
+- 在 `src/world/parcels.js` 按稳定 ID 配置地块。整幢可穿行建筑由 `access.js` 提供墙体，`riverArt.js` 按相同尺寸建模。添加道路或地块后验证路中心线、物资点、门禁和行动路线。
+- 运行 `npm test` 执行半米连通性与街区覆盖回归。完整路线使用 `ROUTE_REPORT=docs/v10a/routes.json node tests/v09-routes.mjs`。本地开发服运行时用 `QA_URL=http://127.0.0.1:4330/?qa node tests/v10a-gallery.mjs` 重拍白模、六区及手机横竖屏。

@@ -74,7 +74,7 @@ function updateHud(){
   $('value').textContent='¥'+game.value.toLocaleString();$('kills').textContent='击败 '+game.kills+' · 医疗 '+p.med;
   const z=regions[regionAt(p.x,p.y)];$('district').textContent=p.layer==='platform'?'地下维修线':z.name;
   const n=game.near();$('objective').textContent=game.value?'前往撤离点，或继续搜集':'搜集物资，安全撤离';
-  $('hint').textContent=game.bossDead?'重装守卫已击败 · 返回撤离点':(DISTRICT_INFO[z.name]||'北部货运区')+(z.name==='北部货运区'?' · 可选挑战':'');
+  $('hint').textContent=game.bossDead?'重装守卫已击败 · 返回撤离点':(DISTRICT_INFO[z.name]||'北部货运港')+(z.name==='北部货运港'?' · 可选挑战':'');
   const bag=game.pack.bag,used=bag.items.reduce((n,i)=>n+items[i.type].w*items[i.type].h,0);
   $('bag-toggle').textContent='背包 '+used+'/'+bag.w*bag.h;
   $('interact').textContent=n.action==='gate'?'解锁':n.action==='box'?(n.box.kind==='loose'?'拾取':'搜索'):n.action==='exit'?'撤离':n.action==='stairs'?(p.layer==='platform'?'上楼':'下楼'):'交互';

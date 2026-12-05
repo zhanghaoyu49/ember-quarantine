@@ -11,9 +11,9 @@ export function fitTestSave(s,index){
  s.plan={...presets[index===1?'战术':'重装'],weapon:index===1?'pulse':'kiln',rounds:index===1?144:120,meds:index===1?3:4};supply(s);
 }
 const stops=[
- ['triage-counter','mechanics-locker','south-4-0-supply','south-4-1-supply','south-3-0-supply','south-2-2-supply','south-1-0-supply','exit0'],
- ['triage-counter','south-4-1-supply','market-4-1-supply','market-2-2-supply','stairs0','platform-locker','platform-signal','stairs1','metro-4-0-supply','medical-2-2-supply','medical-1-0-supply','metro-1-0-supply','homes-1-0-supply','homes-2-2-supply','exit1'],
- ['mechanics-locker','south-2-0-supply','market-1-0-supply','stairs0','platform-locker','platform-relay','stairs2','freight-2-2-supply','freight-1-0-supply','warden','core','exit2']
+ ['triage-counter','mechanics-locker','south-triage-supply','south-repair-supply','south-mess-supply','south-camp-east-supply','south-aid-supply','exit0'],
+ ['triage-counter','south-repair-supply','market-grocer-supply','market-cinema-supply','stairs0','platform-locker','platform-signal','stairs1','metro-exchange-supply','medical-lab-supply','medical-emergency-supply','metro-substation-supply','homes-garage-supply','homes-bakery-supply','exit1'],
+ ['mechanics-locker','south-decon-supply','market-bookshop-supply','stairs0','platform-locker','platform-relay','stairs2','freight-bonded-supply','freight-cold-store-supply','warden','core','exit2']
 ];
 function path(g,to){
  const size=253,at=(x,y)=>x+y*size,p=g.player,start=at(Math.round(p.x),Math.round(p.y)),prev=new Int32Array(size*size).fill(-1);

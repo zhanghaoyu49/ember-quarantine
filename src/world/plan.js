@@ -1,51 +1,66 @@
 import {regions} from './districts.js';
-export const buildings=[],searchPoints=[],props=[],surfaces=[],encounters=[];
+import {parcels,forms,scaleOf} from './parcels.js';
+export const buildings=[],searchPoints=[],props=[],encounters=[];
 function supply(id,region,x,y,kind,extra={}){
  searchPoints.push({id,region,x,y,kind,table:kind,key:null,chance:1,alternates:[],fixed:[],...extra});
 }
-for(const [region,d] of Object.entries(regions)){
- const special=region==='freight',dense=region==='homes';
- for(let row=0;row<6;row++){
-  const street=d.y+row*21;
-  surfaces.push({x:d.x,y:street,w:84,d:d.road,type:'road'});
-  for(let col=0;col<3;col++){
-   const i=row*3+col,variant=(row*5+col*7+d.x/84)%6;
-   let x=d.x+11+col*27+(dense?row%2*2:0),y=street+d.road+1;
-   let w=(special?16:dense?12:14)+variant%4,depth=10+(row+col)%3;
-   if(special&&col===2&&row<2){x=row===0?242:241;w=8;}
-   if(region==='market'&&col===1&&row%2){x+=3;w-=2;}
-   if(region==='homes'&&row%2===0&&col===0){x+=3;w-=2;}
-   const room=[3,8,13].includes(i),id=region+'-'+row+'-'+col;
-   const b={id:buildings.length,uid:id,region,x,y,w,d:depth,h:3+(dense?3:1)+variant*.85,style:d.styles[(i+row)%3],sign:d.names[variant],c:d.color,kind:i%3,recess:room?Math.min(depth-3,6.5):0};
-   buildings.push(b);
-   if(room){
-    const type={medical:'plaza',homes:'plaza',market:'market',freight:'cargo',metro:'plaza',south:'checkpoint'}[region];
-    surfaces.push({x:x-.9,y:y+depth-.1,w:w+1.8,d:3.1,type});
-   }
-   if(col===0)surfaces.push({x:d.x+3,y:street,w:d.road,d:21,type:'road'});
-   if(i%6!==5){
-    const kind=i===13&&['metro','freight'].includes(region)?'vault':i===4?'loose':d.kinds[(i+row)%3];
-    const px=x+w*.52,py=y+depth+(room?-2:1.6);
-    supply(id+'-supply',region,px,py,kind,{room:room?id:null,key:kind==='vault'?(region==='metro'?'card':'key'):null,
-     alternates:room?[]:[{x:px+2,y:py}],fixed:kind==='vault'?['drive']:[]});
-   }
-   props.push([x+w-.9,y+depth+1.3,'lamp'],[x+w+2.3,y+depth*.6,d.props[(row+col)%3],i%2]);
+for(const [region,sites] of Object.entries(parcels)){
+ const district=regions[region];
+ for(const [index,[name,sign,x,y,w,d,h,style,form='block',room]] of sites.entries()){
+  const uid=region+'-'+name;
+  for(const [wing,[dx,dy,bw,bd]] of forms[form](w,d).entries()){
+   buildings.push({uid:wing?uid+'-'+wing:uid,id:buildings.length,region,site:uid,x:x+dx,y:y+dy,w:bw,d:bd,h:h*(wing?.82:1),
+    scale:scaleOf(w,d),form,style,interior:['hall','ward','shed'].includes(room)?room:null,
+    recess:room==='room'||room==='vault'?Math.min(6.5,bd-3):0,
+    sign,c:district.color,kind:index%3});
   }
- }
- for(let c=1;c<=2;c++)surfaces.push({x:d.x+c*27+3,y:d.y,w:d.road*.75,d:126,type:'road'});
- const total=d.scouts+d.guards;
- for(let i=0;i<total;i++){
-  const row=(i*5+2)%6,col=(i*7+1)%3;
-  encounters.push({region,id:region+'-patrol-'+i,type:i<d.scouts?'scout':'guard',x:d.x+5+col*27+(i>=6?3:0),y:d.y+row*21+5+(i>=6?6:0)});
+  const interior=['hall','ward','shed'].includes(room);
+  const kind=room==='vault'?'vault':index===1&&!room?'loose':district.kinds[index%3];
+  supply(uid+'-supply',region,x+w*.5,y+(interior?d*.55:room?d-2:d+1.7),kind,{
+   room:room?uid:null,key:room==='vault'?(region==='metro'?'card':'key'):null,
+   alternates:room?[]:[{x:x+w*.5+1.2,y:y+d+1.7}]
+  });
+  if(interior)for(const [tag,u,v,k] of [['east',.8,.75,district.kinds[0]],['west',.15,.25,district.kinds[1]]])
+   supply(uid+'-'+tag,region,x+w*u,y+d*v,k,{room:uid});
+  props.push([x+w+.8,y+d+1.5,'lamp']);
  }
 }
-encounters.push({id:'warden',region:'freight',type:'boss',x:225,y:23});
-surfaces.push({x:216,y:10,w:24,d:24,type:'cargo'});
-props.push([216,18,'container'],[234,25,'container',1],[220,32,'sandbags'],[237,16,'barrier']);
-props.push([8,233,'gate'],[3.2,246,'truck'],[12.7,247,'watchtower'],[5.5,239,'lamp'],[11.5,244,'car'],[239,5,'gate']);
+const outdoor={
+ south:[[14,219],[29,177],[54,193],[12,151]],
+ market:[[106,170],[113,181],[84,169],[143,205],[150,226]],
+ homes:[[204,196],[220,223],[235,171],[181,234],[217,143]],
+ medical:[[32,43],[50,79],[15,55],[61,103]],
+ metro:[[112,79],[119,33],[147,85],[106,96],[143,7]],
+ freight:[[203,28],[229,67],[201,92],[236,32],[164,72]]
+};
+for(const [region,sites] of Object.entries(outdoor))for(const [i,[x,y]] of sites.entries()){
+ supply(region+'-field-'+i,region,x,y,i===0?'loose':regions[region].kinds[i%3]);
+}
 supply('triage-counter','south',6.2,243,'medical',{fixed:['wrap'],drawLimit:0});
 supply('mechanics-locker','south',8,240,'tools',{fixed:['bolt','wire'],drawLimit:0});
-for(const [id,x,y,kind] of [['platform-signal',115,86,'terminal'],['platform-locker',86,144,'locker'],['platform-relay',165,45,'tools']])
+for(const [id,x,y,kind] of [['platform-signal',115,86,'terminal'],['platform-locker',86,144,'locker'],['platform-relay',165,45,'tools'],['platform-control',100,75,'terminal']])
  supply(id,'metro',x,y,kind,{layer:'platform',fixed:kind==='terminal'?['relay']:[]});
 
-supply('platform-control','metro',100,75,'terminal',{layer:'platform',fixed:['wire']});
+const patrols={
+ south:[[30,211],[38,194],[52,172],[20,151]],
+ market:[[79,159],[106,182],[113,196],[120,222],[144,206],[156,172],[134,146],[99,165],[137,226]],
+ medical:[[27,42],[47,71],[15,91],[33.5,83],[65,40],[51,101],[75,73],[62,84],[18,38]],
+ metro:[[94,83],[113,68],[117,92],[140,79],[120,31],[148,53],[110,91],[116.5,72],[139,18]],
+ homes:[[180,180],[214,173],[206,204],[231,217],[208,234],[242,153],[187,230],[213,209],[193,137]],
+ freight:[[186,36],[199,66],[237,94],[232,22],[218,37],[171,69],[203,83],[235,62],[198,10],[211,25],[227,91]]
+};
+for(const [region,points] of Object.entries(patrols))for(const [i,[x,y]] of points.entries()){
+ encounters.push({id:region+'-patrol-'+i,x,y,region,type:i<regions[region].scouts?'scout':'guard',
+  layer:region==='metro'&&(i===2||i===7)?'platform':undefined});
+}
+encounters.push({id:'warden',region:'freight',type:'boss',x:225,y:23});
+props.push([8,233,'gate'],[3.2,246,'truck'],[12.7,247,'watchtower'],[5.5,239,'lamp'],[11.5,244,'car'],[239,5,'gate']);
+for(const [kind,points] of Object.entries({
+ sandbags:[[15,232],[26,225],[31,213],[46,194],[22,178],[225,32]],
+ truck:[[36,216],[27,162],[172,92],[233,34]],watchtower:[[44,220],[55,185]],
+ marketstall:[[98,168],[102,168],[106,167],[111,168],[121,178],[119,180],[97,175]],
+ container:[[200,12],[204,12],[200,18],[205,19],[217,17],[235,25],[232,81],[235,81],[238,81],[168,58],[172,58]],
+ tree:[[16,147],[23,146],[39,145],[56,142],[63,139],[122,140],[130,141],[137,142],[145,145],[217,123],[228,120],[237,119],[186,192],[215,227],[36,35]],
+ car:[[21,160],[25,160],[29,160],[52,75],[58,75],[64,75],[214,182],[230,228],[126,244],[132,244]],
+ crane:[[207,7],[244,63]],barrier:[[17,222],[32,190],[185,99]],bus:[[97,83],[100,89]]
+}))for(const [x,y] of points)props.push([x,y,kind]);

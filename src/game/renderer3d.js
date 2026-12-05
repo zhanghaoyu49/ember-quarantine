@@ -1,3 +1,5 @@
+import {roads,inWater} from '../world/geography.js';
+import {civicWorks} from '../world/riverArt.js';
 import {stagingArea} from '../operations/events.js';
 import {freightHall} from '../world/setpieces.js';
 import {eventMarker} from '../operations/eventArt.js';
@@ -18,7 +20,6 @@ import { PostProcess,presets } from './postProcess.js';
 import { SIZE,SPAWN,dist,rng } from './config.js';
 import { Batch,mat,texture,label } from './art.js';
 import { makeActor,updateActor } from './actors3d.js';
-import { groundDetails } from './landmarks.js';
 const V=THREE.Vector3,v=new V(),target=new V(),plane=new THREE.Plane(new V(0,1,0),0),ray=new THREE.Raycaster();
 function ring(radius,color){const m=new THREE.Mesh(new THREE.RingGeometry(radius-.06,radius,64),new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,transparent:true,opacity:.85,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.065;return m;}
 function glowTexture(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.16,'rgba(255,255,255,.5)');g.addColorStop(.5,'rgba(255,255,255,.1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);}
@@ -80,11 +81,15 @@ export class Renderer3D {
     }
     this.city=g.city;this.crates=new Map();this.actors=[];this.markers=[];this.lamps=[];this.exits=[];
     const tex=texture(28);tex.repeat.set(72,72);const asphalt=new THREE.MeshStandardMaterial({color:0x56656b,map:tex,roughness:.69,metalness:.15});this.groundMaterial=asphalt;const ground=new THREE.Mesh(new THREE.PlaneGeometry(SIZE,SIZE),asphalt);ground.rotation.x=-Math.PI/2;ground.position.set(SIZE/2,-.035,SIZE/2);ground.receiveShadow=true;this.cityRoot.add(ground);
-    const a=new Batch(),r=rng(209),pave=mat(0x626f6e),curb=mat(0x78817c),roadmark=mat(0x9e9274),wet=mat(0x324b57,.19,.42);
+    const a=new Batch(),r=rng(209),pave=mat(0x626f6e),curb=mat(0x78817c),wet=mat(0x324b57,.19,.42);
     for(const b of g.city.buildings){const x=b.x-.4,z=b.y-.4;a.box(x+(b.w+.8)/2,-.012,z+(b.d+.8)/2,b.w+.8,.08,b.d+.8,pave);a.box(x+(b.w+.8)/2,.065,z+b.d+.8,b.w+.8,.07,.13,curb);a.box(x+b.w+.8,.065,z+(b.d+.8)/2,.13,.07,b.d+.8,curb);}
-    for(const p of g.city.surfaces.filter(s=>s.type==='road')){const horizontal=p.w>p.d;for(let k=2;k<(horizontal?p.w:p.d)-2;k+=4)a.box(horizontal?p.x+k:p.x+p.w/2,.037,horizontal?p.y+p.d/2:p.y+k,horizontal?1.5:.075,.013,horizontal?.075:1.5,roadmark);}
-    for(let i=0;i<130;i++){const lane=3+Math.floor(r()*12)*21,k=3+r()*246,x=i%2?lane+(r()-.5)*1.5:k,z=i%2?k:lane+(r()-.5)*1.5;a.box(x,.006,z,.4+r()*1.2,.012,.5+r()*1.4,wet,r()*Math.PI);if(i%5===0)a.box(x,.02,z,.45,.10,.25,mat(0x495651),r()*3);}
-    this.cityRoot.add(freightHall(),buildBackdrop(),streetSurface(g.city),towerBeam());this.cityRoot.add(groundDetails(g.city.surfaces));this.cityRoot.add(a.finish(false));
+    for(let i=0;i<130;i++){
+      const [width,points]=roads[Math.floor(r()*roads.length)],segment=Math.floor(r()*(points.length-1));
+      const [x0,z0]=points[segment],[x1,z1]=points[segment+1],t=r();
+      const x=x0+(x1-x0)*t+(r()-.5)*width*.6,z=z0+(z1-z0)*t;
+      if(!inWater(x,z))a.box(x,.01,z,.4+r()*1.2,.012,.5+r()*1.4,wet,r()*Math.PI);
+    }
+    this.cityRoot.add(freightHall(),buildBackdrop(),streetSurface(g.city),towerBeam());this.cityRoot.add(civicWorks());this.cityRoot.add(a.finish(false));
     this.gateArt=g.city.gates.map(gate=>{
       const frame=new Batch(),steel=mat(0x677676,.45,.5),amber=mat(0xf1ac5b,.5,0,1);
       for(let x=.3;x<gate.w;x+=.5)frame.box(x,.08,.12,.075,2.55,.1,steel);
@@ -125,7 +130,7 @@ export class Renderer3D {
     if(!below)this.scenery.update(p,this.mobile?28:38);
     for(const cell of this.scenery.active.values())for(const building of cell.buildings){
       const {b}=building;
-      building.obj.visible=!below&&Math.hypot(b.x+b.w/2-p.x,b.y+b.d/2-p.y)<(this.mobile?36:46);
+      building.obj.visible=!below&&Math.hypot(Math.max(b.x-p.x,p.x-b.x-b.w,0),Math.max(b.y-p.y,p.y-b.y-b.d,0))<(this.mobile?30:40);
       if(building.obj.visible)updateBuildingFade(building,p,towardsCamera,dt);
     }
     const closest=this.lamps.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);this.localLights.forEach((l,i)=>{const o=closest[i];l.intensity=o&&dist(o,p)<17?51:0;if(o){l.position.set(o.x+.55,3.15,o.y);l.color.set(regions[regionAt(o.x,o.y)].color);}});

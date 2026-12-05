@@ -28,7 +28,7 @@ function reachable(p){
  }
  return false;
 }
-assert(city.buildings.length>=90&&city.buildings.length<=120);assert.equal(city.exits.length,3);
+assert.equal(city.exits.length,3);
 assert.equal(new Set(searchPoints.map(p=>p.id)).size,searchPoints.length);
 assert.equal(city.boxes.length,searchPoints.length);
 flood();
@@ -42,5 +42,9 @@ for(const p of [...city.exits,...city.enemies,...city.boxes].filter(p=>!p.layer)
 for(const b of city.buildings.filter(b=>b.recess)){
  const x=b.x+b.w/2;assert(reachable({x,y:b.y+b.d+1}),b.uid);assert(reachable({x,y:b.y+b.d-b.recess+1}),b.uid);
 }
+for(const b of city.buildings.filter(b=>b.interior)){
+ const mid=b.x+b.w/2,side=b.y+b.d*.42+1.5;
+ for(const p of [{x:mid,y:b.y+b.d+1},{x:mid,y:b.y+b.d-1},{x:b.x+b.w+1,y:side},{x:b.x+b.w-1,y:side},{x:mid,y:b.y+b.d*.55}])assert(reachable(p),b.uid);
+}
 for(const p of [-1,SIZE+1])assert(blocked(city,p,42)&&blocked(city,42,p));
-console.log(JSON.stringify({size:SIZE,buildings:city.buildings.length,rooms:city.buildings.filter(b=>b.recess).length,searchPoints:city.boxes.length,enemies:city.enemies.length,exits:city.exits.length,connectedHalfMetreCells:end}));
+console.log(JSON.stringify({size:SIZE,buildingWings:city.buildings.length,fullDepthInteriors:city.buildings.filter(b=>b.interior).length,rooms:city.buildings.filter(b=>b.recess).length,searchPoints:city.boxes.length,enemies:city.enemies.length,exits:city.exits.length,connectedHalfMetreCells:end}));

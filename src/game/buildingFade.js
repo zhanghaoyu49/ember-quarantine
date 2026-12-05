@@ -9,6 +9,7 @@ export function prepareBuilding(obj){
   const bounds=new THREE.Box3().setFromObject(obj);
   const meshes=[],surfaces=[];
   obj.traverse(node=>{
+    if(node.userData.keepVisible)return;
     if(node.isMesh)meshes.push(node);
     if(node.isMesh||node.isSprite)surfaces.push({node,original:node.material});
   });

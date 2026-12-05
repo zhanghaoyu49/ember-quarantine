@@ -7,7 +7,7 @@ const clues=['南侧检查站的工具箱可取得紧固件。','商业街储物
 export const intelText=s=>clues.slice(0,s.levels.intel).join(' ');
 function source(t){
  const point=searchPoints.find(p=>tables[p.table][3].includes(t))||searchPoints.find(p=>districts[p.region].pool.includes(t));
- return t==='core'?'北部货运区 · 重装守卫':point?districts[point.region].name+' · '+tables[point.table][0]:'城市搜索';
+ return t==='core'?'北部货运港 · 重装守卫':point?districts[point.region].name+' · '+tables[point.table][0]:'城市搜索';
 }
 function requirements(s,parts){
  return Object.entries(parts).map(([t,n])=>{const have=count(s,t);return '<div class="material '+(have<n?'short':'')+'">'+icon(t)+'<span>'+items[t].name+'　'+have+' / '+n+'<small>'+(have<n?'缺 '+(n-have)+' · '+source(t)+(s.archive?.samples?.[t]?' · 商人可补购':''):'已备齐')+'</small></span></div>';}).join('');

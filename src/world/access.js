@@ -19,3 +19,18 @@ export function sideWalls(b){
  }
  return walls;
 }
+
+// Full-depth buildings use the same metres for rendered walls and collision.
+// Two breaks in the perimeter stay open between the street and the central aisle.
+export function interiorWalls(b){
+ const {x,y,w,d}=b,t=.35;
+ const walls=[];
+ const wall=(dx,dy,width,depth)=>walls.push({x:x+dx,y:y+dy,w:width,d:depth});
+ wall(0,0,w,t);wall(0,0,t,d);wall(w-t,0,t,d*.42);wall(w-t,d*.42+3,t,d*.58-3);
+ wall(0,d-t,w*.5-2,t);wall(w*.5+2,d-t,w*.5-2,t);
+ if(b.interior==='ward'){
+  for(const u of [.31,.66]){wall(w*u,0,t,d*.34);wall(w*u,d*.68,t,d*.32);}
+  wall(0,d*.43,w*.21,t);wall(w*.73,d*.6,w*.27,t);
+ }
+ return walls;
+}

@@ -1,3 +1,5 @@
+import {districts} from '../world/geography.js';
+import {districtBase,paintGround} from '../world/cartography.js';
 import {brief} from '../operations/events.js';
 import {buildings,searchPoints} from '../world/plan.js';
 import {regions} from '../world/districts.js';
@@ -10,10 +12,11 @@ export function operationsView(s){
 export function paintBrief(canvas,s){
  const c=canvas.getContext('2d'),signals=brief(s.active?.seed??s.offer,s.levels.intel);
  c.setTransform(2,0,0,2,0,0);c.fillStyle='#122428';c.fillRect(0,0,252,252);
+ districtBase(c,id=>signals.some(e=>e.region===id)?'#4e4634':'#213438');paintGround(c);
  for(const [id,d] of Object.entries(regions)){
-  const active=signals.some(e=>e.region===id);c.fillStyle=active?'#4e4634':'#213438';c.fillRect(d.x+1,d.y+1,82,124);
+  const active=signals.some(e=>e.region===id);const [cx,cy]=districts[id].center;
   c.fillStyle=active?'#877753':'#42595a';for(const b of buildings.filter(i=>i.region===id))c.fillRect(b.x,b.y,b.w,b.d);
-  c.fillStyle='#142324ed';c.fillRect(d.x+3,d.y+54,78,15);c.fillStyle=active?'#ffcb85':'#a3b7ad';c.font='bold 7px sans-serif';c.textAlign='center';c.fillText(d.name,d.x+42,d.y+64);
+  c.fillStyle='#142324ed';c.fillRect(cx-32,cy-9,64,13);c.fillStyle=active?'#ffcb85':'#a3b7ad';c.font='bold 7px sans-serif';c.textAlign='center';c.fillText(d.name,cx,cy);
  }
  if(s.levels.intel===3)for(const e of signals){
   const site=searchPoints.find(p=>p.id===e.site);if(!site)continue;

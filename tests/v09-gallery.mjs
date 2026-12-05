@@ -34,7 +34,7 @@ try{
     g.start(seed??808);const player=g.player;let x,y;
     if(seed!=null){const e=g.city.operations.find(e=>e.kind===name);x=e.x-1;y=e.y+2;}
     else if(name==='platform'||name==='control'){x=name==='platform'?117:101;y=name==='platform'?87:75;player.layer='platform';}
-    else if(name==='hospital'){const b=g.city.buildings.find(b=>b.uid==='medical-4-1');x=b.x+b.w*.42;y=b.y+b.d-2.4;}
+    else if(name==='hospital'){const b=g.city.buildings.find(b=>b.uid==='medical-emergency');x=b.x+b.w*.42;y=b.y+b.d-2.4;}
     else{const e=g.enemies.find(o=>o.type==='boss');x=224;y=25;e.x=225;e.y=20;
      const phase=name==='warden1'?1:name==='warden2'?2:3;e.hp=[1200,1100,690,280][phase];e.stage=phase;e.wind=phase===3?0:.8;e.strike=phase===3?null:{x,y};e.vent=phase===3?2:0;
     }

@@ -1,3 +1,6 @@
+import {paintGround} from '../world/cartography.js';
+import {cordon,piers} from '../world/geography.js';
+import {interiorWalls,sideWalls} from '../world/access.js';
 import {stairs,layerOf,track,platforms} from '../world/transit.js';
 import {drawMap} from '../world/atlas.js';
 // Canvas fallback: preserves the same world and combat state when WebGL is unavailable.
@@ -47,10 +50,21 @@ export class Renderer {
       if(Math.abs(x)%12<4&&Math.abs(y)%12<4 && (x< -4||x>SIZE+4||y< -4||y>SIZE+4))
         this.box(x,y,3,3.3,1.7,'#445664','#263746','#25313d');
     }
-    for(let x=minX;x<maxX;x+=2)for(let y=minY;y<maxY;y+=2){const road=g.city.surfaces.some(r=>r.type==='road'&&x>=r.x&&x<r.x+r.w&&y>=r.y&&y<r.y+r.d),v=(x*73+y*97)%4;this.ground(x,y,2.02,2.02,road?['#293943','#2b3c45','#283842','#30404a'][v]:['#414b4b','#3c4849','#3a4547','#424d4c'][v]);}
+    if(!this.streetPlan){
+      const base=document.createElement('canvas');base.width=base.height=1008;
+      const ctx=base.getContext('2d');ctx.scale(4,4);ctx.fillStyle='#414b4b';ctx.fillRect(0,0,SIZE,SIZE);paintGround(ctx,true);this.streetPlan=base;
+    }
+    const [ox,oy]=this.project(0,0);c.save();c.transform(this.scale,this.scale*.5,-this.scale,this.scale*.5,ox,oy);c.drawImage(this.streetPlan,0,0,SIZE,SIZE);c.restore();
     for(const e of g.city.exits){this.ring(e.x,e.y,2.6,'#79e8ba');this.ring(e.x,e.y,2.9+Math.sin(this.t*2)*.12,'#4bb58f80');this.glow(...this.project(e.x,e.y),75,'#42e8ae2d');this.label(e.x,e.y,0,e.name,'#a9f5ce');}for(const z of ZONES)if(dist(z,p)<23)this.label(z.x,z.y,0,z.name,'#9baeb0');const list=[],near=o=>Math.abs(o.x-p.x)<rad+7&&Math.abs(o.y-p.y)<rad+7;
     for(const gate of g.city.gates)if(gate.box.key&&near(gate))list.push({sort:gate.x+gate.y+gate.w,draw:()=>{this.box(gate.x,gate.y,gate.w,.2,2,'#546264','#455555','#718484');this.label(gate.handle.x,gate.handle.y,1.1,'门禁');}});
-    for(const b of g.city.buildings)if(near(b))list.push({sort:b.x+b.y+b.w+b.d,draw:()=>this.building(b.recess?{...b,d:b.d-b.recess}:b,p)});for(const o of g.city.props)if(near(o))list.push({sort:o.x+o.y,draw:()=>this.prop(o)});for(const b of g.city.boxes)if(layerOf(b)===layerOf(p)&&near(b)&&(b.kind!=='loose'||b.contents?.length))list.push({sort:b.x+b.y,draw:()=>{this.box(b.x-.45,b.y-.35,.9,.7,.55,b.opened?'#46524e':'#c9a45b','#66563a','#4a4838');if(!b.opened||b.contents?.length){this.glow(...this.project(b.x,b.y,.65),20,'#f1c46c48');if(dist(b,p)<8)this.label(b.x,b.y,1.05,'◆ 物资','#f1cb7d');}}});for(const e of g.enemies)if(layerOf(e)===layerOf(p)&&near(e))list.push({sort:e.x+e.y,draw:()=>this.actor(e)});list.push({sort:p.x+p.y,draw:()=>this.actor(p,true)});list.sort((a,b)=>a.sort-b.sort);list.forEach(o=>o.draw());
+    for(const b of g.city.buildings){
+      if(b.x>maxX||b.x+b.w<minX||b.y>maxY||b.y+b.d<minY)continue;
+      if(!b.interior)list.push({sort:b.x+b.y+b.w+b.d,draw:()=>this.building(b.recess?{...b,d:b.d-b.recess}:b,p)});
+      const walls=b.interior?interiorWalls(b):b.recess?sideWalls(b):[];
+      for(const r of walls)list.push({sort:r.x+r.y+r.w+r.d,draw:()=>this.box(r.x,r.y,r.w,r.d,1.7,b.c,'#465754','#394b4b')});
+    }
+    for(const r of [...cordon,...piers])if(near(r))list.push({sort:r.x+r.y,draw:()=>this.box(r.x,r.y,r.w,r.d,1.6,'#828578','#4b5355','#39484a')});
+    for(const o of g.city.props)if(near(o))list.push({sort:o.x+o.y,draw:()=>this.prop(o)});for(const b of g.city.boxes)if(layerOf(b)===layerOf(p)&&near(b)&&(b.kind!=='loose'||b.contents?.length))list.push({sort:b.x+b.y,draw:()=>{this.box(b.x-.45,b.y-.35,.9,.7,.55,b.opened?'#46524e':'#c9a45b','#66563a','#4a4838');if(!b.opened||b.contents?.length){this.glow(...this.project(b.x,b.y,.65),20,'#f1c46c48');if(dist(b,p)<8)this.label(b.x,b.y,1.05,'◆ 物资','#f1cb7d');}}});for(const e of g.enemies)if(layerOf(e)===layerOf(p)&&near(e))list.push({sort:e.x+e.y,draw:()=>this.actor(e)});list.push({sort:p.x+p.y,draw:()=>this.actor(p,true)});list.sort((a,b)=>a.sort-b.sort);list.forEach(o=>o.draw());
     for(const f of g.fx){c.save();c.globalAlpha=f.life/f.max;if(f.kind==='trace'){this.line(this.project(f.x,f.y,.85),this.project(f.tx,f.ty,.85),f.color,2);this.glow(...this.project(f.x,f.y,.85),20,'#ffc17066');}else this.ring(f.x,f.y,(1-f.life/f.max)*1.6+.3,f.color);c.restore();}
     c.strokeStyle='#aec5d21e';c.lineWidth=.7;c.beginPath();for(const [x,y,s] of this.rain){const px=(x*this.w+this.t*38*s)%this.w,py=(y*this.h+this.t*210*s)%this.h;c.moveTo(px,py);c.lineTo(px-7,py+19*s);}c.stroke();const v=c.createRadialGradient(this.w/2,this.h*.5,this.h*.18,this.w/2,this.h*.5,Math.max(this.w,this.h)*.67);v.addColorStop(0,'transparent');v.addColorStop(1,'#060c16b0');c.fillStyle=v;c.fillRect(0,0,this.w,this.h);
   }

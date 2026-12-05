@@ -1,13 +1,14 @@
+import {inWater,cordon,piers,bridgeRails} from '../world/geography.js';
 import {legs} from '../world/yard.js';
-import {lockedAt,sideWalls,vaultGates} from '../world/access.js';
+import {interiorWalls,lockedAt,sideWalls,vaultGates} from '../world/access.js';
 import {metroLayer,inTransit,stairs,layerOf} from '../world/transit.js';
 import { SIZE, EXITS, SPAWN } from './config.js';
 import {COVER_SIZES} from './layout.js';
 import * as plan from '../world/plan.js';
 import {collisionIndex} from '../world/spatial.js';
-export function blocked(city,x,y,r=.45,layer){
+export function blocked(city,x,y,r=.45,layer,sight=false){
   if(layer===metroLayer)return !inTransit(x,y,r);
-  return lockedAt(city,x,y,r)||x<r||y<r||x>SIZE-r||y>SIZE-r||(city.solidIndex?.(x,y,r)||city.solids).some(b=>x>b.x-r&&x<b.x+b.w+r&&y>b.y-r&&y<b.y+b.d+r);
+  return (!sight&&inWater(x,y,r))||lockedAt(city,x,y,r)||x<r||y<r||x>SIZE-r||y>SIZE-r||(city.solidIndex?.(x,y,r)||city.solids).some(b=>x>b.x-r&&x<b.x+b.w+r&&y>b.y-r&&y<b.y+b.d+r);
 }
 function intersects(a,b,pad=.1){
   return a.x<b.x+b.w+pad&&a.x+a.w+pad>b.x&&a.y<b.y+b.d+pad&&a.y+a.d+pad>b.y;
@@ -22,12 +23,14 @@ function nearbyFree(city,o){
 }
 export function createCity(random=()=>0){
   const buildings=plan.buildings.map(b=>({...b})),boxes=plan.searchPoints.map(b=>({...b}));
-  const city={buildings,props:[],boxes,enemies:[],exits:EXITS,covers:[],solids:[...buildings],surfaces:plan.surfaces};
+  const city={buildings,props:[],boxes,enemies:[],exits:EXITS,covers:[],solids:[...buildings]};
   for(const b of buildings.filter(b=>b.recess)){
     const back=b.d-b.recess;
     city.solids=city.solids.filter(s=>s!==b);
     city.solids.push({...b,d:back},...sideWalls(b));
   }
+  for(const b of buildings.filter(b=>b.interior)){city.solids=city.solids.filter(s=>s!==b);city.solids.push(...interiorWalls(b));}
+  city.solids.push(...cordon,...piers,...bridgeRails);
   city.solids.push(...legs.map(p=>({...p,material:'metal'})));
   const safe=[SPAWN,...EXITS,...stairs];
   for(const [x,y,kind,rot=0] of plan.props){
@@ -51,9 +54,7 @@ export function createCity(random=()=>0){
     return point;
   });
   city.enemies=plan.encounters.map(e=>{
-    if(e.id==='metro-patrol-7')return {...e,x:116.5,y:72,layer:metroLayer};
-    if(e.id==='metro-patrol-2')return {...e,x:117,y:92,layer:metroLayer};
-    if(e.id==='medical-patrol-3'){const b=buildings.find(b=>b.uid==='medical-1-0');return {...e,x:b.x+b.w/2,y:b.y+b.d-2};}
+    if(e.layer)return {...e};
     return nearbyFree(city,{...e,x:e.x+(random()-.5)*3,y:e.y+(random()-.5)*3});
   }).filter(Boolean);
   city.gates=vaultGates(city);return city;
@@ -65,6 +66,6 @@ export function move(city,o,dx,dy){
 export function lineClear(city,a,b){
   if(b.layer&&layerOf(a)!==layerOf(b))return false;
   const n=Math.ceil(Math.hypot(a.x-b.x,a.y-b.y)*3);
-  for(let i=1;i<=n;i++)if(blocked(city,a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n,.05,a.layer))return false;
+  for(let i=1;i<=n;i++)if(blocked(city,a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n,.05,a.layer,true))return false;
   return true;
 }

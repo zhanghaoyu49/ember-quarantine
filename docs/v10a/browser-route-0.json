@@ -1,0 +1,192 @@
+[
+  {
+    "distance": 240,
+    "maxStep": 0.267,
+    "searches": [
+      "triage-counter",
+      "mechanics-locker",
+      "south-triage-supply",
+      "south-repair-supply",
+      "south-mess-supply",
+      "south-camp-east-supply",
+      "south-aid-supply"
+    ],
+    "rooms": [
+      "south-triage",
+      "south-repair",
+      "south-aid"
+    ],
+    "districts": [
+      "south"
+    ],
+    "stairs": [],
+    "stops": [
+      "triage-counter",
+      "mechanics-locker",
+      "south-triage-supply",
+      "south-repair-supply",
+      "south-mess-supply",
+      "south-camp-east-supply",
+      "south-aid-supply",
+      "exit0"
+    ],
+    "samples": [
+      [
+        8,
+        13,
+        241,
+        "street"
+      ],
+      [
+        12,
+        29,
+        239,
+        "street"
+      ],
+      [
+        16,
+        24.5,
+        242,
+        "street"
+      ],
+      [
+        20,
+        24,
+        224.5,
+        "street"
+      ],
+      [
+        24,
+        26.5,
+        207,
+        "street"
+      ],
+      [
+        28,
+        19,
+        206.5,
+        "street"
+      ],
+      [
+        32,
+        22,
+        194,
+        "street"
+      ],
+      [
+        36,
+        28,
+        186,
+        "street"
+      ],
+      [
+        40,
+        36,
+        174,
+        "street"
+      ],
+      [
+        44,
+        56,
+        174,
+        "street"
+      ],
+      [
+        48,
+        40,
+        175,
+        "street"
+      ],
+      [
+        52,
+        23,
+        172,
+        "street"
+      ],
+      [
+        56,
+        15,
+        173,
+        "street"
+      ],
+      [
+        60,
+        12,
+        156,
+        "street"
+      ]
+    ],
+    "timeSeconds": 63.22,
+    "mode": "win",
+    "kills": 4,
+    "shots": 18,
+    "medical": [],
+    "damageTaken": 0,
+    "healthAtExit": 100,
+    "boss": false,
+    "core": false,
+    "lootEstimate": 1105,
+    "wallSeconds": 59.79,
+    "wallet": 0,
+    "seed": 806,
+    "entry": 0,
+    "net": 1105,
+    "cashAfter": 0,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 18
+      }
+    ],
+    "kept": [
+      {
+        "type": "reed",
+        "qty": 1
+      },
+      {
+        "type": "vest",
+        "qty": 1
+      },
+      {
+        "type": "cap",
+        "qty": 1
+      },
+      {
+        "type": "sack",
+        "qty": 1
+      },
+      {
+        "type": "round",
+        "qty": 12
+      },
+      {
+        "type": "wrap",
+        "qty": 2
+      },
+      {
+        "type": "wrap",
+        "qty": 2
+      },
+      {
+        "type": "wire",
+        "qty": 1
+      },
+      {
+        "type": "bolt",
+        "qty": 1
+      },
+      {
+        "type": "reed",
+        "qty": 1
+      },
+      {
+        "type": "kit",
+        "qty": 1
+      },
+      {
+        "type": "reed",
+        "qty": 1
+      }
+    ]
+  }
+]

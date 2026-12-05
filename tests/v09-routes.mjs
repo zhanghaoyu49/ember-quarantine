@@ -14,4 +14,4 @@ for(const [index,seed,under] of [[0,806],[0,902],[1,807],[1,910],[2,808],[2,919]
  const end=g.mode==='win'||g.mode==='lose'?settle(s,kit.id,g):null;
  rows.push({seed,route:index,underEquipped:!!under,result:g.mode,seconds:+g.elapsed.toFixed(1),distance:+log.distance.toFixed(1),regions:[...g.visited],searched:log.searches.length,encountered:contacts.size,kills:g.kills,shots:g.shots,spent:g.pack.spent,estimate:g.value,net:end?.net,bossSeconds:last===null?null:+(last-first).toFixed(1),stages:g.bossDead?3:boss.stage,problem});
 }
-writeFileSync('docs/v09/routes.json',JSON.stringify(rows,null,2)+'\n');console.table(rows.map(({seed,result,seconds,bossSeconds,problem})=>({seed,result,seconds,bossSeconds,problem})));
+writeFileSync(process.env.ROUTE_REPORT||'docs/v09/routes.json',JSON.stringify(rows,null,2)+'\n');console.table(rows.map(({seed,result,seconds,bossSeconds,problem})=>({seed,result,seconds,bossSeconds,problem})));

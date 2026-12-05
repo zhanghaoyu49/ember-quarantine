@@ -1,3 +1,4 @@
+import {paintGround} from '../world/cartography.js';
 import * as THREE from 'three';
 import { Batch,mat } from './art.js';
 import { rng,SIZE } from './config.js';
@@ -77,7 +78,7 @@ export function fitTower(group){
 export function streetSurface(city){
   const c=document.createElement('canvas');c.width=c.height=2048;
   const ctx=c.getContext('2d'),s=c.width/SIZE,r=rng(243);
-  ctx.scale(s,s);
+  ctx.scale(s,s);paintGround(ctx,true);
   for(const b of [...city.buildings,...city.covers]){
     for(let k=8;k>0;k--){
       const pad=k*.087;ctx.fillStyle='rgba(8,12,17,.055)';

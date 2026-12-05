@@ -1,3 +1,4 @@
+import {inWater} from '../world/geography.js';
 import {rng} from '../game/config.js';
 import {regions} from '../world/districts.js';
 import {searchPoints} from '../world/plan.js';
@@ -47,6 +48,7 @@ export function stagingArea(city,e){
  for(const r of [0,2,4,6,8,10,14])for(const [u,v] of [[0,1],[1,0],[-1,0],[0,-1],[1,1],[-1,-1]]){
   const x=e.x+u*r,y=e.y+v*r;
   if(x<3||x>248||y<4||y>245)continue;
+  if([x+.32,x+2.42].some(u=>[y-3,y+1,y+5.8].some(v=>inWater(u,v))))continue;
   if(city.solids.some(b=>x+.32<b.x+b.w&&x+2.42>b.x&&y-3<b.y+b.d&&y+5.8>b.y))continue;
   return {x,y};
  }

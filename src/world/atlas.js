@@ -1,3 +1,6 @@
+import {interiorWalls} from './access.js';
+import {districts} from './geography.js';
+import {districtBase,paintGround} from './cartography.js';
 import {regions,SIZE} from './districts.js';
 import {stairs,layerOf,track,platforms} from './transit.js';
 const resources={south:'补给 / 紧固件',market:'民用 / 收藏',homes:'钥匙 / 日用品',medical:'药品 / 滤芯',metro:'芯片 / 门禁卡',freight:'军备 / 合金'};
@@ -8,15 +11,17 @@ export function atlasBase(canvas,city,layer,expanded,intel){
   c.strokeStyle='#718b86';c.lineWidth=5.6;c.beginPath();track.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();
   c.fillStyle='#758b86';for(const p of platforms)c.fillRect(p.x,p.y,p.w,p.d);
  }else{
-  for(const d of Object.values(regions)){c.fillStyle=d.color+'25';c.fillRect(d.x,d.y,84,126);}
-  c.fillStyle='#455350';for(const r of city.surfaces)c.fillRect(r.x,r.y,r.w,r.d);
-  for(const b of city.buildings){c.fillStyle=b.recess?'#8b9c85':'#6a7776';c.fillRect(b.x,b.y,b.w,b.d);}
+  districtBase(c,id=>regions[id].color+'25');paintGround(c);
+  for(const b of city.buildings){
+   c.fillStyle=b.recess||b.interior?'#8b9c85':'#6a7776';c.fillRect(b.x,b.y,b.w,b.d);
+   if(b.interior){c.fillStyle='#d3cbb4';for(const r of interiorWalls(b))c.fillRect(r.x,r.y,Math.max(.58,r.w),Math.max(.58,r.d));}
+  }
  }
  if(expanded){c.textAlign='center';for(const [id,d] of Object.entries(regions)){
   if(layer==='platform'&&id!=='metro')continue;
-  c.fillStyle='#122023e0';c.fillRect(d.x+10,d.y+53,64,intel>1?17:11);
-  c.fillStyle=d.color;c.font='bold 6px sans-serif';c.fillText(d.name,d.x+42,d.y+61);
-  if(intel>1){c.font='4px sans-serif';c.fillStyle='#d5ddd4';c.fillText(resources[id],d.x+42,d.y+68);}
+  const [cx,cy]=districts[id].center;c.fillStyle='#122023e0';c.fillRect(cx-32,cy-10,64,intel>1?17:11);
+  c.fillStyle=d.color;c.font='bold 6px sans-serif';c.fillText(d.name,cx,cy-2);
+  if(intel>1){c.font='4px sans-serif';c.fillStyle='#d5ddd4';c.fillText(resources[id],cx,cy+5);}
  }}
  for(const p of stairs){c.fillStyle='#75b8d9';c.fillRect(p.x-1.7,p.y-1.7,3.4,3.4);}
  if(layer!=='platform')for(const e of city.exits){c.strokeStyle='#98f2b7';c.lineWidth=1.5;c.beginPath();c.arc(e.x,e.y,3,0,Math.PI*2);c.stroke();if(expanded){c.textAlign=e.x>210?'right':'left';c.font='bold 4.5px sans-serif';c.fillStyle='#c4f6cd';c.fillText(e.name,e.x,e.y+8);}}

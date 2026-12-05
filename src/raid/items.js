@@ -30,7 +30,7 @@ for(const [type,[name,socket,level,value]] of Object.entries(modules)){
 const construction=new Set(['bolt','wire','spring','bearing','gear','motor','filter','alloy','cell','relay','board','chip','drive','coil','cloth','soap','water','core']);
 for(const d of Object.values(catalog)){
  d.material=construction.has(d.type);
- if(!d.material&&!d.use&&!d.equip&&!d.socket)d.description=d.type==='key'?'开启北部货运区密库，使用后消耗。':d.type==='card'?'开启地铁站密库，使用后消耗。':d.name+'。可在商人处兑换资金。';
+ if(!d.material&&!d.use&&!d.equip&&!d.socket)d.description=d.type==='key'?'开启北部货运港密库，使用后消耗。':d.type==='card'?'开启地铁站密库，使用后消耗。':d.name+'。可在商人处兑换资金。';
 }
 export const items=catalog;
 export const packs={sack:[3,4],field:[4,5],haul:[5,6]};

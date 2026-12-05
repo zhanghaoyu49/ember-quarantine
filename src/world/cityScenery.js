@@ -1,3 +1,4 @@
+import {openHall,tentShell} from './riverArt.js';
 import * as THREE from 'three';
 import {CityStream} from './spatial.js';
 import {regionalShell,furnishFacade,furnishRoom} from './districtArt.js';
@@ -19,9 +20,10 @@ export function releaseNode(root){
  });
 }
 function shell(b){
+ if(b.interior)return {...prepareBuilding(openHall(b)),b};
  const footprint=b.recess?{...b,d:b.d-b.recess}:b;
- const obj=regionalShell(footprint)||landmarkBuilding(footprint)||buildingAsset(footprint);
- furnishFacade(obj,footprint);
+ const obj=b.style==='tent'?tentShell(footprint):regionalShell(footprint)||landmarkBuilding(footprint)||buildingAsset(footprint);
+ if(b.style!=='tent')furnishFacade(obj,footprint);
  if(b.recess){fitRoom(obj,b);furnishRoom(obj,b);}
  if(b.style==='barracks')fitBarracks(obj,b);
  return {...prepareBuilding(obj),b};

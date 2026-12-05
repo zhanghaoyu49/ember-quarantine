@@ -19,8 +19,8 @@ try{
  const g=raidQA.game,r=raidQA.render,p=g.player;
  // Fixed QA observation positions are limited to this gallery; routes have their own input pilot.
  const [district,view]=shot.split('-');
- const suffix=view==='a'?'0-0':(['freight','metro'].includes(district)?'2-2':'4-1');
- const room=g.city.buildings.find(b=>b.region===district&&b.uid.endsWith(suffix));
+ const rooms={south:['triage','repair'],market:['arcade','cinema'],metro:['concourse','exchange'],medical:['inpatient','emergency'],homes:['mulberry','garage'],freight:['bonded','cold-store']};
+ const room=g.city.buildings.find(b=>b.uid===district+'-'+rooms[district]?.[view==='a'?0:1]);
  let x,y;p.layer='street';
  if(room){x=room.x+room.w*(view==='b'?.42:.55);y=room.y+room.d+(view==='a'?5:-2.4);}
  else if(shot==='platform'){x=117;y=87;p.layer='platform';}
