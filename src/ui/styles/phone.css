@@ -1,0 +1,217 @@
+.phone-brief { display: none; }
+#shelter-menu[hidden] { display: none; }
+
+@media (pointer:coarse) and (max-width:480px),
+       (pointer:coarse) and (orientation:landscape) and (max-height:500px) and (max-width:1000px) {
+  #app {
+    --edge-left: max(12px, env(safe-area-inset-left));
+    --edge-right: max(12px, env(safe-area-inset-right));
+    --edge-top: max(6px, env(safe-area-inset-top));
+    --edge-bottom: max(10px, env(safe-area-inset-bottom));
+    height: 100dvh;
+  }
+  #shelter {
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  .shelter-shell { grid-template: 52px minmax(0,1fr) / minmax(0,1fr); }
+  .shelter-shell > header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 var(--edge-right) 0 var(--edge-left);
+  }
+  .shelter-shell .wordmark { display: none; }
+  .shelter-shell #shelter-menu-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 8px 0 2px;
+    color: var(--paper);
+    font-weight: 700;
+    border: 0;
+    background: transparent;
+    position: relative;
+    z-index: 2;
+  }
+  #shelter-menu-toggle::before {
+    content: '';
+    width: 17px;
+    height: 10px;
+    border-block: 2px solid var(--amber);
+  }
+  .shelter-shell .accounts { gap: 14px; }
+  .shelter-shell .accounts span { display: grid; gap: 0; }
+  .shelter-shell .accounts b { font-size: 14px; }
+  .shelter-shell .accounts small { font-size: 10px; }
+  .shelter-shell .menu-backdrop {
+    position: fixed;
+    inset: calc(52px + env(safe-area-inset-top)) 0 0;
+    border: 0;
+    background: #03090c88;
+  }
+  .shelter-shell #shelter-menu:not([hidden]) {
+    position: absolute;
+    z-index: 2;
+    top: 100%;
+    left: var(--edge-left);
+    right: var(--edge-right);
+    max-width: 440px;
+    max-height: calc(100dvh - 60px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 6px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    background: #192728;
+    box-shadow: 0 12px 24px #0006;
+  }
+  #shelter-menu > button { font-size: 14px; background-color: #253334; }
+  #shelter-menu .base-settings {
+    position: static;
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    margin: 2px 0 0;
+    padding: 8px 0 0;
+    background: none;
+    border-top: 1px solid var(--line);
+  }
+  .shelter-shell > main {
+    padding-left: var(--edge-left);
+    padding-right: var(--edge-right);
+  }
+  .shelter-shell main .stock-tools { position: static; }
+  #shelter[data-tab=shop] .stock-tools {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+  }
+  #shelter[data-tab=shop] .stock-tools button { flex: none; touch-action: pan-x pan-y; }
+  .lobby { min-height: 100%; }
+  .phone-brief { display: inline-block; }
+  .lobby-intro button.optional-facilities { display: none; }
+  .shelter-shell select, .shelter-shell input { font-size: 16px; }
+  .lobby-intro .quiet { padding: 0 10px; font-size: 13px; }
+  .lobby-intro .quiet + .quiet { margin-left: 6px; }
+  .lobby-load { padding-left: var(--edge-left); padding-right: var(--edge-right); }
+  .brand, .mission { display: none; }
+  #app:has(.mapbox.expanded) .mission {
+    display: block;
+    z-index: 3;
+    top: var(--edge-top);
+    left: var(--edge-left);
+    max-width: 38vw;
+    background: #102127ec;
+  }
+  .top { justify-content: flex-end; }
+  .mapbox:not(.expanded) {
+    top: var(--edge-top);
+    left: var(--edge-left);
+    right: auto;
+    width: 58px;
+    background: #101c24d9;
+  }
+  #bag-toggle {
+    top: var(--edge-top);
+    right: calc(var(--edge-right) + 54px);
+    min-width: 64px;
+    padding-inline: 9px;
+    font-size: 13px;
+    background: #14252bde;
+  }
+  .hud > div { background: #102127c9; }
+  .hud small { font-size: 10px; }
+  .hud strong { font-size: 17px; }
+  #prompt { max-width: 78vw; white-space: normal; text-align: center; }
+  #raid-pack { border-radius: 5px; }
+  #raid-pack header {
+    flex-wrap: nowrap;
+    padding: 4px 6px;
+    gap: 6px;
+  }
+  #raid-pack header b { font-size: 13px; white-space: nowrap; }
+  #raid-pack .pack-tabs { display: flex; margin-left: auto; }
+  #raid-pack .pack-tabs button { padding-inline: 6px; font-size: 13px; }
+  #raid-pack header > button { white-space: nowrap; }
+  #raid-pack .pack-scroll { display: block; }
+  #raid-pack:not([data-tab=gear]) .field-slots,
+  #raid-pack:not([data-tab=bag]) .pack-pair,
+  #raid-pack:not([data-tab=loot]) .search-results { display: none; }
+  #raid-pack .field-slots { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #raid-pack .pack-pair { display: flex; flex-wrap: wrap; align-items: flex-start; }
+  #raid-pack .search-results { max-width: none; }
+  #raid-pack .finds { display: grid; }
+  #app:has(#raid-pack:not([hidden])) #bag-toggle { visibility: hidden; }
+}
+
+@media (pointer:coarse) and (max-width:480px) and (orientation:portrait) {
+  .lobby-photo { background-position: 62% center; }
+  .timer { left: 47%; }
+  .lobby-intro { width: 57%; margin: 0 0 100px var(--edge-left); }
+  .lobby-intro h1 { font-size: clamp(44px,12vw,60px); margin: 10px 0 18px; }
+  .lobby-intro > small { letter-spacing: .02em; }
+  .lobby-intro .intel-note { line-height: 1.45; font-size: 14px; }
+  .lobby-intro .quiet { display: block; width: max-content; margin: 8px 0 0; }
+  .lobby-intro .quiet + .quiet { margin-left: 0; }
+  .lobby > .operator { height: 66%; bottom: 18%; right: -9%; }
+  .lobby-load { gap: 8px; padding-block: 10px; }
+  .lobby-load .equipped-gun { grid-column: 1; }
+  .lobby-load .primary { min-height: 48px; }
+  #raid-pack {
+    left: var(--edge-left);
+    top: calc(var(--edge-top) + 52px);
+    width: calc(100% - var(--edge-left) - var(--edge-right));
+    max-height: calc(100dvh - 218px - var(--edge-top) - var(--edge-bottom));
+  }
+  .hud { bottom: calc(var(--edge-bottom) + 130px); }
+  #feed { top: calc(var(--edge-top) + 84px); }
+  #prompt { bottom: calc(var(--edge-bottom) + 181px); }
+}
+
+@media (pointer:coarse) and (orientation:landscape) and (max-height:500px) and (max-width:1000px) {
+  .shelter-shell { grid-template-rows: 46px minmax(0,1fr); }
+  .shelter-shell .menu-backdrop { top: calc(46px + env(safe-area-inset-top)); }
+  .lobby-intro { margin-left: max(22px,var(--edge-left)); margin-bottom: 64px; width: 50%; }
+  .lobby-intro h1 { font-size: clamp(30px,9dvh,44px); }
+  .lobby-intro .intel-note { font-size: 14px; }
+  .lobby > .operator { height: 84%; bottom: 12%; }
+  .lobby-load { gap: 14px; }
+  .lobby-load .equipped-gun img { width: 58px; height: 42px; }
+  .hud {
+    left: calc(var(--edge-left) + 65px);
+    top: var(--edge-top);
+    bottom: auto;
+    transform: none;
+    gap: 2px;
+  }
+  .touch .actions {
+    grid-template-columns: 52px 52px 84px;
+    grid-template-rows: 48px 48px;
+    gap: 6px;
+  }
+  .touch .actions button, .touch .actions #interact { min-height: 48px; }
+  .touch .actions #fire { width: 84px; height: 84px; }
+  #stick { width: 112px; height: 112px; }
+  #prompt { bottom: calc(var(--edge-bottom) + 8px); }
+  #feed { top: calc(var(--edge-top) + 48px); }
+  #raid-pack {
+    top: var(--edge-top);
+    width: clamp(320px,50vw,480px);
+    max-height: calc(100dvh - 140px - var(--edge-top) - var(--edge-bottom));
+    left: var(--edge-left);
+  }
+  #app:has(#raid-pack:not([hidden])) .hud {
+    top: auto; bottom: var(--edge-bottom); left: 50%; transform: translateX(-50%);
+  }
+  #app:has(#raid-pack:not([hidden])) .timer {
+    left: auto; right: calc(var(--edge-right) + 58px); transform: none;
+  }
+  #app:has(#raid-pack:not([hidden])) #feed {
+    left: auto; right: var(--edge-right); transform: none; max-width: 38vw;
+  }
+  #app:has(#raid-pack:not([hidden])) #prompt { visibility: hidden; }
+}

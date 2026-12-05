@@ -7,7 +7,7 @@ import {patch} from './domPatch.js';
 import {card,detail,gridView} from './itemCards.js';
 export function mountInventory(game,audio){
  const panel=document.querySelector('#raid-pack'),toggle=document.querySelector('#bag-toggle');
- let revision=-1,selection=null,rotation=false,oldPack=null,notice='',grade=0,inspect=null,dropId=null,swap=null,worn=null,tab=null;
+ let revision=-1,selection=null,rotation=false,oldPack=null,notice='',grade=0,inspect=null,dropId=null,swap=null,worn=null,tab=null,source=null;
  function message(text,tier=0){notice=text;grade=tier;}
  function togglePack(){if(game.mode!=='playing')return;if(game.pack.panel)game.pack.close();else{game.pack.panel=true;game.pack.revision++;}refresh();}
  toggle.onclick=()=>{togglePack();toggle.blur();};
@@ -15,16 +15,17 @@ export function mountInventory(game,audio){
  function selected(){for(const g of [game.pack.bag,game.pack.safe]){const i=g.items.find(i=>i.id===selection);if(i)return {g,i};}return {};}
  function refresh(){
   const p=game.pack;panel.hidden=game.mode!=='playing'||!p.panel;toggle.hidden=game.mode!=='playing';
-  if(panel.hidden){if(panel.contains(document.activeElement))document.activeElement.blur();selection=null;inspect=null;swap=null;worn=null;tab=null;notice='';dropId=null;revision=-1;return;}
+  if(panel.hidden){if(panel.contains(document.activeElement))document.activeElement.blur();selection=null;inspect=null;swap=null;worn=null;tab=null;source=null;notice='';dropId=null;revision=-1;return;}
   if(revision===p.revision&&p===oldPack)return;
   revision=p.revision;oldPack=p;
   const b=p.search,{i}=selected(),revealed=b?.contents.slice(0,b.revealed)||[];
   const loot=b?'<section class="search-results"><h4>'+tables[b.kind][0]+' · '+(b.opened?'搜索完成':'正在辨认')+'</h4><div class="finds">'+revealed.map(o=>'<div data-node="find-'+o.id+'">'+card(o,'data-take="'+o.id+'" draggable="true" title="快捷拾取"')+'<button data-info="'+o.id+'" aria-label="查看'+items[o.type].name+'详情">详情</button>'+(items[o.type].equip?'<button data-equip="'+o.id+'">装备</button>':'')+'</div>').join('')+(!b.opened?'<span class="unknown">辨认中…</span>':!revealed.length?'已清空':'')+'</div></section>':'';
   const equipped=worn&&game.equipment[worn];panel.dataset.search=String(!!b);
   const inspected=inspect&&(revealed.find(o=>o.id===inspect)||i?.id===inspect&&i);
-  tab??=b?'loot':'bag';panel.dataset.tab=tab;
+  if(b!==source){tab=b?'loot':'bag';source=b;}
+  tab??='bag';panel.dataset.tab=tab;
   const tabs='<nav class="pack-tabs">'+[['gear','装备'],['bag','携行'],...(b?[['loot','搜索']]:[])].map(([k,v])=>'<button data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+v+'</button>').join('')+'</nav>';
-  patch(panel,'<header><b>'+(b?'现场搜索':'随身背包')+'</b><button data-action="close">关闭 ×</button></header>'+tabs+'<div class="pack-scroll">'+loot+fieldSlots(game)+'<section class="pack-pair">'+[p.bag,p.safe].map(g=>'<div><h4>'+(g.secure?'安全箱':'背包')+' · '+g.w+'×'+g.h+'</h4>'+gridView(g,g.secure?'safe':'bag',selection)+'</div>').join('')+'</section>'+(equipped?'<div class="gear-compare"><b>'+items[equipped.type].name+'</b><button data-remove="'+worn+'">卸下装备</button></div>':'')+(inspected?comparison(game,inspected)+detail(inspected,[...p.bag.items,...p.safe.items].filter(o=>o.type===inspected.type).reduce((a,o)=>a+o.qty,0)):'')+'<footer>'+['整理',...(i?.type&&items[i.type].equip?['装备']:[]),...(i?.type&&items[i.type].use==='heal'&&p.bag.items.includes(i)?['选为医疗品']:[]),...(i?['详情','旋转','拆分','转移',dropId===i.id?'确认丢弃':'丢弃']:[])].map(a=>'<button data-action="'+a+'">'+a+'</button>').join('')+'</footer></div><output class="raid-notice tier'+grade+'" role="status">'+notice+(swap?'<div><button data-route="cancel">取消更换</button>'+(p.search?'<button data-route="container">放回容器</button>':'')+'<button data-route="ground">确认放在脚边</button></div>':'')+'</output>');
+  patch(panel,'<header><b>'+(b?'现场搜索':'随身背包')+'</b>'+tabs+'<button data-action="close">关闭 ×</button></header><div class="pack-scroll">'+loot+fieldSlots(game)+'<section class="pack-pair">'+[p.bag,p.safe].map(g=>'<div><h4>'+(g.secure?'安全箱':'背包')+' · '+g.w+'×'+g.h+'</h4>'+gridView(g,g.secure?'safe':'bag',selection)+'</div>').join('')+'</section>'+(equipped?'<div class="gear-compare"><b>'+items[equipped.type].name+'</b><button data-remove="'+worn+'">卸下装备</button></div>':'')+(inspected?comparison(game,inspected)+detail(inspected,[...p.bag.items,...p.safe.items].filter(o=>o.type===inspected.type).reduce((a,o)=>a+o.qty,0)):'')+'<footer>'+['整理',...(i?.type&&items[i.type].equip?['装备']:[]),...(i?.type&&items[i.type].use==='heal'&&p.bag.items.includes(i)?['选为医疗品']:[]),...(i?['详情','旋转','拆分','转移',dropId===i.id?'确认丢弃':'丢弃']:[])].map(a=>'<button data-action="'+a+'">'+a+'</button>').join('')+'</footer></div><output class="raid-notice tier'+grade+'" role="status">'+notice+(swap?'<div><button data-route="cancel">取消更换</button>'+(p.search?'<button data-route="container">放回容器</button>':'')+'<button data-route="ground">确认放在脚边</button></div>':'')+'</output>');
  }
  function pick(id){const p=game.pack,i=p.search?.contents.find(o=>o.id===id);if(!i)return;
   if(!p.take(id)){message('背包没有足够的连续空格');return;}

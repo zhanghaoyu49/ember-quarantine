@@ -5,4 +5,5 @@ import './ui/styles/inventory.css';
 import './ui/styles/stations.css';
 import './ui/styles/touch.css';
 import './ui/styles/field.css';
+import './ui/styles/phone.css';
 import './game/main.js';

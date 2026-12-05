@@ -8,14 +8,17 @@ try{
   const page=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width,height}});
   await page.goto(process.env.JOURNEY_URL||'http://127.0.0.1:4186/');
   for(const tab of ['home','stock','plan','shop','facilities']){
+   await page.locator('#shelter-menu-toggle').tap();
+   const navigation=await page.locator('#shelter-menu > button').evaluateAll(buttons=>buttons.map(button=>{
+    const rect=button.getBoundingClientRect();return [rect.width,rect.height];
+   }));
    await page.locator('nav [data-op='+tab+']').tap();
    const result=await page.evaluate(()=>{
     const root=document.documentElement,main=document.querySelector('.shelter-shell main');
     return {bodyWidth:root.scrollWidth,width:innerWidth,mainScrollable:main.scrollHeight>main.clientHeight,
-      mainWidth:main.clientWidth,contentWidth:main.scrollWidth,
-      navigation:[...document.querySelectorAll('.shelter-shell nav button')].map(el=>{const r=el.getBoundingClientRect();return [Math.round(r.width),Math.round(r.height)];})};
+      mainWidth:main.clientWidth,contentWidth:main.scrollWidth};
    });
-   assert(result.bodyWidth<=width+1);assert(result.navigation.every(([w,h])=>w>=44&&h>=44));
+   result.navigation=navigation;assert(result.bodyWidth<=width+1);assert(navigation.every(([w,h])=>w>=44&&h>=44));
    if(tab==='facilities'&&result.mainScrollable){
     const cdp=await page.context().newCDPSession(page);
     const box=await page.locator('.shelter-shell main').boundingBox();
@@ -29,5 +32,5 @@ try{
   }
   await page.close();
  }
- await writeFile('docs/v07/shelter-touch.json',JSON.stringify(records,null,2)+'\n');
+ await writeFile(process.env.SHELTER_TOUCH_REPORT||'docs/v07/shelter-touch.json',JSON.stringify(records,null,2)+'\n');
 }finally{await browser.close();}

@@ -24,28 +24,39 @@ export function shelter(game,launch){
  const host=document.querySelector('#shelter');
  let tab='home',status='',activeId=null,lastSafe='',busy=false;
  function current(){return readSave(localStorage);}
+ const phone=matchMedia('(pointer:coarse) and (max-width:480px), (pointer:coarse) and (orientation:landscape) and (max-height:500px) and (max-width:1000px)');
+ let menuOpen=false;
+ function closeMenu(){
+  menuOpen=false;draw();host.querySelector('#shelter-menu-toggle')?.focus({preventScroll:true});
+ }
+ phone.addEventListener('change',()=>{menuOpen=false;if(!host.hidden&&host.querySelector('main'))draw();});
  const stock=stockUI(),shop=trader();let station='store';
  const scroll=new Map();
  function navigate(to){
   const main=host.querySelector('main');if(main)scroll.set(tab,main.scrollTop);
-  tab=to;status='';stock.u.quote=null;shop.choose('cancel-buy');confirmLoss=false;
+  const fromMenu=menuOpen;menuOpen=false;tab=to;status='';stock.u.quote=null;shop.choose('cancel-buy');confirmLoss=false;
   draw();host.querySelector('main').scrollTop=scroll.get(tab)||0;
+  if(fromMenu)host.querySelector('#shelter-menu-toggle')?.focus({preventScroll:true});
  }
  function back(){
-  if(host.hidden||tab==='home'&&!confirmLoss)return false;
+  if(host.hidden)return false;
+  if(menuOpen){closeMenu();return true;}
+  if(tab==='home'&&!confirmLoss)return false;
   if(stock.u.quote||shop.hasQuote()||confirmLoss){stock.u.quote=null;shop.choose('cancel-buy');confirmLoss=false;status='';draw();}
   else navigate('home');
   return true;
  }
  let slot='weapon',benchId=null,socket='nose';
  let confirmLoss=false;
+ function displaySettings(){
+  return '<div class="base-settings"><label>画质 <select data-quality>'+['auto','high','medium','low'].map((k,n)=>option(k,['自动','高','中','低'][n],document.querySelector('#quality').value)).join('')+'</select></label>'+btn('orient','切换横屏')+'</div>';
+ }
  function draw(){
   if(host.hidden)return;const s=current();
   let content='';
   if(tab==='home'){
    content=lobby(s,confirmLoss);
-   content+=btn('intel','收听本局行动情报');
-  content+='<div class="base-settings"><label>画质 <select data-quality>'+['auto','high','medium','low'].map((k,n)=>option(k,['自动','高','中','低'][n],document.querySelector('#quality').value)).join('')+'</select></label>'+btn('orient','切换横屏')+'</div>';
+   if(!phone.matches)content+=btn('intel','收听本局行动情报')+displaySettings();
   }else if(tab==='plan'){
    content=fitting(s,slot);
   }else if(tab==='stock'){
@@ -59,7 +70,10 @@ export function shelter(game,launch){
   }else if(tab==='report'&&s.last){content=reportView(s);
   }
   host.dataset.tab=tab;
-  patch(host,'<div class="shelter-shell"><header><strong class="wordmark"><i></i>余烬封锁区</strong><nav>'+Object.entries(sections).map(([k,v])=>btn(k,v,'aria-current="'+(k===tab)+'"')).join('')+(s.last?btn('report','行动记录'):'')+'</nav><div class="accounts"><span><small>可用现金</small><b id="cash">'+money(s.cash)+'</b></span><span><small>仓库估值</small><b>'+money(total(s.stock))+'</b></span></div></header><main>'+content+'</main><output role="status">'+status+'</output></div>');
+  const links=Object.entries(sections).map(([k,v])=>btn(k,v,'aria-current="'+(k===tab)+'"')).join('')+(s.last?btn('report','行动记录'):'');
+  const menuButton=phone.matches?btn('menu',sections[tab]||'行动记录','id="shelter-menu-toggle" aria-label="避难所导航" aria-controls="shelter-menu" aria-expanded="'+menuOpen+'"'):'';
+  const backdrop=menuOpen?btn('dismiss-menu','','class="menu-backdrop" tabindex="-1" aria-label="关闭导航"'):'';
+  patch(host,'<div class="shelter-shell"><header><strong class="wordmark"><i></i>余烬封锁区</strong>'+menuButton+backdrop+'<nav id="shelter-menu" aria-label="避难所" '+(phone.matches&&!menuOpen?'hidden':'')+'>'+links+(phone.matches?displaySettings():'')+'</nav><div class="accounts"><span><small>可用现金</small><b id="cash">'+money(s.cash)+'</b></span><span><small>仓库估值</small><b>'+money(total(s.stock))+'</b></span></div></header><main '+(menuOpen?'inert':'')+'>'+content+'</main><output role="status">'+status+'</output></div>');
   if(tab==='intel')paintBrief(host.querySelector('.brief-atlas'),s);
   window.dispatchEvent(new Event('shelterview'));
 
@@ -84,6 +98,8 @@ export function shelter(game,launch){
    if(cell&&stock.u.id){await action(s=>stock.move(s,stock.u.id,Number(cell.dataset.cell)));return;}
   }
   const t=e.target.closest('[data-op]');if(!t||busy)return;const op=t.dataset.op;
+  if(op==='menu'){if(menuOpen)closeMenu();else{menuOpen=true;draw();}return;}
+  if(op==='dismiss-menu'){closeMenu();return;}
   if(op==='back-grid'){host.querySelector('.stock-surface').scrollIntoView({block:'start'});return;}
   if(['aisle','offer','cancel-buy'].includes(op)){shop.choose(op,t.dataset.key||t.dataset.type);draw();if(op==='offer')host.querySelector('.trade-confirm').scrollIntoView({block:'nearest'});return;}
   if(op==='bench-item'){benchId=t.dataset.id;draw();return;}
@@ -127,7 +143,7 @@ export function shelter(game,launch){
    b.onclick=()=>{if(window.confirm('保留当前故障档副本，并恢复迁移前的资产？')){recoverBackup(localStorage);location.reload();}};}
  });
  window.addEventListener('storage',()=>{if(!host.hidden)draw();});
- return {finish,checkpoint,back,backAvailable:()=>!host.hidden&&(tab!=='home'||confirmLoss)};
+ return {finish,checkpoint,back,backAvailable:()=>!host.hidden&&(menuOpen||tab!=='home'||confirmLoss)};
 }
 import {grid,transfer} from '../raid/inventory.js';
 function makePocket(s){return {...grid(s.levels.security,1,true),items:s.pocket};}
