@@ -11,7 +11,7 @@ export const DISTRICTS={
   freight:{wall:0x817464,trim:0x4f4942,roof:0x514b45,glass:0x323d3e,glow:0xffa451}
 };
 export function districtAt(x,z){return {south:'checkpoint',market:'commercial',homes:'residential',medical:'medical',metro:'metro',freight:'freight'}[regionAt(x,z)];}
-const mats=new Map();
+const mats=new Map(),paintSets=new Map();
 export function mat(color,roughness=.82,metalness=.03,emission=0){
   const key=[color,roughness,metalness,emission].join('/');
   if(!mats.has(key))mats.set(key,new THREE.MeshStandardMaterial({color,roughness,metalness,emissive:emission?color:0x000000,emissiveIntensity:emission}));
@@ -39,8 +39,29 @@ export class Batch {
   cylinder(x,y,z,r,h,m){this.part(unitCylinder,x,y,z,r,h,r,m);}
   sphere(x,y,z,w,h,d,m){this.part(unitSphere,x,y,z,w,h,d,m);}
   finish(shadows=true){
-    const group=new THREE.Group();
-    for(const [m,gs] of this.buckets){const geo=mergeGeometries(gs,false);gs.forEach(g=>g.dispose());if(!geo)continue;const mesh=new THREE.Mesh(geo,m);mesh.castShadow=shadows&&m.emissive.getHex()===0;mesh.receiveShadow=true;group.add(mesh);}return group;
+    const group=new THREE.Group(),sets=new Map();
+    // Bake only base colour. Material boundaries for glass, textures and emission remain intact.
+    for(const [material,geometries] of this.buckets){
+      const plain=material.isMeshStandardMaterial&&!material.map&&!material.emissive.getHex()&&!material.transparent&&!material.vertexColors;
+      const key=plain?material.roughness+'/'+material.metalness:material;
+      if(!sets.has(key))sets.set(key,[]);
+      sets.get(key).push([material,geometries]);
+    }
+    const batches=[];
+    for(const [key,rows] of sets){
+      if(rows.length===1){batches.push(rows[0]);continue;}
+      if(!paintSets.has(key)){
+        const base=rows[0][0].clone();base.color.set(0xffffff);base.vertexColors=true;paintSets.set(key,base);
+      }
+      const combined=[];
+      for(const [m,gs] of rows)for(const g of gs){
+        const n=g.attributes.position.count,colors=new Float32Array(n*3);
+        for(let i=0;i<n;i++)m.color.toArray(colors,i*3);
+        g.setAttribute('color',new THREE.BufferAttribute(colors,3));combined.push(g);
+      }
+      batches.push([paintSets.get(key),combined]);
+    }
+    for(const [m,gs] of batches){const geo=mergeGeometries(gs,false);gs.forEach(g=>g.dispose());if(!geo)continue;const mesh=new THREE.Mesh(geo,m);mesh.castShadow=shadows&&m.emissive.getHex()===0;mesh.receiveShadow=true;group.add(mesh);}return group;
   }
 }
 export function label(text,color='#c9e5df',width=256){

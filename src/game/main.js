@@ -115,7 +115,7 @@ function frame(now){
   base.checkpoint();refreshPack();uiTime+=realElapsed;if(uiTime>=.1&&game.mode==='playing'){uiTime=0;syncBack();updateHud();}if(game.mode==='playing')schedule();
 }
 setOverlay('ready');updateHud();
-window.gameSnapshot=()=>({mode:game.mode,player:{...game.player},value:game.value,kills:game.kills,left:game.left,bossDead:game.bossDead,renderer:document.documentElement.dataset.renderer,district:game.player.layer==='platform'?'地下维修线':regions[regionAt(game.player.x,game.player.y)].name});
+window.gameSnapshot=()=>({mode:game.mode,player:{...game.player},value:game.value,kills:game.kills,left:game.left,bossDead:game.bossDead,renderer:document.documentElement.dataset.renderer,camera:render?.view?.camera.type||null,district:game.player.layer==='platform'?'地下维修线':regions[regionAt(game.player.x,game.player.y)].name});
 
 // Vite removes the inspection handle from production bundles.
 if(import.meta.env.DEV && new URLSearchParams(location.search).has('qa')){

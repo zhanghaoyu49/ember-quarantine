@@ -26,7 +26,7 @@ try{
    const {game:g,render:r}=raidQA;Object.assign(g.player,pos);Object.assign(r.cam,pos);g.player.angle=Math.atan2(g.enemies[0].y-pos.y,g.enemies[0].x-pos.x);
    if(shoot)g.shoot(null,true);
    r.draw(g,.1);r.minimap(g);raidQA.updateHud();
-   return {actor:r.actors.find(o=>o.e===g.enemies[0]).a.model.visible,auto:!!g.target(),shots:g.shots};
+   return {actor:!!r.actors.find(o=>o.e===g.enemies[0]).a?.model.visible,auto:!!g.target(),shots:g.shots};
   },{pos:places[id],shoot:id==='shown'});
   assert.equal(evidence[id].actor,id==='shown');assert.equal(evidence[id].auto,id==='shown');
   await page.screenshot({path:'docs/v10c/sight-'+id+'.jpg',quality:86});

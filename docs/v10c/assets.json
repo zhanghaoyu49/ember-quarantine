@@ -1,0 +1,27 @@
+[
+  {
+    "asset": "market-canopy",
+    "children": 1,
+    "camera": "PerspectiveCamera"
+  },
+  {
+    "asset": "ward-gases",
+    "children": 1,
+    "camera": "PerspectiveCamera"
+  },
+  {
+    "asset": "service-exhaust",
+    "children": 1,
+    "camera": "PerspectiveCamera"
+  },
+  {
+    "asset": "port-cable",
+    "children": 1,
+    "camera": "PerspectiveCamera"
+  },
+  {
+    "asset": "cinema-board",
+    "children": 1,
+    "camera": "PerspectiveCamera"
+  }
+]

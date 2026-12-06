@@ -78,13 +78,20 @@ export function tentShell(b){
 export function openHall(b){
  const structure=new Batch(),roof=new Batch(),fixed=new Batch(),a=new Batch(),{w,d,h}=b,ward=b.interior==='ward',station=b.interior==='hall',wall=ward?mat(0xa7c0b6):station?mat(0x52777e):mat(0x847660);
  a.box(w/2,.04,d/2,w,.06,d,finish(ward?'tile':'floor'));
+ if(ward){
+  const trim=mat(0x527e74),white=mat(0xcbd3bc);
+  for(const x of [w*.45,w*.55])a.box(x,.108,d*.53,.11,.009,d*.79,trim);
+  for(let z=3;z<d-2;z+=3.4)a.box(w*.5,.11,z,.58,.008,.11,white);
+ }else if(b.interior==='shed'){
+  for(let x=2;x<w-1;x+=2.2)a.box(x,.11,d*.56,.87,.012,.22,mat(0xc89a57),-.35);
+ }
  const partitions=[];
  for(const [index,r] of interiorWalls(b).entries()){
   const x=r.x-b.x+r.w/2,z=r.y-b.y+r.d/2;
   const height=r.y===b.y?Math.min(h,3.4):ward?1.65:2.45;
   if(r.y===b.y&&h>height)roof.box(x,height,z,r.w,h-height,r.d,wall);
-  // The first five rectangles are the common perimeter; following ones divide the room.
-  const isDivider=index>=5;
+  // The first six rectangles are the common perimeter; following ones divide the room.
+  const isDivider=index>=6;
   const near=r.y>b.y+d-.5||r.x>b.x+w-.5;
   const section=near?structure:isDivider?new Batch():fixed;
   section.box(x,.1,z,r.w,height,r.d,wall);section.box(x,height,z,r.w,.14,r.d,steel);

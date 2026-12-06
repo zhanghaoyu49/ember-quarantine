@@ -1,3 +1,4 @@
+import {detailDisplay} from '../world/detailAssets.js';
 import {visible} from './perception.js';
 import {FrameMonitor} from './frameMonitor.js';
 import {CameraController,lenses} from './cameraController.js';
@@ -35,7 +36,9 @@ export class Renderer3D {
   constructor(canvas,map){
     this.canvas=canvas;this.map=map;this.mc=map.getContext('2d');this.cam={...SPAWN};this.t=0;
     this.scene=new THREE.Scene();this.scene.background=new THREE.Color(0x142a36);this.scene.fog=new THREE.Fog(0x324251,67,127);
-    this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.32;this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    const requested=document.querySelector('#quality')?.value||'auto';
+    const antialias=requested!=='low'&&(requested!=='auto'||!matchMedia('(pointer:coarse)').matches);
+    this.renderer=new THREE.WebGLRenderer({canvas,antialias,powerPreference:'high-performance'});this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.32;this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     this.monitor=new FrameMonitor();this.view=new CameraController();
     if(import.meta.env.DEV && new URLSearchParams(location.search).has('qa')){
       const profile=new URLSearchParams(location.search).get('lens');
@@ -114,7 +117,7 @@ export class Renderer3D {
     this.scenery.update(g.player,29,1);
     this.lamps=g.city.props.filter(o=>o.kind==='lamp');
     this.localLights=Array.from({length:3},()=>{const l=new THREE.PointLight(0xffc17d,0,12,2);this.dynamic.add(l);return l;});
-    this.underground=passageArt();this.scene.add(this.underground);for(const s of stairs)this.cityRoot.add(stairArt(s));
+    this.underground=new THREE.Group();this.scene.add(this.underground);this.showDetails=detailDisplay(this.cityRoot,this.underground);for(const s of stairs)this.cityRoot.add(stairArt(s));
 
     for(const e of g.city.exits){const m=ring(2.6,0x8cf4bd);m.position.set(e.x,.08,e.y);this.cityRoot.add(m);const m2=ring(2.95,0x57a88a);m2.position.set(e.x,.07,e.y);this.cityRoot.add(m2);const s=label(e.name,'#a6f7c9');s.position.set(e.x,2.2,e.y);this.cityRoot.add(s);const beam=this.glowSprite(0x63efb3,4);beam.position.set(e.x,1.35,e.y);this.cityRoot.add(beam);this.exits.push({m,m2,beam,s,e});}
     this.localLights.forEach((l,i)=>{
@@ -125,16 +128,21 @@ export class Renderer3D {
     this.player=makeActor(g.player,true);this.dynamic.add(this.player.model);this.bossMarker=label('重装守卫 / WARDEN','#ffaf69');this.dynamic.add(this.bossMarker);this.telegraph=ring(1,0xff633f);this.telegraph.visible=false;this.dynamic.add(this.telegraph);
   }
   bindActors(g){
-    const previous=this.actors;this.actors=g.enemies.map(e=>{
+    const previous=this.actors.filter(o=>o.a);
+    for(const {a} of previous)a.model.visible=false;
+    this.actors=g.enemies.map(e=>{
       const i=previous.findIndex(o=>o.e.type===e.type);
-      if(i<0){const a=makeActor(e);this.dynamic.add(a.model);return {e,a};}
-      const {a}=previous.splice(i,1)[0];a.lastX=e.x;a.lastY=e.y;return {e,a};
-    });previous.forEach(({a})=>releaseNode(a.model));
+      const a=i<0?null:previous.splice(i,1)[0].a;
+      if(a){a.lastX=e.x;a.lastY=e.y;}return {e,a};
+    });
+    previous.forEach(({a})=>releaseNode(a.model));
   }
   addBox(b){const o=containerAsset(b.kind,b);o.group.position.set(b.x,.13,b.y);const root=layerOf(b)==='platform'?this.underground:this.cityRoot;root.add(o.group);const s=label(b.boss?'重装守卫遗物':tables[b.kind][0],'#f8cb79',160);s.position.set(b.x,1.35,b.y);s.scale.set(1.6,.55,1);root.add(s);this.crates.set(b,{b,...o,s});}
   draw(g,dt){
-    if(this.city!==g.city)this.resetScene(g);this.t+=dt;const p=g.player;this.view.update(this.cam,p,dt,this.t,this.shake);this.sun.target.position.set(p.x,0,p.y);this.sun.position.set(p.x-19,32,p.y+12);this.sun.target.updateMatrixWorld();
-    const below=layerOf(p)==='platform';this.underground.visible=below;this.cityRoot.visible=!below;const room=roomAt(g.city,p);this.rain.visible=!below&&!room;
+    if(this.city!==g.city)this.resetScene(g);this.t+=dt;const p=g.player;this.view.update(this.cam,p,dt,this.t,this.shake);this.showDetails(p);this.sun.target.position.set(p.x,0,p.y);this.sun.position.set(p.x-19,32,p.y+12);this.sun.target.updateMatrixWorld();
+    const below=layerOf(p)==='platform';
+    if(below&&!this.tunnelBuilt){this.underground.add(passageArt());this.tunnelBuilt=true;}
+    this.underground.visible=below;this.cityRoot.visible=!below;const room=roomAt(g.city,p);this.rain.visible=!below&&!room;
     this.water.material.uniforms.time.value=this.t;
     const district=regionAt(p.x,p.y);
     const palette=lightZones[district];
@@ -163,7 +171,11 @@ export class Renderer3D {
       }
     }
     for(const o of this.crates.values()){o.group.visible=(o.b.kind!=='loose'||o.b.contents.length>0)&&visible(g.city,p,o.b,33);o.lid.rotation.x+=((o.b.opened?-1.2:0)-o.lid.rotation.x)*Math.min(1,dt*7);o.s.visible=o.b.discovered&&(!o.b.opened||o.b.contents.length>0)&&visible(g.city,p,o.b,2.7);}for(const o of this.markers)o.s.visible=dist(o.z,p)<12;for(const o of this.exits){o.m2.scale.setScalar(1+Math.sin(this.t*2.8)*.035);o.beam.material.opacity=.23+Math.sin(this.t*2)*.08;o.s.visible=dist(o.e,p)<5;}
-    updateActor(this.player,p,this.t,dt,this.camera,true);let boss=null;for(const {e,a} of this.actors){a.model.visible=visible(g.city,p,e);if(a.model.visible)updateActor(a,e,this.t,dt,this.camera);if(e.type==='boss'&&e.hp>0&&a.model.visible)boss=e;}
+    updateActor(this.player,p,this.t,dt,this.camera,true);let boss=null;for(const slot of this.actors){
+      const e=slot.e,seen=visible(g.city,p,e);
+      if(!seen){if(slot.a)slot.a.model.visible=false;continue;}
+      if(!slot.a){slot.a=makeActor(e);this.dynamic.add(slot.a.model);}
+      const a=slot.a;updateActor(a,e,this.t,dt,this.camera);if(e.type==='boss'&&e.hp>0&&a.model.visible)boss=e;}
     this.bossMarker.visible=!!boss&&dist(boss,p)<19;if(boss&&this.bossMarker.userData.stage!==(boss.vent>0?4:boss.stage)){
       this.bossMarker.userData.stage=boss.vent>0?4:boss.stage;
       const sign=label(['守卫','装甲压制','装甲破损','强攻','散热 · 反击'][this.bossMarker.userData.stage]||'守卫','#ffca83');

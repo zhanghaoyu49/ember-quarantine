@@ -5,7 +5,9 @@ export function createInput(renderer,game,settings){
   const stick=document.querySelector('#stick'),knob=stick.querySelector('i');
   window.addEventListener('keydown',e=>{if(game.mode!=='playing'||e.target.closest?.('input,select,textarea,[contenteditable=true],#raid-pack button'))return;const k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys.add(k);if(e.repeat)return;if(k==='e')game.interact();if(k==='r')game.reload();if(k==='q')game.heal();});
   window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+  let screenAim=null;
   function reset(){
+    screenAim=null;
     for(const [node,id] of [[stick,jid],[fire,fireId]])if(id!==null&&node.hasPointerCapture(id))node.releasePointerCapture(id);
     keys.clear();mouse=false;touchFire=false;tapFire=false;jid=null;fireId=null;
     joy={x:0,y:0};knob.style.transform='';stick.style.translate='';fire.classList.remove('held');
@@ -13,7 +15,6 @@ export function createInput(renderer,game,settings){
   window.addEventListener('blur',reset);
   window.addEventListener('orientationchange',reset);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)reset();});
-  let screenAim=null;
   document.addEventListener('pointermove',e=>{if(e.target.id==='world'&&e.pointerType==='mouse')screenAim={x:e.clientX,y:e.clientY};});
   document.addEventListener('pointerdown',e=>{if(e.target.id==='world'&&e.pointerType==='mouse'&&e.button===0){mouse=true;screenAim={x:e.clientX,y:e.clientY};}});
   window.addEventListener('pointerup',()=>{mouse=false;});
@@ -32,7 +33,7 @@ export function createInput(renderer,game,settings){
     if(settings.stick==='floating'){
       const r=stick.getBoundingClientRect();stick.style.translate=(e.clientX-r.left-r.width/2)+'px '+(e.clientY-r.top-r.height/2)+'px';
     }
-    jid=e.pointerId;stick.setPointerCapture(jid);moveStick(e);
+    screenAim=null;jid=e.pointerId;stick.setPointerCapture(jid);moveStick(e);
   }
   stick.addEventListener('pointerdown',startStick);
   document.querySelector('#stick-zone').addEventListener('pointerdown',startStick);

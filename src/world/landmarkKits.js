@@ -69,6 +69,14 @@ export function streetKits(){
    a.box(x,1.54,z,w,.13,.3,cool);
   }else{a.box(x,0,z,w,kind==='bench'?.55:1.11,d,finish('concrete'));a.box(x,kind==='bench'?.55:1.11,z,w,.1,d,kind==='bench'?amber:finish('brick'));}
  }
+ // Strings hang from the existing market awnings above head height.
+ for(const [x0,z0,x1,z1] of [[98,168,102,168],[102,168,106,167],[106,167,111,168]]){
+  for(let n=0;n<8;n++){
+   const t=(n+.5)/8,x=x0+(x1-x0)*t,z=z0+(z1-z0)*t,y=2.8-.32*Math.sin(t*Math.PI);
+   a.box(x,y,z,.68,.032,.035,dark);
+   if(n%2===0){a.box(x,y-.12,z,.035,.13,.035,dark);a.sphere(x,y-.26,z,.17,.18,.17,n%4===0?lit:cool);}
+  }
+ }
  for(const [i,b] of bridges.entries()){
   const y=riverY(b.x);
   for(const side of [-1,1])for(const dz of [-8,8]){

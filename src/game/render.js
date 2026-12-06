@@ -1,3 +1,6 @@
+import {Vector3} from 'three';
+import {CameraController} from './cameraController.js';
+import {floorTiles} from './perspectiveFloor.js';
 import {visible} from './perception.js';
 import {yardKits} from '../world/yardFixtures.js';
 import {roomAt} from '../world/fixtures.js';
@@ -10,10 +13,10 @@ import {drawMap} from '../world/atlas.js';
 import {actorHeight,SIZE,SPAWN,ZONES,dist,rng} from './config.js';
 const PI=Math.PI;
 export class Renderer {
-  constructor(canvas,map){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.map=map;this.mc=map.getContext('2d');this.cam={...SPAWN};this.t=0;const r=rng(9);this.rain=Array.from({length:95},()=>[r(),r(),.4+r()]);this.resize();window.addEventListener('resize',()=>this.resize());}
-  resize(){this.w=this.canvas.clientWidth;this.h=this.canvas.clientHeight;const d=Math.min(devicePixelRatio||1,1.6);this.canvas.width=Math.round(this.w*d);this.canvas.height=Math.round(this.h*d);this.ctx.setTransform(d,0,0,d,0,0);this.scale=this.w<620?17:23;}
-  project(x,y,z=0){return [(x-y-this.cam.x+this.cam.y)*this.scale+this.w/2,(x+y-this.cam.x-this.cam.y)*this.scale*.5+this.h*.51-z*this.scale*.84];}
-  unproject(x,y){const a=(x-this.w/2)/this.scale,b=(y-this.h*.51)/(this.scale*.5);return {x:this.cam.x+(a+b)/2,y:this.cam.y+(b-a)/2};}
+  constructor(canvas,map){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.map=map;this.mc=map.getContext('2d');this.cam={...SPAWN};this.t=0;this.view=new CameraController();this.point=new Vector3();const r=rng(9);this.rain=Array.from({length:95},()=>[r(),r(),.4+r()]);this.resize();window.addEventListener('resize',()=>this.resize());}
+  resize(){this.w=this.canvas.clientWidth;this.h=this.canvas.clientHeight;const d=Math.min(devicePixelRatio||1,1.6);this.canvas.width=Math.round(this.w*d);this.canvas.height=Math.round(this.h*d);this.ctx.setTransform(d,0,0,d,0,0);this.scale=this.w<620?17:23;this.view.resize(this.w,this.h,matchMedia('(pointer:coarse)').matches);}
+  project(x,y,z=0){const n=this.point.set(x,z,y).project(this.view.camera);return [(n.x+1)*this.w/2,(1-n.y)*this.h/2];}
+  unproject(x,y){return this.view.aim(x,y,this.canvas.getBoundingClientRect());}
   poly(points,fill,stroke){const c=this.ctx;c.beginPath();points.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=.65;c.stroke();}}
   ground(x,y,w,d,color){this.poly([this.project(x,y),this.project(x+w,y),this.project(x+w,y+d),this.project(x,y+d)],color);}
   box(x,y,w,d,h,top,left,right,z=0){const a=this.project(x,y,z),b=this.project(x+w,y,z),c=this.project(x+w,y+d,z),e=this.project(x,y+d,z),A=this.project(x,y,z+h),B=this.project(x+w,y,z+h),C=this.project(x+w,y+d,z+h),E=this.project(x,y+d,z+h);this.poly([b,c,C,B],right,'#182329');this.poly([c,e,E,C],left,'#182329');this.poly([A,B,C,E],top,'#59636655');}
@@ -37,7 +40,7 @@ export class Renderer {
     else if(kind==='barrier'||kind==='sandbags'){this.box(x-.7,y-.2,1.4,.4,.6,'#92917a','#5c5d50','#494d47');}
     else {const sizes={marketstall:[1.8,1.35,1.8],kiosk:[1.4,1.4,1.8],watchtower:[1.5,1.5,4],fountain:[2.5,2.5,.5],rubble:[1.5,1.1,.4],crane:[2.5,2.5,6]};const [w,d,h]=sizes[kind]||[.6,.6,.7];this.box(x-w/2,y-d/2,w,d,h,'#536761','#263e39','#24312d');}}
   actor(e,isPlayer=false){const c=this.ctx,boss=e.type==='boss',k=actorHeight(isPlayer?'player':e.type)/1.4;if(e.hp<=0){this.ground(e.x-.4,e.y-.25,.8,.5,'#382b2a');return;}const a=this.project(e.x,e.y);c.fillStyle='#080f15a0';c.beginPath();c.ellipse(...a,11*k,5*k,0,0,PI*2);c.fill();if(e.wind>0)this.ring(e.strike?.x??e.x,e.strike?.y??e.y,e.strike?3.2:boss?2.5:1.05,'#ff765b');const color=isPlayer?'#83c8bb':e.flash?'#fbe9c6':e.color,walk=Math.sin(this.t*10+(e.phase||0))*.08;this.box(e.x-.27*k,e.y-.23*k,.23*k,.4*k,.42*k,'#40575c','#24343c','#213038');this.box(e.x+.04*k,e.y-.23*k+walk,.23*k,.4*k,.42*k,'#40575c','#24343c','#213038');this.box(e.x-.34*k,e.y-.25*k,.68*k,.5*k,.62*k,color,'#415458','#304349',.4*k);this.box(e.x-.21*k,e.y-.18*k,.42*k,.36*k,.38*k,isPlayer?'#c0d6ca':'#8f8170','#56615c','#424b49',1.02*k);const angle=e.angle||0,a1=this.project(e.x,e.y,.85*k),a2=this.project(e.x+Math.cos(angle)*.8*k,e.y+Math.sin(angle)*.8*k,.85*k);this.line(a1,a2,'#20282a',5*k);this.line(a1,a2,'#82928e',1.2*k);if(isPlayer)this.ring(e.x,e.y,.65,'#9cf3c6');else if(e.hp<e.max||boss){const top=this.project(e.x,e.y,1.8*k);c.fillStyle='#141a20';c.fillRect(top[0]-15*k,top[1]-8,30*k,4);c.fillStyle=boss?'#e9ac56':'#d56a59';c.fillRect(top[0]-15*k,top[1]-8,30*k*e.hp/e.max,4);if(boss)this.label(e.x,e.y,2.3*k,'重装守卫','#f3ba69');}}
-  draw(g,dt){this.t+=dt;const c=this.ctx,p=g.player;this.cam.x+=(p.x-this.cam.x)*Math.min(1,dt*7);this.cam.y+=(p.y-this.cam.y)*Math.min(1,dt*7);c.clearRect(0,0,this.w,this.h);c.fillStyle='#101b25';c.fillRect(0,0,this.w,this.h);const rad=this.w/this.scale+12;const minX=Math.max(0,Math.floor(this.cam.x-rad)),maxX=Math.min(SIZE,Math.ceil(this.cam.x+rad)),minY=Math.max(0,Math.floor(this.cam.y-rad)),maxY=Math.min(SIZE,Math.ceil(this.cam.y+rad));
+  draw(g,dt){this.t+=dt;const c=this.ctx,p=g.player;this.view.update(this.cam,p,dt,this.t,this.shake);c.clearRect(0,0,this.w,this.h);c.fillStyle='#101b25';c.fillRect(0,0,this.w,this.h);const rad=this.w/this.scale+12;const minX=Math.max(0,Math.floor(this.cam.x-rad)),maxX=Math.min(SIZE,Math.ceil(this.cam.x+rad)),minY=Math.max(0,Math.floor(this.cam.y-rad)),maxY=Math.min(SIZE,Math.ceil(this.cam.y+rad));
     if(layerOf(p)==='platform'){
       for(const [i,[x,y]] of track.slice(1).entries()){const [a,b]=track[i];this.ground(Math.min(a,x)-2.8,Math.min(b,y)-2.8,Math.abs(a-x)+5.6,Math.abs(b-y)+5.6,'#536966');}
       for(const r of platforms)this.ground(r.x,r.y,r.w,r.d,'#748681');
@@ -57,7 +60,7 @@ export class Renderer {
       const base=document.createElement('canvas');base.width=base.height=1008;
       const ctx=base.getContext('2d');ctx.scale(4,4);ctx.fillStyle='#414b4b';ctx.fillRect(0,0,SIZE,SIZE);paintGround(ctx,true);this.streetPlan=base;
     }
-    const [ox,oy]=this.project(0,0);c.save();c.transform(this.scale,this.scale*.5,-this.scale,this.scale*.5,ox,oy);c.drawImage(this.streetPlan,0,0,SIZE,SIZE);c.restore();
+    floorTiles(c,this.streetPlan,(x,y)=>this.project(x,y),minX,minY,maxX,maxY);
     for(const e of g.city.exits){this.ring(e.x,e.y,2.6,'#79e8ba');this.ring(e.x,e.y,2.9+Math.sin(this.t*2)*.12,'#4bb58f80');this.glow(...this.project(e.x,e.y),75,'#42e8ae2d');this.label(e.x,e.y,0,e.name,'#a9f5ce');}for(const z of ZONES)if(dist(z,p)<23)this.label(z.x,z.y,0,z.name,'#9baeb0');const list=[],near=o=>Math.abs(o.x-p.x)<rad+7&&Math.abs(o.y-p.y)<rad+7;
     for(const gate of g.city.gates)if(gate.box.key&&near(gate))list.push({sort:gate.x+gate.y+gate.w,draw:()=>{this.box(gate.x,gate.y,gate.w,.2,2,'#546264','#455555','#718484');this.label(gate.handle.x,gate.handle.y,1.1,'门禁');}});
     for(const b of g.city.buildings){

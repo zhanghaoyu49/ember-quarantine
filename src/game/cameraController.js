@@ -26,7 +26,9 @@ export class CameraController{
   if(this.layer!==p.layer){anchor.x=p.x;anchor.y=p.y;this.layer=p.layer;}
   anchor.x+=(x-anchor.x)*alpha;anchor.y+=(z-anchor.y)*alpha;
   const k=shake?((p.kick||0)*.48+(p.flash||0)*.4):0;
-  this.target.set(anchor.x+k*Math.sin(t*130),.55,anchor.y+k*Math.cos(t*97));
+  const portrait=this.viewport[2]&&this.viewport[0]<this.viewport[1];
+  const leadUp=portrait?1.1:0;
+  this.target.set(anchor.x-leadUp+k*Math.sin(t*130),.55,anchor.y-leadUp+k*Math.cos(t*97));
   this.camera.position.copy(this.target).add(this.offset);this.camera.lookAt(this.target);this.camera.updateMatrixWorld();
  }
  aim(x,y,rect){
