@@ -4,7 +4,8 @@ import {regionAt} from '../src/world/districts.js';
 import {stairs,layerOf} from '../src/world/transit.js';
 import {dist} from '../src/game/config.js';
 import {presets,supply,relief} from '../src/raid/loadout.js';
-import {total} from '../src/raid/items.js';
+import {exchange} from '../src/raid/fieldEquipment.js';
+import {total,items} from '../src/raid/items.js';
 export function fitTestSave(s,index){
  if(index===0){s.stock=[];s.cash=0;relief(s);return;}
  s.cash=30000;s.levels.shop=3;s.levels.med=3;s.levels.store=3;s.levels.intel=2;
@@ -31,7 +32,7 @@ function path(g,to){
  const steps=[];for(let i=end;i!==start;i=prev[i])steps.push({x:i%size,y:Math.floor(i/size)});
  return steps.reverse();
 }
-export function* playRoute(g,index,perTick=false,observer=null){
+export function* playRoute(g,index,perTick=false,observer=null,fitFromBody=false){
  const p=g.player,dt=.05,visited=new Set(),log={distance:0,maxStep:0,searches:[],rooms:[],districts:[],stairs:[],stops:[],samples:[]};
  let ticks=0,damage=0;
  function* step(input={}){
@@ -49,11 +50,13 @@ export function* playRoute(g,index,perTick=false,observer=null){
   if(perTick)yield;
   if(g.mode==='lose'||g.elapsed>1199)throw Error('Route failed '+JSON.stringify({index,last:log.stops.at(-1),x:p.x,y:p.y,hp:p.hp,ammo:p.ammo,reserve:p.reserve}));
  }
- for(const id of stops[index]){
+ const itinerary=[...stops[index]];
+ for(const id of itinerary){
   log.stops.push(id);
   let box=g.city.boxes.find(b=>b.id===id),place=box;
   if(id.startsWith('stairs'))place=stairs[+id.slice(-1)];
   if(id.startsWith('exit'))place=g.city.exits[+id.slice(-1)];
+  if(id==='field-swap')place=box=g.city.boxes.filter(b=>b.kind==='body'&&layerOf(b)===layerOf(p)).sort((a,b)=>dist(a,p)-dist(b,p))[0];
   if(id==='warden')place=g.enemies.find(e=>e.type==='boss');
   if(id==='core')place=box=g.city.boxes.find(b=>b.boss);
   if(!place)throw Error('Missing route stop '+id);
@@ -79,12 +82,22 @@ export function* playRoute(g,index,perTick=false,observer=null){
     if(++n>1000)throw Error('Cannot finish search '+id);
    }
    if(!g.pack.search)g.pack.open(box);
+   if(id==='field-swap'){
+    log.equipped=[];
+    for(const slot of ['weapon','armor']){
+     const item=box.contents.find(i=>items[i.type].equip===slot);
+     if(!item)throw Error('Missing enemy '+slot);
+     const result=exchange(g,{id:item.id,route:'container'});if(!result.ok)throw Error(result.text);
+     log.equipped.push({slot,type:item.type,id:item.id});
+    }
+   }
    for(const item of [...box.contents].sort((a,b)=>Number(b.type==='core')-Number(a.type==='core')||total([b])-total([a]))){
     if(g.pack.take(item.id)||item.type!=='core')continue;
     const spare=g.pack.bag.items.filter(i=>i.found&&!i.bound&&i.type!=='round').sort((a,b)=>total([a])-total([b]));
     for(const discard of spare){g.pack.drop(g.pack.bag,discard);if(g.pack.take(item.id))break;}
    }
    g.pack.close();log.searches.push(id);
+   if(fitFromBody&&!itinerary.includes('field-swap')&&g.city.boxes.some(b=>b.kind==='body'))itinerary.splice(itinerary.indexOf(id)+1,0,'field-swap');
   }else if(id.startsWith('stairs')){
    const before=layerOf(p);g.interact();if(before===layerOf(p))throw Error('Stair missed '+id);log.stairs.push(place.id);
   }else if(id==='warden'){

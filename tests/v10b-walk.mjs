@@ -50,4 +50,4 @@ for(let seed=0;seed<250;seed++){
  points+=c.boxes.length;enemies+=c.enemies.length;
 }
 const result={seeds:250,collisionLayouts:layouts.size,searchChecks:points,enemyChecks:enemies,convoys,signalOnly:signals,eventTypes:[...kinds],checkedStairs:stairs.length,checkedBridges:bridges.length,exits:game.city.exits.length};
-console.log(result);writeFileSync('docs/v10b/walk.json',JSON.stringify(result,null,2)+'\n');
+console.log(result);writeFileSync(process.env.WALK_REPORT||'docs/v10b/walk.json',JSON.stringify(result,null,2)+'\n');

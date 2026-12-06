@@ -13,11 +13,11 @@ try{for(const index of (process.env.ROUTE==null?[0,1,2]:[Number(process.env.ROUT
  await page.reload();await page.locator('#start').waitFor();
  await page.evaluate(i=>{raidQA.seed=806+i;document.querySelector('#quality').value='low';},index);
  await page.locator('#start').click();
- const result=await page.evaluate(async index=>{
+ const result=await page.evaluate(async ({index,fieldSwap})=>{
   const {playRoute}=await import('/tests/v08-pilot.mjs');
   const g=raidQA.game,renderer=raidQA.render;
   if(!renderer.renderer?.getContext())throw Error('WebGL required');
-  const pilot=playRoute(g,index,true),original=g.step.bind(g),clock=g.elapse.bind(g);
+  const pilot=playRoute(g,index,true,null,fieldSwap),original=g.step.bind(g),clock=g.elapse.bind(g);
   let pilotTick=false;
   // Substitute the QA player's decisions on an elapsed-time clock; leave frames, UI and settlement running.
   g.step=(...args)=>{if(pilotTick)original(...args);};g.elapse=(...args)=>{if(pilotTick)clock(...args);};
@@ -31,9 +31,10 @@ try{for(const index of (process.env.ROUTE==null?[0,1,2]:[Number(process.env.ROUT
    }catch(e){reject(e);}}
    requestAnimationFrame(frame);
   });}finally{g.step=original;g.elapse=clock;}
- },index);
+ },{index,fieldSwap:!!process.env.FIELD_SWAP});
  await page.waitForFunction(()=>!!JSON.parse(localStorage.getItem('ember-shelter-v5')).last?.win);
  const settlement=await page.evaluate(()=>JSON.parse(localStorage.getItem('ember-shelter-v5')));
+ if(process.env.FIELD_SWAP&&(!result.equipped?.length||!result.equipped.every(item=>settlement.last.kept.some(i=>i.id===item.id))))throw Error('Recovered equipment missing from settlement');
  results.push({...result,seed:806+index,entry:settlement.last.entry,net:settlement.last.net,cashAfter:settlement.cash,spent:settlement.last.spent,kept:settlement.last.kept.map(({type,qty})=>({type,qty}))});
  await page.screenshot({path:outputDir+'/route-'+index+'-extraction.jpg',quality:83});
  await writeFile(process.env.ROUTE==null?outputDir+'/browser-routes.json':outputDir+'/browser-route-'+index+'.json',JSON.stringify(results,null,2));console.log(index,result.timeSeconds,result.kills,result.core);await page.close();

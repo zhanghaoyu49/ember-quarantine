@@ -1,0 +1,24 @@
+# 余烬封锁区工程导航
+
+入口为 `index.html` 和 `src/game/main.js`。Vite 使用相对路径，正式版挂在仓库子目录。局外先读 `src/ui/shelter.js`，局内先读 `src/game/engine.js`。本轮证据见 [V1.0C 报告](docs/v10c/REPORT.md)。
+
+| 修改范围 | 入口与依赖 | 最小验证 |
+| --- | --- | --- |
+| 镜头、摇杆、瞄准 | `cameraController.js` 管理镜头、地面射线、遮挡。输入由 `input.js` 采集，`viewBasis.js` 定义相机和引擎共用的地面基向量。三者位于 `src/game/`。 | `node --test tests/camera.test.mjs`，浏览器复测鼠标和双拇指 |
+| 战局时钟、枪械、医疗 | `game/main.js → frameClock.js → engine.js`。射线首次接触在 `shotContact.js`，武器属性由 `raid/fieldEquipment.js` 刷新，治疗在 `game/treatment.js` 完成时扣物。 | `tests/runtime.test.mjs`、`tests/field-equipment.test.mjs` |
+| AI、视野、声音 | `game/enemyCombat.js` 处理追击、搜索与返回，`engagement.js` 处理 Boss，`perception.js` 统一自动瞄准、地图和人物显隐，`audio.js` 输出音效。 | `tests/perception.test.mjs`、固定病房转角的 `tests/v10c-sight.mjs` |
+| 渲染、资源、帧耗时 | `game/renderer3d.js` 绑定世界和 Three.js，`postProcess.js` 管理画质，`actors3d.js / outfitArt.js` 组合角色，`world/cityScenery.js / spatial.js` 加载与卸载视觉区块。`frameMonitor.js` 记录 CPU 时间。 | `tests/spatial.test.mjs`、`tests/v10c-benchmark.mjs`、`tests/v10c-live-metrics.mjs` |
+| 地图及搜索物 | `world/geography.js / parcels.js / plan.js` 定义结构和点位。`fixtures.js / access.js / transit.js` 定义可走表面及房间，`atlas.js` 绘地图，`raid/containerArt.js` 绘可搜物件。 | `node tests/verify-map.mjs`，发布时运行 `tests/v10b-walk.mjs` |
+| 美术资产 | 物品清单 `art/catalog.json`，静态图标 `public/art/`。场景 GLB 清单 `src/world/detailAssets.js`，生成器 `art/city-models.mjs`。共享材质见 `world/finishes.js`。 | `node --test tests/city-assets.test.mjs`、目标区域实拍 |
+| 物品、所有权与存档 | 定义在 `raid/items.js`，容器在 `containers.js / raidPack.js`，网格移动在 `inventory.js`，局内交换在 `fieldEquipment.js`。出击与结算分别经 `loadout.js / settlement.js`，持久化集中在 `save.js`。 | `npm test` 覆盖幂等结算、迁移、仓库和安全箱 |
+| HUD、局外、移动端 | `ui/shelter.js`、`ui/raidInventory.js`、`ui/styles/`。修改触屏交互需同时检查 `game/input.js / gestures.js / controlSettings.js`。 | `npm run test:browser`，`gestures.spec.js` 同时运行 Chromium 与 WebKit |
+
+## 场景资产接入
+
+GLB 使用米和 Y 向上，模型原点设在安装点。模型文件自包含，使用项目原创几何与 PBR 材质。用 `node art/city-models.mjs` 重建首批四种模型。Blender 导出相同约定的 glTF 2.0 二进制即可替换。静态重复件复用模型和材质，首次接近时请求文件，离开高细节距离后保留街区的程序化基础外形。清单的实例 ID、资源名、楼层、坐标、比例、显示距离独立于玩法。装饰件不定义可搜索物；有物理或交互用途的新增道具须分别在家具或容器配置中声明占地和 ID。本轮导入的是静态件，带骨骼角色的动作绑定需另行接入。
+
+## 测试层级
+
+局部修改先运行对应文件。阶段结束运行集成测试和受影响浏览器用例。合并前运行锁文件安装、单测、构建及完整 Playwright 回归。发布时补跑多种子全图、自动玩家完整路线、同机位前后图以及冷启动和稳定性能采样。基准和发布使用同一实例顺序运行 GPU 测试。固定机位允许调试定位，实走计时从正常出生点开始。
+
+开发服加 `?qa` 提供 `raidQA`，另加 `&lens=A`、`B`、`C` 或 `ortho` 对照镜头。生产构建不开放此入口。`main` 通过唯一验证工作流更新 `gh-pages`。今后实体化安全屋、完整关卡编辑器单独规划。
