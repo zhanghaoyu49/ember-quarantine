@@ -63,3 +63,9 @@
 - 在 `src/world/geography.js` 维护区域边界、河道、桥梁、道路和公共用地。小地图、情报地图、地面纹理和 Canvas 回退共用这些坐标。
 - 在 `src/world/parcels.js` 按稳定 ID 配置地块。整幢可穿行建筑由 `access.js` 提供墙体，`riverArt.js` 按相同尺寸建模。添加道路或地块后验证路中心线、物资点、门禁和行动路线。
 - 运行 `npm test` 执行半米连通性与街区覆盖回归。完整路线使用 `ROUTE_REPORT=docs/v10a/routes.json node tests/v09-routes.mjs`。本地开发服运行时用 `QA_URL=http://127.0.0.1:4330/?qa node tests/v10a-gallery.mjs` 重拍白模、六区及手机横竖屏。
+
+## V1.0B 场景与交互
+
+- 房间家具的本地占地、高度与用途在 `src/world/fixtures.js`。主街设备的占地在 `yardFixtures.js`。新增功能道具需同时检查绘制、移动、视线及搜索点。地面、地下互动传递显式楼层。
+- 运行 `node tests/v10b-walk.mjs`，检查 250 个种子的室内、搜索点、敌人、事件、桥和出口。更换地块时同时复跑 `node tests/verify-map.mjs` 的门禁前后检查。
+- 图像对比与完整浏览器路线可用 `EVIDENCE_DIR=docs/v10b` 配合 `tests/v10a-gallery.mjs` 和 `tests/v08-routes.mjs`。通过 `QA_URL` 指向本地开发服的 `/?qa`。截图与实走、自动玩家与真人、软件 WebGL 与实体显卡分别记录。

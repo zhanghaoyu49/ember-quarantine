@@ -1,0 +1,15 @@
+{
+  "events": [
+    [
+      "blur",
+      "visible"
+    ],
+    [
+      "focus",
+      "visible"
+    ]
+  ],
+  "mode": "playing",
+  "renderer": "webgl",
+  "scale": 1
+}

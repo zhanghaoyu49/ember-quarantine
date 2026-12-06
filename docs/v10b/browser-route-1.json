@@ -1,0 +1,508 @@
+[
+  {
+    "distance": 1028.82,
+    "maxStep": 0.252,
+    "searches": [
+      "triage-counter",
+      "south-repair-supply",
+      "market-grocer-supply",
+      "market-cinema-supply",
+      "platform-locker",
+      "platform-signal",
+      "metro-exchange-supply",
+      "medical-lab-supply",
+      "medical-emergency-supply",
+      "metro-substation-supply",
+      "homes-garage-supply",
+      "homes-bakery-supply"
+    ],
+    "rooms": [
+      "south-repair",
+      "market-grocer",
+      "market-cinema",
+      "metro-exchange",
+      "medical-lab",
+      "medical-emergency",
+      "metro-substation",
+      "homes-garage",
+      "homes-bakery"
+    ],
+    "districts": [
+      "south",
+      "market",
+      "platform",
+      "metro",
+      "medical",
+      "freight",
+      "homes"
+    ],
+    "stairs": [
+      "market-steps",
+      "signal-steps"
+    ],
+    "stops": [
+      "triage-counter",
+      "south-repair-supply",
+      "market-grocer-supply",
+      "market-cinema-supply",
+      "stairs0",
+      "platform-locker",
+      "platform-signal",
+      "stairs1",
+      "metro-exchange-supply",
+      "medical-lab-supply",
+      "medical-emergency-supply",
+      "metro-substation-supply",
+      "homes-garage-supply",
+      "homes-bakery-supply",
+      "exit1"
+    ],
+    "samples": [
+      [
+        14,
+        7,
+        227,
+        "street"
+      ],
+      [
+        18,
+        10,
+        210,
+        "street"
+      ],
+      [
+        22,
+        27,
+        207,
+        "street"
+      ],
+      [
+        26,
+        35,
+        210,
+        "street"
+      ],
+      [
+        30,
+        41,
+        196,
+        "street"
+      ],
+      [
+        34,
+        61,
+        196,
+        "street"
+      ],
+      [
+        38,
+        80.9,
+        196,
+        "street"
+      ],
+      [
+        42,
+        100,
+        195,
+        "street"
+      ],
+      [
+        46,
+        105.5,
+        193,
+        "street"
+      ],
+      [
+        50,
+        114.5,
+        182,
+        "street"
+      ],
+      [
+        54,
+        132.5,
+        180,
+        "street"
+      ],
+      [
+        58,
+        144,
+        177,
+        "street"
+      ],
+      [
+        62,
+        132,
+        177.5,
+        "street"
+      ],
+      [
+        66,
+        127.5,
+        162,
+        "street"
+      ],
+      [
+        70,
+        114,
+        155.5,
+        "street"
+      ],
+      [
+        74,
+        105.5,
+        144,
+        "street"
+      ],
+      [
+        78,
+        87.1,
+        144,
+        "platform"
+      ],
+      [
+        82,
+        87,
+        128,
+        "platform"
+      ],
+      [
+        86,
+        87,
+        108.1,
+        "platform"
+      ],
+      [
+        90,
+        97,
+        98,
+        "platform"
+      ],
+      [
+        94,
+        115,
+        96,
+        "platform"
+      ],
+      [
+        98,
+        115,
+        87,
+        "platform"
+      ],
+      [
+        102,
+        114.8,
+        91,
+        "street"
+      ],
+      [
+        106,
+        120,
+        98,
+        "street"
+      ],
+      [
+        110,
+        109.8,
+        101,
+        "street"
+      ],
+      [
+        114,
+        89.8,
+        101,
+        "street"
+      ],
+      [
+        118,
+        69.8,
+        101,
+        "street"
+      ],
+      [
+        122,
+        59,
+        98,
+        "street"
+      ],
+      [
+        126,
+        48,
+        97.8,
+        "street"
+      ],
+      [
+        130,
+        40.8,
+        85,
+        "street"
+      ],
+      [
+        134,
+        37.5,
+        84,
+        "street"
+      ],
+      [
+        138,
+        46,
+        72.5,
+        "street"
+      ],
+      [
+        142,
+        63.5,
+        70,
+        "street"
+      ],
+      [
+        146,
+        66,
+        52.5,
+        "street"
+      ],
+      [
+        150,
+        68,
+        34.5,
+        "street"
+      ],
+      [
+        154,
+        74.5,
+        21,
+        "street"
+      ],
+      [
+        158,
+        94.5,
+        21,
+        "street"
+      ],
+      [
+        162,
+        106,
+        20,
+        "street"
+      ],
+      [
+        166,
+        108,
+        38,
+        "street"
+      ],
+      [
+        170,
+        128,
+        38,
+        "street"
+      ],
+      [
+        174,
+        143,
+        43,
+        "street"
+      ],
+      [
+        178,
+        143,
+        63,
+        "street"
+      ],
+      [
+        182,
+        143,
+        83,
+        "street"
+      ],
+      [
+        186,
+        148,
+        98,
+        "street"
+      ],
+      [
+        190,
+        155,
+        111,
+        "street"
+      ],
+      [
+        194,
+        175,
+        111,
+        "street"
+      ],
+      [
+        198,
+        192,
+        114,
+        "street"
+      ],
+      [
+        202,
+        192,
+        134,
+        "street"
+      ],
+      [
+        206,
+        196,
+        150,
+        "street"
+      ],
+      [
+        210,
+        207,
+        159,
+        "street"
+      ],
+      [
+        214,
+        207,
+        179,
+        "street"
+      ],
+      [
+        218,
+        199,
+        187,
+        "street"
+      ],
+      [
+        222,
+        208.5,
+        196,
+        "street"
+      ],
+      [
+        226,
+        217,
+        197.5,
+        "street"
+      ],
+      [
+        230,
+        232.5,
+        202,
+        "street"
+      ],
+      [
+        234,
+        245,
+        194.5,
+        "street"
+      ]
+    ],
+    "timeSeconds": 238.27,
+    "mode": "win",
+    "kills": 13,
+    "shots": 144,
+    "medical": [
+      {
+        "type": "kit",
+        "qty": 2
+      }
+    ],
+    "damageTaken": 65,
+    "healthAtExit": 100,
+    "boss": false,
+    "core": false,
+    "lootEstimate": 3445,
+    "wallSeconds": 228.04,
+    "wallet": 26829,
+    "seed": 807,
+    "entry": 2193,
+    "net": 2940,
+    "cashAfter": 26829,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 144
+      },
+      {
+        "type": "kit",
+        "qty": 2
+      }
+    ],
+    "kept": [
+      {
+        "type": "pulse",
+        "qty": 1
+      },
+      {
+        "type": "plate",
+        "qty": 1
+      },
+      {
+        "type": "visor",
+        "qty": 1
+      },
+      {
+        "type": "field",
+        "qty": 1
+      },
+      {
+        "type": "kit",
+        "qty": 1
+      },
+      {
+        "type": "wrap",
+        "qty": 2
+      },
+      {
+        "type": "trauma",
+        "qty": 1
+      },
+      {
+        "type": "soap",
+        "qty": 2
+      },
+      {
+        "type": "bolt",
+        "qty": 2
+      },
+      {
+        "type": "jade",
+        "qty": 1
+      },
+      {
+        "type": "radio",
+        "qty": 1
+      },
+      {
+        "type": "radio",
+        "qty": 1
+      },
+      {
+        "type": "watch",
+        "qty": 1
+      },
+      {
+        "type": "board",
+        "qty": 2
+      },
+      {
+        "type": "coil",
+        "qty": 2
+      },
+      {
+        "type": "relay",
+        "qty": 1
+      },
+      {
+        "type": "filter",
+        "qty": 1
+      },
+      {
+        "type": "slimCell",
+        "qty": 1
+      },
+      {
+        "type": "chip",
+        "qty": 1
+      }
+    ]
+  }
+]
