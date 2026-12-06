@@ -25,13 +25,14 @@ export function texture(seed=12,kind='asphalt'){
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
 }
 const unitBox=new THREE.BoxGeometry(1,1,1),unitCylinder=new THREE.CylinderGeometry(1,1,1,10),unitSphere=new THREE.IcosahedronGeometry(1,1);
+const plainBox=unitBox.toNonIndexed(),plainCylinder=unitCylinder.toNonIndexed();
 const matrix=new THREE.Matrix4(),quat=new THREE.Quaternion(),pos=new THREE.Vector3(),scale=new THREE.Vector3(),axis=new THREE.Vector3(0,1,0);
 export class Batch {
   constructor(){this.buckets=new Map();}
   part(geometry,x,y,z,w,h,d,material,rotation=0){
     pos.set(x,y+h/2,z);scale.set(w,h,d);quat.setFromAxisAngle(axis,rotation);matrix.compose(pos,quat,scale);
     // Normalize indexed/non-indexed geometry before merging mixed shapes.
-    const g=geometry.index?geometry.toNonIndexed():geometry.clone();g.applyMatrix4(matrix);
+    const g=(geometry===unitBox?plainBox:geometry===unitCylinder?plainCylinder:geometry).clone();g.applyMatrix4(matrix);
     if(!this.buckets.has(material))this.buckets.set(material,[]);this.buckets.get(material).push(g);
   }
   box(x,y,z,w,h,d,m,r=0){this.part(unitBox,x,y,z,w,h,d,m,r);}

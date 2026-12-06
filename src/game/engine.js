@@ -7,7 +7,7 @@ import {regionAt} from '../world/districts.js';
 import {activate} from '../operations/events.js';
 import {stairs,layerOf,metroLayer} from '../world/transit.js';
 import {advanceEnemies} from './enemyCombat.js';
-import {impactSurface} from './impacts.js';
+import {shotContact} from './shotContact.js';
 import { DURATION,SPAWN,ENEMY,dist,rng } from './config.js';
 import { createCity,move,lineClear,blocked } from './city.js';
 import {RaidPack} from '../raid/raidPack.js';
@@ -71,8 +71,8 @@ export class Game {
     const a=heading+Math.sin((this.shots+1)*2.39996)*profiles[this.equipment.weapon.type].bloom*(p.moving?1:.35);
     p.angle=a;p.ammo--;const magazine=this.equipment.weapon.magazine;
     if(magazine?.length&&!--magazine[0].qty)magazine.shift();
-    this.equipment.weapon.loaded=p.ammo;this.pack.recordSpent('round',1);p.shot=this.stats[1];let reach=this.stats[4],hit=null,surface='ground';const dx=Math.cos(a),dy=Math.sin(a);
-    for(let i=.5;i<reach;i+=.35){const v={x:p.x+dx*i,y:p.y+dy*i,layer:p.layer};if(!lineClear(this.city,p,v)){reach=i;surface=p.layer===metroLayer?"wall":impactSurface(this.city,v.x,v.y);break;}const e=this.enemies.find(e=>e.hp>0&&layerOf(e)===layerOf(p)&&dist(e,v)<(e.type==='boss'?1.15:.62));if(e){hit=e;reach=i;break;}}
+    this.equipment.weapon.loaded=p.ammo;this.pack.recordSpent('round',1);p.shot=this.stats[1];const dx=Math.cos(a),dy=Math.sin(a);
+    const {distance:reach,enemy:hit,surface}=shotContact(this.city,p,dx,dy,this.stats[4],this.enemies);
     wear(this.equipment.weapon,service.wearPerShot);p.kick=.13;this.shots++;
     this.impact={serial:this.shots,layer:p.layer,x:p.x+dx*reach,y:p.y+dy*reach,surface:hit?'actor':surface};
     this.fx.push({layer:p.layer,kind:'trace',x:p.x,y:p.y,tx:p.x+dx*reach,ty:p.y+dy*reach,life:.11,max:.11,color:'#ffe0a0'});

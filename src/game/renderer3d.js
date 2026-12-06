@@ -1,3 +1,4 @@
+import {FrameMonitor} from './frameMonitor.js';
 import {CameraController,lenses} from './cameraController.js';
 import {riverWater} from '../world/riverWater.js';
 import {streetKits} from '../world/landmarkKits.js';
@@ -34,7 +35,7 @@ export class Renderer3D {
     this.canvas=canvas;this.map=map;this.mc=map.getContext('2d');this.cam={...SPAWN};this.t=0;
     this.scene=new THREE.Scene();this.scene.background=new THREE.Color(0x142a36);this.scene.fog=new THREE.Fog(0x324251,67,127);
     this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.32;this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-    this.view=new CameraController();
+    this.monitor=new FrameMonitor();this.view=new CameraController();
     if(import.meta.env.DEV && new URLSearchParams(location.search).has('qa')){
       const profile=new URLSearchParams(location.search).get('lens');
       if(profile==='ortho')this.view.camera=new THREE.OrthographicCamera(-20,20,15,-15,.1,170);
@@ -109,7 +110,7 @@ export class Renderer3D {
       const obj=frame.finish();obj.position.set(gate.x,0,gate.y);this.cityRoot.add(obj);return obj;
     });
     this.scenery=cityScenery(this.cityRoot,g.city);
-    this.scenery.update(g.player,29);
+    this.scenery.update(g.player,29,1);
     this.lamps=g.city.props.filter(o=>o.kind==='lamp');
     this.localLights=Array.from({length:3},()=>{const l=new THREE.PointLight(0xffc17d,0,12,2);this.dynamic.add(l);return l;});
     this.underground=passageArt();this.scene.add(this.underground);for(const s of stairs)this.cityRoot.add(stairArt(s));
@@ -141,13 +142,18 @@ export class Renderer3D {
 
     this.eventNodes.forEach((obj,i)=>obj.visible=!below&&dist(p,g.city.operations[i])<32);
     this.gateArt.forEach((obj,i)=>obj.visible=!!g.city.gates[i].box.key);
-    if(!below)this.scenery.update(p,this.mobile?28:38);
+    if(!below){
+      const start=performance.now();
+      if(this.scenery.update(p,this.mobile?28:38,1))this.monitor.add('stream',performance.now()-start);
+    }
     for(const cell of this.scenery.active.values())for(const building of cell.buildings){
       const {b}=building;
       building.obj.visible=!below&&Math.hypot(Math.max(b.x-p.x,p.x-b.x-b.w,0),Math.max(b.y-p.y,p.y-b.y-b.d,0))<(this.mobile?30:40)+(b.grade==='S'?8:b.grade==='A'?3:0);
       this.view.occlusion(building,p,room,dt);
     }
-    const closest=this.lamps.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);this.localLights.forEach((l,i)=>{const o=closest[i];l.intensity=!below&&o&&dist(o,p)<17?51:0;if(o){l.position.set(o.x+.55,3.15,o.y);l.color.set(regions[regionAt(o.x,o.y)].color);}});
+    if(!this.lastLamp||Math.hypot(p.x-this.lastLamp.x,p.y-this.lastLamp.y)>2){
+      this.lastLamp={x:p.x,y:p.y};this.nearLamps=this.lamps.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);
+    }const closest=this.nearLamps;this.localLights.forEach((l,i)=>{const o=closest[i];l.intensity=!below&&o&&dist(o,p)<17?51:0;if(o){l.position.set(o.x+.55,3.15,o.y);l.color.set(regions[regionAt(o.x,o.y)].color);}});
     for(const b of g.city.boxes){
       const distance=layerOf(b)===layerOf(p)?dist(b,p):Infinity;
       if(distance<33&&!this.crates.has(b))this.addBox(b);
@@ -164,7 +170,13 @@ export class Renderer3D {
     }if(boss)this.bossMarker.position.set(boss.x,4.1,boss.y);this.telegraph.visible=!!boss&&boss.wind>0&&dist(boss,p)<20;if(this.telegraph.visible){const point=boss.strike||boss;this.telegraph.position.set(point.x,.07,point.y);this.telegraph.scale.setScalar(boss.strike?3.2:1.4);this.telegraph.material.opacity=.5+.4*Math.sin(this.t*18);}
     this.updateImpacts(g.impact,dt,layerOf(p),g.city);
     this.traces.forEach(l=>l.visible=false);this.rings.forEach(l=>l.visible=false);let i=0,j=0;for(const f of g.fx){if(layerOf(f)!==layerOf(p))continue;if(f.kind==='trace'&&i<this.traces.length){const l=this.traces[i++],a=l.geometry.attributes.position;l.visible=true;a.setXYZ(0,f.x,.94,f.y);a.setXYZ(1,f.tx,.88,f.ty);a.needsUpdate=true;l.material.color.set(f.color);l.material.opacity=f.life/f.max;}else if(f.kind==='ring'&&j<this.rings.length){const l=this.rings[j++];l.visible=true;l.position.set(f.x,.09,f.y);l.scale.setScalar(.35+(1-f.life/f.max)*1.8);l.material.color.set(f.color);l.material.opacity=f.life/f.max;}}
-    const data=this.rainData;this.drops.forEach((d,i)=>{d.y-=dt*d.s;d.x-=dt*1.3;if(d.y<0)d.y+=17;if(d.x< -24)d.x+=48;const k=i*6,cover=roomAt(g.city,{x:d.x+p.x,y:d.z+p.y});
+    const data=this.rainData;
+    const count=this.quality==='low'?100:this.quality==='medium'?220:350;
+    this.rain.geometry.setDrawRange(0,count*2);
+    if(this.rain.visible)this.drops.forEach((d,i)=>{if(i>=count)return;d.y-=dt*d.s;d.x-=dt*1.3;if(d.y<0)d.y+=17;if(d.x< -24)d.x+=48;const k=i*6,x=d.x+p.x,z=d.z+p.y;
+      if(d.roofX===undefined||Math.abs(d.roofX-x)+Math.abs(d.roofZ-z)>.45){
+        d.cover=roomAt(g.city,{x,y:z});d.roofX=x;d.roofZ=z;
+      }const cover=d.cover;
       if(cover&&d.y<cover.h){data.fill(-200,k,k+6);return;}
       data[k]=d.x+p.x;data[k+1]=d.y;data[k+2]=d.z+p.y;data[k+3]=d.x+p.x+.12;data[k+4]=d.y+.7;data[k+5]=d.z+p.y+.03;});this.rain.geometry.attributes.position.needsUpdate=true;this.post.draw(this.scene,this.camera);
   }

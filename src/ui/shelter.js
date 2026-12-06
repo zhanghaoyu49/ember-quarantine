@@ -49,7 +49,7 @@ export function shelter(game,launch){
  let slot='weapon',benchId=null,socket='nose';
  let confirmLoss=false;
  function displaySettings(){
-  return '<div class="base-settings"><label>画质 <select data-quality>'+['auto','high','medium','low'].map((k,n)=>option(k,['自动','高','中','低'][n],document.querySelector('#quality').value)).join('')+'</select></label>'+btn('orient','切换横屏')+'</div>';
+  return '<div class="base-settings"><label>画质 <select data-quality>'+['auto','high','medium','low'].map((k,n)=>option(k,['自动','品质','均衡','性能'][n],document.querySelector('#quality').value)).join('')+'</select></label>'+btn('orient','切换横屏')+'</div>';
  }
  function draw(){
   if(host.hidden)return;const s=current();
@@ -133,8 +133,9 @@ export function shelter(game,launch){
  async function finish(){
   if(!activeId)return;const id=activeId;await transact(s=>settle(s,id,game));activeId=null;tab='report';host.hidden=false;draw();
  }
- function checkpoint(){if(!activeId)return;const safe=JSON.stringify(game.pack.safe.items);if(safe===lastSafe)return;lastSafe=safe;const id=activeId;
-  transact(s=>{if(s.active?.id===id)s.active.safe=JSON.parse(safe);}).catch(()=>{lastSafe='';game.notify('安全箱存档失败');});}
+ let savedRevision=-1,savedRaid=null;
+ function checkpoint(){if(!activeId||savedRaid===activeId&&savedRevision===game.pack.revision)return;savedRaid=activeId;savedRevision=game.pack.revision;const safe=JSON.stringify(game.pack.safe.items);if(safe===lastSafe)return;lastSafe=safe;const id=activeId;
+  transact(s=>{if(s.active?.id===id)s.active.safe=JSON.parse(safe);}).catch(()=>{lastSafe='';savedRevision=-1;game.notify('安全箱存档失败');});}
  host.hidden=false;
  transact(()=>{}).then(draw).catch(e=>{
   host.textContent='存档读取失败 · '+e.message;

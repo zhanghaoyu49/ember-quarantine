@@ -1,3 +1,4 @@
+import {FrameClock} from './frameClock.js';
 import {roomAt} from '../world/fixtures.js';
 import {regionAt,regions} from '../world/districts.js';
 import {weaponArt} from './outfitArt.js';
@@ -18,8 +19,10 @@ const audio=new AudioFx();
 let feedTime=0;
 const game=new Game(msg=>{$('feed').textContent=msg;feedTime=3;if(msg.startsWith('获得'))audio.tone(660,.18);});
 let render=null;
+const clock=new FrameClock();
 let scheduled=false;
-function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(frame);}}
+function schedule(){if(!scheduled&&!document.hidden){scheduled=true;requestAnimationFrame(frame);}}
+document.addEventListener('visibilitychange',()=>{clock.reset();last=performance.now();if(!document.hidden&&game.mode==='playing')schedule();});
 const quality=$('quality');
 
 quality.onchange=()=>render?.setQuality?.(quality.value);
@@ -29,13 +32,13 @@ const refreshPack=mountInventory(game,audio);
 game.onEquipmentChanged=()=>{input.reset();updateHud();};
 let prior='ready',last=performance.now(),uiTime=0;
 function setOverlay(mode){
-  input.reset();input.syncViewport();if(mode!=='playing')document.querySelector('.mapbox').classList.remove('expanded');
+  clock.reset();input.reset();input.syncViewport();if(mode!=='playing')document.querySelector('.mapbox').classList.remove('expanded');
   $('overlay').classList.toggle('hidden',mode!=='paused');if(mode!=='paused'){if(mode==='win'||mode==='lose')base.finish().catch(e=>{document.querySelector('#shelter').hidden=false;document.querySelector('#shelter').textContent='结算保存失败，请保留此页面 · '+e.message;});return;}
   if(mode==='paused'){$('headline').innerHTML='行动<span>暂停</span>';$('sub').textContent='战场时间已冻结';$('bodycopy').textContent='继续行动，或调整设备方向后返回战场。';$('resume').innerHTML='继续行动 <span>↗</span>';}
 
 }
 const base=shelter(game,kit=>{audio.init();render??=createRenderer($('world'),$('map'));quality.disabled=!render.setQuality;render.setQuality?.(quality.value);schedule();game.start(import.meta.env.DEV?window.raidQA?.seed:undefined,kit,import.meta.env.DEV?window.raidQA?.tuning:undefined);render.cam={x:game.player.x,y:game.player.y};last=performance.now();prior='playing';setOverlay('playing');});
-$('resume').onclick=()=>{game.mode='playing';last=performance.now();prior='playing';setOverlay('playing');};
+$('resume').onclick=()=>{schedule();game.mode='playing';last=performance.now();prior='playing';setOverlay('playing');};
 $('landscape').onclick=async()=>{
   const hint=$('rotate-hint');
   try{
@@ -45,7 +48,7 @@ $('landscape').onclick=async()=>{
   }catch{ /* A browser can require the user to rotate the device. */ }
   hint.textContent=matchMedia('(orientation: portrait)').matches?'请将手机横放，横屏布局会自动启用。':'';
 };
-$('pause').onclick=()=>{if(game.mode==='playing'){game.mode='paused';prior='paused';setOverlay('paused');}};
+$('pause').onclick=()=>{if(game.mode==='playing'){audio.ambience('off');game.mode='paused';prior='paused';setOverlay('paused');}};
 const mapBox=document.querySelector('.mapbox');
 function toggleMap(){if(game.mode==='playing'){mapBox.classList.toggle('expanded');mapBox.setAttribute('aria-expanded',String(mapBox.classList.contains('expanded')));render?.minimap(game);}}
 mapBox.onclick=toggleMap;mapBox.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.stopPropagation();e.preventDefault();toggleMap();}};
@@ -89,23 +92,22 @@ function updateHud(){
 window.addEventListener('shelterview',syncBack);
 function frame(now){
   scheduled=false;
+  if(document.hidden||game.mode==='paused')return;
+  const begin=performance.now();
   const realElapsed=Math.max(0,(now-last)/1000);
-  if(game.mode==='playing')game.elapse(realElapsed);
+
   const elapsed=Math.min(.25,realElapsed);
   const dt=Math.min(.05,elapsed);
   last=now;
   const prevShots=game.shots,prevHp=game.player.hp;
   const controls=input();
-  const steps=Math.max(1,Math.ceil(elapsed/.05));
-  for(let i=0;i<steps;i++){
-    game.step(elapsed/steps,controls,false);
-    if(controls.pulseOnly&&game.shots>prevShots)controls.fire=false;
-  }
+  clock.advance(game,realElapsed,controls);
+  render?.monitor?.add('logic',performance.now()-begin);
   audio.ambience(game.mode!=='playing'?'off':game.player.layer==='platform'?'platform':roomAt(game.city,game.player)?'room':'street');
   if(game.shots>prevShots)audio.tone(...weaponArt[game.equipment.weapon.type].sound,.035);if(game.player.hp<prevHp)audio.tone(70,.14,'triangle',.08);
   if(game.mode!==prior){prior=game.mode;setOverlay(prior);}
-  if(game.mode==='playing'||game.mode==='paused'){if(render.view)render.view.lookAhead=settings.look!=='off';render.shake=settings.shake==='on';render.measure?.(now);render.draw(game,dt);}feedTime-=dt;$('feed').style.opacity=feedTime>0?'1':'0';
-  base.checkpoint();refreshPack();syncBack();uiTime+=dt;if(uiTime>.1&&(game.mode==='playing'||game.mode==='paused')){uiTime=0;updateHud();}if(game.mode==='playing'||game.mode==='paused')schedule();
+  if(game.mode==='playing'){const startDraw=performance.now();if(render.view)render.view.lookAhead=settings.look!=='off';render.shake=settings.shake==='on';render.measure?.(now);render.draw(game,dt);render.monitor?.add('submit',performance.now()-startDraw);render.monitor?.add('frame',realElapsed*1000);}feedTime-=dt;$('feed').style.opacity=feedTime>0?'1':'0';
+  base.checkpoint();refreshPack();uiTime+=realElapsed;if(uiTime>=.1&&game.mode==='playing'){uiTime=0;syncBack();updateHud();}if(game.mode==='playing')schedule();
 }
 setOverlay('ready');updateHud();
 window.gameSnapshot=()=>({mode:game.mode,player:{...game.player},value:game.value,kills:game.kills,left:game.left,bossDead:game.bossDead,renderer:document.documentElement.dataset.renderer,district:game.player.layer==='platform'?'地下维修线':regions[regionAt(game.player.x,game.player.y)].name});
