@@ -1,3 +1,4 @@
+import {soundCue} from './perception.js';
 import {localDetour} from '../world/localNavigation.js';
 import {updateWarden} from './engagement.js';
 import {layerOf} from '../world/transit.js';
@@ -32,6 +33,10 @@ export function advanceEnemies(game,frameDt){
     const boss=e.type==='boss',guard=e.type==='guard';
     e.flash=Math.max(0,(e.flash||0)-dt);e.kick=Math.max(0,(e.kick||0)-dt);e.attack-=dt;
     const d=dist(e,p),visible=contacts.includes(e);
+    if(d<9&&layerOf(e)===layerOf(p)&&!e.wind&&!e.reload&&game.elapsed>=(e.nextFootstep||0)){
+      if(e.footAt&&dist(e,e.footAt)>.35)soundCue(game,e,'step');
+      e.footAt={x:e.x,y:e.y};e.nextFootstep=game.elapsed+.56;
+    }
     if(boss&&updateWarden(game,e,dt,visible))continue;
     if(visible)e.angle=Math.atan2(p.y-e.y,p.x-e.x);
     if(e.reload>0){
@@ -46,7 +51,7 @@ export function advanceEnemies(game,frameDt){
         game.fx.push({layer:e.layer,kind:'ring',x:point.x,y:point.y,life:.6,max:.6,color:'#ff633f'});
         if(layerOf(e)===layerOf(p)&&dist(point,p)<3.2&&lineClear(game.city,{...point,layer:e.layer},p)){damage(game,24);game.notify('重装守卫 · 冲击波命中');}
       }else if(visible&&d<e.range+2){
-        e.kick=.13;e.ammo--;damage(game,e.damage);
+        soundCue(game,e,'shot');e.kick=.13;e.ammo--;damage(game,e.damage);
         game.fx.push({layer:e.layer,kind:'trace',x:e.x,y:e.y,tx:p.x,ty:p.y,life:.2,max:.2,color:'#ff6650'});
         game.notify('受到敌方攻击');
       }

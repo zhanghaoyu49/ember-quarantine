@@ -1,3 +1,4 @@
+import {visible} from './perception.js';
 import {FrameMonitor} from './frameMonitor.js';
 import {CameraController,lenses} from './cameraController.js';
 import {riverWater} from '../world/riverWater.js';
@@ -130,7 +131,7 @@ export class Renderer3D {
       const {a}=previous.splice(i,1)[0];a.lastX=e.x;a.lastY=e.y;return {e,a};
     });previous.forEach(({a})=>releaseNode(a.model));
   }
-  addBox(b){const o=containerAsset(b.kind);o.group.position.set(b.x,.13,b.y);const root=layerOf(b)==='platform'?this.underground:this.cityRoot;root.add(o.group);const s=label(b.boss?'重装守卫遗物':tables[b.kind][0],'#f8cb79',160);s.position.set(b.x,1.35,b.y);s.scale.set(1.6,.55,1);root.add(s);this.crates.set(b,{b,...o,s});}
+  addBox(b){const o=containerAsset(b.kind,b);o.group.position.set(b.x,.13,b.y);const root=layerOf(b)==='platform'?this.underground:this.cityRoot;root.add(o.group);const s=label(b.boss?'重装守卫遗物':tables[b.kind][0],'#f8cb79',160);s.position.set(b.x,1.35,b.y);s.scale.set(1.6,.55,1);root.add(s);this.crates.set(b,{b,...o,s});}
   draw(g,dt){
     if(this.city!==g.city)this.resetScene(g);this.t+=dt;const p=g.player;this.view.update(this.cam,p,dt,this.t,this.shake);this.sun.target.position.set(p.x,0,p.y);this.sun.position.set(p.x-19,32,p.y+12);this.sun.target.updateMatrixWorld();
     const below=layerOf(p)==='platform';this.underground.visible=below;this.cityRoot.visible=!below;const room=roomAt(g.city,p);this.rain.visible=!below&&!room;
@@ -161,8 +162,8 @@ export class Renderer3D {
         const o=this.crates.get(b);releaseNode(o.group);releaseNode(o.s);this.crates.delete(b);
       }
     }
-    for(const o of this.crates.values()){o.group.visible=o.b.kind!=='loose'||o.b.contents.length>0;o.lid.rotation.x+=((o.b.opened?-1.2:0)-o.lid.rotation.x)*Math.min(1,dt*7);o.s.visible=(!o.b.opened||o.b.contents.length>0)&&dist(o.b,p)<2.7;}for(const o of this.markers)o.s.visible=dist(o.z,p)<12;for(const o of this.exits){o.m2.scale.setScalar(1+Math.sin(this.t*2.8)*.035);o.beam.material.opacity=.23+Math.sin(this.t*2)*.08;o.s.visible=dist(o.e,p)<5;}
-    updateActor(this.player,p,this.t,dt,this.camera,true);let boss=null;for(const {e,a} of this.actors){a.model.visible=layerOf(p)===layerOf(e)&&dist(e,p)<35;if(a.model.visible)updateActor(a,e,this.t,dt,this.camera);if(e.type==='boss'&&e.hp>0&&!below)boss=e;}
+    for(const o of this.crates.values()){o.group.visible=(o.b.kind!=='loose'||o.b.contents.length>0)&&visible(g.city,p,o.b,33);o.lid.rotation.x+=((o.b.opened?-1.2:0)-o.lid.rotation.x)*Math.min(1,dt*7);o.s.visible=o.b.discovered&&(!o.b.opened||o.b.contents.length>0)&&visible(g.city,p,o.b,2.7);}for(const o of this.markers)o.s.visible=dist(o.z,p)<12;for(const o of this.exits){o.m2.scale.setScalar(1+Math.sin(this.t*2.8)*.035);o.beam.material.opacity=.23+Math.sin(this.t*2)*.08;o.s.visible=dist(o.e,p)<5;}
+    updateActor(this.player,p,this.t,dt,this.camera,true);let boss=null;for(const {e,a} of this.actors){a.model.visible=visible(g.city,p,e);if(a.model.visible)updateActor(a,e,this.t,dt,this.camera);if(e.type==='boss'&&e.hp>0&&a.model.visible)boss=e;}
     this.bossMarker.visible=!!boss&&dist(boss,p)<19;if(boss&&this.bossMarker.userData.stage!==(boss.vent>0?4:boss.stage)){
       this.bossMarker.userData.stage=boss.vent>0?4:boss.stage;
       const sign=label(['守卫','装甲压制','装甲破损','强攻','散热 · 反击'][this.bossMarker.userData.stage]||'守卫','#ffca83');

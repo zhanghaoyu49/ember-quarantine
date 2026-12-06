@@ -1,0 +1,26 @@
+{
+  "places": {
+    "target": {
+      "x": 23,
+      "y": 78
+    },
+    "hidden": {
+      "x": 27,
+      "y": 82
+    },
+    "shown": {
+      "x": 24,
+      "y": 81
+    }
+  },
+  "hidden": {
+    "actor": false,
+    "auto": false,
+    "shots": 0
+  },
+  "shown": {
+    "actor": true,
+    "auto": true,
+    "shots": 1
+  }
+}

@@ -16,7 +16,7 @@ import {mountInventory} from '../ui/raidInventory.js';
 const $=id=>document.getElementById(id);
 const audio=new AudioFx();
 
-let feedTime=0;
+let feedTime=0,lastSound=null,nextFootstep=0;
 const game=new Game(msg=>{$('feed').textContent=msg;feedTime=3;if(msg.startsWith('获得'))audio.tone(660,.18);});
 let render=null;
 const clock=new FrameClock();
@@ -81,12 +81,13 @@ function updateHud(){
   $('hint').textContent=game.bossDead?'重装守卫已击败 · 返回撤离点':(DISTRICT_INFO[z.name]||'北部货运港')+(z.name==='北部货运港'?' · 可选挑战':'');
   const bag=game.pack.bag,used=bag.items.reduce((n,i)=>n+items[i.type].w*items[i.type].h,0);
   $('bag-toggle').textContent='背包 '+used+'/'+bag.w*bag.h;
-  $('interact').textContent=n.action==='gate'?'解锁':n.action==='box'?(n.box.kind==='loose'?'拾取':'搜索'):n.action==='exit'?'撤离':n.action==='stairs'?(p.layer==='platform'?'上楼':'下楼'):'交互';
+  $('interact').textContent=n.action==='gate'?'解锁':n.action==='box'&&n.box.discovered?(n.box.kind==='loose'?'拾取':'搜索'):n.action==='exit'?'撤离':n.action==='stairs'?(p.layer==='platform'?'上楼':'下楼'):'交互';
   $('heal').textContent='治疗 '+p.med;
   $('reload').textContent=p.reload?Math.ceil(100*(1-p.reload/game.stats[3]))+'%':p.ammo===0?'空仓':'换弹';
   $('fire').classList.toggle('empty',p.ammo===0);
+  $('sound-cue').textContent=game.sound&&game.elapsed-game.sound.time<1?game.sound.direction+' · '+(game.sound.type==='shot'?'枪声':'脚步'):'';
   const interactHint=matchMedia('(pointer:coarse)').matches?'点按交互':'[E]';
-  $('prompt').textContent=game.mode!=='playing'?'':game.extract>0?'撤离中 '+Math.ceil(game.extract)+' 秒':n.action==='gate'?interactHint+' 解锁 · '+items[n.gate.box.key].name:n.action==='box'?interactHint+' '+tables[n.box.kind][0]+(n.box.key?' · '+items[n.box.key].name:''):n.action==='stairs'?interactHint+' '+n.stair.name:n.exit?interactHint+' 启动撤离 · 3秒':'';
+  $('prompt').textContent=game.mode!=='playing'?'':game.extract>0?'撤离中 '+Math.ceil(game.extract)+' 秒':n.action==='gate'?interactHint+' 解锁 · '+items[n.gate.box.key].name:n.action==='box'&&n.box.discovered?interactHint+' '+tables[n.box.kind][0]+(n.box.key?' · '+items[n.box.key].name:''):n.action==='stairs'?interactHint+' '+n.stair.name:n.exit?interactHint+' 启动撤离 · 3秒':'';
   $('prompt').classList.toggle('visible',!!$('prompt').textContent);render?.minimap(game);
 }
 window.addEventListener('shelterview',syncBack);
@@ -104,6 +105,10 @@ function frame(now){
   clock.advance(game,realElapsed,controls);
   render?.monitor?.add('logic',performance.now()-begin);
   audio.ambience(game.mode!=='playing'?'off':game.player.layer==='platform'?'platform':roomAt(game.city,game.player)?'room':'street');
+  if(game.sound&&lastSound!==game.sound){lastSound=game.sound;const s=game.sound;audio.tone(s.type==='shot'?134:78,.09,'triangle',s.gain*.045,s.pan);}
+  if(game.mode==='playing'&&game.player.moving&&now>=nextFootstep){
+    const underground=game.player.layer==='platform',interior=roomAt(game.city,game.player);audio.tone(underground?165:interior?112:72,.045,underground?'square':'triangle',.018);nextFootstep=now+360;
+  }
   if(game.shots>prevShots)audio.tone(...weaponArt[game.equipment.weapon.type].sound,.035);if(game.player.hp<prevHp)audio.tone(70,.14,'triangle',.08);
   if(game.mode!==prior){prior=game.mode;setOverlay(prior);}
   if(game.mode==='playing'){const startDraw=performance.now();if(render.view)render.view.lookAhead=settings.look!=='off';render.shake=settings.shake==='on';render.measure?.(now);render.draw(game,dt);render.monitor?.add('submit',performance.now()-startDraw);render.monitor?.add('frame',realElapsed*1000);}feedTime-=dt;$('feed').style.opacity=feedTime>0?'1':'0';

@@ -1,3 +1,4 @@
+import {visible} from './perception.js';
 import {groundMotion} from './viewBasis.js';
 import {tuned} from '../raid/modules.js';
 import {profiles,hitDamage} from './engagement.js';
@@ -21,7 +22,7 @@ export const enemyOutfits={
 export class Game {
   constructor(notify=()=>{}) {this.notify=notify;this.reset();}
   reset(seed,tuning={}){
-    this.impact=null;this.visited=new Set();this.defeats={};this.shots=0;this.seed=seed??crypto.getRandomValues(new Uint32Array(1))[0];this.random=rng(this.seed);this.city=createCity(this.random);activate(this.city,this.seed);this.intel=1;
+    this.sound=null;this.knownRooms=new Set();this.explored={street:new Set(),platform:new Set()};this.impact=null;this.visited=new Set();this.defeats={};this.shots=0;this.seed=seed??crypto.getRandomValues(new Uint32Array(1))[0];this.random=rng(this.seed);this.city=createCity(this.random);activate(this.city,this.seed);this.intel=1;
     this.player={...SPAWN,hp:100,ammo:30,reserve:120,med:2,angle:0,reload:0,shot:0};
     const counts={};
     this.enemies=this.city.enemies.filter(e=>{
@@ -63,7 +64,7 @@ export class Game {
   }
   reload(){const p=this.player;if(this.equipment.weapon&&this.mode==='playing'&&p.ammo<this.stats[2]&&p.reserve>0&&!p.reload){this.stats=tuned(gear[this.equipment.weapon.type],this.equipment.weapon);p.reloadDuration=this.stats[3];p.reload=this.stats[3];this.notify('正在换弹');}}
   heal(){const p=this.player;if(this.mode!=='playing')return;if(p.med>0&&p.hp<100){const item=this.pack.bag.items.find(i=>i.type===this.pack.medType)||this.pack.bag.items.find(i=>healing[i.type]);this.pack.use(item.type,1);p.hp=Math.min(100,p.hp+healing[item.type]);this.notify('已使用医疗品');}else this.notify(p.hp===100?'生命已满':'医疗包不足');}
-  target(){const p=this.player;return this.enemies.filter(e=>e.hp>0&&layerOf(e)===layerOf(p)&&dist(e,p)<this.stats[4]&&lineClear(this.city,p,e)).sort((a,b)=>dist(a,p)-dist(b,p))[0];}
+  target(){const p=this.player;return this.enemies.filter(e=>e.hp>0&&visible(this.city,p,e,Math.min(32,this.stats[4]))).sort((a,b)=>dist(a,p)-dist(b,p))[0];}
   shoot(aim,auto=false){
     const p=this.player;if(!this.equipment.weapon||this.mode!=='playing'||p.shot>0||p.reload)return;if(!p.ammo){this.reload();return;}
     const t=auto?this.target():null;

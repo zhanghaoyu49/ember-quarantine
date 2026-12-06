@@ -1,0 +1,25 @@
+import {roomAt} from '../world/fixtures.js';
+import {layerOf} from '../world/transit.js';
+import {shotContact} from './shotContact.js';
+import {heading} from './viewBasis.js';
+
+export function visible(city,observer,object,range=32){
+ if(layerOf(observer)!==layerOf(object))return false;
+ const dx=object.x-observer.x,dy=object.y-observer.y,d=Math.hypot(dx,dy);
+ if(d>range)return false;
+ return d<.01||shotContact(city,observer,dx/d,dy/d,d,[]).surface==='ground';
+}
+export function recordExploration(game){
+ const p=game.player,layer=layerOf(p),cell=Math.floor(p.x/12)+','+Math.floor(p.y/12);
+ game.explored[layer].add(cell);
+ const room=roomAt(game.city,p);if(room)game.knownRooms.add(room.uid);
+}
+export function soundCue(game,e,type){
+ const p=game.player,dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy),reach=type==='shot'?26:9;
+ if(layerOf(e)!==layerOf(p)||d>reach)return;
+ const t=game.elapsed;
+ if(game.sound?.type==='shot'&&type==='step'&&t-game.sound.time<.85)return;
+ const side=dx*Math.cos(heading)-dy*Math.sin(heading),down=dx*Math.sin(heading)+dy*Math.cos(heading);
+ const direction=Math.abs(side)>Math.abs(down)?(side>0?'右侧':'左侧'):(down>0?'下方':'上方');
+ game.sound={type,time:t,direction,pan:Math.sign(side)*.6,gain:Math.max(.12,1-d/reach),number:(game.sound?.number||0)+1};
+}

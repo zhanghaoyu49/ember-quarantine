@@ -1,3 +1,4 @@
+import {visible} from './perception.js';
 import {yardKits} from '../world/yardFixtures.js';
 import {roomAt} from '../world/fixtures.js';
 import {paintGround} from '../world/cartography.js';
@@ -41,8 +42,8 @@ export class Renderer {
       for(const [i,[x,y]] of track.slice(1).entries()){const [a,b]=track[i];this.ground(Math.min(a,x)-2.8,Math.min(b,y)-2.8,Math.abs(a-x)+5.6,Math.abs(b-y)+5.6,'#536966');}
       for(const r of platforms)this.ground(r.x,r.y,r.w,r.d,'#748681');
       for(const s of stairs)this.label(s.x,s.y,1,s.name+' ↑');
-      for(const b of g.city.boxes.filter(o=>o.layer==='platform'))this.box(b.x-.4,b.y-.3,.8,.6,.5,'#b19463','#705e4b','#594e40');
-      for(const e of g.enemies.filter(o=>o.layer==='platform'))this.actor(e);this.actor(p,true);return;
+      for(const b of g.city.boxes.filter(o=>visible(g.city,p,o)))this.box(b.x-.4,b.y-.3,.8,.6,.5,'#b19463','#705e4b','#594e40');
+      for(const e of g.enemies.filter(o=>visible(g.city,p,o)))this.actor(e);this.actor(p,true);return;
     }
     // Continue the street grid outside the collision rectangle in the 2D fallback.
     const left=Math.floor((p.x-rad)/4)*4,top=Math.floor((p.y-rad)/4)*4;
@@ -68,7 +69,7 @@ export class Renderer {
     for(const f of g.city.fixtures)if(f.role!=='decor'&&near(f))list.push({sort:f.x+f.y+f.w+f.d,draw:()=>this.box(f.x,f.y,f.w,f.d,f.h,'#8d9990','#506165','#445354')});
     for(const [kind,x,y,w,d] of yardKits)if(near({x,y}))list.push({sort:x+y,draw:()=>this.box(x-w/2,y-d/2,w,d,1.05,kind==='garden'?'#6d835e':'#9a8f75','#495558','#57534d')});
     for(const r of [...cordon,...piers])if(near(r))list.push({sort:r.x+r.y,draw:()=>this.box(r.x,r.y,r.w,r.d,1.6,'#828578','#4b5355','#39484a')});
-    for(const o of g.city.props)if(near(o))list.push({sort:o.x+o.y,draw:()=>this.prop(o)});for(const b of g.city.boxes)if(layerOf(b)===layerOf(p)&&near(b)&&(b.kind!=='loose'||b.contents?.length))list.push({sort:b.x+b.y,draw:()=>{this.box(b.x-.45,b.y-.35,.9,.7,.55,b.opened?'#46524e':'#c9a45b','#66563a','#4a4838');if(!b.opened||b.contents?.length){this.glow(...this.project(b.x,b.y,.65),20,'#f1c46c48');if(dist(b,p)<8)this.label(b.x,b.y,1.05,'◆ 物资','#f1cb7d');}}});for(const e of g.enemies)if(layerOf(e)===layerOf(p)&&near(e))list.push({sort:e.x+e.y,draw:()=>this.actor(e)});list.push({sort:p.x+p.y,draw:()=>this.actor(p,true)});list.sort((a,b)=>a.sort-b.sort);list.forEach(o=>o.draw());
+    for(const o of g.city.props)if(near(o))list.push({sort:o.x+o.y,draw:()=>this.prop(o)});for(const b of g.city.boxes)if(visible(g.city,p,b,33)&&near(b)&&(b.kind!=='loose'||b.contents?.length))list.push({sort:b.x+b.y,draw:()=>{this.box(b.x-.45,b.y-.35,.9,.7,.55,b.opened?'#46524e':'#c9a45b','#66563a','#4a4838');if(!b.opened||b.contents?.length){this.glow(...this.project(b.x,b.y,.65),20,'#f1c46c48');if(b.discovered&&visible(g.city,p,b,2.7))this.label(b.x,b.y,1.05,'◆ 物资','#f1cb7d');}}});for(const e of g.enemies)if(visible(g.city,p,e)&&near(e))list.push({sort:e.x+e.y,draw:()=>this.actor(e)});list.push({sort:p.x+p.y,draw:()=>this.actor(p,true)});list.sort((a,b)=>a.sort-b.sort);list.forEach(o=>o.draw());
     for(const f of g.fx){if(layerOf(f)!==layerOf(p))continue;c.save();c.globalAlpha=f.life/f.max;if(f.kind==='trace'){this.line(this.project(f.x,f.y,.85),this.project(f.tx,f.ty,.85),f.color,2);this.glow(...this.project(f.x,f.y,.85),20,'#ffc17066');}else this.ring(f.x,f.y,(1-f.life/f.max)*1.6+.3,f.color);c.restore();}
     c.strokeStyle='#aec5d21e';c.lineWidth=.7;c.beginPath();if(!roomAt(g.city,p))for(const [x,y,s] of this.rain){const px=(x*this.w+this.t*38*s)%this.w,py=(y*this.h+this.t*210*s)%this.h;c.moveTo(px,py);c.lineTo(px-7,py+19*s);}c.stroke();const v=c.createRadialGradient(this.w/2,this.h*.5,this.h*.18,this.w/2,this.h*.5,Math.max(this.w,this.h)*.67);v.addColorStop(0,'transparent');v.addColorStop(1,'#060c16b0');c.fillStyle=v;c.fillRect(0,0,this.w,this.h);
   }

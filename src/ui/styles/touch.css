@@ -34,3 +34,6 @@ body{touch-action:auto}
 #world,.touch,.touch .actions,#fire,#stick,#stick i,#bag-toggle,#pause{touch-action:none;-webkit-touch-callout:none;user-select:none}
 #recover-view{position:absolute;z-index:8;min-height:44px;padding:0 14px}
 #shelter,.shelter-shell main,#raid-pack .pack-scroll{touch-action:pan-y}
+
+#sound-cue{position:absolute;left:50%;top:18%;transform:translateX(-50%);color:#f5d8a8;background:#192428cf;border-radius:3px;padding:4px 8px;font-size:12px;pointer-events:none}
+#sound-cue:empty{display:none}
