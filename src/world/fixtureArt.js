@@ -1,6 +1,6 @@
 import {Batch,mat} from '../game/art.js';
 import {fixtures} from './fixtures.js';
-const body=mat(0x536769),edge=mat(0xa6ab93),linen=mat(0xe0d4ad),navy=mat(0x416562),wood=mat(0xa07955),lamp=mat(0xf4bb64,.4,0,1.8);
+const darkWheel=mat(0x283237),body=mat(0x536769),edge=mat(0xa6ab93),linen=mat(0xe0d4ad),navy=mat(0x416562),wood=mat(0xa07955),lamp=mat(0xf4bb64,.4,0,1.8);
 export function fixtureArt(b){
  const a=new Batch();
  for(const f of fixtures(b)){
@@ -9,7 +9,11 @@ export function fixtureArt(b){
   switch(f.kind){
   case 'bed':
    box(0,0,.24,w,.27,d,body);box(0,0,.51,w,.18,d,linen);box(0,-.74,.69,.83,.14,.48,edge);
-   box(0,.31,.695,w,.06,1.1,navy);for(const side of [-1,1])box(side*.48,0,.7,.055,.15,d*.69,edge);break;
+   box(0,.31,.695,w,.06,1.1,navy);
+   box(w*.46,.11,-.94,.045,1.83,.045,edge);box(w*.37,1.94,-.94,.25,.05,.05,edge);
+   box(w*.31,1.56,-.94,.18,.34,.12,linen);
+   for(const u of [-.43,.43])for(const v of [-.78,.78])box(u,.04,v,.14,.21,.19,darkWheel);
+   for(const side of [-1,1])box(side*.48,0,.7,.055,.15,d*.69,edge);break;
   case 'screen':box(0,0,.14,w,.08,d,body);box(0,0,.25,w,h-.25,d*.5,navy);break;
   case 'bench':case 'sofa':
    box(0,0,.13,w*.88,.37,d*.84,body);box(0,0,.5,w,.16,d,wood);box(0,-d*.41,.66,w,h-.66,.12,navy);break;

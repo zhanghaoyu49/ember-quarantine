@@ -10,6 +10,11 @@ export const platforms=[
  {x:96,y:70,w:12,d:11},{x:106,y:73,w:12,d:4.5},
  {x:82,y:139,w:14,d:12},{x:110,y:82,w:14,d:12},{x:161,y:39,w:16,d:12}
 ];
+export const undergroundObstacles=[
+ ...[81,86,91].map(y=>({x:123.26,y:y-.24,w:.48,d:.48})),
+ ...[0,1,2,3].map(n=>({x:98.6+n*1.22-.525,y:71.1,w:1.05,d:.88})),
+ {x:100.275,y:78.66,w:1.45,d:.68}
+];
 export function inTransit(x,y,r=.45){
  if(platforms.some(p=>x>=p.x+r&&y>=p.y+r&&x<=p.x+p.w-r&&y<=p.y+p.d-r))return true;
  return track.slice(1).some(([bx,by],i)=>{

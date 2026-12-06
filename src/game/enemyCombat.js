@@ -59,7 +59,10 @@ export function advanceEnemies(game,frameDt){
       else {e.wind=guard?.8:.35;e.attack=e.cd;}
       continue;
     }
-    if(visible){e.lastContact={x:p.x,y:p.y,until:game.elapsed+2.4};e.path=null;}
+    if(visible){
+      if(!e.lastContact||dist(e.lastContact,p)>2.5)e.path=null;
+      e.lastContact={x:p.x,y:p.y,until:game.elapsed+2.4};
+    }
     if(!visible&&e.lastContact?.until>game.elapsed&&layerOf(e)===layerOf(p)&&dist(p,e)<18){
       approach(game.city,e,e.lastContact.x,e.lastContact.y,e.speed*dt);
     }else if(!visible){

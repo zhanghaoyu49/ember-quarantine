@@ -76,9 +76,16 @@ export function fitTower(group){
 // The printed road surface uses world coordinates. Paint, tyre tracks, drainage
 // slots and the soft footprints under static geometry share one transparent draw.
 export function streetSurface(city){
-  const c=document.createElement('canvas');c.width=c.height=2048;
+  const c=document.createElement('canvas');c.width=c.height=3072;
   const ctx=c.getContext('2d'),s=c.width/SIZE,r=rng(243);
   ctx.scale(s,s);paintGround(ctx,true);
+  for(const b of city.buildings){
+    for(let n=0;n<8;n++){
+      const x=b.x+b.w*r(),z=b.y+b.d+r()*1.25;
+      ctx.fillStyle=n%2?'rgba(27,34,31,.22)':'rgba(166,158,117,.16)';
+      ctx.fillRect(x,z,.13+r()*.45,.04+r()*.16);
+    }
+  }
   for(const b of [...city.buildings,...city.covers]){
     for(let k=8;k>0;k--){
       const pad=k*.087;ctx.fillStyle='rgba(8,12,17,.055)';

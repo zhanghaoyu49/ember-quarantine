@@ -31,5 +31,5 @@ export function insideRoom(b,x,y,pad=0){
 }
 export function roomAt(city,p){
  if(p.layer==='platform')return null;
- return city.rooms.find(b=>insideRoom(b,p.x,p.y));
+ return city.roofIndex(p.x,p.y,0).find(b=>insideRoom(b,p.x,p.y));
 }

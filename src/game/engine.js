@@ -45,7 +45,7 @@ export class Game {
   near(){
     const p=this.player,box=this.pack.nearest(),stair=stairs.find(s=>dist(s,p)<2.25&&lineClear(this.city,p,{...s,layer:p.layer})),exit=layerOf(p)==='street'&&this.city.exits.find(e=>dist(e,p)<3.1);
     const gate=layerOf(p)==='street'&&this.city.gates.find(g=>g.box.key&&dist(p,g.handle)<2.5&&lineClear(this.city,p,g.handle));
-    const action=exit&&(this.value||!box)?'exit':[[gate?.handle,'gate'],[box,'box'],[stair,'stairs']].filter(([target])=>target).sort(([a],[b])=>dist(a,p)-dist(b,p))[0]?.[1];
+    const action=exit&&(this.value||!box)?'exit':stair&&dist(p,stair)<1.2?'stairs':[[gate?.handle,'gate'],[box,'box'],[stair,'stairs']].filter(([target])=>target).sort(([a],[b])=>dist(a,p)-dist(b,p))[0]?.[1];
     return {box,stair,exit,gate,action};
   }
   interact(){
@@ -57,7 +57,7 @@ export class Game {
       if(!landing){this.notify('出入口被阻挡');return;}
       Object.assign(this.player,{x:landing.x,y:landing.y,layer:destination});this.fx=[];this.impact=null;this.pack.close();this.extract=0;this.notify(this.player.layer===metroLayer?'已进入地下维修线':'已返回地面');return;}
     if(action==='box'){this.pack.open(box);return;}
-    if(exit){if(!this.value){this.notify('背包为空 · 至少带出一件物资');return;}this.extract=3;this.notify('撤离启动 · 留在区域内 3 秒');}
+    if(exit){if(this.extract>0)return;if(!this.value){this.notify('背包为空 · 至少带出一件物资');return;}this.extract=3;this.notify('撤离启动 · 留在区域内 3 秒');}
     else this.notify('靠近物资箱或撤离点后再交互');
   }
   reload(){const p=this.player;if(this.equipment.weapon&&this.mode==='playing'&&p.ammo<this.stats[2]&&p.reserve>0&&!p.reload){this.stats=tuned(gear[this.equipment.weapon.type],this.equipment.weapon);p.reloadDuration=this.stats[3];p.reload=this.stats[3];this.notify('正在换弹');}}

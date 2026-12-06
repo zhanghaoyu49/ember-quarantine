@@ -1,3 +1,4 @@
+import {roomAt} from '../world/fixtures.js';
 import {regionAt,regions} from '../world/districts.js';
 import {weaponArt} from './outfitArt.js';
 import {controlSettings} from './controlSettings.js';
@@ -100,6 +101,7 @@ function frame(now){
     game.step(elapsed/steps,controls,false);
     if(controls.pulseOnly&&game.shots>prevShots)controls.fire=false;
   }
+  audio.ambience(game.mode!=='playing'?'off':game.player.layer==='platform'?'platform':roomAt(game.city,game.player)?'room':'street');
   if(game.shots>prevShots)audio.tone(...weaponArt[game.equipment.weapon.type].sound,.035);if(game.player.hp<prevHp)audio.tone(70,.14,'triangle',.08);
   if(game.mode!==prior){prior=game.mode;setOverlay(prior);}
   if(game.mode==='playing'||game.mode==='paused'){render.shake=settings.shake==='on';render.measure?.(now);render.draw(game,dt);}feedTime-=dt;$('feed').style.opacity=feedTime>0?'1':'0';

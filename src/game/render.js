@@ -1,3 +1,4 @@
+import {yardKits} from '../world/yardFixtures.js';
 import {roomAt} from '../world/fixtures.js';
 import {paintGround} from '../world/cartography.js';
 import {cordon,piers} from '../world/geography.js';
@@ -65,6 +66,7 @@ export class Renderer {
       for(const r of walls)list.push({sort:r.x+r.y+r.w+r.d,draw:()=>this.box(r.x,r.y,r.w,r.d,1.7,b.c,'#465754','#394b4b')});
     }
     for(const f of g.city.fixtures)if(f.role!=='decor'&&near(f))list.push({sort:f.x+f.y+f.w+f.d,draw:()=>this.box(f.x,f.y,f.w,f.d,f.h,'#8d9990','#506165','#445354')});
+    for(const [kind,x,y,w,d] of yardKits)if(near({x,y}))list.push({sort:x+y,draw:()=>this.box(x-w/2,y-d/2,w,d,1.05,kind==='garden'?'#6d835e':'#9a8f75','#495558','#57534d')});
     for(const r of [...cordon,...piers])if(near(r))list.push({sort:r.x+r.y,draw:()=>this.box(r.x,r.y,r.w,r.d,1.6,'#828578','#4b5355','#39484a')});
     for(const o of g.city.props)if(near(o))list.push({sort:o.x+o.y,draw:()=>this.prop(o)});for(const b of g.city.boxes)if(layerOf(b)===layerOf(p)&&near(b)&&(b.kind!=='loose'||b.contents?.length))list.push({sort:b.x+b.y,draw:()=>{this.box(b.x-.45,b.y-.35,.9,.7,.55,b.opened?'#46524e':'#c9a45b','#66563a','#4a4838');if(!b.opened||b.contents?.length){this.glow(...this.project(b.x,b.y,.65),20,'#f1c46c48');if(dist(b,p)<8)this.label(b.x,b.y,1.05,'◆ 物资','#f1cb7d');}}});for(const e of g.enemies)if(layerOf(e)===layerOf(p)&&near(e))list.push({sort:e.x+e.y,draw:()=>this.actor(e)});list.push({sort:p.x+p.y,draw:()=>this.actor(p,true)});list.sort((a,b)=>a.sort-b.sort);list.forEach(o=>o.draw());
     for(const f of g.fx){if(layerOf(f)!==layerOf(p))continue;c.save();c.globalAlpha=f.life/f.max;if(f.kind==='trace'){this.line(this.project(f.x,f.y,.85),this.project(f.tx,f.ty,.85),f.color,2);this.glow(...this.project(f.x,f.y,.85),20,'#ffc17066');}else this.ring(f.x,f.y,(1-f.life/f.max)*1.6+.3,f.color);c.restore();}

@@ -1,3 +1,4 @@
+import {buildingTrim,marketStand} from './landmarkKits.js';
 import {fixtureArt} from './fixtureArt.js';
 import {openHall,tentShell} from './riverArt.js';
 import * as THREE from 'three';
@@ -16,20 +17,22 @@ export function releaseNode(root){
   else if(n.isInstancedMesh)n.dispose();
   else {
    n.geometry?.dispose();
+   if(n.userData.ownsMaterial)n.material.dispose();
    if(n.userData.ownsSignMaterial){n.material.map.dispose();n.material.dispose();}
   }
  });
 }
 function shell(b){
- if(b.interior){const obj=openHall(b);obj.add(fixtureArt(b));return {...prepareBuilding(obj),b};}
+ if(b.interior){const obj=openHall(b);obj.add(fixtureArt(b),buildingTrim(b));return {...prepareBuilding(obj),b};}
  const footprint=b.recess?{...b,d:b.d-b.recess}:b;
  const obj=b.style==='tent'?tentShell(footprint):regionalShell(footprint)||landmarkBuilding(footprint)||buildingAsset(footprint);
  if(b.style!=='tent')furnishFacade(obj,footprint);
  if(b.recess){fitRoom(obj,b);furnishRoom(obj,b);obj.add(fixtureArt(b));}
  if(b.style==='barracks')fitBarracks(obj,b);
- return {...prepareBuilding(obj),b};
+ obj.add(buildingTrim(footprint));return {...prepareBuilding(obj),b};
 }
 function furniture(o){
+ if(o.kind==='marketstall')return marketStand(o);
  const obj=o.kind==='gate'?gateAsset():landmarkProp(o)||propAsset(o);
  if(o.kind==='gate')obj.position.set(o.x,0,o.y);
  if(o.kind==='watchtower')fitTower(obj);
@@ -53,7 +56,7 @@ export function cityScenery(root,city){
   });
   root.add(group);return {group,buildings};
  },({group,buildings})=>{
-  for(const b of buildings){
+  for(const parent of buildings)for(const b of [parent,...parent.parts]){
    for(const {node,original} of b.surfaces)node.material=original;
    b.variants?.forEach(m=>m.dispose());
   }

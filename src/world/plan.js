@@ -1,5 +1,6 @@
 import {regions} from './districts.js';
 import {parcels,forms,scaleOf} from './parcels.js';
+const landmarkSites=new Set(['south-triage','market-inn','metro-concourse','medical-emergency','homes-mulberry','freight-bonded']);
 export const buildings=[],searchPoints=[],props=[],encounters=[];
 function supply(id,region,x,y,kind,extra={}){
  searchPoints.push({id,region,x,y,kind,table:kind,key:null,chance:1,alternates:[],fixed:[],...extra});
@@ -10,7 +11,7 @@ for(const [region,sites] of Object.entries(parcels)){
   const uid=region+'-'+name;
   for(const [wing,[dx,dy,bw,bd]] of forms[form](w,d).entries()){
    buildings.push({uid:wing?uid+'-'+wing:uid,id:buildings.length,region,site:uid,x:x+dx,y:y+dy,w:bw,d:bd,h:h*(wing?.82:1),
-    scale:scaleOf(w,d),form,style,interior:['hall','ward','shed'].includes(room)?room:null,
+    scale:scaleOf(w,d),grade:landmarkSites.has(uid)?'S':room?'A':'B',form,style,interior:name==='inn'&&region==='market'&&!wing?'lobby':['hall','ward','shed'].includes(room)?room:null,
     recess:room==='room'||room==='vault'?Math.min(6.5,bd-3):0,
     sign,c:district.color,kind:index%3});
   }
@@ -38,16 +39,28 @@ for(const [region,sites] of Object.entries(outdoor))for(const [i,[x,y]] of sites
 }
 supply('triage-counter','south',6.2,243,'medical',{fixed:['wrap'],drawLimit:0});
 supply('mechanics-locker','south',8,240,'tools',{fixed:['bolt','wire'],drawLimit:0});
-for(const [id,x,y,kind] of [['platform-signal',115,86,'terminal'],['platform-locker',86,144,'locker'],['platform-relay',165,45,'tools'],['platform-control',100,75,'terminal']])
+for(const [id,x,y,kind] of [['platform-signal',115,86,'terminal'],['platform-locker',86,144,'locker'],['platform-relay',162.8,47.2,'tools'],['platform-control',100,75,'terminal']])
  supply(id,'metro',x,y,kind,{layer:'platform',fixed:kind==='terminal'?['relay']:[]});
 
+// Reassign existing supplies to functional rooms without changing the loot budget.
+for(const [id,room,type,u,v] of [
+ ['market-inn-supply','market-inn','locker',.53,.53],
+ ['market-field-4','market-grocer','locker',.8,.85],
+ ['homes-field-0','homes-garage','tools',.76,.82],
+ ['medical-emergency-west','medical-emergency','medical',.15,.35],
+ ['metro-concourse-west','metro-concourse','terminal',.15,.14],
+ ['freight-bonded-east','freight-bonded','military',.84,.74]
+]){
+ const box=searchPoints.find(p=>p.id===id),b=buildings.find(b=>b.uid===room);
+ Object.assign(box,{room,kind:type,table:type,x:b.x+b.w*u,y:b.y+b.d*v,alternates:[]});
+}
 const patrols={
- south:[[30,211],[38,194],[52,172],[20,151]],
+ south:[[30,211],[38,194],[52,172],[28,150]],
  market:[[79,159],[106,182],[113,196],[120,222],[144,206],[156,172],[134,146],[99,165],[137,226]],
  medical:[[27,42],[47,71],[15,91],[33.5,83],[65,40],[51,101],[75,73],[62,84],[18,38]],
  metro:[[94,83],[113,68],[117,92],[140,79],[120,31],[148,53],[110,91],[116.5,72],[139,18]],
  homes:[[180,180],[214,173],[206,204],[231,217],[208,234],[242,153],[187,230],[213,209],[193,137]],
- freight:[[186,36],[199,66],[237,94],[232,22],[218,37],[171,69],[203,83],[235,62],[198,10],[211,25],[227,91]]
+ freight:[[186,36],[199,66],[196,103],[232,22],[218,37],[171,69],[203,83],[235,62],[198,10],[211,25],[227,91]]
 };
 for(const [region,points] of Object.entries(patrols))for(const [i,[x,y]] of points.entries()){
  encounters.push({id:region+'-patrol-'+i,x,y,region,type:i<regions[region].scouts?'scout':'guard',

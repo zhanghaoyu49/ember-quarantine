@@ -7,17 +7,19 @@ const bodySamples=[.25,.95,1.68];
 export function prepareBuilding(obj){
   obj.updateWorldMatrix(true,true);
   const bounds=new THREE.Box3().setFromObject(obj);
-  const meshes=[],surfaces=[];
+  const meshes=[],surfaces=[],parts=obj.children.filter(n=>n.userData.independentWall).map(n=>prepareBuilding(n));
+  const roof=obj.getObjectByName("cutawayRoof");
   obj.traverse(node=>{
-    if(node.userData.keepVisible)return;
+    if(node.userData.keepVisible||node.parent?.userData.independentWall&&node.parent!==obj)return;
     if(node.isMesh)meshes.push(node);
     if(node.isMesh||node.isSprite)surfaces.push({node,original:node.material});
   });
-  return {obj,roof:obj.getObjectByName("cutawayRoof"),bounds,meshes,surfaces,opacity:1,variants:null};
+  return {obj,roof,parts,bounds,meshes,withoutRoof:meshes.filter(n=>n.parent!==roof),surfaces,opacity:1,variants:null};
 }
 
 export function updateBuildingFade(building,player,towardsCamera,dt){
   const {bounds,meshes,surfaces,obj}=building;
+  for(const part of building.parts)updateBuildingFade(part,player,towardsCamera,dt);
   let blocked=false;
   if(obj.visible){
     probe.ray.direction.copy(towardsCamera);
@@ -25,11 +27,12 @@ export function updateBuildingFade(building,player,towardsCamera,dt){
       probe.ray.origin.set(player.x,y,player.y);
       if(!probe.ray.intersectsBox(bounds))continue;
       hits.length=0;
-      probe.intersectObjects(meshes,false,hits);
+      probe.intersectObjects(building.roof&&!building.roof.visible?building.withoutRoof:meshes,false,hits);
       if(hits.length){blocked=true;break;}
     }
   }
-  const target=blocked?(building.b?.interior ? .42:.18):1;
+  const opacity=obj.userData.independentWall ? .48 : building.b?.interior ? .42 : .18;
+  const target=blocked?opacity:1;
   if(building.opacity===target)return;
   const step=dt*5;
   building.opacity+=THREE.MathUtils.clamp(target-building.opacity,-step,step);

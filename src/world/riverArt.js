@@ -1,3 +1,4 @@
+import {finish} from './finishes.js';
 import * as THREE from 'three';
 import {Batch,mat,label} from '../game/art.js';
 import {bridges,riverY,cordon,viaduct,piers} from './geography.js';
@@ -64,7 +65,7 @@ export function civicWorks(){
  }return group;
 }
 export function tentShell(b){
- const a=new Batch(),cloth=mat(0x738175),w=b.w,d=b.d;
+ const a=new Batch(),cloth=finish('canvas'),w=b.w,d=b.d;
  a.box(w/2,0,d/2,w,b.h*.68,d,cloth);
  for(let i=0;i<10;i++){
   const width=w/10,roof=b.h*(.7+.3*(1-Math.abs((i+.5)/5-1)));
@@ -76,12 +77,18 @@ export function tentShell(b){
 }
 export function openHall(b){
  const structure=new Batch(),roof=new Batch(),fixed=new Batch(),a=new Batch(),{w,d,h}=b,ward=b.interior==='ward',station=b.interior==='hall',wall=ward?mat(0xa7c0b6):station?mat(0x52777e):mat(0x847660);
- a.box(w/2,.04,d/2,w,.06,d,mat(ward?0x879d94:0x687779));
- for(const r of interiorWalls(b)){
+ a.box(w/2,.04,d/2,w,.06,d,finish(ward?'tile':'floor'));
+ const partitions=[];
+ for(const [index,r] of interiorWalls(b).entries()){
   const x=r.x-b.x+r.w/2,z=r.y-b.y+r.d/2;
-  const height=r.y===b.y?h:ward?1.85:2.45;
-  const section=r.y>b.y+d-.5||r.x>b.x+w-.5?structure:fixed;
+  const height=r.y===b.y?Math.min(h,3.4):ward?1.65:2.45;
+  if(r.y===b.y&&h>height)roof.box(x,height,z,r.w,h-height,r.d,wall);
+  // The first five rectangles are the common perimeter; following ones divide the room.
+  const isDivider=index>=5;
+  const near=r.y>b.y+d-.5||r.x>b.x+w-.5;
+  const section=near?structure:isDivider?new Batch():fixed;
   section.box(x,.1,z,r.w,height,r.d,wall);section.box(x,height,z,r.w,.14,r.d,steel);
+  if(section!==structure&&section!==fixed){const node=section.finish();node.userData.independentWall=true;partitions.push(node);}
  }
  for(let x=1;x<w;x+=station?4:6){
   for(const z of [.65,d-.75])structure.box(x,.1,z,.24,h-.1,.26,steel);
@@ -94,6 +101,16 @@ export function openHall(b){
  }
  // Fade only walls and trusses. Bed frames, signs and floor paint remain readable indoors.
  const floor=a.finish();floor.add(fixed.finish());floor.traverse(n=>{n.userData.keepVisible=true;});
- const g=structure.finish();g.add(floor);const top=roof.finish();top.name="cutawayRoof";g.add(top);const tag=label(ward?'急诊 · 隔离病房':station?'中央站 · 候车大厅':b.interior==='lobby'?'夜航旅店 · 接待处':'北港 · 保税仓','#e2c48c');
+ const g=structure.finish();g.add(floor,...partitions);const top=roof.finish();
+ if(station){
+  const points=[],indices=[];
+  for(let k=0;k<=16;k++){const z=d*k/16,y=h+1.5*Math.sin(Math.PI*k/16)+.22;
+   points.push(.4,y,z,w-.4,y,z);if(k){const n=k*2;indices.push(n-2,n-1,n,n,n-1,n+1);}
+  }
+  const surface=new THREE.BufferGeometry();surface.setAttribute('position',new THREE.Float32BufferAttribute(points,3));surface.setIndex(indices);surface.computeVertexNormals();
+  const glass=new THREE.MeshStandardMaterial({color:0x8bb9bb,metalness:.35,roughness:.2,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false});
+  const canopy=new THREE.Mesh(surface,glass);canopy.userData.ownsMaterial=true;top.add(canopy);
+ }
+ top.name="cutawayRoof";g.add(top);const tag=label(ward?'急诊 · 隔离病房':station?'中央站 · 候车大厅':b.interior==='lobby'?'夜航旅店 · 接待处':'北港 · 保税仓','#e2c48c');
  tag.position.set(w*.5,2.6,d-.2);tag.scale.set(3.7,.62,1);g.add(tag);g.position.set(b.x,0,b.y);return g;
 }

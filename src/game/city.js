@@ -1,15 +1,16 @@
+import {yardKits} from '../world/yardFixtures.js';
 import {fixtures,insideRoom} from '../world/fixtures.js';
 import {regionAt} from '../world/districts.js';
 import {inWater,cordon,piers,bridgeRails} from '../world/geography.js';
 import {legs} from '../world/yard.js';
 import {interiorWalls,lockedAt,sideWalls,vaultGates} from '../world/access.js';
-import {metroLayer,inTransit,stairs,layerOf} from '../world/transit.js';
+import {metroLayer,inTransit,undergroundObstacles,stairs,layerOf} from '../world/transit.js';
 import { SIZE, EXITS, SPAWN } from './config.js';
 import {COVER_SIZES} from './layout.js';
 import * as plan from '../world/plan.js';
 import {collisionIndex} from '../world/spatial.js';
 export function blocked(city,x,y,r=.45,layer,sight=false){
-  if(layer===metroLayer)return !inTransit(x,y,r);
+  if(layer===metroLayer)return !inTransit(x,y,r)||undergroundObstacles.some(b=>x>b.x-r&&x<b.x+b.w+r&&y>b.y-r&&y<b.y+b.d+r);
   return (!sight&&inWater(x,y,r))||lockedAt(city,x,y,r)||x<r||y<r||x>SIZE-r||y>SIZE-r||(city.solidIndex?.(x,y,r)||city.solids).some(b=>(!sight||b.role!=='obstacle')&&x>b.x-r&&x<b.x+b.w+r&&y>b.y-r&&y<b.y+b.d+r);
 }
 function intersects(a,b,pad=.1){
@@ -33,8 +34,10 @@ export function createCity(random=()=>0){
   }
   for(const b of buildings.filter(b=>b.interior)){city.solids=city.solids.filter(s=>s!==b);city.solids.push(...interiorWalls(b));}
   city.rooms=buildings.filter(b=>b.recess||b.interior);
+  city.roofIndex=collisionIndex(city.rooms,12);
   city.fixtures=city.rooms.flatMap(fixtures);
   city.solids.push(...city.fixtures.filter(f=>f.role!=='decor'));
+  city.solids.push(...yardKits.map(([kind,x,y,w,d])=>({x:x-w/2,y:y-d/2,w,d,material:kind==='forklift'?'metal':'wall'})));
   city.solids.push(...cordon,...piers,...bridgeRails);
   city.solids.push(...legs.map(p=>({...p,material:'metal'})));
   const safe=[SPAWN,...EXITS,...stairs];
