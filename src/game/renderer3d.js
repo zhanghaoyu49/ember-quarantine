@@ -1,6 +1,6 @@
 import {roads,inWater} from '../world/geography.js';
 import {civicWorks} from '../world/riverArt.js';
-import {stagingArea} from '../operations/events.js';
+import {roomAt} from '../world/fixtures.js';
 import {freightHall} from '../world/setpieces.js';
 import {eventMarker} from '../operations/eventArt.js';
 import {cityScenery,releaseNode} from '../world/cityScenery.js';
@@ -71,7 +71,7 @@ export class Renderer3D {
   glowSprite(color,size){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:this.glow,color,blending:THREE.AdditiveBlending,transparent:true,opacity:.38,depthWrite:false,toneMapped:false}));s.scale.set(size,size,1);return s;}
   resetScene(g){
     for(const obj of this.eventNodes||[])releaseNode(obj);
-    this.eventNodes=g.city.operations.map(e=>{const obj=eventMarker(e),site=stagingArea(g.city,e);obj.position.set(site.x,0,site.y);this.cityRoot.add(obj);return obj;});
+    this.eventNodes=g.city.operations.map(e=>{const obj=eventMarker(e),site=e.parking||e;obj.position.set(site.x,0,site.y);this.cityRoot.add(obj);return obj;});
     // Replays reuse immutable scenery. Bind the new raid state to its models.
     if(this.city){
       this.city=g.city;
@@ -122,7 +122,7 @@ export class Renderer3D {
   draw(g,dt){
     if(this.city!==g.city)this.resetScene(g);this.t+=dt;const p=g.player;this.cam.x+=(p.x-this.cam.x)*Math.min(1,dt*8);this.cam.y+=(p.y-this.cam.y)*Math.min(1,dt*8);const shift=this.mobile?1.2:0;target.set(this.cam.x+shift,0,this.cam.y+shift);if(this.shake){const k=(p.kick||0)*.48+(p.flash||0)*.4;target.x+=k*Math.sin(this.t*130);target.z+=k*Math.cos(this.t*97);}
     this.camera.position.copy(target).add(new V(36,51,36));this.camera.lookAt(target);this.camera.updateMatrixWorld();this.sun.target.position.set(p.x,0,p.y);this.sun.position.set(p.x-19,32,p.y+12);this.sun.target.updateMatrixWorld();
-    const below=layerOf(p)==='platform';this.underground.visible=below;this.cityRoot.visible=!below;this.rain.visible=!below;
+    const below=layerOf(p)==='platform';this.underground.visible=below;this.cityRoot.visible=!below;const room=roomAt(g.city,p);this.rain.visible=!below&&!room;
     this.scene.fog.color.set(below?0x1a2529:0x324251);this.scene.background.set(below?0x19252a:0x142a36);
     const towardsCamera=this.camera.getWorldDirection(v).negate();
     this.eventNodes.forEach((obj,i)=>obj.visible=!below&&dist(p,g.city.operations[i])<32);
@@ -131,9 +131,10 @@ export class Renderer3D {
     for(const cell of this.scenery.active.values())for(const building of cell.buildings){
       const {b}=building;
       building.obj.visible=!below&&Math.hypot(Math.max(b.x-p.x,p.x-b.x-b.w,0),Math.max(b.y-p.y,p.y-b.y-b.d,0))<(this.mobile?30:40);
+      if(building.roof)building.roof.visible=room?.uid!==b.uid;
       if(building.obj.visible)updateBuildingFade(building,p,towardsCamera,dt);
     }
-    const closest=this.lamps.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);this.localLights.forEach((l,i)=>{const o=closest[i];l.intensity=o&&dist(o,p)<17?51:0;if(o){l.position.set(o.x+.55,3.15,o.y);l.color.set(regions[regionAt(o.x,o.y)].color);}});
+    const closest=this.lamps.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);this.localLights.forEach((l,i)=>{const o=closest[i];l.intensity=!below&&o&&dist(o,p)<17?51:0;if(o){l.position.set(o.x+.55,3.15,o.y);l.color.set(regions[regionAt(o.x,o.y)].color);}});
     for(const b of g.city.boxes){
       const distance=layerOf(b)===layerOf(p)?dist(b,p):Infinity;
       if(distance<33&&!this.crates.has(b))this.addBox(b);
@@ -148,8 +149,8 @@ export class Renderer3D {
       const sign=label(['守卫','装甲压制','装甲破损','强攻','散热 · 反击'][this.bossMarker.userData.stage]||'守卫','#ffca83');
       this.bossMarker.material.map.dispose();this.bossMarker.material.map=sign.material.map;sign.material.dispose();
     }if(boss)this.bossMarker.position.set(boss.x,4.1,boss.y);this.telegraph.visible=!!boss&&boss.wind>0&&dist(boss,p)<20;if(this.telegraph.visible){const point=boss.strike||boss;this.telegraph.position.set(point.x,.07,point.y);this.telegraph.scale.setScalar(boss.strike?3.2:1.4);this.telegraph.material.opacity=.5+.4*Math.sin(this.t*18);}
-    this.updateImpacts(g.impact,dt);
-    this.traces.forEach(l=>l.visible=false);this.rings.forEach(l=>l.visible=false);let i=0,j=0;for(const f of g.fx){if(f.kind==='trace'&&i<this.traces.length){const l=this.traces[i++],a=l.geometry.attributes.position;l.visible=true;a.setXYZ(0,f.x,.94,f.y);a.setXYZ(1,f.tx,.88,f.ty);a.needsUpdate=true;l.material.color.set(f.color);l.material.opacity=f.life/f.max;}else if(f.kind==='ring'&&j<this.rings.length){const l=this.rings[j++];l.visible=true;l.position.set(f.x,.09,f.y);l.scale.setScalar(.35+(1-f.life/f.max)*1.8);l.material.color.set(f.color);l.material.opacity=f.life/f.max;}}
+    this.updateImpacts(g.impact,dt,layerOf(p),g.city);
+    this.traces.forEach(l=>l.visible=false);this.rings.forEach(l=>l.visible=false);let i=0,j=0;for(const f of g.fx){if(layerOf(f)!==layerOf(p))continue;if(f.kind==='trace'&&i<this.traces.length){const l=this.traces[i++],a=l.geometry.attributes.position;l.visible=true;a.setXYZ(0,f.x,.94,f.y);a.setXYZ(1,f.tx,.88,f.ty);a.needsUpdate=true;l.material.color.set(f.color);l.material.opacity=f.life/f.max;}else if(f.kind==='ring'&&j<this.rings.length){const l=this.rings[j++];l.visible=true;l.position.set(f.x,.09,f.y);l.scale.setScalar(.35+(1-f.life/f.max)*1.8);l.material.color.set(f.color);l.material.opacity=f.life/f.max;}}
     const data=this.rainData;this.drops.forEach((d,i)=>{d.y-=dt*d.s;d.x-=dt*1.3;if(d.y<0)d.y+=17;if(d.x< -24)d.x+=48;const k=i*6;data[k]=d.x+p.x;data[k+1]=d.y;data[k+2]=d.z+p.y;data[k+3]=d.x+p.x+.12;data[k+4]=d.y+.7;data[k+5]=d.z+p.y+.03;});this.rain.geometry.attributes.position.needsUpdate=true;this.post.draw(this.scene,this.camera);
   }
   minimap(g){LegacyRenderer.prototype.minimap.call(this,g);}

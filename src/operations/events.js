@@ -1,4 +1,6 @@
-import {inWater} from '../world/geography.js';
+import {collisionIndex} from '../world/spatial.js';
+import {stairs} from '../world/transit.js';
+import {bridges,riverY} from '../world/geography.js';
 import {rng} from '../game/config.js';
 import {regions} from '../world/districts.js';
 import {searchPoints} from '../world/plan.js';
@@ -31,7 +33,15 @@ export function activate(city,seed){
    const guard=city.enemies.find(a=>a.type==='guard'&&a.region===e.region);
    if(guard)Object.assign(guard,{x:b.x,y:b.y,elite:true});
   }
-  return {...e,x:b.x,y:b.y};
+  const event={...e,x:b.x,y:b.y};
+  if(e.kind==='convoy'){
+   event.parking=stagingArea(city,event);
+   if(event.parking){
+    city.solids.push(...convoyBounds(event.parking));
+    city.solidIndex=collisionIndex(city.solids);
+   }
+  }
+  return event;
  });return city.operations;
 }
 export function brief(seed,intel){
@@ -42,15 +52,22 @@ export function brief(seed,intel){
  });
 }
 
-// Locate the parked convoy on open pavement adjacent to its searchable load.
+export function convoyBounds(p){
+ return [-1,3.7].map(z=>({x:p.x+.36,y:p.y+z-1.95,w:1.98,d:3.9,material:'metal'}));
+}
 export function stagingArea(city,e){
  if(e.kind!=='convoy')return e;
- for(const r of [0,2,4,6,8,10,14])for(const [u,v] of [[0,1],[1,0],[-1,0],[0,-1],[1,1],[-1,-1]]){
-  const x=e.x+u*r,y=e.y+v*r;
-  if(x<3||x>248||y<4||y>245)continue;
-  if([x+.32,x+2.42].some(u=>[y-3,y+1,y+5.8].some(v=>inWater(u,v))))continue;
-  if(city.solids.some(b=>x+.32<b.x+b.w&&x+2.42>b.x&&y-3<b.y+b.d&&y+5.8>b.y))continue;
-  return {x,y};
+ const protectedPoints=[...city.exits,...stairs,...city.enemies,...city.boxes].filter(p=>!p.layer);
+ for(const r of [2,4,6,8,10,14,18,22])for(const [u,v] of [[0,1],[1,0],[-1,0],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){
+  const p={x:e.x+u*r,y:e.y+v*r};
+  if(convoyBounds(p).some(b=>{
+   const x=b.x+b.w/2,y=b.y+b.d/2;
+   return x<3||x>249||y<4||y>248||Math.abs(y-riverY(x))<9||
+    bridges.some(k=>Math.abs(x-k.x)<k.width/2+3&&Math.abs(y-riverY(k.x))<15)||
+    [...city.solids,...city.buildings].some(w=>b.x<w.x+w.w+1&&b.x+b.w>w.x-1&&b.y<w.y+w.d+1&&b.y+b.d>w.y-1)||
+    protectedPoints.some(q=>q.x>b.x-1.6&&q.x<b.x+b.w+1.6&&q.y>b.y-1.6&&q.y<b.y+b.d+1.6);
+  }))continue;
+  return p;
  }
- return e;
+ return null;
 }

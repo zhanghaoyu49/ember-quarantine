@@ -75,47 +75,25 @@ export function tentShell(b){
  const g=a.finish();g.position.set(b.x,0,b.y);return g;
 }
 export function openHall(b){
- const structure=new Batch(),a=new Batch(),{w,d,h}=b,ward=b.interior==='ward',station=b.interior==='hall',wall=ward?mat(0xa7c0b6):station?mat(0x52777e):mat(0x847660);
+ const structure=new Batch(),roof=new Batch(),fixed=new Batch(),a=new Batch(),{w,d,h}=b,ward=b.interior==='ward',station=b.interior==='hall',wall=ward?mat(0xa7c0b6):station?mat(0x52777e):mat(0x847660);
  a.box(w/2,.04,d/2,w,.06,d,mat(ward?0x879d94:0x687779));
  for(const r of interiorWalls(b)){
   const x=r.x-b.x+r.w/2,z=r.y-b.y+r.d/2;
   const height=r.y===b.y?h:ward?1.85:2.45;
-  structure.box(x,.1,z,r.w,height,r.d,wall);structure.box(x,height,z,r.w,.14,r.d,steel);
+  const section=r.y>b.y+d-.5||r.x>b.x+w-.5?structure:fixed;
+  section.box(x,.1,z,r.w,height,r.d,wall);section.box(x,height,z,r.w,.14,r.d,steel);
  }
  for(let x=1;x<w;x+=station?4:6){
   for(const z of [.65,d-.75])structure.box(x,.1,z,.24,h-.1,.26,steel);
-  structure.box(x,h,d/2,.16,.18,d,steel);
+  roof.box(x,h,d/2,.16,.18,d,steel);
   if(station){
    for(let j=0;j<9;j++){const z=(j+.5)*d/9,arch=1.5*Math.sin(Math.PI*z/d);
-    structure.box(x,h+arch,z,.22,.2,d/9+.03,cement);}
-   for(const z of [1.3,3,4.7])structure.box(x,h+.2,z,3.8,.12,1.55,mat(0x678b92,.27,.45));
-  }else structure.box(x,h-.55,d*.17,3.8,.12,d*.34,wall);
+    roof.box(x,h+arch,z,.22,.2,d/9+.03,cement);}
+   for(const z of [1.3,3,4.7])roof.box(x,h+.2,z,3.8,.12,1.55,mat(0x678b92,.27,.45));
+  }else roof.box(x,h-.55,d*.17,3.8,.12,d*.34,wall);
  }
- if(ward){
-  const enamel=mat(0x477169),linen=mat(0xe0d7ad),red=mat(0xaa6250);
-  a.box(w*.5,.112,d*.55,w-.8,.015,.44,enamel);
-  for(const x of [w*.19,w*.49,w*.83])for(const z of [d*.24,d*.81]){
-   a.box(x+1.2,.15,z,.07,1.55,.07,steel);a.box(x+1.2,1.7,z,.33,.05,.07,steel);
-   a.box(x+1.3,1.36,z,.19,.32,.1,linen);
-   a.box(x+.9,.12,z+1.25,1.9,.13,.29,steel);a.box(x+.9,.25,z+1.25,1.9,1.13,.06,enamel);
-   a.box(x-.8,.13,z+.25,.54,.6,.52,red);
-  }
-  for(const x of [w*.18,w*.48,w*.81])for(const z of [d*.22,d*.8]){
-   a.box(x,.25,z,1.1,.33,2.3,steel);a.box(x,.58,z,1.12,.17,2.32,mat(0xbac7ab));a.box(x,.75,z-.68,.84,.12,.53,cement);
-  }
-  for(let k=0;k<4;k++){a.box(w*.09,.2+k*.43,.7,w*.15,.09,.68,steel);for(let i=0;i<5;i++)a.box(.9+i*.55,.3+k*.43,.72,.24,.24,.23,brass);}
- }else if(station){
-  const boundary=mat(0xbfa262);
-  for(const z of [d*.48,d*.55])a.box(w/2,.112,z,w-1,.012,.17,boundary);
-  for(let x=3;x<w-2;x+=4){
-   a.box(x,.12,d*.29,2.8,.38,.56,steel);a.box(x,.5,d*.29,2.95,.1,.65,brass);
-   a.box(x,.6,d*.29-.28,2.95,.5,.1,steel);
-  }
-  for(let x=6;x<w-5;x+=5){a.box(x,.1,d*.72,.45,1.04,2.2,steel);a.box(x,1.14,d*.72,.4,.05,.5,lamp);}
-  for(let x=4;x<w-3;x+=8)a.box(x,.45,3,3,.25,.7,brass);
- }else for(const z of [2,6])for(let x=4;x<w-4;x+=6){a.box(x,0,z,3,1.4,1.4,wall);a.box(x,1.4,z,.2,.05,1.44,steel);}
  // Fade only walls and trusses. Bed frames, signs and floor paint remain readable indoors.
- const floor=a.finish();floor.traverse(n=>{n.userData.keepVisible=true;});
- const g=structure.finish();g.add(floor);const tag=label(ward?'急诊 · 隔离病房':station?'中央站 · 候车大厅':'北港 · 保税仓','#e2c48c');
+ const floor=a.finish();floor.add(fixed.finish());floor.traverse(n=>{n.userData.keepVisible=true;});
+ const g=structure.finish();g.add(floor);const top=roof.finish();top.name="cutawayRoof";g.add(top);const tag=label(ward?'急诊 · 隔离病房':station?'中央站 · 候车大厅':b.interior==='lobby'?'夜航旅店 · 接待处':'北港 · 保税仓','#e2c48c');
  tag.position.set(w*.5,2.6,d-.2);tag.scale.set(3.7,.62,1);g.add(tag);g.position.set(b.x,0,b.y);return g;
 }

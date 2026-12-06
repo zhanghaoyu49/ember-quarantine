@@ -1,13 +1,19 @@
+import {localDetour} from '../world/localNavigation.js';
 import {updateWarden} from './engagement.js';
 import {layerOf} from '../world/transit.js';
 import {dist} from './config.js';
 import {move,lineClear} from './city.js';
 
 function approach(city,e,x,y,step){
-  const dx=x-e.x,dy=y-e.y,length=Math.hypot(dx,dy);
-  if(length<.12)return;
-  const speed=Math.min(step,length)/length;
+  const goal={x,y},point=e.path?.[0]||goal;
+  const dx=point.x-e.x,dy=point.y-e.y,length=Math.hypot(dx,dy);
+  if(length<.16){e.path?.shift();return;}
+  const speed=Math.min(step,length)/length,oldX=e.x,oldY=e.y;
   move(city,e,dx*speed,dy*speed);
+  if(Math.hypot(e.x-oldX,e.y-oldY)<Math.min(.06,step*.3)){
+    e.stalled=(e.stalled||0)+step;
+    if(e.stalled>.65){e.path=localDetour(city,e,goal);e.stalled=0;}
+  }else e.stalled=0;
 }
 function damage(game,amount){
   game.player.hp=Math.max(0,game.player.hp-amount*(1-game.protection));
@@ -37,11 +43,11 @@ export function advanceEnemies(game,frameDt){
       if(e.wind>0)continue;
       if(e.strike){
         const point=e.strike;e.strike=null;if(e.stage===3){e.vent=3.6;game.notify('守卫散热 · 核心暴露');}
-        game.fx.push({kind:'ring',x:point.x,y:point.y,life:.6,max:.6,color:'#ff633f'});
-        if(layerOf(e)===layerOf(p)&&dist(point,p)<3.2){damage(game,24);game.notify('重装守卫 · 冲击波命中');}
+        game.fx.push({layer:e.layer,kind:'ring',x:point.x,y:point.y,life:.6,max:.6,color:'#ff633f'});
+        if(layerOf(e)===layerOf(p)&&dist(point,p)<3.2&&lineClear(game.city,{...point,layer:e.layer},p)){damage(game,24);game.notify('重装守卫 · 冲击波命中');}
       }else if(visible&&d<e.range+2){
         e.kick=.13;e.ammo--;damage(game,e.damage);
-        game.fx.push({kind:'trace',x:e.x,y:e.y,tx:p.x,ty:p.y,life:.2,max:.2,color:'#ff6650'});
+        game.fx.push({layer:e.layer,kind:'trace',x:e.x,y:e.y,tx:p.x,ty:p.y,life:.2,max:.2,color:'#ff6650'});
         game.notify('受到敌方攻击');
       }
       continue;
@@ -53,7 +59,10 @@ export function advanceEnemies(game,frameDt){
       else {e.wind=guard?.8:.35;e.attack=e.cd;}
       continue;
     }
-    if(!visible){
+    if(visible){e.lastContact={x:p.x,y:p.y,until:game.elapsed+2.4};e.path=null;}
+    if(!visible&&e.lastContact?.until>game.elapsed&&layerOf(e)===layerOf(p)&&dist(p,e)<18){
+      approach(game.city,e,e.lastContact.x,e.lastContact.y,e.speed*dt);
+    }else if(!visible){
       const a=e.phase+game.elapsed*.36,r=boss?2:guard?2.6:4.4;
       const x=e.homeX+Math.cos(a)*r,y=e.homeY+Math.sin(a)*r;
       e.angle=Math.atan2(y-e.y,x-e.x);approach(game.city,e,x,y,e.speed*.45*dt);

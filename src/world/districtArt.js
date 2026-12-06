@@ -46,18 +46,6 @@ export function furnishFacade(group,b){
 }
 export function furnishRoom(group,b){
  const a=new Batch(),back=b.d-b.recess,x=b.w*.22,z=back+2.1;
- switch(b.region){
- case 'medical':
-  for(let n=0;n<2;n++){const px=x+n*b.w*.45;a.box(px,.4,z,1.1,.25,2.25,iron);a.box(px,.65,z,1.06,.17,2.1,tile);a.box(px,.82,z-.65,.76,.1,.4,cream);a.cylinder(px+.7,.08,z-.4,.04,1.9,iron);a.box(px+.7,1.68,z-.4,.19,.29,.12,glass);}break;
- case 'homes':
-  a.box(x,.12,z,2,.48,.93,pine);a.box(x,.58,z-.43,2,.56,.16,pine);a.box(x+2.1,.25,z+1.2,1.3,.14,.7,canvas);break;
- case 'metro':
-  for(let n=0;n<4;n++){a.box(x+n*.8,.54,z,.68,.13,.58,iron);a.box(x+n*.8,.67,z-.23,.68,.54,.12,glass);}break;
- case 'market':
-  for(let n=0;n<2;n++){a.box(x+n*2,.1,z,1.7,.82,1,canvas);for(let i=0;i<6;i++)a.sphere(x+n*2-.5+i%3*.39,.95,z+Math.floor(i/3)*.3,.25,.27,.24,rust);}break;
- default:
-  for(let n=0;n<3;n++){a.box(x+n*1.2,.12,z,1.05,.8,1,pine);a.box(x+n*1.2,.92,z,.12,.04,1,iron);}break;
- }
  const lane=mat(0xbdb99b),entrance=b.d-.1;
  for(let n=1;n<b.w-1;n+=1.3)a.box(n,.098,entrance,.8,.018,.12,lane);
  if(b.region==='medical'){

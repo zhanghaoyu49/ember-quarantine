@@ -8,7 +8,7 @@ import {stairs,layerOf,metroLayer} from '../world/transit.js';
 import {advanceEnemies} from './enemyCombat.js';
 import {impactSurface} from './impacts.js';
 import { DURATION,SPAWN,ENEMY,dist,rng } from './config.js';
-import { createCity,move,lineClear } from './city.js';
+import { createCity,move,lineClear,blocked } from './city.js';
 import {RaidPack} from '../raid/raidPack.js';
 import {total,healing,gear,instance} from '../raid/items.js';
 import {refreshEquipment} from '../raid/fieldEquipment.js';
@@ -43,16 +43,19 @@ export class Game {
     }
     refreshEquipment(this);this.mode='playing';this.notify('行动开始 · 搜索附近物资箱');}
   near(){
-    const p=this.player,box=this.pack.nearest(),stair=stairs.find(s=>dist(s,p)<2.25),exit=layerOf(p)==='street'&&this.city.exits.find(e=>dist(e,p)<3.1);
+    const p=this.player,box=this.pack.nearest(),stair=stairs.find(s=>dist(s,p)<2.25&&lineClear(this.city,p,{...s,layer:p.layer})),exit=layerOf(p)==='street'&&this.city.exits.find(e=>dist(e,p)<3.1);
     const gate=layerOf(p)==='street'&&this.city.gates.find(g=>g.box.key&&dist(p,g.handle)<2.5&&lineClear(this.city,p,g.handle));
-    const action=[[gate?.handle,'gate'],[box,'box'],[stair,'stairs'],[exit,'exit']].filter(([target])=>target).sort(([a],[b])=>dist(a,p)-dist(b,p))[0]?.[1];
+    const action=exit&&(this.value||!box)?'exit':[[gate?.handle,'gate'],[box,'box'],[stair,'stairs']].filter(([target])=>target).sort(([a],[b])=>dist(a,p)-dist(b,p))[0]?.[1];
     return {box,stair,exit,gate,action};
   }
   interact(){
     if(this.mode!=='playing')return;
-    const {box,exit,gate,action}=this.near();
+    const {box,exit,gate,stair,action}=this.near();
     if(action==='gate'){if(this.pack.unlock(gate.box))this.notify('门禁已解锁');return;}
-    if(action==='stairs'){this.pack.close();this.extract=0;this.player.layer=layerOf(this.player)===metroLayer?'street':metroLayer;this.notify(this.player.layer===metroLayer?'已进入地下维修线':'已返回地面');return;}
+    if(action==='stairs'){const destination=layerOf(this.player)===metroLayer?'street':metroLayer;
+      const landing=[this.player,stair].find(q=>!blocked(this.city,q.x,q.y,.45,destination));
+      if(!landing){this.notify('出入口被阻挡');return;}
+      Object.assign(this.player,{x:landing.x,y:landing.y,layer:destination});this.fx=[];this.impact=null;this.pack.close();this.extract=0;this.notify(this.player.layer===metroLayer?'已进入地下维修线':'已返回地面');return;}
     if(action==='box'){this.pack.open(box);return;}
     if(exit){if(!this.value){this.notify('背包为空 · 至少带出一件物资');return;}this.extract=3;this.notify('撤离启动 · 留在区域内 3 秒');}
     else this.notify('靠近物资箱或撤离点后再交互');
@@ -68,11 +71,11 @@ export class Game {
     p.angle=a;p.ammo--;const magazine=this.equipment.weapon.magazine;
     if(magazine?.length&&!--magazine[0].qty)magazine.shift();
     this.equipment.weapon.loaded=p.ammo;this.pack.recordSpent('round',1);p.shot=this.stats[1];let reach=this.stats[4],hit=null,surface='ground';const dx=Math.cos(a),dy=Math.sin(a);
-    for(let i=.5;i<reach;i+=.35){const v={x:p.x+dx*i,y:p.y+dy*i};if(!lineClear(this.city,p,v)){reach=i;surface=impactSurface(this.city,v.x,v.y);break;}const e=this.enemies.find(e=>e.hp>0&&layerOf(e)===layerOf(p)&&dist(e,v)<(e.type==='boss'?1.15:.62));if(e){hit=e;reach=i;break;}}
+    for(let i=.5;i<reach;i+=.35){const v={x:p.x+dx*i,y:p.y+dy*i,layer:p.layer};if(!lineClear(this.city,p,v)){reach=i;surface=p.layer===metroLayer?"wall":impactSurface(this.city,v.x,v.y);break;}const e=this.enemies.find(e=>e.hp>0&&layerOf(e)===layerOf(p)&&dist(e,v)<(e.type==='boss'?1.15:.62));if(e){hit=e;reach=i;break;}}
     wear(this.equipment.weapon,service.wearPerShot);p.kick=.13;this.shots++;
-    this.impact={serial:this.shots,x:p.x+dx*reach,y:p.y+dy*reach,surface:hit?'actor':surface};
-    this.fx.push({kind:'trace',x:p.x,y:p.y,tx:p.x+dx*reach,ty:p.y+dy*reach,life:.11,max:.11,color:'#ffe0a0'});
-    if(hit){hit.hp-=hitDamage(this.equipment.weapon.type,this.stats[0],dist(hit,p),this.stats[4],hit);hit.flash=.12;this.fx.push({kind:'ring',x:hit.x,y:hit.y,life:.25,max:.25,color:'#ffbc73'});
+    this.impact={serial:this.shots,layer:p.layer,x:p.x+dx*reach,y:p.y+dy*reach,surface:hit?'actor':surface};
+    this.fx.push({layer:p.layer,kind:'trace',x:p.x,y:p.y,tx:p.x+dx*reach,ty:p.y+dy*reach,life:.11,max:.11,color:'#ffe0a0'});
+    if(hit){hit.hp-=hitDamage(this.equipment.weapon.type,this.stats[0],dist(hit,p),this.stats[4],hit);hit.flash=.12;this.fx.push({layer:p.layer,kind:'ring',x:hit.x,y:hit.y,life:.25,max:.25,color:'#ffbc73'});
       if(hit.hp<=0){this.kills++;this.defeats[hit.type]=(this.defeats[hit.type]||0)+1;this.pack.corpse(hit);if(hit.type==='boss')this.bossDead=true;this.notify('敌人倒下 · 可搜索战利品');}}
     return true;
   }

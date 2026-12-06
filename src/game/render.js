@@ -1,3 +1,4 @@
+import {roomAt} from '../world/fixtures.js';
 import {paintGround} from '../world/cartography.js';
 import {cordon,piers} from '../world/geography.js';
 import {interiorWalls,sideWalls} from '../world/access.js';
@@ -63,10 +64,11 @@ export class Renderer {
       const walls=b.interior?interiorWalls(b):b.recess?sideWalls(b):[];
       for(const r of walls)list.push({sort:r.x+r.y+r.w+r.d,draw:()=>this.box(r.x,r.y,r.w,r.d,1.7,b.c,'#465754','#394b4b')});
     }
+    for(const f of g.city.fixtures)if(f.role!=='decor'&&near(f))list.push({sort:f.x+f.y+f.w+f.d,draw:()=>this.box(f.x,f.y,f.w,f.d,f.h,'#8d9990','#506165','#445354')});
     for(const r of [...cordon,...piers])if(near(r))list.push({sort:r.x+r.y,draw:()=>this.box(r.x,r.y,r.w,r.d,1.6,'#828578','#4b5355','#39484a')});
     for(const o of g.city.props)if(near(o))list.push({sort:o.x+o.y,draw:()=>this.prop(o)});for(const b of g.city.boxes)if(layerOf(b)===layerOf(p)&&near(b)&&(b.kind!=='loose'||b.contents?.length))list.push({sort:b.x+b.y,draw:()=>{this.box(b.x-.45,b.y-.35,.9,.7,.55,b.opened?'#46524e':'#c9a45b','#66563a','#4a4838');if(!b.opened||b.contents?.length){this.glow(...this.project(b.x,b.y,.65),20,'#f1c46c48');if(dist(b,p)<8)this.label(b.x,b.y,1.05,'◆ 物资','#f1cb7d');}}});for(const e of g.enemies)if(layerOf(e)===layerOf(p)&&near(e))list.push({sort:e.x+e.y,draw:()=>this.actor(e)});list.push({sort:p.x+p.y,draw:()=>this.actor(p,true)});list.sort((a,b)=>a.sort-b.sort);list.forEach(o=>o.draw());
-    for(const f of g.fx){c.save();c.globalAlpha=f.life/f.max;if(f.kind==='trace'){this.line(this.project(f.x,f.y,.85),this.project(f.tx,f.ty,.85),f.color,2);this.glow(...this.project(f.x,f.y,.85),20,'#ffc17066');}else this.ring(f.x,f.y,(1-f.life/f.max)*1.6+.3,f.color);c.restore();}
-    c.strokeStyle='#aec5d21e';c.lineWidth=.7;c.beginPath();for(const [x,y,s] of this.rain){const px=(x*this.w+this.t*38*s)%this.w,py=(y*this.h+this.t*210*s)%this.h;c.moveTo(px,py);c.lineTo(px-7,py+19*s);}c.stroke();const v=c.createRadialGradient(this.w/2,this.h*.5,this.h*.18,this.w/2,this.h*.5,Math.max(this.w,this.h)*.67);v.addColorStop(0,'transparent');v.addColorStop(1,'#060c16b0');c.fillStyle=v;c.fillRect(0,0,this.w,this.h);
+    for(const f of g.fx){if(layerOf(f)!==layerOf(p))continue;c.save();c.globalAlpha=f.life/f.max;if(f.kind==='trace'){this.line(this.project(f.x,f.y,.85),this.project(f.tx,f.ty,.85),f.color,2);this.glow(...this.project(f.x,f.y,.85),20,'#ffc17066');}else this.ring(f.x,f.y,(1-f.life/f.max)*1.6+.3,f.color);c.restore();}
+    c.strokeStyle='#aec5d21e';c.lineWidth=.7;c.beginPath();if(!roomAt(g.city,p))for(const [x,y,s] of this.rain){const px=(x*this.w+this.t*38*s)%this.w,py=(y*this.h+this.t*210*s)%this.h;c.moveTo(px,py);c.lineTo(px-7,py+19*s);}c.stroke();const v=c.createRadialGradient(this.w/2,this.h*.5,this.h*.18,this.w/2,this.h*.5,Math.max(this.w,this.h)*.67);v.addColorStop(0,'transparent');v.addColorStop(1,'#060c16b0');c.fillStyle=v;c.fillRect(0,0,this.w,this.h);
   }
   minimap(g){drawMap(this,g);}
 }

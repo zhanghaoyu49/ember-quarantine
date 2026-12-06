@@ -13,7 +13,7 @@ export function prepareBuilding(obj){
     if(node.isMesh)meshes.push(node);
     if(node.isMesh||node.isSprite)surfaces.push({node,original:node.material});
   });
-  return {obj,bounds,meshes,surfaces,opacity:1,variants:null};
+  return {obj,roof:obj.getObjectByName("cutawayRoof"),bounds,meshes,surfaces,opacity:1,variants:null};
 }
 
 export function updateBuildingFade(building,player,towardsCamera,dt){
@@ -29,7 +29,7 @@ export function updateBuildingFade(building,player,towardsCamera,dt){
       if(hits.length){blocked=true;break;}
     }
   }
-  const target=blocked?.18:1;
+  const target=blocked?(building.b?.interior ? .42:.18):1;
   if(building.opacity===target)return;
   const step=dt*5;
   building.opacity+=THREE.MathUtils.clamp(target-building.opacity,-step,step);

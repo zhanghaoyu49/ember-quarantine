@@ -32,7 +32,7 @@ export class RaidPack{
   discover(dt){
     this.discoveryIn=(this.discoveryIn||0)-dt;if(this.discoveryIn>0)return;this.discoveryIn=.3;
     const g=this.game,p=g.player;
-    const lit=g.city.operations?.some(e=>e.kind==='power'&&dist(e,p)<15);
+    const lit=layerOf(p)==='street'&&g.city.operations?.some(e=>e.kind==='power'&&dist(e,p)<15);
     for(const b of g.city.boxes){
       if(!b.discovered&&layerOf(p)===layerOf(b)&&dist(p,b)<5+g.intel*2+(lit?5:0)&&lineClear(g.city,p,b))b.discovered=true;
     }

@@ -14,12 +14,15 @@ export class CityStream{
   this.cells=new Map();this.active=new Map();this.build=build;this.release=release;this.size=size;
   for(const r of records){
    const x=Math.floor((r.x+(r.w||0)/2)/size),y=Math.floor((r.y+(r.d||0)/2)/size),key=x+','+y;
-   if(!this.cells.has(key))this.cells.set(key,{x,y,records:[]});this.cells.get(key).records.push(r);
+   if(!this.cells.has(key))this.cells.set(key,{left:Infinity,top:Infinity,right:-Infinity,bottom:-Infinity,records:[]});const cell=this.cells.get(key),margin=r.uid?1.5:3;
+   cell.left=Math.min(cell.left,r.x-margin);cell.top=Math.min(cell.top,r.y-margin);
+   cell.right=Math.max(cell.right,r.x+(r.w||0)+margin);cell.bottom=Math.max(cell.bottom,r.y+(r.d||0)+margin);
+   cell.records.push(r);
   }
  }
  update(p,radius=40){
   for(const [key,cell] of this.cells){
-   const s=this.size,dx=Math.max(cell.x*s-p.x,p.x-(cell.x+1)*s,0),dy=Math.max(cell.y*s-p.y,p.y-(cell.y+1)*s,0),distance=Math.hypot(dx,dy);
+   const dx=Math.max(cell.left-p.x,p.x-cell.right,0),dy=Math.max(cell.top-p.y,p.y-cell.bottom,0),distance=Math.hypot(dx,dy);
    if(distance<radius&&!this.active.has(key))this.active.set(key,this.build(cell.records));
    if(distance>radius+14&&this.active.has(key)){this.release(this.active.get(key));this.active.delete(key);}
   }

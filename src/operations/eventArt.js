@@ -4,7 +4,9 @@ import {eventTypes} from './events.js';
 const steel=mat(0x45575c,.55,.4),sand=mat(0xad9978),amber=mat(0xffb46e,.4,.1,1.6),mint=mat(0x98d9b5,.4,.1,1.85);
 export function eventMarker(e){
  const group=new Group(),a=new Batch(),x=1.35;
- if(e.kind==='convoy'){
+ if(e.kind==='convoy'&&!e.parking){
+  a.cylinder(0,0,0,.08,1.8,steel);a.box(0,1.8,0,.24,.22,.24,amber);
+ }else if(e.kind==='convoy'){
   for(const z of [-1,3.7]){
    a.box(x,.49,z,1.7,.48,3.7,steel);a.box(x,1,z-1.1,1.65,1.05,1.3,sand);a.box(x,1,z+.6,1.62,1.2,1.95,mat(0x7d8266));
    for(const side of [-1,1])for(const dz of [-1.15,1.05])a.sphere(x+side*.76,.01,z+dz,.46,.73,.72,steel);

@@ -20,7 +20,7 @@ function path(g,to){
  const queue=[start];prev[start]=start;let end=-1;
  for(let i=0;i<queue.length;i++){
   const cur=queue[i],x=cur%size,y=Math.floor(cur/size);
-  if(Math.hypot(to.x-x,to.y-y)<1.1&&lineClear(g.city,{x,y,layer:p.layer},to)){end=cur;break;}
+  if(Math.hypot(to.x-x,to.y-y)<1.1&&lineClear(g.city,{x,y,layer:p.layer},{...to,layer:p.layer})){end=cur;break;}
   for(const [dx,dy] of [[0,1],[0,-1],[1,0],[-1,0]]){
    const nx=x+dx,ny=y+dy,id=at(nx,ny);
    if(nx<1||ny<1||nx>=252||ny>=252||prev[id]!==-1||blocked(g.city,nx,ny,.62,p.layer))continue;
