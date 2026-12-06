@@ -3,7 +3,7 @@ import * as THREE from 'three';
 const probe=new THREE.Raycaster(),hits=[];
 const bodySamples=[.25,.95,1.68];
 
-// An orthographic camera has parallel view rays, even away from screen centre.
+// Sample the actual character-to-lens rays at feet, chest and head height.
 export function prepareBuilding(obj){
   obj.updateWorldMatrix(true,true);
   const bounds=new THREE.Box3().setFromObject(obj);
@@ -17,14 +17,17 @@ export function prepareBuilding(obj){
   return {obj,roof,parts,bounds,meshes,withoutRoof:meshes.filter(n=>n.parent!==roof),surfaces,opacity:1,variants:null};
 }
 
-export function updateBuildingFade(building,player,towardsCamera,dt){
+export function updateBuildingFade(building,player,camera,dt){
   const {bounds,meshes,surfaces,obj}=building;
-  for(const part of building.parts)updateBuildingFade(part,player,towardsCamera,dt);
+  for(const part of building.parts)updateBuildingFade(part,player,camera,dt);
   let blocked=false;
   if(obj.visible){
-    probe.ray.direction.copy(towardsCamera);
+
     for(const y of bodySamples){
       probe.ray.origin.set(player.x,y,player.y);
+      if(camera.isPerspectiveCamera){probe.ray.direction.subVectors(camera.position,probe.ray.origin);probe.far=probe.ray.direction.length();probe.ray.direction.normalize();}
+      else if(camera.isCamera){camera.getWorldDirection(probe.ray.direction).negate();probe.far=Infinity;}
+      else{probe.ray.direction.copy(camera);probe.far=Infinity;}
       if(!probe.ray.intersectsBox(bounds))continue;
       hits.length=0;
       probe.intersectObjects(building.roof&&!building.roof.visible?building.withoutRoof:meshes,false,hits);

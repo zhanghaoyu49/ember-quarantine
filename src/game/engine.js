@@ -1,3 +1,4 @@
+import {groundMotion} from './viewBasis.js';
 import {tuned} from '../raid/modules.js';
 import {profiles,hitDamage} from './engagement.js';
 import {wear} from '../raid/workshop.js';
@@ -92,7 +93,7 @@ export class Game {
     p.shot=Math.max(0,p.shot-dt);
     if(p.reload){p.reload=Math.max(0,p.reload-dt);if(!p.reload){const n=Math.min(this.stats[2]-p.ammo,p.reserve);p.ammo+=n;this.pack.loadAmmo(n);this.equipment.weapon.loaded=p.ammo;}}
     const l=Math.hypot(input.x,input.y);p.moving=l>.02;
-    if(l>.02){const sx=input.x/Math.max(1,l),sy=input.y/Math.max(1,l),dx=(sx+sy)*.7071,dy=(sy-sx)*.7071;move(this.city,p,dx*this.speed*dt,dy*this.speed*dt);if(!input.fire)p.angle=Math.atan2(dy,dx);}
+    if(l>.02){const sx=input.x/Math.max(1,l),sy=input.y/Math.max(1,l),{x:dx,y:dy}=groundMotion(sx,sy);move(this.city,p,dx*this.speed*dt,dy*this.speed*dt);if(!input.fire)p.angle=Math.atan2(dy,dx);}
     if(input.fire)this.shoot(input.aim,input.auto);
     advanceEnemies(this,dt);
     if(p.hp<hpBefore){p.flash=.22;wear(this.equipment.armor,(hpBefore-p.hp)*service.wearPerDamage);wear(this.equipment.helmet,(hpBefore-p.hp)*service.wearPerDamage*.3);refreshEquipment(this);}

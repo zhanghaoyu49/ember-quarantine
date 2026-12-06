@@ -104,7 +104,7 @@ function frame(now){
   audio.ambience(game.mode!=='playing'?'off':game.player.layer==='platform'?'platform':roomAt(game.city,game.player)?'room':'street');
   if(game.shots>prevShots)audio.tone(...weaponArt[game.equipment.weapon.type].sound,.035);if(game.player.hp<prevHp)audio.tone(70,.14,'triangle',.08);
   if(game.mode!==prior){prior=game.mode;setOverlay(prior);}
-  if(game.mode==='playing'||game.mode==='paused'){render.shake=settings.shake==='on';render.measure?.(now);render.draw(game,dt);}feedTime-=dt;$('feed').style.opacity=feedTime>0?'1':'0';
+  if(game.mode==='playing'||game.mode==='paused'){if(render.view)render.view.lookAhead=settings.look!=='off';render.shake=settings.shake==='on';render.measure?.(now);render.draw(game,dt);}feedTime-=dt;$('feed').style.opacity=feedTime>0?'1':'0';
   base.checkpoint();refreshPack();syncBack();uiTime+=dt;if(uiTime>.1&&(game.mode==='playing'||game.mode==='paused')){uiTime=0;updateHud();}if(game.mode==='playing'||game.mode==='paused')schedule();
 }
 setOverlay('ready');updateHud();

@@ -1,3 +1,4 @@
+import {CameraController,lenses} from './cameraController.js';
 import {riverWater} from '../world/riverWater.js';
 import {streetKits} from '../world/landmarkKits.js';
 import {roads,inWater} from '../world/geography.js';
@@ -14,7 +15,7 @@ import * as THREE from 'three';
 import { Renderer as LegacyRenderer } from './render.js';
 import {containerAsset} from '../raid/containerArt.js';
 import {tables} from '../raid/containers.js';
-import { updateBuildingFade } from './buildingFade.js';
+
 import { buildBackdrop } from './cityBackdrop.js';
 import { streetSurface,towerBeam } from './checkpoint.js';
 import { wetStreet } from './wetStreet.js';
@@ -22,7 +23,6 @@ import { PostProcess,presets } from './postProcess.js';
 import { SIZE,SPAWN,dist,rng } from './config.js';
 import { Batch,mat,texture,label } from './art.js';
 import { makeActor,updateActor } from './actors3d.js';
-const V=THREE.Vector3,v=new V(),target=new V(),plane=new THREE.Plane(new V(0,1,0),0),ray=new THREE.Raycaster();
 function ring(radius,color){const m=new THREE.Mesh(new THREE.RingGeometry(radius-.06,radius,64),new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,transparent:true,opacity:.85,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.065;return m;}
 function glowTexture(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.16,'rgba(255,255,255,.5)');g.addColorStop(.5,'rgba(255,255,255,.1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);}
 const lightZones={
@@ -34,7 +34,13 @@ export class Renderer3D {
     this.canvas=canvas;this.map=map;this.mc=map.getContext('2d');this.cam={...SPAWN};this.t=0;
     this.scene=new THREE.Scene();this.scene.background=new THREE.Color(0x142a36);this.scene.fog=new THREE.Fog(0x324251,67,127);
     this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.32;this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-    this.camera=new THREE.OrthographicCamera(-20,20,15,-15,.1,170);this.scene.add(new THREE.HemisphereLight(0xabc8ef,0x6d5051,1.35));this.sun=new THREE.DirectionalLight(0xbcd3f5,1.55);this.sun.castShadow=true;Object.assign(this.sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:95});this.sun.shadow.bias=-.00045;this.sun.shadow.normalBias=.025;this.sun.shadow.radius=3;this.sun.shadow.mapSize.set(1024,1024);this.scene.add(this.sun,this.sun.target);
+    this.view=new CameraController();
+    if(import.meta.env.DEV && new URLSearchParams(location.search).has('qa')){
+      const profile=new URLSearchParams(location.search).get('lens');
+      if(profile==='ortho')this.view.camera=new THREE.OrthographicCamera(-20,20,15,-15,.1,170);
+      else if(Object.hasOwn(lenses,profile))this.view.profile=profile;
+    }
+    this.camera=this.view.camera;this.scene.add(new THREE.HemisphereLight(0xabc8ef,0x6d5051,1.35));this.sun=new THREE.DirectionalLight(0xbcd3f5,1.55);this.sun.castShadow=true;Object.assign(this.sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:95});this.sun.shadow.bias=-.00045;this.sun.shadow.normalBias=.025;this.sun.shadow.radius=3;this.sun.shadow.mapSize.set(1024,1024);this.scene.add(this.sun,this.sun.target);
     this.cityRoot=new THREE.Group();this.scene.add(this.cityRoot);this.dynamic=new THREE.Group();this.scene.add(this.dynamic);this.fxRoot=new THREE.Group();this.scene.add(this.fxRoot);this.updateImpacts=impactPool(this.fxRoot);this.glow=glowTexture();this.city=null;
     const gl=this.renderer.getContext();
     const debug=gl.getExtension('WEBGL_debug_renderer_info');
@@ -56,8 +62,7 @@ export class Renderer3D {
     this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,tier.ratio));
     this.renderer.setSize(w,h,false);
     this.post.configure(this.quality,this.canvas.width,this.canvas.height);
-    const aspect=w/h,span=this.mobile?Math.max(16.5,aspect*17.3):Math.max(28,aspect*19);
-    this.camera.left=-span/2;this.camera.right=span/2;this.camera.top=span/(2*aspect);this.camera.bottom=-span/(2*aspect);this.camera.updateProjectionMatrix();}
+    this.view.resize(w,h,this.mobile);}
   setQuality(name){
     if(name!=='auto'&&!Object.hasOwn(presets,name))return;
     this.preference=name;this.frameWindow=[];this.resize();
@@ -73,7 +78,7 @@ export class Renderer3D {
     else if(ms<19&&!this.mobile&&!this.softwareGPU)next='high';
     if(next!==this.quality){this.autoTier=next;this.resize();}
   }
-  unproject(x,y){const rect=this.canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((x-rect.left)/rect.width*2-1,1-(y-rect.top)/rect.height*2),this.camera);return ray.ray.intersectPlane(plane,v)?{x:v.x,y:v.z}:{x:this.cam.x,y:this.cam.y};}
+  unproject(x,y){return this.view.aim(x,y,this.canvas.getBoundingClientRect());}
   glowSprite(color,size){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:this.glow,color,blending:THREE.AdditiveBlending,transparent:true,opacity:.38,depthWrite:false,toneMapped:false}));s.scale.set(size,size,1);return s;}
   resetScene(g){
     for(const obj of this.eventNodes||[])releaseNode(obj);
@@ -126,23 +131,21 @@ export class Renderer3D {
   }
   addBox(b){const o=containerAsset(b.kind);o.group.position.set(b.x,.13,b.y);const root=layerOf(b)==='platform'?this.underground:this.cityRoot;root.add(o.group);const s=label(b.boss?'重装守卫遗物':tables[b.kind][0],'#f8cb79',160);s.position.set(b.x,1.35,b.y);s.scale.set(1.6,.55,1);root.add(s);this.crates.set(b,{b,...o,s});}
   draw(g,dt){
-    if(this.city!==g.city)this.resetScene(g);this.t+=dt;const p=g.player;this.cam.x+=(p.x-this.cam.x)*Math.min(1,dt*8);this.cam.y+=(p.y-this.cam.y)*Math.min(1,dt*8);const shift=this.mobile?1.2:0;target.set(this.cam.x+shift,0,this.cam.y+shift);if(this.shake){const k=(p.kick||0)*.48+(p.flash||0)*.4;target.x+=k*Math.sin(this.t*130);target.z+=k*Math.cos(this.t*97);}
-    this.camera.position.copy(target).add(new V(36,51,36));this.camera.lookAt(target);this.camera.updateMatrixWorld();this.sun.target.position.set(p.x,0,p.y);this.sun.position.set(p.x-19,32,p.y+12);this.sun.target.updateMatrixWorld();
+    if(this.city!==g.city)this.resetScene(g);this.t+=dt;const p=g.player;this.view.update(this.cam,p,dt,this.t,this.shake);this.sun.target.position.set(p.x,0,p.y);this.sun.position.set(p.x-19,32,p.y+12);this.sun.target.updateMatrixWorld();
     const below=layerOf(p)==='platform';this.underground.visible=below;this.cityRoot.visible=!below;const room=roomAt(g.city,p);this.rain.visible=!below&&!room;
     this.water.material.uniforms.time.value=this.t;
     const district=regionAt(p.x,p.y);
     const palette=lightZones[district];
     this.sun.color.set(below?0xbbc8bf:room?0xd4d5bd:palette[0]);this.sun.intensity=below?1.03:room?1.18:palette[1];
     this.scene.fog.color.set(below?0x293335:palette[2]);this.scene.background.set(below?0x19252a:0x142a36);
-    const towardsCamera=this.camera.getWorldDirection(v).negate();
+
     this.eventNodes.forEach((obj,i)=>obj.visible=!below&&dist(p,g.city.operations[i])<32);
     this.gateArt.forEach((obj,i)=>obj.visible=!!g.city.gates[i].box.key);
     if(!below)this.scenery.update(p,this.mobile?28:38);
     for(const cell of this.scenery.active.values())for(const building of cell.buildings){
       const {b}=building;
       building.obj.visible=!below&&Math.hypot(Math.max(b.x-p.x,p.x-b.x-b.w,0),Math.max(b.y-p.y,p.y-b.y-b.d,0))<(this.mobile?30:40)+(b.grade==='S'?8:b.grade==='A'?3:0);
-      if(building.roof)building.roof.visible=room?.uid!==b.uid;
-      if(building.obj.visible)updateBuildingFade(building,p,towardsCamera,dt);
+      this.view.occlusion(building,p,room,dt);
     }
     const closest=this.lamps.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);this.localLights.forEach((l,i)=>{const o=closest[i];l.intensity=!below&&o&&dist(o,p)<17?51:0;if(o){l.position.set(o.x+.55,3.15,o.y);l.color.set(regions[regionAt(o.x,o.y)].color);}});
     for(const b of g.city.boxes){

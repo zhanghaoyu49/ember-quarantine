@@ -1,0 +1,17 @@
+[
+  {
+    "lens": "A",
+    "playerVerticalPx": 23.215520785308584,
+    "groundDepth": 29.797649651342482
+  },
+  {
+    "lens": "B",
+    "playerVerticalPx": 27.632333624710576,
+    "groundDepth": 32.21635333312261
+  },
+  {
+    "lens": "C",
+    "playerVerticalPx": 35.73524266149822,
+    "groundDepth": 41.2828521044635
+  }
+]
