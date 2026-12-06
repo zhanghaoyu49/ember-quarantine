@@ -71,6 +71,7 @@ export function advanceEnemies(game,frameDt){
     if(!visible&&e.lastContact?.until>game.elapsed&&layerOf(e)===layerOf(p)&&dist(p,e)<18){
       approach(game.city,e,e.lastContact.x,e.lastContact.y,e.speed*dt);
     }else if(!visible){
+      if(e.lastContact){e.path=null;e.lastContact=null;}
       const a=e.phase+game.elapsed*.36,r=boss?2:guard?2.6:4.4;
       const x=e.homeX+Math.cos(a)*r,y=e.homeY+Math.sin(a)*r;
       e.angle=Math.atan2(y-e.y,x-e.x);approach(game.city,e,x,y,e.speed*.45*dt);

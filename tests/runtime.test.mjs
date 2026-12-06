@@ -27,3 +27,8 @@ test('fixed simulation produces equal movement, shots and clock at 10/30/60/120 
  const g=new Game();g.start(806);g.enemies=[];new FrameClock().advance(g,1.5,{x:0,y:0,fire:true});assert.equal(g.shots,1);
  g.mode='paused';const left=g.left;new FrameClock().advance(g,20,{});assert.equal(g.left,left);
 });
+test('treatment reserves no assets until completion and interrupting does not spend a kit',()=>{
+ const g=new Game();g.start(806);g.enemies=[];const p=g.player;p.hp=35;
+ g.heal();g.step(.1,{x:0,y:0,fire:true});assert.equal(p.treatment,null);assert.equal(p.med,2);assert.equal(p.hp,35);
+ g.heal();for(let i=0;i<24;i++)g.step(.05,{x:0,y:0});assert.equal(p.med,1);assert.equal(p.hp,80);
+});

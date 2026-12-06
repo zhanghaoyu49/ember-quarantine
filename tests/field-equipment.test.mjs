@@ -67,7 +67,7 @@ test('swapped weapon damages a target at the new cadence and uses its actual rel
 });
 test('medical shortcut consumes the selected type and locked rejected gear retains its owner',()=>{
  const {g,b}=encounter();const med=instance('kit',1,{found:true});insert(g.pack.bag,med);
- g.player.hp=30;g.pack.medType='kit';g.pack.sync();g.heal();assert.equal(g.player.hp,75);
+ g.player.hp=30;g.pack.medType='kit';g.pack.sync();g.heal();for(let n=0;n<22;n++)g.step(.05,{x:0,y:0});assert.equal(g.player.hp,75);
  assert(!g.pack.bag.items.some(i=>i.id===med.id));assert.equal(g.pack.bag.items.find(i=>i.type==='wrap').qty,2);
  const hidden=b.contents[0];hidden.locked=true;b.revealed=0;
  assert(!exchange(g,{id:hidden.id}).ok);assert.equal(b.contents[0].id,hidden.id);assert(hidden.locked);

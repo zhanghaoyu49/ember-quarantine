@@ -82,7 +82,7 @@ function updateHud(){
   const bag=game.pack.bag,used=bag.items.reduce((n,i)=>n+items[i.type].w*items[i.type].h,0);
   $('bag-toggle').textContent='背包 '+used+'/'+bag.w*bag.h;
   $('interact').textContent=n.action==='gate'?'解锁':n.action==='box'&&n.box.discovered?(n.box.kind==='loose'?'拾取':'搜索'):n.action==='exit'?'撤离':n.action==='stairs'?(p.layer==='platform'?'上楼':'下楼'):'交互';
-  $('heal').textContent='治疗 '+p.med;
+  $('heal').textContent=p.treatment?'治疗 '+p.treatment.left.toFixed(1)+'s':'治疗 '+p.med;
   $('reload').textContent=p.reload?Math.ceil(100*(1-p.reload/game.stats[3]))+'%':p.ammo===0?'空仓':'换弹';
   $('fire').classList.toggle('empty',p.ammo===0);
   $('sound-cue').textContent=game.sound&&game.elapsed-game.sound.time<1?game.sound.direction+' · '+(game.sound.type==='shot'?'枪声':'脚步'):'';

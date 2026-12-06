@@ -1,3 +1,4 @@
+import {startTreatment,advanceTreatment} from './treatment.js';
 import {visible} from './perception.js';
 import {groundMotion} from './viewBasis.js';
 import {tuned} from '../raid/modules.js';
@@ -57,13 +58,13 @@ export class Game {
     if(action==='stairs'){const destination=layerOf(this.player)===metroLayer?'street':metroLayer;
       const landing=[this.player,stair].find(q=>!blocked(this.city,q.x,q.y,.45,destination));
       if(!landing){this.notify('出入口被阻挡');return;}
-      Object.assign(this.player,{x:landing.x,y:landing.y,layer:destination});this.fx=[];this.impact=null;this.pack.close();this.extract=0;this.notify(this.player.layer===metroLayer?'已进入地下维修线':'已返回地面');return;}
+      Object.assign(this.player,{x:landing.x,y:landing.y,layer:destination});this.fx=[];this.impact=null;this.player.treatment=null;this.pack.close();this.extract=0;this.notify(this.player.layer===metroLayer?'已进入地下维修线':'已返回地面');return;}
     if(action==='box'){this.pack.open(box);return;}
     if(exit){if(this.extract>0)return;if(!this.value){this.notify('背包为空 · 至少带出一件物资');return;}this.extract=3;this.notify('撤离启动 · 留在区域内 3 秒');}
     else this.notify('靠近物资箱或撤离点后再交互');
   }
-  reload(){const p=this.player;if(this.equipment.weapon&&this.mode==='playing'&&p.ammo<this.stats[2]&&p.reserve>0&&!p.reload){this.stats=tuned(gear[this.equipment.weapon.type],this.equipment.weapon);p.reloadDuration=this.stats[3];p.reload=this.stats[3];this.notify('正在换弹');}}
-  heal(){const p=this.player;if(this.mode!=='playing')return;if(p.med>0&&p.hp<100){const item=this.pack.bag.items.find(i=>i.type===this.pack.medType)||this.pack.bag.items.find(i=>healing[i.type]);this.pack.use(item.type,1);p.hp=Math.min(100,p.hp+healing[item.type]);this.notify('已使用医疗品');}else this.notify(p.hp===100?'生命已满':'医疗包不足');}
+  reload(){const p=this.player;if(this.equipment.weapon&&this.mode==='playing'&&p.ammo<this.stats[2]&&p.reserve>0&&!p.reload&&!p.treatment){this.stats=tuned(gear[this.equipment.weapon.type],this.equipment.weapon);p.reloadDuration=this.stats[3];p.reload=this.stats[3];this.notify('正在换弹');}}
+  heal(){startTreatment(this);}
   target(){const p=this.player;return this.enemies.filter(e=>e.hp>0&&visible(this.city,p,e,Math.min(32,this.stats[4]))).sort((a,b)=>dist(a,p)-dist(b,p))[0];}
   shoot(aim,auto=false){
     const p=this.player;if(!this.equipment.weapon||this.mode!=='playing'||p.shot>0||p.reload)return;if(!p.ammo){this.reload();return;}
@@ -94,10 +95,12 @@ export class Game {
     p.shot=Math.max(0,p.shot-dt);
     if(p.reload){p.reload=Math.max(0,p.reload-dt);if(!p.reload){const n=Math.min(this.stats[2]-p.ammo,p.reserve);p.ammo+=n;this.pack.loadAmmo(n);this.equipment.weapon.loaded=p.ammo;}}
     const l=Math.hypot(input.x,input.y);p.moving=l>.02;
-    if(l>.02){const sx=input.x/Math.max(1,l),sy=input.y/Math.max(1,l),{x:dx,y:dy}=groundMotion(sx,sy);move(this.city,p,dx*this.speed*dt,dy*this.speed*dt);if(!input.fire)p.angle=Math.atan2(dy,dx);}
+    if(l>.02){const sx=input.x/Math.max(1,l),sy=input.y/Math.max(1,l),{x:dx,y:dy}=groundMotion(sx,sy);const speed=p.treatment?this.speed*.65:this.speed;move(this.city,p,dx*speed*dt,dy*speed*dt);if(!input.fire)p.angle=Math.atan2(dy,dx);}
+    if(input.aim&&!this.pack.panel)p.angle=Math.atan2(input.aim.y-p.y,input.aim.x-p.x);
     if(input.fire)this.shoot(input.aim,input.auto);
     advanceEnemies(this,dt);
     if(p.hp<hpBefore){p.flash=.22;wear(this.equipment.armor,(hpBefore-p.hp)*service.wearPerDamage);wear(this.equipment.helmet,(hpBefore-p.hp)*service.wearPerDamage*.3);refreshEquipment(this);}
+    advanceTreatment(this,dt,input.fire||p.hp<hpBefore);
     this.pack.discover(dt);this.pack.tick(dt,input,p.hp<hpBefore);
     if(this.extract>0){if(!this.near().exit){this.extract=0;this.notify('撤离已取消 · 离开了撤离区');}else{this.extract-=dt;if(this.extract<=0){this.mode='win';this.extract=0;}}}
     this.fx=this.fx.filter(f=>(f.life-=dt)>0);if(p.hp<=0||this.left<=0)this.mode='lose';

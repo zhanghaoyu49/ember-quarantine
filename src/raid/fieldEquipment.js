@@ -61,7 +61,7 @@ export function exchange(game, {id,remove,route='bag'}) {
     box.contents.splice(box.contents.indexOf(external),1);box.revealed--;
     p.recordFind(external);
   }
-  p.bag=next;
+  p.bag=next;game.player.treatment=null;
   game.equipment[key]=incoming||null;
   if(key==='weapon')game.player.reload=0;
   refreshEquipment(game);

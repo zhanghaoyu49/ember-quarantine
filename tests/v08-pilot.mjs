@@ -36,8 +36,8 @@ export function* playRoute(g,index,perTick=false,observer=null){
  let ticks=0,damage=0;
  function* step(input={}){
   const x=p.x,y=p.y,hp=p.hp;
-  if(p.hp<69&&p.med)g.heal();
   const danger=g.target();
+  if(!danger&&p.hp<69&&p.med)g.heal();
   observer?.(g,log,danger);
   if(!input.quiet&&danger&&(p.ammo||p.reserve)){input.fire=true;input.auto=true;}
   if(!danger&&p.ammo<g.stats[2]*.5&&p.reserve)g.reload();
