@@ -1,3 +1,4 @@
+import {districtDecals} from '../world/districtDecals.js';
 import {detailDisplay} from '../world/detailAssets.js';
 import {visible} from './perception.js';
 import {FrameMonitor} from './frameMonitor.js';
@@ -96,7 +97,7 @@ export class Renderer3D {
       return;
     }
     this.city=g.city;this.crates=new Map();this.actors=[];this.markers=[];this.lamps=[];this.exits=[];
-    const tex=texture(28);tex.repeat.set(72,72);const asphalt=new THREE.MeshStandardMaterial({color:0x56656b,map:tex,roughness:.69,metalness:.15});this.groundMaterial=asphalt;const ground=new THREE.Mesh(new THREE.PlaneGeometry(SIZE,SIZE),asphalt);ground.rotation.x=-Math.PI/2;ground.position.set(SIZE/2,-.035,SIZE/2);ground.receiveShadow=true;this.cityRoot.add(ground);
+    const tex=texture(28);tex.repeat.set(72,72);const asphalt=new THREE.MeshStandardMaterial({color:0x56656b,map:tex,roughness:.69,metalness:.15});this.groundMaterial=asphalt;asphalt.bumpMap=tex;asphalt.bumpScale=.042;const ground=new THREE.Mesh(new THREE.PlaneGeometry(SIZE,SIZE),asphalt);ground.rotation.x=-Math.PI/2;ground.position.set(SIZE/2,-.035,SIZE/2);ground.receiveShadow=true;this.cityRoot.add(ground);
     const a=new Batch(),r=rng(209),pave=mat(0x626f6e),curb=mat(0x78817c),wet=mat(0x324b57,.19,.42);
     for(const b of g.city.buildings){const x=b.x-.4,z=b.y-.4;a.box(x+(b.w+.8)/2,-.012,z+(b.d+.8)/2,b.w+.8,.08,b.d+.8,pave);a.box(x+(b.w+.8)/2,.065,z+b.d+.8,b.w+.8,.07,.13,curb);a.box(x+b.w+.8,.065,z+(b.d+.8)/2,.13,.07,b.d+.8,curb);}
     for(let i=0;i<130;i++){
@@ -117,13 +118,13 @@ export class Renderer3D {
     this.scenery.update(g.player,29,1);
     this.lamps=g.city.props.filter(o=>o.kind==='lamp');
     this.localLights=Array.from({length:3},()=>{const l=new THREE.PointLight(0xffc17d,0,12,2);this.dynamic.add(l);return l;});
-    this.underground=new THREE.Group();this.scene.add(this.underground);this.showDetails=detailDisplay(this.cityRoot,this.underground);for(const s of stairs)this.cityRoot.add(stairArt(s));
+    this.underground=new THREE.Group();this.scene.add(this.underground);districtDecals(this.cityRoot,this.underground);this.showDetails=detailDisplay(this.cityRoot,this.underground);for(const s of stairs)this.cityRoot.add(stairArt(s));
 
     for(const e of g.city.exits){const m=ring(2.6,0x8cf4bd);m.position.set(e.x,.08,e.y);this.cityRoot.add(m);const m2=ring(2.95,0x57a88a);m2.position.set(e.x,.07,e.y);this.cityRoot.add(m2);const s=label(e.name,'#a6f7c9');s.position.set(e.x,2.2,e.y);this.cityRoot.add(s);const beam=this.glowSprite(0x63efb3,4);beam.position.set(e.x,1.35,e.y);this.cityRoot.add(beam);this.exits.push({m,m2,beam,s,e});}
     this.localLights.forEach((l,i)=>{
       const o=this.lamps[i];if(o){l.position.set(o.x+.55,3.15,o.y);l.intensity=51;}
     });
-    this.cityRoot.add(wetStreet(this.renderer,this.scene).mesh);
+    this.cityRoot.add(wetStreet().mesh);
     this.bindActors(g);
     this.player=makeActor(g.player,true);this.dynamic.add(this.player.model);this.bossMarker=label('重装守卫 / WARDEN','#ffaf69');this.dynamic.add(this.bossMarker);this.telegraph=ring(1,0xff633f);this.telegraph.visible=false;this.dynamic.add(this.telegraph);
   }
@@ -146,7 +147,7 @@ export class Renderer3D {
     this.water.material.uniforms.time.value=this.t;
     const district=regionAt(p.x,p.y);
     const palette=lightZones[district];
-    this.sun.color.set(below?0xbbc8bf:room?0xd4d5bd:palette[0]);this.sun.intensity=below?1.03:room?1.18:palette[1];
+    this.sun.color.set(below?0xbbc8bf:room?palette[0]:palette[0]);this.sun.intensity=below?1.03:room?palette[1]*.9:palette[1];
     this.scene.fog.color.set(below?0x293335:palette[2]);this.scene.background.set(below?0x19252a:0x142a36);
 
     this.eventNodes.forEach((obj,i)=>obj.visible=!below&&dist(p,g.city.operations[i])<32);

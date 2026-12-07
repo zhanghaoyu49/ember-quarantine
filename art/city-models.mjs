@@ -1,4 +1,5 @@
 // Offline originals. Run with Node from the repository root.
+import {interiorKits} from './interior-kits.mjs';
 import * as T from 'three';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -9,6 +10,7 @@ globalThis.FileReader=class{
 const paint=(color,metalness=.25,roughness=.55,emissive=0)=>new T.MeshStandardMaterial({color,metalness,roughness,emissive});
 const steel=paint(0x526371,.66),dark=paint(0x25363b),cream=paint(0xd9d2b7),red=paint(0xa64c35),glass=paint(0x588c84,.42,.2),amber=paint(0xe3a15e,.25,.38,0x49300c);
 const models={
+ ...interiorKits({steel,dark,cream,red,glass,amber,paint}),
  ventilator(add){
   add('box',[0,0,0],[1.9,1.8,.23],dark);
   add('dial',[0,0,.17],[.82,.82,.28],steel);

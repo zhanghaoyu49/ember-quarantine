@@ -1,5 +1,11 @@
 // Metres, Y-up. These mount on an existing counter, roof, workbench or tunnel wall.
+const fittings=[
+ ['lantern',98,2.45,168],['tea',102,1.02,168],['news',97,.98,175],['scale',106,.98,167],
+ ['drip',26.6,.11,80.25],['monitor',33.1,1.4,78.1],['linen',33,.98,89.5],['xray',40.8,.44,77.5],
+ ['relaypanel',123.25,.22,86],['pump',123.4,.18,91],['isolator',123.27,1.68,81],['hose',122.95,.25,91.7]
+];
 export const detailAssets=[
+ ...fittings.map(([model,x,y,z],i)=>({id:'fitting-'+model,model,layer:i<8?'street':'platform',position:[x,y,z],scale:1,near:24})),
  {id:'market-canopy',model:'marquee',layer:'street',position:[102,2.35,168.8],scale:.83,near:23},
  {id:'cinema-board',model:'marquee',layer:'street',position:[144,3.1,179.2],scale:1.45,near:35},
  {id:'ward-gases',model:'oxygen',layer:'street',position:[33.5,1.78,78.12],scale:.88,near:26},
