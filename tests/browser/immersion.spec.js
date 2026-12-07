@@ -1,3 +1,4 @@
+import {waitForRaid} from './raid-ready.js';
 import {test,expect} from '@playwright/test';
 test('walkable shelter opens a facility, previews construction and launches a raid',async({page},info)=>{
  test.skip(info.project.name==='webkit-touch','WebKit mobile gestures run in their platform suite');
@@ -12,7 +13,7 @@ test('walkable shelter opens a facility, previews construction and launches a ra
  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ember-shelter-v5')).furnishings['0'].angle)).toBe(1);
  await page.locator('[data-work=remove]').click();await page.locator('[data-work=close]').click();
  await page.locator('#base-menu').click();await page.locator('#start').click();
- await expect.poll(()=>page.evaluate(()=>gameSnapshot().mode)).toBe('playing');
+ await waitForRaid(page);
  if(info.project.name==='desktop'){
   const ammo=await page.evaluate(()=>gameSnapshot().player.ammo);
   await page.keyboard.press('Space');await page.waitForTimeout(250);expect(await page.evaluate(()=>gameSnapshot().player.ammo)).toBe(ammo);

@@ -46,11 +46,13 @@ Debian Chromium 156、SwiftShader 软件 WebGL，低画质，种子 806。固定
 
 锁文件安装、地图校验、73 项单元测试和 Vite 生产构建均通过。使用生产目录和 `REQUIRE_WEBGL=1` 运行全部 Playwright 项目，16 项通过，8 项根据桌面、触屏和 WebKit 的平台条件跳过。用例覆盖出击、搜刮、撤离结算、重载存档、移动端百次连点和双指操作。生产主 JS 超过 Vite 默认的 500 kB 提示阈值。[完整运行记录](verification.txt)
 
+首次 GitHub Actions 运行中，移动端有一例在出击后等待游戏就绪超过原有 15 秒断言期限。将冷启动等待与 HUD 交互断言分开，在页面内等待战局和渲染表面就绪后再开始触控检查。所有操作、命中与防缩放断言照常执行。
+
 ## 修改文件
 
 - **渲染、材质和建筑**　`src/game/art.js`、`src/game/checkpoint.js`、`src/game/landmarks.js`、`src/game/postProcess.js`、`src/game/render.js`、`src/game/renderer3d.js`、`src/game/wetStreet.js`。
 - **地图及美术配置**　`src/world/atlas.js`、`src/world/cartography.js`、`src/world/detailAssets.js`、`src/world/districtArt.js`、`src/world/districtDecals.js`、`src/world/finishes.js`、`src/world/fixtureArt.js`、`src/world/fixtureShadows.js`、`src/world/frontages.js`、`src/world/geography.js`、`src/world/landmarkKits.js`、`src/world/marketFrontage.js`、`src/world/parcelGround.js`、`src/world/plan.js`、`src/world/riverArt.js`、`src/world/roofSections.js`、`src/world/streetscape.js`。
-- **回归和取景**　`tests/environment-footprints.mjs`、`tests/environment-views.mjs`、`tests/streetscape.test.mjs`。
+- **回归和取景**　`tests/browser/raid-ready.js`、`tests/browser/raid.spec.js`、`tests/browser/immersion.spec.js`、`tests/browser/gestures.spec.js`、`tests/environment-footprints.mjs`、`tests/environment-views.mjs`、`tests/streetscape.test.mjs`。
 - **工程文档**　`README.md`、`AGENTS.md`、`PROJECT_MAP.md`、`CHANGELOG.md`。图像、坐标、逐帧指标及路线 JSON 位于 `docs/environment/`。
 
 ## 复验入口

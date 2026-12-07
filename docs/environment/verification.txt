@@ -281,3 +281,20 @@ npm notice New major version of npm available! 11.19.1 -> 12.2.3
 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
 npm notice To update run: npm install -g npm@12.2.3
 npm notice
+
+> ember-quarantine@1.0.0-beta.3 test:browser
+> playwright test --project=mobile --grep hold, release
+
+
+Running 1 test using 1 worker
+
+(node:12844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [mobile] › tests/browser/gestures.spec.js:55:1 › hold, release, two thumbs, freeze, rotate and restore the combat viewport (29.5s)
+
+  1 passed (31.2s)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

@@ -1,3 +1,4 @@
+import {waitForRaid} from './raid-ready.js';
 import { test, expect } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 
@@ -18,7 +19,7 @@ test('100 rapid touchscreen taps keep the camera surface and viewport stable', a
   }
   await page.goto('./');
   await page.locator('#start').tap();
-  await expect.poll(()=>page.evaluate(()=>gameSnapshot().mode)).toBe('playing');
+  await waitForRaid(page);
   await page.evaluate(()=>{
     const canvas=document.querySelector('#world');
     const measure=()=>{
@@ -55,7 +56,7 @@ test('hold, release, two thumbs, freeze, rotate and restore the combat viewport'
   test.skip(info.project.name!=='mobile','Chromium touch protocol exercises individual contacts and page lifecycle');
   test.setTimeout(180000);
   await page.setViewportSize({width:844,height:390});await page.goto('./');await page.locator('#start').tap();
-  await expect.poll(()=>page.evaluate(()=>gameSnapshot().mode)).toBe('playing');
+  await waitForRaid(page);
   const cdp=await page.context().newCDPSession(page);
   const contact=async(selector,id)=>{
     const r=await page.locator(selector).boundingBox();return {id,x:r.x+r.width*.68,y:r.y+r.height*.3};
