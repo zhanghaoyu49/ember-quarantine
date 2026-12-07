@@ -77,7 +77,7 @@ export function fitTower(group){
 
 // The printed road surface uses world coordinates. Paint, tyre tracks, drainage
 // slots and the soft footprints under static geometry share one transparent draw.
-export function streetSurface(city){
+export function streetSurface(city,grain){
   const c=document.createElement('canvas');c.width=c.height=3072;
   const ctx=c.getContext('2d'),s=c.width/SIZE,r=rng(243);
   ctx.scale(s,s);parcelGround(ctx,city);paintGround(ctx,true,city);
@@ -118,8 +118,10 @@ export function streetSurface(city){
   for(const z of [65.3,74,80.4])for(let k=0;k<8;k++){ctx.fillStyle='#35434a';ctx.fillRect(12.8+k*.12,z,.07,.44);}
   ctx.restore();
   const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
-  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(SIZE,SIZE),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
-  mesh.rotation.x=-Math.PI/2;mesh.position.set(SIZE/2,.063,SIZE/2);return mesh;
+  tex.anisotropy=4;
+  const material=new THREE.MeshStandardMaterial({map:tex,metalness:0,roughness:.93,roughnessMap:grain,bumpScale:.019});
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(SIZE,SIZE),material);mesh.receiveShadow=true;
+  mesh.rotation.x=-Math.PI/2;mesh.position.set(SIZE/2,-.015,SIZE/2);return mesh;
 }
 
 export function towerBeam(){

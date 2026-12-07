@@ -13,7 +13,7 @@ export const DISTRICTS={
 };
 export function districtAt(x,z){return {south:'checkpoint',market:'commercial',homes:'residential',medical:'medical',metro:'metro',freight:'freight'}[regionAt(x,z)];}
 const mats=new Map(),paintSets=new Map();
-export function mat(color,roughness=.82,metalness=.03,emission=0){
+export function mat(color,roughness=.82,metalness=0,emission=0){
   const key=[color,roughness,metalness,emission].join('/');
   if(!mats.has(key))mats.set(key,new THREE.MeshStandardMaterial({color,roughness,metalness,emissive:emission?color:0x000000,emissiveIntensity:emission}));
   return mats.get(key);
@@ -33,7 +33,15 @@ export class Batch {
   part(geometry,x,y,z,w,h,d,material,rotation=0){
     pos.set(x,y+h/2,z);scale.set(w,h,d);quat.setFromAxisAngle(axis,rotation);matrix.compose(pos,quat,scale);
     // Normalize indexed/non-indexed geometry before merging mixed shapes.
-    const g=(geometry===unitBox?plainBox:geometry===unitCylinder?plainCylinder:geometry).clone();g.applyMatrix4(matrix);
+    const g=(geometry===unitBox?plainBox:geometry===unitCylinder?plainCylinder:geometry).clone();if(geometry===unitBox&&material.userData.metres){
+      // Keep a tile the same size on a cabinet and a forty-metre concourse.
+      const uv=g.attributes.uv,norm=g.attributes.normal,m=material.userData.metres;
+      for(let i=0;i<uv.count;i++){
+        const side=Math.abs(norm.getX(i))>.5,top=Math.abs(norm.getY(i))>.5;
+        uv.setXY(i,uv.getX(i)*(side?d:w)/m,uv.getY(i)*(top?d:h)/m);
+      }
+    }
+    g.applyMatrix4(matrix);
     if(!this.buckets.has(material))this.buckets.set(material,[]);this.buckets.get(material).push(g);
   }
   box(x,y,z,w,h,d,m,r=0){this.part(unitBox,x,y,z,w,h,d,m,r);}

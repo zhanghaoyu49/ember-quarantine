@@ -63,7 +63,7 @@ export class Renderer3D {
   resize(){const w=this.canvas.clientWidth||innerWidth,h=this.canvas.clientHeight||innerHeight;this.w=w;this.h=h;this.mobile=w<700||matchMedia('(pointer:coarse)').matches;this.autoTier??=this.mobile||this.softwareGPU?'low':'medium';
     this.quality=this.preference==='auto'?this.autoTier:this.preference;
     const tier=presets[this.quality];materialQuality(this.quality);
-    if(this.groundMaterial){const bump=this.quality==='low'?null:this.groundMaterial.map;if(bump!==this.groundMaterial.bumpMap){this.groundMaterial.bumpMap=bump;this.groundMaterial.needsUpdate=true;}}
+    if(this.groundMaterial){const bump=this.quality==='low'?null:this.groundMaterial.roughnessMap;if(bump!==this.groundMaterial.bumpMap){this.groundMaterial.bumpMap=bump;this.groundMaterial.needsUpdate=true;}}
     document.documentElement.dataset.quality=this.quality;
     this.renderer.shadowMap.enabled=tier.shadow;
     this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,tier.ratio));
@@ -98,10 +98,12 @@ export class Renderer3D {
       return;
     }
     this.city=g.city;this.crates=new Map();this.actors=[];this.markers=[];this.lamps=[];this.exits=[];
-    const tex=texture(28);tex.repeat.set(72,72);const asphalt=new THREE.MeshStandardMaterial({color:0x56656b,map:tex,roughness:.69,metalness:.15});this.groundMaterial=asphalt;asphalt.bumpMap=this.quality==='low'?null:tex;asphalt.bumpScale=.042;const ground=new THREE.Mesh(new THREE.PlaneGeometry(SIZE,SIZE),asphalt);ground.rotation.x=-Math.PI/2;ground.position.set(SIZE/2,-.035,SIZE/2);ground.receiveShadow=true;this.cityRoot.add(ground);
+    const grain=texture(28);grain.colorSpace=THREE.NoColorSpace;grain.repeat.set(56,56);
+    const surface=streetSurface(g.city,grain);this.groundMaterial=surface.material;
+    this.groundMaterial.bumpMap=this.quality==='low'?null:grain;
     const a=new Batch(),pave=mat(0x626f6e),curb=mat(0x78817c);
     for(const b of g.city.buildings){const x=b.x-.4,z=b.y-.4;a.box(x+(b.w+.8)/2,-.012,z+(b.d+.8)/2,b.w+.8,.08,b.d+.8,pave);a.box(x+(b.w+.8)/2,.065,z+b.d+.8,b.w+.8,.07,.13,curb);a.box(x+b.w+.8,.065,z+(b.d+.8)/2,.13,.07,b.d+.8,curb);}
-    this.cityRoot.add(freightHall(),buildBackdrop(),streetSurface(g.city),towerBeam());this.water=riverWater();this.cityRoot.add(civicWorks(),streetKits(),this.water);this.cityRoot.add(a.finish(false));
+    this.cityRoot.add(freightHall(),buildBackdrop(),surface,towerBeam());this.water=riverWater();this.cityRoot.add(civicWorks(),streetKits(),this.water);this.cityRoot.add(a.finish(false));
     this.gateArt=g.city.gates.map(gate=>{
       const frame=new Batch(),steel=mat(0x677676,.45,.5),amber=mat(0xf1ac5b,.5,0,1);
       for(let x=.3;x<gate.w;x+=.5)frame.box(x,.08,.12,.075,2.55,.1,steel);

@@ -1,3 +1,4 @@
+import {finish} from './finishes.js';
 import {Batch,mat} from '../game/art.js';
 import {fixtures} from './fixtures.js';
 const darkWheel=mat(0x283237),body=mat(0x536769),edge=mat(0xa6ab93),linen=mat(0xe0d4ad),navy=mat(0x416562),wood=mat(0xa07955),lamp=mat(0xf4bb64,.4,0,1.8);
@@ -8,7 +9,7 @@ export function fixtureArt(b){
   const box=(u,v,y,width,height,depth,m)=>a.box(x+u,y,z+v,width,height,depth,m);
   switch(f.kind){
   case 'bed':
-   box(0,0,.24,w,.27,d,body);box(0,0,.51,w,.18,d,linen);box(0,-.74,.69,.83,.14,.48,edge);
+   box(0,0,.24,w,.27,d,finish('paint'));box(0,0,.51,w,.18,d,linen);box(0,-.74,.69,.83,.14,.48,edge);
    box(0,.31,.695,w,.06,1.1,navy);
    box(w*.46,.11,-.94,.045,1.83,.045,edge);box(w*.37,1.94,-.94,.25,.05,.05,edge);
    box(w*.31,1.56,-.94,.18,.34,.12,linen);

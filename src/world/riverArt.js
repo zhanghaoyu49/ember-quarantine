@@ -103,7 +103,7 @@ export function openHall(b){
   if(station){
    for(let j=0;j<9;j++){const z=(j+.5)*d/9,arch=1.5*Math.sin(Math.PI*z/d);
     roof.box(x,h+arch,z,.22,.2,d/9+.03,cement);}
-   for(const z of [1.3,3,4.7])roof.box(x,h+.2,z,3.8,.12,1.55,mat(0x678b92,.27,.45));
+   for(const z of [1.3,3,4.7])roof.box(x,h+.2,z,3.8,.12,1.55,mat(0x678b92,.27,0));
   }else roof.box(x,h-.55,d*.17,3.8,.12,d*.34,wall);
  }
  // Fade only walls and trusses. Bed frames, signs and floor paint remain readable indoors.
@@ -115,7 +115,7 @@ export function openHall(b){
    points.push(.4,y,z,w-.4,y,z);if(k){const n=k*2;indices.push(n-2,n-1,n,n,n-1,n+1);}
   }
   const surface=new THREE.BufferGeometry();surface.setAttribute('position',new THREE.Float32BufferAttribute(points,3));surface.setIndex(indices);surface.computeVertexNormals();
-  const glass=new THREE.MeshStandardMaterial({color:0x8bb9bb,metalness:.35,roughness:.2,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false});
+  const glass=new THREE.MeshStandardMaterial({color:0x8bb9bb,metalness:0,roughness:.24,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false});
   const canopy=new THREE.Mesh(surface,glass);canopy.userData.ownsMaterial=true;top.add(canopy);
  }
  top.name="cutawayRoof";g.add(top);const tag=label(ward?'急诊 · 隔离病房':station?'中央站 · 候车大厅':b.interior==='lobby'?'夜航旅店 · 接待处':'北港 · 保税仓','#e2c48c');
