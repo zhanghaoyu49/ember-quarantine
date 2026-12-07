@@ -1,30 +1,51 @@
 import * as THREE from 'three';
 import {rng} from '../game/config.js';
-// Shared 128px swatches. The same texture survives unloading a city block.
-const specs={
- wood:['#a17e58',.84,.01],asphalt:['#465054',.4,.12],concrete:['#8d9189',.86,.02],brick:['#977563',.89,.02],
- tile:['#9ab5a9',.36,.07],glass:['#57959a',.19,.52],steel:['#8d755e',.58,.44],
- canvas:['#95916d',.96,.01],plastic:['#677a75',.39,.08],floor:['#718480',.53,.14]
+
+// One physical swatch per surface. The final column is the tile width in metres.
+export const surfaces={
+ wood:['#a28563',.79,0,1.8],asphalt:['#545a59',.74,0,3],concrete:['#93958d',.85,0,3.2],
+ brick:['#927461',.85,0,1.8],tile:['#acbab1',.52,0,2.4],glass:['#739b9e',.21,0,2],
+ steel:['#93908a',.51,1,2],paint:['#667b79',.55,0,2],canvas:['#9e997e',.94,0,1.4],
+ plastic:['#71827b',.46,0,1.5],floor:['#818983',.66,0,3.2],roof:['#69716d',.84,0,3.6]
 };
 const cache=new Map();let relief=true;
 export function materialQuality(quality){
  const next=quality!=='low';if(next===relief)return;relief=next;
- for(const [kind,m] of cache){m.bumpMap=relief&&kind!=='glass'?m.map:null;m.needsUpdate=true;}
+ for(const [kind,m] of cache){m.bumpMap=next&&kind!=='glass'?m.roughnessMap:null;m.needsUpdate=true;}
+}
+function texture(canvas,color=false){
+ const t=new THREE.CanvasTexture(canvas);if(color)t.colorSpace=THREE.SRGBColorSpace;
+ t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
 }
 export function finish(kind){
  if(cache.has(kind))return cache.get(kind);
- const [color,roughness,metalness]=specs[kind],c=document.createElement('canvas');c.width=c.height=128;
- const p=c.getContext('2d'),r=rng(801+Object.keys(specs).indexOf(kind));
- p.fillStyle=color;p.fillRect(0,0,128,128);
- for(let i=0;i<2100;i++){p.fillStyle=i%3?'#16222216':'#e4ddbb21';p.fillRect(r()*128,r()*128,1+r()*2,1);}
- if(kind==='brick'||kind==='tile'){
-  const h=kind==='tile'?32:16,w=32;
-  p.strokeStyle='#34454292';for(let y=-h;y<128;y+=h)for(let x=-w;x<128;x+=w)p.strokeRect(x+(kind==='brick'&&y%(h*2)?16:0),y,w,h);
- }else if(kind==='wood'){for(let y=0;y<128;y++){p.fillStyle=y%24===0?'#483426':'#57371932';p.fillRect(r()*12,y,75+r()*52,1);}}else if(kind==='canvas'){
-  for(let x=0;x<128;x+=4){p.fillStyle='#ddd4a42a';p.fillRect(x,0,1,128);p.fillRect(0,x,128,1);}
- }else if(kind==='steel'||kind==='concrete'||kind==='asphalt'||kind==='floor'){
-  for(let n=0;n<18;n++){p.fillStyle=kind==='steel'?'#7d401f52':'#182c2b32';p.fillRect(r()*128,r()*128,1+r()*5,4+r()*18);}
- }else if(kind==='glass'){p.fillStyle='#bbd5cf38';p.beginPath();p.moveTo(10,128);p.lineTo(77,0);p.lineTo(105,0);p.lineTo(34,128);p.fill();}
- const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=4;
- const m=new THREE.MeshStandardMaterial({map,roughness,metalness,bumpMap:relief&&kind!=='glass'?map:null,bumpScale:kind==='brick'?.085:.025});cache.set(kind,m);return m;
+ const [base,roughness,metalness,metres]=surfaces[kind],size=128;
+ const swatch=document.createElement('canvas'),profile=document.createElement('canvas');
+ swatch.width=swatch.height=profile.width=profile.height=size;
+ const color=swatch.getContext('2d'),data=profile.getContext('2d'),pixels=color.createImageData(size,size),physical=data.createImageData(size,size);
+ const rgb=[1,3,5].map(i=>parseInt(base.slice(i,i+2),16)),r=rng(801+Object.keys(surfaces).indexOf(kind));
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const u=x*Math.PI/64,v=y*Math.PI/64,k=(y*size+x)*4;
+  const mottling=Math.sin(u+Math.sin(v))*.42+Math.cos(v*2-u)*.28+Math.sin(3*u+v)*.22;
+  let shade=mottling*5+(r()-.5)*4,height=125+mottling*5,grain=roughness,metal=metalness;
+  if(kind==='roof'){const lap=y%32<2;shade+=lap?-12:mottling*3;height+=lap?19:0;}
+  if(kind==='wood'){const grainLine=Math.sin(v*12+Math.sin(u*2)*.8);shade+=grainLine*5;height+=grainLine*5;}
+  if(kind==='tile'||kind==='brick'){
+   const brick=kind==='brick',row=brick?16:32,offset=brick&&Math.floor(y/row)%2?16:0;
+   if(y%row<2||(x+offset)%32<2){shade+=brick?12:-21;height-=26;grain=.88;}
+  }
+  if(kind==='canvas'){shade+=((x%3===0)+(y%3===0))*2;height+=(y%3===0?4:0);}
+  if(kind==='steel'||kind==='paint'){
+   const exposed=kind==='paint'&&mottling>.64&&r()<.15;
+   if(exposed){metal=1;shade+=23;grain=.44;}
+   if(kind==='steel'&&mottling<-.49){metal=0;shade-=14;grain=.83;}
+  }
+  for(let i=0;i<3;i++)pixels.data[k+i]=rgb[i]+shade;
+  pixels.data[k+3]=255;physical.data.set([height,Math.round(255*Math.min(1,grain+mottling*.035)),metal*255,255],k);
+ }
+ color.putImageData(pixels,0,0);data.putImageData(physical,0,0);
+ const channels=texture(profile),m=new THREE.MeshStandardMaterial({map:texture(swatch,true),roughness:1,roughnessMap:channels,
+  metalness:kind==='paint'||kind==='steel'?1:0,metalnessMap:kind==='paint'||kind==='steel'?channels:null,bumpScale:kind==='brick'?.032:.014});
+ m.userData.metres=metres;
+ m.bumpMap=relief&&kind!=='glass'?channels:null;cache.set(kind,m);return m;
 }

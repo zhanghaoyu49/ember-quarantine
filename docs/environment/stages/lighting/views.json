@@ -1,0 +1,31 @@
+[
+  {
+    "id": "frontage",
+    "x": 93,
+    "y": 221,
+    "zoom": 1.72,
+    "shot": null,
+    "renderer": "webgl"
+  },
+  {
+    "id": "ward",
+    "x": 33,
+    "y": 86,
+    "zoom": 1.65,
+    "shot": null,
+    "renderer": "webgl"
+  },
+  {
+    "id": "patrol",
+    "x": 26,
+    "y": 207,
+    "zoom": 1,
+    "shot": {
+      "target": "south-patrol-0",
+      "before": 100,
+      "after": 70,
+      "ammoSpent": 1
+    },
+    "renderer": "webgl"
+  }
+]

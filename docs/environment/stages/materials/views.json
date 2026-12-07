@@ -1,0 +1,18 @@
+[
+  {
+    "id": "frontage",
+    "x": 93,
+    "y": 221,
+    "zoom": 1.72,
+    "shot": null,
+    "renderer": "webgl"
+  },
+  {
+    "id": "ward",
+    "x": 33,
+    "y": 86,
+    "zoom": 1.65,
+    "shot": null,
+    "renderer": "webgl"
+  }
+]

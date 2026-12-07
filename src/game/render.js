@@ -58,7 +58,7 @@ export class Renderer {
     }
     if(!this.streetPlan){
       const base=document.createElement('canvas');base.width=base.height=1008;
-      const ctx=base.getContext('2d');ctx.scale(4,4);ctx.fillStyle='#414b4b';ctx.fillRect(0,0,SIZE,SIZE);paintGround(ctx,true);this.streetPlan=base;
+      const ctx=base.getContext('2d');ctx.scale(4,4);ctx.fillStyle='#414b4b';ctx.fillRect(0,0,SIZE,SIZE);paintGround(ctx,true,g.city);this.streetPlan=base;
     }
     floorTiles(c,this.streetPlan,(x,y)=>this.project(x,y),minX,minY,maxX,maxY);
     for(const e of g.city.exits){this.ring(e.x,e.y,2.6,'#79e8ba');this.ring(e.x,e.y,2.9+Math.sin(this.t*2)*.12,'#4bb58f80');this.glow(...this.project(e.x,e.y),75,'#42e8ae2d');this.label(e.x,e.y,0,e.name,'#a9f5ce');}for(const z of ZONES)if(dist(z,p)<23)this.label(z.x,z.y,0,z.name,'#9baeb0');const list=[],near=o=>Math.abs(o.x-p.x)<rad+7&&Math.abs(o.y-p.y)<rad+7;

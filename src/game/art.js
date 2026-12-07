@@ -1,3 +1,5 @@
+import {finish} from '../world/finishes.js';
+import {pitchedSection} from '../world/roofSections.js';
 import {regionAt} from '../world/districts.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -12,7 +14,7 @@ export const DISTRICTS={
 };
 export function districtAt(x,z){return {south:'checkpoint',market:'commercial',homes:'residential',medical:'medical',metro:'metro',freight:'freight'}[regionAt(x,z)];}
 const mats=new Map(),paintSets=new Map();
-export function mat(color,roughness=.82,metalness=.03,emission=0){
+export function mat(color,roughness=.82,metalness=0,emission=0){
   const key=[color,roughness,metalness,emission].join('/');
   if(!mats.has(key))mats.set(key,new THREE.MeshStandardMaterial({color,roughness,metalness,emissive:emission?color:0x000000,emissiveIntensity:emission}));
   return mats.get(key);
@@ -32,7 +34,15 @@ export class Batch {
   part(geometry,x,y,z,w,h,d,material,rotation=0){
     pos.set(x,y+h/2,z);scale.set(w,h,d);quat.setFromAxisAngle(axis,rotation);matrix.compose(pos,quat,scale);
     // Normalize indexed/non-indexed geometry before merging mixed shapes.
-    const g=(geometry===unitBox?plainBox:geometry===unitCylinder?plainCylinder:geometry).clone();g.applyMatrix4(matrix);
+    const g=(geometry===unitBox?plainBox:geometry===unitCylinder?plainCylinder:geometry).clone();if(geometry===unitBox&&material.userData.metres){
+      // Keep a tile the same size on a cabinet and a forty-metre concourse.
+      const uv=g.attributes.uv,norm=g.attributes.normal,m=material.userData.metres;
+      for(let i=0;i<uv.count;i++){
+        const side=Math.abs(norm.getX(i))>.5,top=Math.abs(norm.getY(i))>.5;
+        uv.setXY(i,uv.getX(i)*(side?d:w)/m,uv.getY(i)*(top?d:h)/m);
+      }
+    }
+    g.applyMatrix4(matrix);
     if(!this.buckets.has(material))this.buckets.set(material,[]);this.buckets.get(material).push(g);
   }
   box(x,y,z,w,h,d,m,r=0){this.part(unitBox,x,y,z,w,h,d,m,r);}
@@ -70,24 +80,45 @@ export function label(text,color='#c9e5df',width=256){
 }
 export function buildingAsset(b){
   const d=DISTRICTS[districtAt(b.x,b.y)],r=rng(91+b.id*87),a=new Batch();
-  const wall=mat(d.wall),trim=mat(d.trim),roof=mat(d.roof),glass=mat(d.glass,.25,.15),lit=mat(d.glow,.7,0,1.2),w=b.w,h=b.h,z=b.d;
-  a.box(w/2,0,z/2,w,h,z,wall);a.box(w/2,0,z/2,w+.22,.28,z+.22,trim);a.box(w/2,h-.14,z/2,w+.25,.28,z+.25,roof);
-  for(let k=1.15;k<h-.35;k+=1.35){a.box(w/2,k-.15,z+.035,w,.12,.14,trim);a.box(w+.035,k-.15,z/2,.14,.12,z,trim);
-    for(let x=.68;x<w-.4;x+=1.15){a.box(x,k,z+.045,.85,.74,.13,trim);a.box(x,k+.08,z+.12,.67,.56,.035,r()<.13?lit:glass);a.box(x,k+.08,z+.15,.045,.56,.06,trim);}
-    for(let y=.68;y<z-.4;y+=1.15){a.box(w+.045,k,y,.13,.74,.85,trim);a.box(w+.12,k+.08,y,.035,.56,.67,r()<.11?lit:glass);}}
+  const wall=mat(d.wall),trim=mat(d.trim),roof=mat(d.roof),glass=mat(d.glass,.25,0),lit=mat(d.glow,.7,0,1.2),w=b.w,h=b.h,z=b.d;
+  a.box(w/2,0,z/2,w,h,z,wall);a.box(w/2,0,z/2,w+.22,.28,z+.22,b.region==='market'||b.region==='homes'?finish('brick'):trim);a.box(w/2,h-.14,z/2,w+.25,.28,z+.25,b.style==='shop'?finish('roof'):roof);
+  const bay=b.style==='residential'?2.15:1.62;
+  for(let k=1.15;k<h-.35;k+=1.8){a.box(w/2,k-.15,z+.035,w,.12,.14,trim);a.box(w+.035,k-.15,z/2,.14,.12,z,trim);
+    for(let x=.68;x<w-.4;x+=bay){a.box(x,k,z+.045,.85,.74,.13,trim);a.box(x,k+.08,z+.12,.67,.56,.035,r()<.13?lit:glass);a.box(x,k+.08,z+.15,.045,.56,.06,trim);}
+    for(let y=.68;y<z-.4;y+=bay){a.box(w+.045,k,y,.13,.74,.85,trim);a.box(w+.12,k+.08,y,.035,.56,.67,r()<.11?lit:glass);}}
   for(let x=0;x<=w+.01;x+=Math.max(2,w/4))a.box(x,0,z+.09,.16,h,.22,trim);
   for(let y=0;y<=z+.01;y+=Math.max(2,z/4))a.box(w+.09,0,y,.22,h,.16,trim);
-  for(const y of [.12,z-.12])a.box(w/2,h,y,w,.38,.18,trim);for(const x of [.12,w-.12])a.box(x,h,z/2,.18,.38,z,trim);
-  a.box(1.5,h,.9,1.7,.9,1.2,roof);a.box(1.5,h+.91,.9,1.82,.1,1.32,trim);a.box(w-1.6,h,z-1.4,1.4,.65,1.15,trim);for(let k=0;k<4;k++)a.box(w-2.05+k*.3,h+.66,z-1.4,.12,.04,1,wall);
-  if(d===DISTRICTS.commercial){a.box(w/2,.3,z+.22,w-.5,.9,.14,glass);a.box(w/2,1.35,z+.6,w+.4,.13,1.3,trim);a.box(w/2,1.49,z+1.2,w+.35,.1,.08,lit);a.box(w-.6,2,z+.27,.75,2.9,.22,lit);}
+  if(b.style==='residential'&&h<5.5){
+    const rise=Math.min(1.48,z*.18),tiles=mat(b.id%3===0?0x825e50:0x655b52);
+    a.part(pitchedSection,w/2,h,z/2,w+.26,rise,z+.24,tiles);
+    a.box(w/2,h+rise-.04,z/2,w+.3,.1,.15,roof);
+    for(const edge of [0,z])a.box(w/2,h-.03,edge,w+.28,.13,.15,trim);
+    a.box(w-.25,.1,z+.09,.12,h-.08,.13,trim);
+  }else{
+    for(const y of [.12,z-.12])a.box(w/2,h,y,w,.29,.18,trim);
+    for(const x of [.12,w-.12])a.box(x,h,z/2,.18,.29,z,trim);
+    // One service bay per street frontage; attached wings share their plant.
+    if(b.uid===b.site){
+      const x=w*.27,y=z*.35;
+      a.box(x,h,y,1.84,.16,1.36,trim);a.box(x,h+.16,y,1.66,.61,1.18,roof);
+      for(let k=-2;k<=2;k++)a.box(x+k*.26,h+.77,y,.1,.04,.94,wall);
+    }
+  }
+  if(d===DISTRICTS.commercial){a.box(w/2,.3,z+.22,w-.5,.9,.14,glass);a.box(w/2,1.35,z+.6,w+.4,.13,1.3,trim);a.box(w/2,1.49,z+1.2,w+.35,.1,.08,lit);if(b.uid===b.site)a.box(w-.57,2,z+.23,.37,1.4,.15,lit);}
   else if(d===DISTRICTS.freight){for(let x=1;x<w;x+=1.05)a.box(x,0,z+.08,.11,h,.12,trim);a.box(w*.5,.1,z+.1,w*.55,2.4,.2,trim);for(let k=0;k<7;k++)a.box(w*.5,.2+k*.32,z+.24,w*.54,.055,.06,roof);}
   else{a.box(w*.5,.02,z+.15,2.1,2.25,.15,glass);a.box(w*.5,2.25,z+.55,3.2,.18,1.3,trim);}
-  const group=a.finish(),sign=label(b.sign,d===DISTRICTS.commercial?'#61f2d7':'#e5c38a',192);sign.position.set(w*.5,Math.min(h+.25,2.65),z+.7);sign.scale.set(1.9,.47,1);sign.material.depthTest=true;group.add(sign);group.position.set(b.x,0,b.y);return group;
+  const group=a.finish();
+  if(b.uid===b.site){
+    const sign=label(b.sign,d===DISTRICTS.commercial?'#94c4b5':'#d2c4a6',192);
+    sign.position.set(w*.5,Math.min(h+.25,2.65),z+.7);sign.scale.set(1.9,.47,1);
+    sign.material.depthTest=true;if(b.uid===b.site)group.add(sign);else{sign.material.map.dispose();sign.material.dispose();}
+  }
+  group.position.set(b.x,0,b.y);return group;
 }
 export function propAsset(o){
   const a=new Batch(),dark=mat(0x25383c),metal=mat(0x63736e,.55,.4),rubber=mat(0x172327);
   if(o.kind==='car'||o.kind==='truck'){
-    const truck=o.kind==='truck',len=truck?4.5:2.9,w=truck?1.9:1.45,paint=mat(truck?0x7b7361:0x687b7b,.34,.35),glass=mat(0x233c48,.2,.3);
+    const truck=o.kind==='truck',len=truck?4.5:2.9,w=truck?1.9:1.45,paint=mat(truck?0x7b7361:0x687b7b,.41,0),glass=mat(0x233c48,.22,0);
     a.box(0,.26,0,w,.55,len,paint);a.box(0,.81,truck?-.95:.15,w*.83,.53,truck?1.35:1.4,glass);a.box(0,1.34,truck?-.95:.15,w*.87,.07,truck?1.4:1.45,paint);if(truck)a.box(0,.75,.95,w,1.1,2.2,mat(0x84745a));
     for(const x of [-w*.49,w*.49])for(const z of [-len*.32,len*.32]){a.box(x,.05,z,.3,.49,.58,rubber);a.box(x,.2,z,.33,.18,.2,metal);}
     for(const x of [-w*.32,w*.32]){a.box(x,.48,len*.51,.34,.19,.06,mat(0xffdf9b,.7,0,.65));a.box(x,.48,-len*.51,.3,.15,.06,mat(0xb52d22,.7,0,.35));}a.box(0,.2,len*.51,w+.06,.13,.12,metal);

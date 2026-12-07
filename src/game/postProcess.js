@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 
 export const presets={
-  high:{ratio:1.45,shadow:true,bloom:.33,radius:5.5,blur:2.25,vignette:.15,saturation:1.12,exposure:1.28},
-  medium:{ratio:1,shadow:false,bloom:.21,radius:4,blur:1.1,vignette:.12,saturation:1.1,exposure:1.28},
+  high:{ratio:1.45,shadow:true,bloom:.22,radius:4.6,blur:1.25,vignette:.11,saturation:1.04,exposure:1.28},
+  medium:{ratio:1,shadow:false,bloom:.14,radius:3.5,blur:.65,vignette:.09,saturation:1.03,exposure:1.28},
   low:{ratio:.67,shadow:false,bloom:.13,radius:2.8,blur:0,vignette:.09,saturation:1.08,exposure:1.28}
 };
 const vertex='varying vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}';
@@ -27,7 +27,7 @@ void main(){
   vec3 c=mix(src,soft,smoothstep(0.,.9,defocus)*.72)+glow*bloom;
   float lum=dot(c,vec3(.2126,.7152,.0722));
   c=mix(vec3(lum),c,saturation);
-  c*=mix(vec3(.94,.99,1.09),vec3(1.08,1.015,.95),smoothstep(.08,.95,lum));
+  c*=mix(vec3(.97,.99,1.035),vec3(1.045,1.01,.975),smoothstep(.08,.95,lum));
   c*=1.-vignette*smoothstep(.24,.72,length(q-.5));
   gl_FragColor=vec4(max(c,0.),1.);
   #include <tonemapping_fragment>

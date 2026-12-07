@@ -1,8 +1,8 @@
 // Architecture and furnishings share the same shell coordinates as collision.
 import {Batch,mat,label} from '../game/art.js';
 import {regions} from './districts.js';
-const cream=mat(0xb5b5a1),iron=mat(0x47595c,.48,.44),glass=mat(0x447579,.3,.32);
-const pine=mat(0x567060),canvas=mat(0xa68e6d),tile=mat(0x93afa7),rust=mat(0x865e46);
+const cream=mat(0xb5beb9),iron=mat(0x47595c,.48,.44),glass=mat(0x447579,.3,0);
+const pine=mat(0x567060),canvas=mat(0xa68e6d),tile=mat(0x9caea8),rust=mat(0x865e46);
 const neon=mat(0x96e0bd,.5,.05,1.5);
 function medicalShell(b){
  const a=new Batch(),{w,d,h}=b,clinic=b.style==='clinic';
@@ -15,7 +15,14 @@ function medicalShell(b){
  a.box(w/2,2.25,d+1.1,w*.64,.2,2.3,tile);
  for(const x of [w*.21,w*.79])a.cylinder(x,0,d+2,.085,2.25,iron);
  a.box(w*.83,2.8,d+.21,1.2,.28,.12,neon);a.box(w*.83,2.36,d+.23,.28,1.16,.12,neon);
- for(let i=0;i<3;i++)a.box(1.3+i*1.55,h,d*.45,1.1,.75,1.65,iron);
+ // A single rooftop air-handling run serves the main hospital wing.
+ if(b.uid===b.site){
+  const bay=Math.min(4.6,w*.48),x=w*.38;
+  a.box(x,h,d*.43,bay+.42,.15,1.62,cream);a.box(x,h+.15,d*.43,bay,.73,1.34,tile);
+  for(let k=-.34;k<=.35;k+=.17)a.box(x+bay*k,h+.24,d*.43+.68,.08,.5,.06,iron);
+ }
+ a.box(w/2,h,d-.12,w,.25,.2,cream);a.box(w-.14,h,d/2,.21,.25,d,cream);
+ a.box(w-.38,.1,d+.07,.13,h,.13,tile);
  const g=a.finish();g.position.set(b.x,0,b.y);
  const sign=label(b.sign,'#b7efd4');sign.position.set(w/2,2.7,d+.4);sign.scale.set(4,.7,1);g.add(sign);return g;
 }
@@ -29,15 +36,16 @@ export function furnishFacade(group,b){
    a.box(x-.4,floor+.12,d+.94,.62,.59,.035,canvas);
   }
  }else if(region==='freight'){
-  for(let x=2;x<w-1;x+=4.5){
-   a.box(x,.1,d+.1,3.1,2.35,.18,iron);
-   for(let z=.35;z<2.4;z+=.32)a.box(x,z,d+.23,2.9,.05,.08,rust);
-   a.box(x,.03,d+.7,3.4,.22,1.6,cream);
+  // Warehouse shutters belong to the shell. Mirrored jambs protect each loading bay.
+  if(b.style==='warehouse')for(const x of [w*.28,w*.73]){
+   for(const side of [-1,1])a.box(x+side*w*.18,.1,d+.2,.14,h*.53,.16,iron);
+   a.box(x,h*.54,d+.18,w*.38,.17,.36,iron);
   }
  }else if(region==='market'){
-  const cloth=mat(0x9b566e);for(let x=1.3;x<w-.5;x+=2.8){
+  const cloth=mat([0x887761,0x607979,0x875f59][b.id%3]);for(let x=1.7;x<w-1;x+=3.9){
    a.box(x,2.1,d+.7,2.65,.12,1.5,cloth);a.box(x,1.87,d+1.4,2.65,.25,.08,canvas);
-   a.sphere(x,1.46,d+1.22,.25,.35,.25,mat(0xf2a66b,.6,0,.9));
+   a.box(x-.96,1.83,d+.5,.08,.27,.95,iron);
+   if(x<2)a.box(x,2.03,d+.8,.72,.06,.1,mat(0xf2a66b,.6,0,.68));
   }
  }else if(region==='metro'){
   a.box(w/2,.04,d+.6,w,.06,.45,mat(0xb99e57));for(let x=.5;x<w;x+=1.25)a.box(x,.102,d+.59,.14,.02,.42,iron);

@@ -17,7 +17,7 @@ export function wetStreet(){
     const g=new THREE.ShapeGeometry(shape);g.rotateX(-Math.PI/2);shapes.push(g);
   }
   const geo=mergeGeometries(shapes);shapes.forEach(g=>g.dispose());
-  const material=new THREE.MeshStandardMaterial({color:0x758798,metalness:.77,roughness:.17,envMap:map,envMapIntensity:.95});
+  const material=new THREE.MeshStandardMaterial({color:0x34474c,metalness:0,roughness:.15,envMap:map,envMapIntensity:.95});
   const n=64,data=new Uint8Array(n*n*4);
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
     const off=4*(y*n+x);
@@ -27,7 +27,7 @@ export function wetStreet(){
   const ripple=new THREE.DataTexture(data,n,n);
   ripple.wrapS=ripple.wrapT=THREE.RepeatWrapping;ripple.repeat.set(.35,.8);
   ripple.magFilter=THREE.LinearFilter;ripple.needsUpdate=true;
-  material.bumpMap=ripple;material.bumpScale=.045;
+  material.bumpMap=ripple;material.bumpScale=.018;
   material.transparent=true;material.opacity=.64;material.depthWrite=false;
   const mesh=new THREE.Mesh(geo,material);mesh.position.y=.072;mesh.receiveShadow=true;
   return {mesh,dispose(){map.dispose();ripple.dispose();material.dispose();}};

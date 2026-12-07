@@ -1,6 +1,7 @@
+import {waitForRaid} from './raid-ready.js';
 import {test,expect} from '@playwright/test';
 const snap=page=>page.evaluate(()=>window.gameSnapshot());
-async function start(page){await page.goto('./');await expect(page.locator('#start')).toBeVisible();await page.locator('#start').click();await expect.poll(async()=> (await snap(page)).mode).toBe('playing');}
+async function start(page){await page.goto('./');await expect(page.locator('#start')).toBeVisible();await page.locator('#start').click();await waitForRaid(page);}
 async function walkNorth(page,target){await page.keyboard.down('w');await page.keyboard.down('d');try{await expect.poll(async()=>(await snap(page)).player.y,{timeout:90000,intervals:[50,100,200]}).toBeLessThanOrEqual(target);}finally{await page.keyboard.up('w');await page.keyboard.up('d');}}
 test('renderer initializes and displays a playable scene',async({page},testInfo)=>{
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));

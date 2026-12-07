@@ -79,3 +79,7 @@
 基地通过 SceneManager 复用战局 WebGLRenderer。浏览器脚本和自动玩家进入或离开结算时，都需要完整应用模式切换。进入基地时保留静态城市缓存，释放驻留区块、动态敌人、事件以及战利品模型。装饰与展柜操作经 save.transact 写回当前存档，升级调用 hideout.upgrade。公开构建沿用原有工作流。
 
 音色来自 art/soundbank.py 离线生成的静态采样。修改空间模型，同时运行 tests/audio-path.test.mjs、tests/v10d-audio.mjs 并复测楼层和室内切换。修改基地运行 tests/base.test.mjs、tests/v10d-shelter.mjs、tests/v10d-transitions.mjs。现场取景和性能比较顺序运行。音频参数与耳机听感须分别验收。
+
+## 城市环境美术复验
+
+道路、车位、摊位和功能设施移位后，核对碰撞占地、门洞净宽、实物挂件和灯光锚点。与基准分支对照时，运行 `tests/environment-footprints.mjs` 和 `tests/v10b-walk.mjs`。同机位、画质、种子和软件 WebGL 性能采样方式见 [环境精修报告](docs/environment/REPORT.md)。

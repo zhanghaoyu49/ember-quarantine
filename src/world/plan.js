@@ -1,3 +1,5 @@
+import {stalls} from './marketFrontage.js';
+import {lampVerge} from './streetscape.js';
 import {regions} from './districts.js';
 import {parcels,forms,scaleOf} from './parcels.js';
 const landmarkSites=new Set(['south-triage','market-inn','metro-concourse','medical-emergency','homes-mulberry','freight-bonded']);
@@ -67,13 +69,21 @@ for(const [region,points] of Object.entries(patrols))for(const [i,[x,y]] of poin
   layer:region==='metro'&&(i===2||i===7)?'platform':undefined});
 }
 encounters.push({id:'warden',region:'freight',type:'boss',x:225,y:23});
-props.push([8,233,'gate'],[3.2,246,'truck'],[12.7,247,'watchtower'],[5.5,239,'lamp'],[11.5,244,'car'],[239,5,'gate']);
+props.push([8,233,'gate'],[3.2,246,'truck'],[12.7,247,'watchtower'],[5.5,239,'lamp'],[13.5,243,'car'],[239,5,'gate']);
 for(const [kind,points] of Object.entries({
  sandbags:[[15,232],[26,225],[31,213],[46,194],[22,178],[225,32]],
- truck:[[36,216],[27,162],[172,92],[233,34]],watchtower:[[44,220],[55,185]],
- marketstall:[[98,168],[102,168],[106,167],[111,168],[121,178],[119,180],[97,175]],
- container:[[200,12],[204,12],[200,18],[205,19],[217,17],[235,25],[232,81],[235,81],[238,81],[168,58],[172,58]],
- tree:[[16,147],[23,146],[39,145],[56,142],[63,139],[122,140],[130,141],[137,142],[145,145],[217,123],[228,120],[237,119],[186,192],[215,227],[36,35]],
- car:[[21,160],[25,160],[29,160],[52,75],[58,75],[64,75],[214,182],[230,228],[126,244],[132,244]],
- crane:[[207,7],[244,63]],barrier:[[17,222],[32,190],[185,99]],bus:[[97,83],[100,89]]
+ truck:[[38.5,221.5],[27,162],[172,92],[234.5,31]],watchtower:[[44,220],[55,185]],
+ marketstall:Object.values(stalls),
+ container:[[200,12],[204,12],[200,18],[205,19],[213.5,20.5],[235,25],[232,81],[235,81],[238,81],[168,58],[172,58]],
+ tree:[[16,147],[23,146],[39,145],[54,140],[61,137],[122,140],[130,141],[136.5,142.5],[145,145],[218,121],[228,120],[237,119],[186,192],[215,227],[36,35]],
+ car:[[21,160],[25,160],[29,160],[52,75],[58,75],[64,75],[214.5,182.5],[231,230.5],[126,244],[132,244]],
+ crane:[[205.5,7],[247,61.8]],barrier:[[17,222],[32,190],[185,99]],bus:[[97,83],[100,96.5]]
 }))for(const [x,y] of points)props.push([x,y,kind]);
+
+
+// Keep the post and its pooled point light on the same side of the curb.
+for(const p of props){
+ if(p[2]!=='lamp')continue;
+ const verge=lampVerge(p[0],p[1],buildings);
+ if(verge){p[0]=verge.x;p[1]=verge.y;}
+}

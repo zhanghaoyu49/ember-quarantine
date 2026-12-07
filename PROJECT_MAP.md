@@ -19,6 +19,12 @@
 
 城市道具通过 `art/interior-kits.mjs` 与 `art/city-models.mjs` 重建。用 `QA_URL=http://127.0.0.1:4371/?qa node art/bake-reflections.mjs` 重新采集检查站反射贴图。采样命名、映射及许可见 [资产库](docs/v10d/ASSETS.md)。
 
+## 街道、屋面与场景材质
+
+`src/world/streetscape.js` 从道路折线、道路宽度和建筑占地计算断面、过街线、路灯位置和排水口。`frontages.js` 依据实际入口保留缘石开口。`parcelGround.js` 按同一地块的建筑分翼铺地。`marketFrontage.js` 是摊位碰撞、灯串和 GLB 挂件的共同坐标来源。
+
+`roofSections.js` 提供共享坡屋面与采光屋面截面，`finishes.js` 给出材质的物理参数和米制纹理尺度，`fixtureShadows.js` 从室内功能物件的占地生成接触阴影。调整点位后运行 `tests/streetscape.test.mjs`、`tests/verify-map.mjs` 与多种子走查。[固定机位与复验方法](docs/environment/REPORT.md)
+
 ## 场景资产接入
 
 GLB 使用米和 Y 向上，模型原点设在安装点。模型文件自包含，使用项目原创几何与 PBR 材质。用 `node art/city-models.mjs` 重建首批四种模型。Blender 导出相同约定的 glTF 2.0 二进制即可替换。静态重复件复用模型和材质，首次接近时请求文件，离开高细节距离后保留街区的程序化基础外形。清单的实例 ID、资源名、楼层、坐标、比例、显示距离独立于玩法。装饰件不定义可搜索物；有物理或交互用途的新增道具须分别在家具或容器配置中声明占地和 ID。本轮导入的是静态件，带骨骼角色的动作绑定需另行接入。
