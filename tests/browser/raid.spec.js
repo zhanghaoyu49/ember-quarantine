@@ -18,9 +18,9 @@ test('desktop loot, extraction and local persistence',async({page},testInfo)=>{
   if(await page.locator('[data-op=supply]').count())await page.locator('[data-op=supply]').click();
   await page.locator('[data-op=launch]').click();
   await expect.poll(async()=>(await snap(page)).value).toBe(0);
-  await page.keyboard.down(' ');
+  await page.mouse.move(720,475);await page.mouse.down();
   try{await expect.poll(async()=>(await snap(page)).player.ammo).toBeLessThan(30);}
-  finally{await page.keyboard.up(' ');}
+  finally{await page.mouse.up();}
   await page.keyboard.press('r');
   await expect.poll(async()=>(await snap(page)).player.ammo).toBe(30);
   const bank=await page.evaluate(()=>JSON.parse(localStorage.getItem('ember-shelter-v5')).cash);await page.reload();await expect(page.locator('#cash')).toContainText(bank.toLocaleString());

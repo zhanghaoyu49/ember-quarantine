@@ -71,7 +71,7 @@ export class Game {
     const t=auto?this.target():null;
     const heading=t?Math.atan2(t.y-p.y,t.x-p.x):aim?Math.atan2(aim.y-p.y,aim.x-p.x):p.angle;
     const a=heading+Math.sin((this.shots+1)*2.39996)*profiles[this.equipment.weapon.type].bloom*(p.moving?1:.35);
-    p.angle=a;p.ammo--;const magazine=this.equipment.weapon.magazine;
+    p.angle=p.aimAngle=heading;p.shotAngle=a;p.ammo--;const magazine=this.equipment.weapon.magazine;
     if(magazine?.length&&!--magazine[0].qty)magazine.shift();
     this.equipment.weapon.loaded=p.ammo;this.pack.recordSpent('round',1);p.shot=this.stats[1];const dx=Math.cos(a),dy=Math.sin(a);
     const {distance:reach,enemy:hit,surface}=shotContact(this.city,p,dx,dy,this.stats[4],this.enemies);
@@ -95,9 +95,9 @@ export class Game {
     p.shot=Math.max(0,p.shot-dt);
     if(p.reload){p.reload=Math.max(0,p.reload-dt);if(!p.reload){const n=Math.min(this.stats[2]-p.ammo,p.reserve);p.ammo+=n;this.pack.loadAmmo(n);this.equipment.weapon.loaded=p.ammo;}}
     const l=Math.hypot(input.x,input.y);p.moving=l>.02;
-    if(l>.02){const sx=input.x/Math.max(1,l),sy=input.y/Math.max(1,l),{x:dx,y:dy}=groundMotion(sx,sy);const speed=p.treatment?this.speed*.65:this.speed;move(this.city,p,dx*speed*dt,dy*speed*dt);if(!input.fire)p.angle=Math.atan2(dy,dx);}
+    if(l>.02){const sx=input.x/Math.max(1,l),sy=input.y/Math.max(1,l),{x:dx,y:dy}=groundMotion(sx,sy);const speed=p.treatment?this.speed*.65:this.speed;move(this.city,p,dx*speed*dt,dy*speed*dt);if(input.inputMode!=='desktop'&&!input.fire)p.angle=Math.atan2(dy,dx);}
     if(input.aim&&!this.pack.panel)p.angle=Math.atan2(input.aim.y-p.y,input.aim.x-p.x);
-    if(input.fire)this.shoot(input.aim,input.auto);
+    p.aimAngle=p.angle;if(input.fire)this.shoot(input.aim,input.auto);
     advanceEnemies(this,dt);
     if(p.hp<hpBefore){p.flash=.22;wear(this.equipment.armor,(hpBefore-p.hp)*service.wearPerDamage);wear(this.equipment.helmet,(hpBefore-p.hp)*service.wearPerDamage*.3);refreshEquipment(this);}
     advanceTreatment(this,dt,input.fire||p.hp<hpBefore);

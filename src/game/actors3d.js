@@ -44,7 +44,10 @@ export function updateActor(a,e,t,dt,camera,player=false){
   const dx=e.x-a.lastX,dz=e.y-a.lastY,speed=Math.hypot(dx,dz)/Math.max(.001,dt);a.lastX=e.x;a.lastY=e.y;
   const heading=e.angle??(speed>.15?Math.atan2(dz,dx):0);const turn=Math.PI/2-heading-a.g.rotation.y;
   a.g.rotation.y+=Math.atan2(Math.sin(turn),Math.cos(turn))*(1-Math.exp(-(e.kick?42:18)*dt));a.walk+=dt*(speed>.1?Math.min(13,speed*3):0);
-  const stride=speed>.1?Math.sin(a.walk)*.46:0;a.legs[0].rotation.x=stride;a.legs[1].rotation.x=-stride;a.body.position.y=Math.abs(stride)*.08;const weapon=weaponArt[e.outfit?.weapon],recoil=Math.min(1,(e.kick||0)/.13)*(weapon?.kick||0);
+  const stride=speed>.1?Math.sin(a.walk)*.46:0;const distance=Math.hypot(dx,dz)||1;
+  const along=(dx*Math.cos(heading)+dz*Math.sin(heading))/distance;
+  const across=(dz*Math.cos(heading)-dx*Math.sin(heading))/distance;
+  a.legs.forEach((leg,i)=>{const swing=i?-stride:stride;leg.rotation.x=swing*along;leg.rotation.z=swing*across*.65;});a.body.position.y=Math.abs(stride)*.08;const weapon=weaponArt[e.outfit?.weapon],recoil=Math.min(1,(e.kick||0)/.13)*(weapon?.kick||0);
   const loading=e.reload?Math.sin(Math.min(1,e.reload/(e.reloadDuration||1.5))*Math.PI):0;
   if(a.magazine){a.magazine.position.y=-.23*loading;a.magazine.rotation.z=.24*loading;}
   a.arms[0].rotation.x=-.65-loading*.6;
