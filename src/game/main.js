@@ -1,3 +1,4 @@
+import {buildMenu} from '../ui/baseBuild.js';
 import {SceneManager} from '../base/sceneManager.js';
 import {stationAt} from '../base/layout.js';
 import '../ui/styles/base.css';
@@ -22,7 +23,7 @@ const audio=new AudioManager();audio.settings($('mix-settings'));
 let feedTime=0;
 const game=new Game(msg=>{$('feed').textContent=msg;feedTime=3;if(msg.startsWith('获得'))audio.ui();});
 let render=null;
-const scenes=new SceneManager();
+const scenes=new SceneManager();const construction=buildMenu(scenes,audio);
 const clock=new FrameClock();
 let scheduled=false;
 function schedule(){if(!scheduled&&!document.hidden){scheduled=true;requestAnimationFrame(frame);}}
@@ -48,9 +49,10 @@ function visit(save){
  input.reset();clock.reset();game.mode='base';baseHud(true);last=performance.now();audio.environment('shelter',true);schedule();return true;
 }
 function openMenu(page='home',station){
- scenes.leave();baseHud(false);input.reset();game.mode='ready';base.open(page,station);
+ if(construction.active)construction.close();scenes.leave();baseHud(false);input.reset();game.mode='ready';base.open(page,station);
 }
-function openStation(){const b=stationAt(scenes.p);if(b)openMenu(b.page,b.id);}
+function openStation(){if(construction.active)return;const b=stationAt(scenes.p);if(b)openMenu(b.page,b.id);}
+$('base-build').onclick=()=>{input.reset();construction.open();};
 $('base-menu').onclick=()=>openMenu();$('base-action').onclick=openStation;
 $('base-map').onclick=()=>{scenes.overview=!scenes.overview;$('base-map').textContent=scenes.overview?'跟随':'全景';};
 const base=shelter(game,kit=>{scenes.leave(true);baseHud(false);audio.clear();audio.init();ensureRenderer();quality.disabled=!render.setQuality;render.setQuality?.(quality.value);schedule();game.start(import.meta.env.DEV?window.raidQA?.seed:undefined,kit,import.meta.env.DEV?window.raidQA?.tuning:undefined);render.cam={x:game.player.x,y:game.player.y};last=performance.now();prior='playing';setOverlay('playing');},visit);
@@ -69,7 +71,7 @@ const mapBox=document.querySelector('.mapbox');
 function toggleMap(){if(game.mode==='playing'){mapBox.classList.toggle('expanded');mapBox.setAttribute('aria-expanded',String(mapBox.classList.contains('expanded')));render?.minimap(game);}}
 mapBox.onclick=toggleMap;mapBox.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.stopPropagation();e.preventDefault();toggleMap();}};
 function back(){
-  if(scenes.active){openMenu();return true;}
+  if(construction.active){construction.close();return true;}if(scenes.active){openMenu();return true;}
   if(mapBox.classList.contains('expanded')){toggleMap();return true;}
   if(base.back())return true;
   if(game.pack.panel){game.pack.close();return true;}

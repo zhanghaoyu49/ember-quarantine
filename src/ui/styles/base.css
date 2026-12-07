@@ -7,3 +7,7 @@
 .inside-base .touch{z-index:4}.inside-base #world{cursor:default}
 #mix-settings{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}#mix-settings label{display:grid;font-size:.8rem}#mix-settings input{min-width:0;width:100%}
 @media(max-width:520px){#base-hud header{gap:3px;font-size:12px;max-width:96vw}#base-hud button{padding:4px 8px}}
+#build-panel{pointer-events:auto;position:absolute;right:max(12px,env(safe-area-inset-right));top:max(66px,env(safe-area-inset-top));bottom:auto;max-height:calc(100dvh - 86px);overflow:auto;overscroll-behavior:contain;width:min(300px,75vw);padding:13px;background:#14282bf5;border:1px solid #70837a;border-top:3px solid #d5ab6e;color:#efe3c6}
+#build-panel header{position:static;background:none;border:0;justify-content:space-between;padding:0}
+#build-panel label{display:grid;gap:3px;margin:8px 0}#build-panel select{min-height:44px;color:#e6d7af;background:#253a3a}#build-panel p{font-size:13px;color:#c4ccbc;margin:6px 0}#build-panel output{display:block;color:#f4c882}
+body:has(#build-panel:not([hidden])) :is(#base-action,.touch){visibility:hidden}
