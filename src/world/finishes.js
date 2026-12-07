@@ -6,12 +6,12 @@ export const surfaces={
  wood:['#a28563',.79,0,1.8],asphalt:['#545a59',.74,0,3],concrete:['#93958d',.85,0,3.2],
  brick:['#927461',.85,0,1.8],tile:['#acbab1',.52,0,2.4],glass:['#739b9e',.21,0,2],
  steel:['#93908a',.51,1,2],paint:['#667b79',.55,0,2],canvas:['#9e997e',.94,0,1.4],
- plastic:['#71827b',.46,0,1.5],floor:['#818983',.66,0,3.2]
+ plastic:['#71827b',.46,0,1.5],floor:['#818983',.66,0,3.2],roof:['#69716d',.84,0,3.6]
 };
 const cache=new Map();let relief=true;
 export function materialQuality(quality){
  const next=quality!=='low';if(next===relief)return;relief=next;
- for(const m of cache.values()){m.bumpMap=next?m.userData.relief:null;m.needsUpdate=true;}
+ for(const [kind,m] of cache){m.bumpMap=next&&kind!=='glass'?m.roughnessMap:null;m.needsUpdate=true;}
 }
 function texture(canvas,color=false){
  const t=new THREE.CanvasTexture(canvas);if(color)t.colorSpace=THREE.SRGBColorSpace;
@@ -28,6 +28,7 @@ export function finish(kind){
   const u=x*Math.PI/64,v=y*Math.PI/64,k=(y*size+x)*4;
   const mottling=Math.sin(u+Math.sin(v))*.42+Math.cos(v*2-u)*.28+Math.sin(3*u+v)*.22;
   let shade=mottling*5+(r()-.5)*4,height=125+mottling*5,grain=roughness,metal=metalness;
+  if(kind==='roof'){const lap=y%32<2;shade+=lap?-12:mottling*3;height+=lap?19:0;}
   if(kind==='wood'){const grainLine=Math.sin(v*12+Math.sin(u*2)*.8);shade+=grainLine*5;height+=grainLine*5;}
   if(kind==='tile'||kind==='brick'){
    const brick=kind==='brick',row=brick?16:32,offset=brick&&Math.floor(y/row)%2?16:0;
@@ -45,6 +46,6 @@ export function finish(kind){
  color.putImageData(pixels,0,0);data.putImageData(physical,0,0);
  const channels=texture(profile),m=new THREE.MeshStandardMaterial({map:texture(swatch,true),roughness:1,roughnessMap:channels,
   metalness:kind==='paint'||kind==='steel'?1:0,metalnessMap:kind==='paint'||kind==='steel'?channels:null,bumpScale:kind==='brick'?.032:.014});
- m.userData.metres=metres;m.userData.relief=kind==='glass'?null:channels;
- m.bumpMap=relief?m.userData.relief:null;cache.set(kind,m);return m;
+ m.userData.metres=metres;
+ m.bumpMap=relief&&kind!=='glass'?channels:null;cache.set(kind,m);return m;
 }

@@ -1,10 +1,11 @@
+import {fixtureShadows} from './fixtureShadows.js';
 import {finish} from './finishes.js';
 import {Batch,mat} from '../game/art.js';
 import {fixtures} from './fixtures.js';
 const darkWheel=mat(0x283237),body=mat(0x536769),edge=mat(0xa6ab93),linen=mat(0xe0d4ad),navy=mat(0x416562),wood=mat(0xa07955),lamp=mat(0xf4bb64,.4,0,1.8);
 export function fixtureArt(b){
- const a=new Batch();
- for(const f of fixtures(b)){
+ const a=new Batch(),items=fixtures(b);
+ for(const f of items){
   const x=f.x+f.w/2-b.x,z=f.y+f.d/2-b.y,{w,d,h}=f;
   const box=(u,v,y,width,height,depth,m)=>a.box(x+u,y,z+v,width,height,depth,m);
   switch(f.kind){
@@ -28,5 +29,5 @@ export function fixtureArt(b){
   case 'strip':box(0,0,.115,w,.012,d,lamp);break;
   }
  }
- const g=a.finish();g.traverse(n=>{n.userData.keepVisible=true;});return g;
+ const g=a.finish(),shadows=fixtureShadows(b,items);if(shadows)g.add(shadows);g.traverse(n=>{n.userData.keepVisible=true;});return g;
 }

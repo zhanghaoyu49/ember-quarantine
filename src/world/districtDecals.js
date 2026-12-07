@@ -1,3 +1,4 @@
+import {stalls} from './marketFrontage.js';
 import * as T from 'three';
 import {rng} from '../game/config.js';
 // World-sized local floor overlays. Worn ink, cast light and contact dirt share a single draw.
@@ -14,11 +15,12 @@ function stripe(g,x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h);}
 function ink(g,text,x,y,size,color){g.fillStyle=color;g.font='bold '+size+'px sans-serif';g.fillText(text,x,y);}
 function spill(g,x,y,r,color){const grad=g.createRadialGradient(x,y,.12,x,y,r);grad.addColorStop(0,color);grad.addColorStop(1,'transparent');g.fillStyle=grad;g.fillRect(x-r,y-r,r*2,r*2);}
 export function districtDecals(city,tunnel){
- const market=sheet(22,12,g=>{
-  for(const x of [3,7,11,16]){spill(g,x,3,3.4,'#ec934d88');stripe(g,x-1.7,3.9,3.4,.085,'#e9b477');}
-  ink(g,'夜 市',8,6.4,1.1,'#ecc194bb');
+ const market=sheet(34,17,g=>{
+  for(const key of ['lantern','tea','news']){
+   const [x,z]=stalls[key];spill(g,x-90,z-163+.72,1.84,'#ddaa644a');
+  }
  });
- market.position.set(106,.19,171);city.add(market);
+ market.position.set(107,.075,171.5);city.add(market);
  const ward=sheet(21,15,g=>{
   for(const x of [2.4,9.3,17])for(const z of [1.7,11.5]){
    spill(g,x,z,1.55,'#162e35ae');stripe(g,x-.85,z-1.4,1.72,.07,'#5ba29b');}

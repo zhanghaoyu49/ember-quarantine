@@ -1,4 +1,4 @@
-import {roads,riverY} from './geography.js';
+import {roads,riverY,inWater} from './geography.js';
 
 // Distances are in city metres. Service lanes have a flush threshold for deliveries.
 const sections={
@@ -22,6 +22,16 @@ function clearFootprint(x,y,buildings,r){
 function clearJunction(x,y,span,pad){
  return spans.every(s=>{if(span.road===s.road)return true;const p=nearest(x,y,s);return Math.hypot(x-p.x,y-p.y)>s.width/2+pad;});
 }
+// Position a wall-side lamp on a verge without moving its host building.
+export function lampVerge(x,y,buildings){
+ const outside=(u,v)=>spans.every(s=>{const q=nearest(u,v,s);return Math.hypot(q.x-u,q.y-v)>s.width/2+.28;});
+ if(outside(x,y))return {x,y};
+ for(let radius=.5;radius<=12;radius+=.5)for(let i=0;i<16;i++){
+  const u=x+Math.cos(i*Math.PI/8)*radius,v=y+Math.sin(i*Math.PI/8)*radius;
+  if(u>0&&v>0&&u<252&&v<252&&!inWater(u,v,.25)&&clearFootprint(u,v,buildings,.25)&&outside(u,v))return {x:u,y:v};
+ }
+ return null;
+}
 export function gutterSites(buildings){
  const sites=[];
  for(const s of spans){
@@ -44,11 +54,11 @@ export function paintStreetDetails(c,buildings){
  }
  // Pedestrian crossings serve the inspection gate, market and station forecourt.
  for(const [x,y] of [[10,238],[98,168],[135,84]]){
-  const s=spans.filter(s=>s.width>=6).reduce((best,s)=>{
+  const crossing=spans.filter(s=>s.width>=6).reduce((best,s)=>{
    const p=nearest(x,y,s),distance=Math.hypot(x-p.x,y-p.y);
    return !best||distance<best.distance?{s,p,distance}:best;
   },null);
-  const {p}=s,road=s.s;
+  const {p,s:road}=crossing;
   if(!clearJunction(p.x,p.y,road,1)||!clearFootprint(p.x,p.y,buildings,road.width/2))continue;
   c.save();c.translate(p.x,p.y);c.rotate(Math.atan2(road.dy,road.dx));c.fillStyle='#acafa0';
   for(let across=-road.width/2+.48;across<road.width/2-.7;across+=.78)c.fillRect(-.85,across,1.7,.38);

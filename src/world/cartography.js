@@ -1,3 +1,4 @@
+import {paintApproaches} from './frontages.js';
 import {streetSection,paintStreetDetails} from './streetscape.js';
 import {channel,bridges,riverY,roads,places,districts,viaduct,cordon} from './geography.js';
 export function trace(c,points){
@@ -74,10 +75,16 @@ export function paintGround(c,detail=false,city){
   }
   c.clip('evenodd');
  }
+ if(detail)paintApproaches(c,buildings);
  // Paint minor streets first in each pass so an alley never interrupts an arterial.
  const ordered=roads.slice().sort((a,b)=>a[0]-b[0]);
  for(const [width,p] of ordered)stroke(c,p,width+2*streetSection(width).walk,'#798079');
- for(const [width,p] of ordered)stroke(c,p,width+.13,'#969a8f');
+ if(detail){
+  c.setLineDash([.075,2.25]);
+  for(const [width,p] of ordered)if(width>=3.4)stroke(c,p,width+2*streetSection(width).walk,'#565e58');
+  c.setLineDash([]);
+ }
+ for(const [width,p] of ordered)stroke(c,p,width+.13,'#91958a');
  for(const [width,p] of ordered)stroke(c,p,width,streetSection(width).surface);
  if(detail){laneMarks(c);paintStreetDetails(c,buildings);}
  c.restore();

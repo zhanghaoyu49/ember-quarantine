@@ -1,3 +1,4 @@
+import {stalls} from './marketFrontage.js';
 import {yardKits} from './yardFixtures.js';
 import {Batch,mat,label} from '../game/art.js';
 import {finish} from './finishes.js';
@@ -70,11 +71,14 @@ export function streetKits(){
   }else{a.box(x,0,z,w,kind==='bench'?.55:1.11,d,finish('concrete'));a.box(x,kind==='bench'?.55:1.11,z,w,.1,d,kind==='bench'?amber:finish('brick'));}
  }
  // Strings hang from the existing market awnings above head height.
- for(const [x0,z0,x1,z1] of [[98,168,102,168],[102,168,106,167],[106,167,111,168]]){
-  for(let n=0;n<8;n++){
-   const t=(n+.5)/8,x=x0+(x1-x0)*t,z=z0+(z1-z0)*t,y=2.8-.32*Math.sin(t*Math.PI);
-   a.box(x,y,z,.68,.032,.035,dark);
-   if(n%2===0){a.box(x,y-.12,z,.035,.13,.035,dark);a.sphere(x,y-.26,z,.17,.18,.17,n%4===0?lit:cool);}
+ for(const [from,to] of [['tea','cloth'],['scale','cloth'],['provisions','repair']]){
+  const [x0,z0]=stalls[from],[x1,z1]=stalls[to],dx=x1-x0,dz=z1-z0;
+  // The cable connects actual awning corners. Short spans need no freestanding poles.
+  const length=Math.hypot(dx,dz),angle=-Math.atan2(dz,dx),zOffset=-.42;
+  a.box((x0+x1)/2,2.25,(z0+z1)/2+zOffset,length,.032,.035,dark,angle);
+  for(const t of [.25,.75]){
+   const x=x0+dx*t,z=z0+dz*t+zOffset;
+   a.box(x,2.12,z,.035,.13,.035,dark);a.sphere(x,1.98,z,.15,.14,.15,lit);
   }
  }
  for(const [i,b] of bridges.entries()){
