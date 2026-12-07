@@ -1,0 +1,283 @@
+
+added 20 packages in 2s
+
+
+
+> ember-quarantine@1.0.0-beta.3 test
+> node tests/verify-map.mjs && node --test tests/*.test.mjs
+
+{"size":252,"buildingWings":91,"fullDepthInteriors":4,"rooms":18,"searchPoints":100,"enemies":52,"exits":3,"connectedHalfMetreCells":203784}
+✔ journals and exhibits reference one successful extraction without minting copies (24.037345ms)
+✔ a construction sample unlocks paid restocking only after successful extraction (9.21095ms)
+✔ continuous direction, loss with distance, walls and floor separation (1.30267ms)
+✔ simultaneous enemies retain independent sound events and stationary players take no steps (29.314721ms)
+✔ every installation can be reached from the hub without crossing a fixed pad (4.286014ms)
+✔ old inventory and levels survive furnishing placement, rotation and locked exhibit return (8.229784ms)
+✔ perspective ground rays, movement axes and player framing across viewports (2.619111ms)
+✔ all authored GLBs are self-contained, Y-up detail models with a bounded display distance (3.63864ms)
+✔ district encounter budgets, health and temporary tuning (26.03472ms)
+✔ district caches vary by seed and keep their identity after unlocking (35.808606ms)
+✔ full backpack leaves loose loot on the ground and taking it later conserves ownership (8.019749ms)
+✔ loaded rounds count towards the next departure and bankruptcy relief fills only missing gear (10.249538ms)
+✔ real raid clock expires even if rendering was throttled between two frames (7.00018ms)
+✔ guards telegraph and spend an actual round before dropping the remaining magazine (24.644097ms)
+✔ all weapon signatures are distinct and solid material controls hit effects (0.378596ms)
+✔ weapon roles change actual falloff, guard penetration and Warden recovery damage (1.777351ms)
+✔ operation offers persist and match deployed supplies and guards (636.448018ms)
+✔ enemy gun exchanges its actual magazine; interrupted reload and cooldown survive correctly (40.517333ms)
+✔ bag equip, helmet and armor update protection; unarmed cannot use phantom rounds (25.609595ms)
+✔ pack resize conserves instances; impossible shrink is atomic even with discard chosen (20.837311ms)
+✔ full bag asks before moving old gear; both return paths preserve old ID and flags (18.874538ms)
+✔ field equipment arrives once on extraction and is reported lost on death (23.123967ms)
+✔ swapped weapon damages a target at the new cadence and uses its actual reload time (7.986318ms)
+✔ medical shortcut consumes the selected type and locked rejected gear retains its owner (12.781857ms)
+✔ 20 minute countdown; paused time does not advance (32.410214ms)
+✔ starter movement, loot, extraction and replay (44.584858ms)
+✔ empty extraction is blocked and leaving a zone cancels extraction (18.69262ms)
+✔ shooting, reload and healing (11.824744ms)
+✔ patrol kill leaves a searchable body (9.062333ms)
+✔ boss phase two triggers telegraphed strike; moving away avoids it (23.168815ms)
+✔ boss kill gives core; death and timeout end raid (11.044366ms)
+✔ solid cover blocks movement and vision (3.882744ms)
+✔ a building on the camera ray fades independently and restores its original material (29.876232ms)
+✔ grid rotation, bounds, overlap and secure ownership (4.62104ms)
+✔ split and merge conserve quantity (0.292314ms)
+✔ search interruption preserves revealed instances; medicine is consumed (24.315042ms)
+✔ all functional models and shooting cover share their room footprints (11.386464ms)
+✔ convoys park clear of search sites and absent parking never falls back to a truck inside a wall (604.743332ms)
+✔ footprint-edge streaming acquires and releases a spanning model once (0.600522ms)
+✔ stairs choose a valid landing, reject blocked destinations, and reject cross-layer sight in either direction (13.175339ms)
+✔ an eligible extraction beats a dropped item at the same position and resets on replay (10.848224ms)
+✔ a short navigation route rounds a solid corner using walkable links (1.66389ms)
+✔ strafing and walking backwards preserve mouse aim and spread only affects the projectile (20.081051ms)
+✔ wall and layer mask actor, loot and auto target together (14.586034ms)
+✔ sounds give a direction without coordinates and never cross floors (0.287958ms)
+Nonbuilding landmark space, square metres: 20300
+✔ six district outlines tile the city, with a quarter to a third of the map in civic spaces (78.074274ms)
+✔ authored parcels have seven forms and five scales, without intersecting buildings (0.858124ms)
+✔ water stops walking while allowing sight, bridge approaches and three stairs remain open (6.083582ms)
+✔ authored search sites stay in their intended districts and random patrols spawn clear (48.514953ms)
+✔ street centerlines pass between building wings (4.960874ms)
+✔ first segment contact respects walls, near enemy, open gates, water and layers (1.542159ms)
+✔ fixed simulation produces equal movement, shots and clock at 10/30/60/120 Hz (69.768654ms)
+✔ treatment reserves no assets until completion and interrupting does not spend a kit (5.467256ms)
+✔ migration reads legacy money only once and leaves the old key intact (5.309753ms)
+✔ departure transfers the original instances, settlement is idempotent and sales credit cash (16.188092ms)
+✔ death retains only the safe pocket; relief cannot be repeatedly sold (11.262199ms)
+✔ full warehouse routes returns to pending; equipment changes combat (14.797067ms)
+✔ construction consumes stock and cash atomically; unlocked recipes produce real inventory (1.767644ms)
+✔ walk and projectile queries match the full obstacle set at grid seams (106.453895ms)
+✔ unloading visuals preserves opened locks, corpses and remaining loot identities (10.152162ms)
+✔ three street sections have clear centre lines through the built city (10.232411ms)
+✔ drains are reproducible, on land and outside all building wings (4.111444ms)
+✔ sloped roof panels have outward winding on all elevations (0.358242ms)
+✔ raised curbs leave all public entrance clearances open (1.346599ms)
+✔ all subway landings open on both layers, preserving the same raid and gear (25.233972ms)
+✔ discovery is per raid and basement supplies stay hidden on the street (12.334862ms)
+✔ a vault consumes its credential once, then stays open for the raid (7.625702ms)
+✔ every catalog type has a distinct offline WebP still (4.091754ms)
+✔ migration keeps every instance and overflow, captures the exact source and can restore it (10.58216ms)
+✔ organizing and rotating preserve ownership and locks prevent sale (0.70781ms)
+✔ shrinking a fitted magazine returns lots and retains their bound flag, repair consumes material (6.193605ms)
+✔ existing v8 document receives a backup without changing any stock instance (1.280621ms)
+✔ recovery restores pre-v9 stock and keeps the damaged document for inspection (0.772226ms)
+ℹ tests 73
+ℹ suites 0
+ℹ pass 73
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4411.090975
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+
+Nonbuilding landmark space, square metres: 20300
+✔ journals and exhibits reference one successful extraction without minting copies (19.00121ms)
+✔ a construction sample unlocks paid restocking only after successful extraction (12.905239ms)
+✔ continuous direction, loss with distance, walls and floor separation (0.490157ms)
+✔ simultaneous enemies retain independent sound events and stationary players take no steps (10.213263ms)
+✔ every installation can be reached from the hub without crossing a fixed pad (3.544231ms)
+✔ old inventory and levels survive furnishing placement, rotation and locked exhibit return (0.70046ms)
+✔ perspective ground rays, movement axes and player framing across viewports (1.996675ms)
+✔ all authored GLBs are self-contained, Y-up detail models with a bounded display distance (1.742598ms)
+✔ district encounter budgets, health and temporary tuning (10.303146ms)
+✔ district caches vary by seed and keep their identity after unlocking (11.479062ms)
+✔ full backpack leaves loose loot on the ground and taking it later conserves ownership (6.007248ms)
+✔ loaded rounds count towards the next departure and bankruptcy relief fills only missing gear (7.043306ms)
+✔ real raid clock expires even if rendering was throttled between two frames (5.061904ms)
+✔ guards telegraph and spend an actual round before dropping the remaining magazine (6.786546ms)
+✔ all weapon signatures are distinct and solid material controls hit effects (0.175781ms)
+✔ weapon roles change actual falloff, guard penetration and Warden recovery damage (0.259345ms)
+✔ operation offers persist and match deployed supplies and guards (716.942596ms)
+✔ enemy gun exchanges its actual magazine; interrupted reload and cooldown survive correctly (6.094426ms)
+✔ bag equip, helmet and armor update protection; unarmed cannot use phantom rounds (4.381209ms)
+✔ pack resize conserves instances; impossible shrink is atomic even with discard chosen (4.416822ms)
+✔ full bag asks before moving old gear; both return paths preserve old ID and flags (14.033174ms)
+✔ field equipment arrives once on extraction and is reported lost on death (9.156835ms)
+✔ swapped weapon damages a target at the new cadence and uses its actual reload time (4.461809ms)
+✔ medical shortcut consumes the selected type and locked rejected gear retains its owner (6.994639ms)
+✔ 20 minute countdown; paused time does not advance (5.007183ms)
+✔ starter movement, loot, extraction and replay (20.680494ms)
+✔ empty extraction is blocked and leaving a zone cancels extraction (4.06075ms)
+✔ shooting, reload and healing (7.183081ms)
+✔ patrol kill leaves a searchable body (3.882134ms)
+✔ boss phase two triggers telegraphed strike; moving away avoids it (4.856818ms)
+✔ boss kill gives core; death and timeout end raid (6.346411ms)
+✔ solid cover blocks movement and vision (3.473424ms)
+✔ a building on the camera ray fades independently and restores its original material (3.462207ms)
+✔ grid rotation, bounds, overlap and secure ownership (0.18132ms)
+✔ split and merge conserve quantity (0.200359ms)
+✔ search interruption preserves revealed instances; medicine is consumed (4.233267ms)
+✔ all functional models and shooting cover share their room footprints (1.960386ms)
+✔ convoys park clear of search sites and absent parking never falls back to a truck inside a wall (484.631393ms)
+✔ footprint-edge streaming acquires and releases a spanning model once (0.499326ms)
+✔ stairs choose a valid landing, reject blocked destinations, and reject cross-layer sight in either direction (4.38899ms)
+✔ an eligible extraction beats a dropped item at the same position and resets on replay (7.803887ms)
+✔ a short navigation route rounds a solid corner using walkable links (0.766043ms)
+✔ strafing and walking backwards preserve mouse aim and spread only affects the projectile (4.625863ms)
+✔ wall and layer mask actor, loot and auto target together (2.785117ms)
+✔ sounds give a direction without coordinates and never cross floors (0.133469ms)
+✔ six district outlines tile the city, with a quarter to a third of the map in civic spaces (83.298484ms)
+✔ authored parcels have seven forms and five scales, without intersecting buildings (1.314822ms)
+✔ water stops walking while allowing sight, bridge approaches and three stairs remain open (2.554312ms)
+✔ authored search sites stay in their intended districts and random patrols spawn clear (37.062902ms)
+✔ street centerlines pass between building wings (7.04309ms)
+✔ first segment contact respects walls, near enemy, open gates, water and layers (0.369722ms)
+✔ fixed simulation produces equal movement, shots and clock at 10/30/60/120 Hz (37.857558ms)
+✔ treatment reserves no assets until completion and interrupting does not spend a kit (4.454838ms)
+✔ migration reads legacy money only once and leaves the old key intact (0.332727ms)
+✔ departure transfers the original instances, settlement is idempotent and sales credit cash (4.65025ms)
+✔ death retains only the safe pocket; relief cannot be repeatedly sold (4.774836ms)
+✔ full warehouse routes returns to pending; equipment changes combat (9.30049ms)
+✔ construction consumes stock and cash atomically; unlocked recipes produce real inventory (1.517986ms)
+✔ walk and projectile queries match the full obstacle set at grid seams (114.860576ms)
+✔ unloading visuals preserves opened locks, corpses and remaining loot identities (9.571415ms)
+✔ three street sections have clear centre lines through the built city (9.243365ms)
+✔ drains are reproducible, on land and outside all building wings (4.583831ms)
+✔ sloped roof panels have outward winding on all elevations (0.267349ms)
+✔ raised curbs leave all public entrance clearances open (1.136747ms)
+✔ all subway landings open on both layers, preserving the same raid and gear (6.01724ms)
+✔ discovery is per raid and basement supplies stay hidden on the street (5.792494ms)
+✔ a vault consumes its credential once, then stays open for the raid (6.785837ms)
+✔ every catalog type has a distinct offline WebP still (2.115097ms)
+✔ migration keeps every instance and overflow, captures the exact source and can restore it (2.83444ms)
+✔ organizing and rotating preserve ownership and locks prevent sale (0.247359ms)
+✔ shrinking a fitted magazine returns lots and retains their bound flag, repair consumes material (0.731672ms)
+✔ existing v8 document receives a backup without changing any stock instance (0.383151ms)
+✔ recovery restores pre-v9 stock and keeps the damaged document for inspection (0.521308ms)
+ℹ tests 73
+ℹ suites 0
+ℹ pass 73
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1898.385699
+
+
+
+> ember-quarantine@1.0.0-beta.3 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 122 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                       4.05 kB │ gzip:   2.03 kB
+dist/assets/index-Ddv740Sp.css       53.33 kB │ gzip:  12.69 kB
+dist/assets/GLTFLoader-CV8QvwJd.js   44.49 kB │ gzip:  13.05 kB │ map:   182.65 kB
+dist/assets/index-D93JcTvR.js       791.96 kB │ gzip: 238.49 kB │ map: 2,782.74 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 602ms
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+
+{
+  seeds: 250,
+  collisionLayouts: 31,
+  searchChecks: 25000,
+  enemyChecks: 13000,
+  convoys: 116,
+  signalOnly: 0,
+  eventTypes: [ 'elite', 'convoy', 'cache', 'power', 'drop' ],
+  checkedStairs: 3,
+  checkedBridges: 3,
+  exits: 3
+}
+
+
+┌─────────┬──────┬────────┬─────────┬─────────────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ (index) │ seed │ result │ seconds │ bossSeconds │ problem                                                                                                              │
+├─────────┼──────┼────────┼─────────┼─────────────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ 0       │ 806  │ 'win'  │ 61.5    │ null        │ undefined                                                                                                            │
+│ 1       │ 902  │ 'win'  │ 61.9    │ null        │ undefined                                                                                                            │
+│ 2       │ 807  │ 'win'  │ 224.4   │ null        │ undefined                                                                                                            │
+│ 3       │ 910  │ 'win'  │ 232.2   │ null        │ undefined                                                                                                            │
+│ 4       │ 808  │ 'win'  │ 182     │ 36.6        │ undefined                                                                                                            │
+│ 5       │ 919  │ 'win'  │ 183.3   │ 34          │ undefined                                                                                                            │
+│ 6       │ 918  │ 'lose' │ 148.9   │ null        │ 'Route failed {"index":2,"last":"warden","x":229.81193281316456,"y":26.207908524306937,"hp":0,"ammo":0,"reserve":0}' │
+│ 7       │ 920  │ 'lose' │ 163.6   │ null        │ 'Route failed {"index":2,"last":"warden","x":225.85689740832183,"y":27.19871999999998,"hp":0,"ammo":0,"reserve":0}'  │
+└─────────┴──────┴────────┴─────────┴─────────────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+> ember-quarantine@1.0.0-beta.3 test:browser
+> playwright test
+
+
+Running 24 tests using 1 worker
+
+(node:9241) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/browser/immersion.spec.js:2:1 › walkable shelter opens a facility, previews construction and launches a raid (25.1s)
+  ✓   2 [desktop] › tests/browser/interface.spec.js:4:1 › warehouse locking, migration, trading, construction and fitting (8.7s)
+  -   3 [desktop] › tests/browser/interface.spec.js:26:1 › touch inventory preserves combat controls, reveals loot and consumes no shot on UI taps
+  ✓   4 [desktop] › tests/browser/operations.spec.js:3:1 › briefing and archives persist; the fitting bench transfers a purchased module (5.0s)
+  ✓   5 [desktop] › tests/browser/perspective.spec.js:2:1 › production camera stays perspective across resize and pause freezes the raid clock (18.9s)
+  -   6 [desktop] › tests/browser/phone-layout.spec.js:3:1 › phone shelter fits small and large iPhones in both orientations
+  ✓   7 [desktop] › tests/browser/raid.spec.js:5:1 › renderer initializes and displays a playable scene (18.0s)
+  ✓   8 [desktop] › tests/browser/raid.spec.js:13:1 › desktop loot, extraction and local persistence (51.8s)
+  -   9 [desktop] › tests/browser/raid.spec.js:28:1 › touch HUD and mobile movement
+  -  10 [desktop] › tests/browser/raid.spec.js:39:1 › landscape accepts two independent thumb contacts
+(node:10238) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [mobile] › tests/browser/gestures.spec.js:4:1 › 100 rapid touchscreen taps keep the camera surface and viewport stable (40.0s)
+  ✓  12 [mobile] › tests/browser/gestures.spec.js:54:1 › hold, release, two thumbs, freeze, rotate and restore the combat viewport (26.0s)
+  ✓  13 [mobile] › tests/browser/immersion.spec.js:2:1 › walkable shelter opens a facility, previews construction and launches a raid (9.5s)
+  -  14 [mobile] › tests/browser/interface.spec.js:4:1 › warehouse locking, migration, trading, construction and fitting
+  ✓  15 [mobile] › tests/browser/interface.spec.js:26:1 › touch inventory preserves combat controls, reveals loot and consumes no shot on UI taps (18.0s)
+  ✓  16 [mobile] › tests/browser/operations.spec.js:3:1 › briefing and archives persist; the fitting bench transfers a purchased module (3.9s)
+  -  17 [mobile] › tests/browser/perspective.spec.js:2:1 › production camera stays perspective across resize and pause freezes the raid clock
+  ✓  18 [mobile] › tests/browser/phone-layout.spec.js:3:1 › phone shelter fits small and large iPhones in both orientations (6.1s)
+  ✓  19 [mobile] › tests/browser/raid.spec.js:5:1 › renderer initializes and displays a playable scene (17.1s)
+  -  20 [mobile] › tests/browser/raid.spec.js:13:1 › desktop loot, extraction and local persistence
+  ✓  21 [mobile] › tests/browser/raid.spec.js:28:1 › touch HUD and mobile movement (19.1s)
+  ✓  22 [mobile] › tests/browser/raid.spec.js:39:1 › landscape accepts two independent thumb contacts (18.0s)
+(node:11327) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.
+  ✓  23 [webkit-touch] › tests/browser/gestures.spec.js:4:1 › 100 rapid touchscreen taps keep the camera surface and viewport stable (13.0s)
+  -  24 [webkit-touch] › tests/browser/gestures.spec.js:54:1 › hold, release, two thumbs, freeze, rotate and restore the combat viewport
+
+  8 skipped
+  16 passed (5.2m)
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

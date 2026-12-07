@@ -1,0 +1,24 @@
+[
+  {
+    "id": "phone-landscape",
+    "x": 105,
+    "y": 119,
+    "zoom": 1,
+    "shot": null,
+    "quality": "low",
+    "width": 844,
+    "height": 390,
+    "renderer": "webgl"
+  },
+  {
+    "id": "phone-portrait",
+    "x": 105,
+    "y": 119,
+    "zoom": 1,
+    "shot": null,
+    "quality": "low",
+    "width": 390,
+    "height": 844,
+    "renderer": "webgl"
+  }
+]

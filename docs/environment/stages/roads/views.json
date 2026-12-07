@@ -1,0 +1,18 @@
+[
+  {
+    "id": "junction",
+    "x": 194,
+    "y": 143,
+    "zoom": 1,
+    "shot": null,
+    "renderer": "webgl"
+  },
+  {
+    "id": "alley",
+    "x": 213,
+    "y": 174,
+    "zoom": 1,
+    "shot": null,
+    "renderer": "webgl"
+  }
+]
