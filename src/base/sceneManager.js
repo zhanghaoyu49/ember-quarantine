@@ -12,7 +12,7 @@ export class SceneManager{
  constructor(){this.active=false;this.overview=false;this.position={x:16,y:12};}
  enter(host,save){
   if(!host.renderer)return false;
-  this.host=host;
+  this.host=host;this.footDistance=0;
   if(!this.scene){
    this.scene=new T.Scene();this.scene.background=new T.Color(0x17232a);
    this.scene.add(new T.HemisphereLight(0xc4d7e1,0xa28867,1.9));
@@ -49,8 +49,10 @@ export class SceneManager{
  }
  step(input,dt){
   const p=this.p,d=this.focus?{x:0,y:0}:groundMotion(input.x,input.y),speed=4.6/Math.max(1,Math.hypot(d.x,d.y));
+  const oldX=p.x,oldY=p.y;
   const x=p.x+d.x*speed*dt,y=p.y+d.y*speed*dt;
   if(walkable(x,p.y,this.obstacles))p.x=x;if(walkable(p.x,y,this.obstacles))p.y=y;
+  this.footDistance+=Math.hypot(p.x-oldX,p.y-oldY);
   p.moving=Boolean(d.x||d.y);if(input.aim)p.angle=Math.atan2(input.aim.y-p.y,input.aim.x-p.x);else if(p.moving)p.angle=Math.atan2(d.y,d.x);
   this.t+=dt;
   const {w,h,mobile}=this.host,size=[w,h,this.overview].join('/');

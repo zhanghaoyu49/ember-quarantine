@@ -38,7 +38,7 @@ game.onEquipmentChanged=()=>{emitSound(game,game.player,'gear');input.reset();up
 let prior='ready',last=performance.now(),uiTime=0;
 function setOverlay(mode){
   clock.reset();input.reset();input.syncViewport();if(mode!=='playing')document.querySelector('.mapbox').classList.remove('expanded');
-  $('overlay').classList.toggle('hidden',mode!=='paused');if(mode!=='paused'){if(mode==='win'||mode==='lose')base.finish().catch(e=>{document.querySelector('#shelter').hidden=false;document.querySelector('#shelter').textContent='结算保存失败，请保留此页面 · '+e.message;});return;}
+  $('overlay').classList.toggle('hidden',mode!=='paused');if(mode!=='paused'){if(mode==='win'||mode==='lose')render?.parkRaid?.();if(mode==='win'||mode==='lose')base.finish().catch(e=>{document.querySelector('#shelter').hidden=false;document.querySelector('#shelter').textContent='结算保存失败，请保留此页面 · '+e.message;});return;}
   if(mode==='paused'){$('headline').innerHTML='行动<span>暂停</span>';$('sub').textContent='战场时间已冻结';$('bodycopy').textContent='继续行动，或调整设备方向后返回战场。';$('resume').innerHTML='继续行动 <span>↗</span>';}
 
 }
@@ -121,9 +121,13 @@ function frame(now){
   last=now;
   if(scenes.active){
    const b=scenes.step(input(),Math.min(.1,realElapsed));
+   const p=scenes.p;
+   if(scenes.footDistance>=1.25){scenes.footDistance%=1.25;audio.play({type:'step',sample:'tile',bus:'footsteps',gain:.28,priority:1,x:p.x,y:p.y},{gain:1,cutoff:12000});}
+   if(audio.ctx)audio.ctx.listener.setPosition(p.x,.9,p.y);
    const action=$('base-action');action.disabled=!b;action.textContent=b?(b.id==='launch'?'出击配装':b.title)+' · 交互':'靠近设施可交互';
    syncBack();schedule();return;
   }
+  if(game.mode==='ready')return;
   const controls=input();
   clock.advance(game,realElapsed,controls);
   render?.monitor?.add('logic',performance.now()-begin);
@@ -135,7 +139,7 @@ function frame(now){
   base.checkpoint();refreshPack();uiTime+=realElapsed;if(uiTime>=.1&&game.mode==='playing'){uiTime=0;syncBack();updateHud();}if(game.mode==='playing')schedule();
 }
 setOverlay('ready');updateHud();
-window.gameSnapshot=()=>({mode:game.mode,player:{...game.player},value:game.value,kills:game.kills,left:game.left,bossDead:game.bossDead,renderer:document.documentElement.dataset.renderer,camera:render?.view?.camera.type||null,district:game.player.layer==='platform'?'地下维修线':regions[regionAt(game.player.x,game.player.y)].name});
+window.gameSnapshot=()=>({mode:game.mode,player:{...(scenes.active?scenes.p:game.player)},value:game.value,kills:game.kills,left:game.left,bossDead:game.bossDead,renderer:document.documentElement.dataset.renderer,camera:render?.view?.camera.type||null,district:game.player.layer==='platform'?'地下维修线':regions[regionAt(game.player.x,game.player.y)].name});
 
 // Vite removes the inspection handle from production bundles.
 if(import.meta.env.DEV && new URLSearchParams(location.search).has('qa')){

@@ -12,6 +12,10 @@ try{for(const index of (process.env.ROUTE==null?[0,1,2]:[Number(process.env.ROUT
  },index);
  await page.reload();await page.locator('#start').waitFor();
  await page.evaluate(i=>{raidQA.seed=806+i;document.querySelector('#quality').value='low';},index);
+ if(process.env.BASE_ROUTE){
+   await page.locator('[data-op=visit]:visible').first().click();await page.waitForFunction(()=>raidQA.scenes.active);
+   await page.locator('#base-menu').click();
+ }
  await page.locator('#start').click();
  const result=await page.evaluate(async ({index,fieldSwap})=>{
   const {playRoute}=await import('/tests/v08-pilot.mjs');
@@ -37,5 +41,9 @@ try{for(const index of (process.env.ROUTE==null?[0,1,2]:[Number(process.env.ROUT
  if(process.env.FIELD_SWAP&&(!result.equipped?.length||!result.equipped.every(item=>settlement.last.kept.some(i=>i.id===item.id))))throw Error('Recovered equipment missing from settlement');
  results.push({...result,seed:806+index,entry:settlement.last.entry,net:settlement.last.net,cashAfter:settlement.cash,spent:settlement.last.spent,kept:settlement.last.kept.map(({type,qty})=>({type,qty}))});
  await page.screenshot({path:outputDir+'/route-'+index+'-extraction.jpg',quality:83});
+ if(process.env.BASE_ROUTE){
+  await page.locator('.launch-bar [data-op=visit]').click();await page.waitForFunction(()=>raidQA.scenes.active);
+  results.at(-1).returnToShelter=await page.evaluate(()=>({active:raidQA.scenes.active,cityChunks:raidQA.render.scenery.active.size,visibleActors:raidQA.render.actors.length,audio:raidQA.audio.stats()}));
+ }
  await writeFile(process.env.ROUTE==null?outputDir+'/browser-routes.json':outputDir+'/browser-route-'+index+'.json',JSON.stringify(results,null,2));console.log(index,result.timeSeconds,result.kills,result.core);await page.close();
 }}finally{await browser.close();}

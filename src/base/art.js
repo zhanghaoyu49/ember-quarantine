@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {Batch,mat,label} from '../game/art.js';
 import {finish} from '../world/finishes.js';
+import {shelterFloor} from './floor.js';
 import {bays} from './layout.js';
 const carbon=mat(0x293638),steel=mat(0x628082,.62,.4),rust=mat(0x9e6344),bone=mat(0xc4b99b),lamp=mat(0xfbc282,.33,.1,1.6);
 export function stationModel(b,lv){
@@ -46,6 +47,13 @@ export function shell(){
  }
  // Overhead services along the rear wall leave the main aisle visible.
  for(const y of [1.3,1.63])a.box(16,y,.37,31,.12,.14,rust);
- g.add(a.finish());for(const b of bays){const sign=label(b.title,'#ddcda7');sign.position.set(b.x,2.85,b.y-.6);g.add(sign);}
+ for(const b of bays.slice(0,6)){
+  const back=b.y<10?-1:1;
+  for(const side of [-1,1])a.box(b.x+side*1.88,.1,b.y+back*.96,.14,2.1,.14,steel);
+  a.box(b.x,1.96,b.y+back*.96,3.9,.18,.24,carbon);
+  a.box(b.x,1.93,b.y+back*.82,2.8,.06,.09,mat(b.color,.45,.1,1.15));
+ }
+ for(let z=1.7;z<23;z+=3.5){a.box(.41,.5,z,.2,.97,2.6,steel);a.box(.54,1.29,z,.09,.09,1.27,lamp);}
+ g.add(shelterFloor(),a.finish());for(const b of bays){const sign=label(b.title,'#ddcda7');sign.position.set(b.x,2.85,b.y-.6);g.add(sign);}
  return g;
 }

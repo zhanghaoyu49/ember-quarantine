@@ -1,0 +1,58 @@
+[
+  {
+    "id": "checkpoint",
+    "x": 26,
+    "y": 231,
+    "layer": "street",
+    "room": null,
+    "rain": true
+  },
+  {
+    "id": "market",
+    "x": 104,
+    "y": 172,
+    "layer": "street",
+    "room": null,
+    "rain": true
+  },
+  {
+    "id": "station",
+    "x": 120,
+    "y": 61,
+    "layer": "street",
+    "room": "metro-concourse",
+    "rain": false
+  },
+  {
+    "id": "hospital",
+    "x": 33,
+    "y": 86,
+    "layer": "street",
+    "room": "medical-emergency",
+    "rain": false
+  },
+  {
+    "id": "homes",
+    "x": 192,
+    "y": 169,
+    "layer": "street",
+    "room": null,
+    "rain": true
+  },
+  {
+    "id": "port",
+    "x": 202,
+    "y": 57,
+    "layer": "street",
+    "room": "freight-bonded",
+    "rain": false
+  },
+  {
+    "id": "underground",
+    "x": 117,
+    "y": 86,
+    "layer": "platform",
+    "room": null,
+    "rain": false
+  }
+]

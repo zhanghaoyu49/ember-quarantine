@@ -1,0 +1,73 @@
+{
+  "switches": [
+    {
+      "ms": 660,
+      "calls": 59,
+      "geometries": 55,
+      "textures": 10,
+      "audio": {
+        "voices": 0,
+        "budget": 28,
+        "loops": 1,
+        "decodedBytes": 158752,
+        "cached": 3,
+        "state": "running"
+      }
+    },
+    {
+      "ms": 787,
+      "calls": 59,
+      "geometries": 55,
+      "textures": 10,
+      "audio": {
+        "voices": 0,
+        "budget": 28,
+        "loops": 1,
+        "decodedBytes": 158752,
+        "cached": 3,
+        "state": "running"
+      }
+    },
+    {
+      "ms": 885,
+      "calls": 59,
+      "geometries": 55,
+      "textures": 10,
+      "audio": {
+        "voices": 0,
+        "budget": 28,
+        "loops": 1,
+        "decodedBytes": 158752,
+        "cached": 3,
+        "state": "running"
+      }
+    }
+  ],
+  "errors": [],
+  "enterMs": 1402,
+  "shared": true,
+  "idle": {
+    "x": 8,
+    "y": 243,
+    "angle": -0.9218333997032537,
+    "ammo": 30,
+    "aim": {
+      "x": 11.996909718810075,
+      "y": 237.73098920761313
+    }
+  },
+  "strafe": {
+    "x": 5.767886949740238,
+    "y": 242.81151361640696,
+    "angle": -0.8341856572896539,
+    "ammo": 30,
+    "aim": {
+      "x": 10.46703239658329,
+      "y": 237.3176526750623
+    }
+  },
+  "persisted": {
+    "store": 3,
+    "exhibit": "jade"
+  }
+}

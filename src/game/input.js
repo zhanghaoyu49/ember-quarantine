@@ -58,6 +58,8 @@ export function createInput(renderer,game,settings,interact=()=>game.interact())
     state.auto=!desktop&&state.fire&&settings.aim==='on';
     tapFire=false;mousePulse=false;
     state.aim=desktop&&screenAim&&!game.pack.panel?renderer.unproject(screenAim.x,screenAim.y):null;
+    state.aimAngle=state.aim?Math.atan2(state.aim.y-game.player.y,state.aim.x-game.player.x):game.player.angle;
+    state.shotAngle=game.player.shotAngle??state.aimAngle;
     return state;};
   read.reset=reset;read.syncViewport=protectControls(reset,()=>['playing','paused'].includes(game.mode));
   return read;

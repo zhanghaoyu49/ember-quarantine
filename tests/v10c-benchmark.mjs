@@ -1,7 +1,7 @@
 import {chromium} from 'playwright';
 import {writeFile} from 'node:fs/promises';
 const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-const id=process.env.SAMPLE,results=[];
+const dir=process.env.EVIDENCE_DIR||'docs/v10c',id=process.env.SAMPLE,results=[];
 if(!id)throw Error('Set SAMPLE to the revision label');
 try{
  for(const [w,h,mobile] of [[1280,800,false],[844,390,true]]){
@@ -21,9 +21,9 @@ try{
    }
    function stats(vals){const a=[...vals].sort((x,y)=>x-y);return {frames:a.length,mean:a.reduce((x,y)=>x+y)/a.length,p95:a[Math.ceil(.95*a.length)-1],p99:a[Math.ceil(.99*a.length)-1]};}
    const info=r.renderer.info;
-   return {warmup:stats(samples.slice(0,36)),stable:stats(samples.slice(36)),frames:samples,calls:info.render.calls,triangles:info.render.triangles,...info.memory,heap:performance.memory?.usedJSHeapSize||null,monitor:r.monitor?.summary()||null};
+   return {warmup:stats(samples.slice(0,36)),stable:stats(samples.slice(36)),frames:samples,calls:info.render.calls,triangles:info.render.triangles,...info.memory,audio:window.raidQA.audio?.stats(),heap:performance.memory?.usedJSHeapSize||null,monitor:r.monitor?.summary()||null};
   });
-  await p.screenshot({path:'docs/v10c/'+id+'-'+w+'.jpg',quality:82});results.push({w,h,mobile,coldStartMs,...data});await p.close();
+  await p.screenshot({path:dir+'/'+id+'-'+w+'.jpg',quality:82});results.push({w,h,mobile,coldStartMs,...data});await p.close();
  }
- await writeFile('docs/v10c/'+id+'.json',JSON.stringify(results,null,2)+'\n');
+ await writeFile(dir+'/'+id+'.json',JSON.stringify(results,null,2)+'\n');
 }finally{await browser.close();}

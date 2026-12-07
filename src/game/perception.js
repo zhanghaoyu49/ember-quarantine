@@ -23,5 +23,5 @@ export function soundCue(game,e,type){
  if(game.sound?.type==='shot'&&type==='step'&&t-game.sound.time<.85)return;
  const side=dx*Math.cos(heading)-dy*Math.sin(heading),down=dx*Math.sin(heading)+dy*Math.cos(heading);
  const direction=Math.abs(side)>Math.abs(down)?(side>0?'右侧':'左侧'):(down>0?'下方':'上方');
- game.sound={type,time:t,direction,pan:Math.sign(side)*.6,gain:Math.max(.12,1-d/reach),number:(game.sound?.number||0)+1};
+ game.sound={type,time:t,direction,number:(game.sound?.number||0)+1};
 }

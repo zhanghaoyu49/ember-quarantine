@@ -1,0 +1,39 @@
+[
+  {
+    "rev": "before",
+    "graph": {
+      "nodes": 4,
+      "kinds": [
+        "AudioBufferSourceNode",
+        "BiquadFilterNode",
+        "GainNode",
+        "AudioDestinationNode"
+      ],
+      "bufferBytes": 352800
+    },
+    "manager": null
+  },
+  {
+    "rev": "after",
+    "graph": {
+      "nodes": 6,
+      "kinds": [
+        "MediaElementAudioSourceNode",
+        "BiquadFilterNode",
+        "GainNode",
+        "GainNode",
+        "GainNode",
+        "AudioDestinationNode"
+      ],
+      "bufferBytes": 0
+    },
+    "manager": {
+      "voices": 0,
+      "budget": 14,
+      "loops": 1,
+      "decodedBytes": 0,
+      "cached": 0,
+      "state": "running"
+    }
+  }
+]

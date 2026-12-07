@@ -6,6 +6,7 @@ const ramp=(param,value,t)=>param.setTargetAtTime(value,t,.035);
 export class AudioManager{
  constructor(){
   this.levels={...defaults};try{const old=JSON.parse(localStorage.getItem('ember-mix'))||{};for(const key in defaults)if(Number.isFinite(old[key]))this.levels[key]=Math.max(0,Math.min(1,old[key]));}catch{}
+  this.positioning='auto';try{const saved=localStorage.getItem('ember-audio-positioning');if(['auto','stereo','mono'].includes(saved))this.positioning=saved;}catch{}
   this.voices=new Set();this.loops=new Set();this.buffers=new Map();this.walls=new Map();this.serial=0;this.generation=0;this.bytes=0;
   this.limit=matchMedia('(pointer:coarse)').matches?14:28;
   const resume=()=>{if(!document.hidden)this.init();};
@@ -26,6 +27,10 @@ export class AudioManager{
   }catch{/* Text cues remain available without an audio device. */}
  }
  settings(host){
+  const selector=document.createElement('select'),label=document.createElement('label');label.textContent='定位方式';
+  for(const [v,text] of [['auto','设备自动'],['stereo','立体声'],['mono','居中单声道']])selector.add(new Option(text,v));
+  selector.value=this.positioning;label.append(selector);host.append(label);selector.onchange=()=>{this.positioning=selector.value;try{localStorage.setItem('ember-audio-positioning',selector.value);}catch{}};
+
   for(const [key,label] of Object.entries({master:'总音量',ambience:'环境',combat:'战斗',footsteps:'脚步',ui:'界面',spatial:'空间声源'})){
    const row=document.createElement('label'),slider=document.createElement('input');row.textContent=label;slider.type='range';slider.min=0;slider.max=100;slider.value=Math.round(this.levels[key]*100);slider.setAttribute('aria-label',label);row.append(slider);host.append(row);
    slider.oninput=()=>{this.levels[key]=Number(slider.value)/100;if(this.ctx)ramp(this.bus[key].gain,this.levels[key],this.ctx.currentTime);try{localStorage.setItem('ember-mix',JSON.stringify(this.levels));}catch{}};
@@ -63,8 +68,8 @@ export class AudioManager{
   if(e.bus==='ui')level.connect(this.bus.ui);
   else{
    const filter=a.createBiquadFilter(),pan=a.createPanner();filter.frequency.value=path.cutoff;
-   pan.panningModel=this.limit>16?'HRTF':'equalpower';pan.rolloffFactor=0;
-   pan.setPosition(e.x,.8,e.y);level.connect(filter).connect(pan).connect(this.bus[e.bus]);nodes.push(filter,pan);
+   pan.panningModel=this.positioning==='auto'&&this.limit>16?'HRTF':'equalpower';pan.rolloffFactor=0;
+   pan.setPosition(e.x,.8,e.y);level.connect(filter);if(this.positioning==='mono')filter.connect(this.bus[e.bus]);else filter.connect(pan).connect(this.bus[e.bus]);nodes.push(filter,pan);
   }
   const voice={priority:e.priority,gain:level.gain.value,stop:()=>{source.onended=null;try{source.stop();}catch{}dispose();}};
   const dispose=()=>{for(const n of nodes)n.disconnect();this.voices.delete(voice);};

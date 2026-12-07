@@ -1,17 +1,23 @@
 # 余烬封锁区工程导航
 
-入口为 `index.html` 和 `src/game/main.js`。Vite 使用相对路径，正式版挂在仓库子目录。局外先读 `src/ui/shelter.js`，局内先读 `src/game/engine.js`。本轮证据见 [V1.0C 报告](docs/v10c/REPORT.md)。
+入口为 `index.html` 和 `src/game/main.js`。Vite 使用相对路径，正式版挂在仓库子目录。局外先读 `src/ui/shelter.js`，局内先读 `src/game/engine.js`。本轮证据见 [V1.0D 报告](docs/v10d/REPORT.md)。
 
 | 修改范围 | 入口与依赖 | 最小验证 |
 | --- | --- | --- |
 | 镜头、摇杆、瞄准 | `cameraController.js` 管理镜头、地面射线、遮挡。输入由 `input.js` 采集，`viewBasis.js` 定义相机和引擎共用的地面基向量。三者位于 `src/game/`。 | `node --test tests/camera.test.mjs`，浏览器复测鼠标和双拇指 |
 | 战局时钟、枪械、医疗 | `game/main.js → frameClock.js → engine.js`。射线首次接触在 `shotContact.js`，武器属性由 `raid/fieldEquipment.js` 刷新，治疗在 `game/treatment.js` 完成时扣物。 | `tests/runtime.test.mjs`、`tests/field-equipment.test.mjs` |
-| AI、视野、声音 | `game/enemyCombat.js` 处理追击、搜索与返回，`engagement.js` 处理 Boss，`perception.js` 统一自动瞄准、地图和人物显隐，`audio.js` 输出音效。 | `tests/perception.test.mjs`、固定病房转角的 `tests/v10c-sight.mjs` |
+| AI、视野、声音 | `game/enemyCombat.js` 处理追击、搜索与返回，`engagement.js` 处理 Boss，`perception.js` 统一自动瞄准、地图和人物显隐，`audio/events.js` 计算声音距离与遮挡，`audio/manager.js` 管理音频总线、声部与缓存。 | `tests/perception.test.mjs`、固定病房转角的 `tests/v10c-sight.mjs` |
 | 渲染、资源、帧耗时 | `game/renderer3d.js` 绑定世界和 Three.js，`postProcess.js` 管理画质，`actors3d.js / outfitArt.js` 组合角色，`world/cityScenery.js / spatial.js` 加载与卸载视觉区块。`frameMonitor.js` 记录 CPU 时间。 | `tests/spatial.test.mjs`、`tests/v10c-benchmark.mjs`、`tests/v10c-live-metrics.mjs` |
 | 地图及搜索物 | `world/geography.js / parcels.js / plan.js` 定义结构和点位。`fixtures.js / access.js / transit.js` 定义可走表面及房间，`atlas.js` 绘地图，`raid/containerArt.js` 绘可搜物件。 | `node tests/verify-map.mjs`，发布时运行 `tests/v10b-walk.mjs` |
 | 美术资产 | 物品清单 `art/catalog.json`，静态图标 `public/art/`。场景 GLB 清单 `src/world/detailAssets.js`，生成器 `art/city-models.mjs`。共享材质见 `world/finishes.js`。 | `node --test tests/city-assets.test.mjs`、目标区域实拍 |
 | 物品、所有权与存档 | 定义在 `raid/items.js`，容器在 `containers.js / raidPack.js`，网格移动在 `inventory.js`，局内交换在 `fieldEquipment.js`。出击与结算分别经 `loadout.js / settlement.js`，持久化集中在 `save.js`。 | `npm test` 覆盖幂等结算、迁移、仓库和安全箱 |
 | HUD、局外、移动端 | `ui/shelter.js`、`ui/raidInventory.js`、`ui/styles/`。修改触屏交互需同时检查 `game/input.js / gestures.js / controlSettings.js`。 | `npm run test:browser`，`gestures.spec.js` 同时运行 Chromium 与 WebKit |
+
+## 可行走基地
+
+`src/base/layout.js` 定义设施位置及通行范围。`sceneManager.js` 更新独立基地场景与角色。`art.js`、`floor.js` 和 `furnishingArt.js` 负责设施三级外观、地面、装饰和展品。`construction.js` 维护槽位与实物归属。`src/ui/baseBuild.js` 通过原有 save.transact 和 hideout.upgrade 完成建设。验证入口为 `tests/base.test.mjs`、`tests/browser/immersion.spec.js` 和 `tests/v10d-transitions.mjs`。
+
+城市道具通过 `art/interior-kits.mjs` 与 `art/city-models.mjs` 重建。用 `QA_URL=http://127.0.0.1:4371/?qa node art/bake-reflections.mjs` 重新采集检查站反射贴图。采样命名、映射及许可见 [资产库](docs/v10d/ASSETS.md)。
 
 ## 场景资产接入
 
@@ -21,4 +27,4 @@ GLB 使用米和 Y 向上，模型原点设在安装点。模型文件自包含�
 
 局部修改先运行对应文件。阶段结束运行集成测试和受影响浏览器用例。合并前运行锁文件安装、单测、构建及完整 Playwright 回归。发布时补跑多种子全图、自动玩家完整路线、同机位前后图以及冷启动和稳定性能采样。基准和发布使用同一实例顺序运行 GPU 测试。固定机位允许调试定位，实走计时从正常出生点开始。
 
-开发服加 `?qa` 提供 `raidQA`，另加 `&lens=A`、`B`、`C` 或 `ortho` 对照镜头。生产构建不开放此入口。`main` 通过唯一验证工作流更新 `gh-pages`。今后实体化安全屋、完整关卡编辑器单独规划。
+开发服加 `?qa` 提供 `raidQA`，另加 `&lens=A`、`B`、`C` 或 `ortho` 对照镜头。生产构建不开放此入口。`main` 通过唯一验证工作流更新 `gh-pages`。完整关卡编辑器留待后续规划。

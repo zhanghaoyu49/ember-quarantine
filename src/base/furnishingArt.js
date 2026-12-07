@@ -6,7 +6,12 @@ export function furniture(pad,f){
  const a=new Batch(),b=(...v)=>a.box(...v),legs=(h,w=.65,d=.41)=>{for(const x of [-w,w])for(const z of [-d,d])b(x,0,z,.08,h,.08,steel);};
  switch(f.type){
  case 'rack':b(0,0,0,1.62,1.55,.15,wood);for(const y of [.53,1.05]){b(0,y,.14,1.32,.11,.16,steel);b(-.48,y-.08,.17,.4,.18,.14,dark);b(.09,y-.16,.16,.14,.2,.12,dark);}break;
- case 'case':legs(1.4);b(0,.4,0,1.5,.09,.9,wood);b(0,1.45,0,1.5,.09,.9,steel);b(0,.51,-.43,1.4,.9,.08,dark);if(f.item){a.cylinder(0,.5,0,.33,.13,steel);a.sphere(0,.63,0,.44,.48,.32,lit);}break;
+ case 'case':legs(1.4);b(0,.4,0,1.5,.09,.9,wood);b(0,1.45,0,1.5,.09,.9,steel);b(0,.51,-.43,1.4,.9,.08,dark);if(f.item){a.cylinder(0,.5,0,.33,.13,steel);const type=f.item.type;
+    if(type==='jade')a.sphere(0,.63,0,.34,.52,.16,mat(0x64a787,.24,.1));
+    else if(type==='coin'||type==='watch')a.cylinder(0,.63,0,.23,.085,lit);
+    else if(type==='map')b(0,.64,0,.55,.035,.38,cloth);
+    else if(type==='seal'){b(0,.63,0,.36,.2,.3,lit);a.sphere(0,.82,0,.18,.14,.14,lit);}
+    else a.sphere(0,.63,0,.35,.48,.32,type==='core'?steel:lit);}break;
  case 'shelves':legs(1.75);for(const y of [.12,.82,1.52]){b(0,y,0,1.5,.09,.91,wood);b(-.32,y+.09,0,.61,.29,.63,cloth);}break;
  case 'cot':legs(.46);b(0,.43,0,1.65,.18,.91,cloth);b(-.53,.61,0,.4,.13,.7,wood);break;
  case 'table':legs(.94);b(0,.94,0,1.6,.11,1.02,wood);b(.45,1.05,.1,.42,.22,.35,steel);break;

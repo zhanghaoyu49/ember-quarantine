@@ -1,0 +1,58 @@
+{
+  "cycles": [
+    {
+      "enterMs": 4323,
+      "returnMs": 1147,
+      "chunks": 0,
+      "actors": 0,
+      "geometries": 95,
+      "textures": 16,
+      "heap": 55671035,
+      "audio": {
+        "voices": 0,
+        "budget": 14,
+        "loops": 1,
+        "decodedBytes": 169344,
+        "cached": 3,
+        "state": "running"
+      }
+    },
+    {
+      "enterMs": 559,
+      "returnMs": 1208,
+      "chunks": 0,
+      "actors": 0,
+      "geometries": 95,
+      "textures": 16,
+      "heap": 75207525,
+      "audio": {
+        "voices": 0,
+        "budget": 14,
+        "loops": 1,
+        "decodedBytes": 169344,
+        "cached": 3,
+        "state": "running"
+      }
+    },
+    {
+      "enterMs": 459,
+      "returnMs": 1063,
+      "chunks": 0,
+      "actors": 0,
+      "geometries": 95,
+      "textures": 16,
+      "heap": 64089235,
+      "audio": {
+        "voices": 0,
+        "budget": 14,
+        "loops": 1,
+        "decodedBytes": 169344,
+        "cached": 3,
+        "state": "running"
+      }
+    }
+  ],
+  "errors": [],
+  "touchWalk": true,
+  "facility": "bench"
+}

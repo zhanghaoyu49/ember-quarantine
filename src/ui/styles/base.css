@@ -11,3 +11,4 @@
 #build-panel header{position:static;background:none;border:0;justify-content:space-between;padding:0}
 #build-panel label{display:grid;gap:3px;margin:8px 0}#build-panel select{min-height:44px;color:#e6d7af;background:#253a3a}#build-panel p{font-size:13px;color:#c4ccbc;margin:6px 0}#build-panel output{display:block;color:#f4c882}
 body:has(#build-panel:not([hidden])) :is(#base-action,.touch){visibility:hidden}
+@media(pointer:coarse) and (orientation:landscape){#build-panel{max-height:calc(100dvh - 22px);width:36vw;top:max(8px,env(safe-area-inset-top))}}

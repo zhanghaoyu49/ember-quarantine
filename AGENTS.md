@@ -73,3 +73,9 @@
 ## V1.0C 摄像机、视野与回归分级
 
 先按 [工程导航](PROJECT_MAP.md) 找到本次涉及的模块及测试。摄像机和输入共同依赖地面基向量。绘制、地图与自动瞄准共同依赖对象可见性，不从 UI 侧另行推断敌人位置。改动着色、构图或区块需区分冷启动和稳定帧，报告平均、P95、P99 与设备类型。改动存档或装备后保留完整资产回归。
+
+## V1.0D 基地、声音与输入
+
+基地通过 SceneManager 复用战局 WebGLRenderer。浏览器脚本和自动玩家进入或离开结算时，都需要完整应用模式切换。进入基地时保留静态城市缓存，释放驻留区块、动态敌人、事件以及战利品模型。装饰与展柜操作经 save.transact 写回当前存档，升级调用 hideout.upgrade。公开构建沿用原有工作流。
+
+音色来自 art/soundbank.py 离线生成的静态采样。修改空间模型，同时运行 tests/audio-path.test.mjs、tests/v10d-audio.mjs 并复测楼层和室内切换。修改基地运行 tests/base.test.mjs、tests/v10d-shelter.mjs、tests/v10d-transitions.mjs。现场取景和性能比较顺序运行。音频参数与耳机听感须分别验收。

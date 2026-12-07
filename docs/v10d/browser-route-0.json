@@ -1,0 +1,221 @@
+[
+  {
+    "distance": 256.43,
+    "maxStep": 0.27,
+    "searches": [
+      "triage-counter",
+      "mechanics-locker",
+      "south-triage-supply",
+      "south-repair-supply",
+      "field-swap",
+      "south-mess-supply",
+      "south-camp-east-supply",
+      "south-aid-supply"
+    ],
+    "rooms": [
+      "south-triage",
+      "south-repair",
+      "south-aid"
+    ],
+    "districts": [
+      "south"
+    ],
+    "stairs": [],
+    "stops": [
+      "triage-counter",
+      "mechanics-locker",
+      "south-triage-supply",
+      "south-repair-supply",
+      "field-swap",
+      "south-mess-supply",
+      "south-camp-east-supply",
+      "south-aid-supply",
+      "exit0"
+    ],
+    "samples": [
+      [
+        4,
+        13,
+        241,
+        "street"
+      ],
+      [
+        8,
+        29,
+        239,
+        "street"
+      ],
+      [
+        12,
+        23,
+        240,
+        "street"
+      ],
+      [
+        16,
+        24,
+        221,
+        "street"
+      ],
+      [
+        20,
+        28,
+        207,
+        "street"
+      ],
+      [
+        24,
+        32,
+        215,
+        "street"
+      ],
+      [
+        28,
+        23.1,
+        210,
+        "street"
+      ],
+      [
+        32,
+        20.4,
+        194,
+        "street"
+      ],
+      [
+        36,
+        28,
+        191.2,
+        "street"
+      ],
+      [
+        40,
+        32.2,
+        174,
+        "street"
+      ],
+      [
+        44,
+        53.5,
+        174,
+        "street"
+      ],
+      [
+        48,
+        41.1,
+        175,
+        "street"
+      ],
+      [
+        52,
+        22.6,
+        172,
+        "street"
+      ],
+      [
+        56,
+        15,
+        171.5,
+        "street"
+      ],
+      [
+        60,
+        9.1,
+        156,
+        "street"
+      ]
+    ],
+    "equipped": [
+      {
+        "slot": "weapon",
+        "type": "pulse",
+        "id": "e5fa29b4-17d3-4a43-a343-5229c59819a7"
+      },
+      {
+        "slot": "armor",
+        "type": "vest",
+        "id": "f97a8307-1ad2-4f9c-bcb7-60cdf6d1ff73"
+      }
+    ],
+    "timeSeconds": 63.05,
+    "mode": "win",
+    "kills": 4,
+    "shots": 27,
+    "medical": [],
+    "damageTaken": 0,
+    "healthAtExit": 100,
+    "boss": false,
+    "core": false,
+    "lootEstimate": 949,
+    "wallSeconds": 63.21,
+    "wallet": 0,
+    "seed": 806,
+    "entry": 0,
+    "net": 949,
+    "cashAfter": 0,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 27
+      }
+    ],
+    "kept": [
+      {
+        "type": "pulse",
+        "qty": 1
+      },
+      {
+        "type": "vest",
+        "qty": 1
+      },
+      {
+        "type": "cap",
+        "qty": 1
+      },
+      {
+        "type": "sack",
+        "qty": 1
+      },
+      {
+        "type": "wrap",
+        "qty": 2
+      },
+      {
+        "type": "wrap",
+        "qty": 3
+      },
+      {
+        "type": "wire",
+        "qty": 1
+      },
+      {
+        "type": "bolt",
+        "qty": 1
+      },
+      {
+        "type": "vest",
+        "qty": 1
+      },
+      {
+        "type": "trauma",
+        "qty": 1
+      },
+      {
+        "type": "kit",
+        "qty": 2
+      }
+    ],
+    "returnToShelter": {
+      "active": true,
+      "cityChunks": 0,
+      "visibleActors": 0,
+      "audio": {
+        "voices": 0,
+        "budget": 28,
+        "loops": 2,
+        "decodedBytes": 1578752,
+        "cached": 26,
+        "state": "running"
+      }
+    }
+  }
+]

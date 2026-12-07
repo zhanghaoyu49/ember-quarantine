@@ -6,7 +6,11 @@ const specs={
  tile:['#9ab5a9',.36,.07],glass:['#57959a',.19,.52],steel:['#8d755e',.58,.44],
  canvas:['#95916d',.96,.01],plastic:['#677a75',.39,.08],floor:['#718480',.53,.14]
 };
-const cache=new Map();
+const cache=new Map();let relief=true;
+export function materialQuality(quality){
+ const next=quality!=='low';if(next===relief)return;relief=next;
+ for(const [kind,m] of cache){m.bumpMap=relief&&kind!=='glass'?m.map:null;m.needsUpdate=true;}
+}
 export function finish(kind){
  if(cache.has(kind))return cache.get(kind);
  const [color,roughness,metalness]=specs[kind],c=document.createElement('canvas');c.width=c.height=128;
@@ -22,5 +26,5 @@ export function finish(kind){
   for(let n=0;n<18;n++){p.fillStyle=kind==='steel'?'#7d401f52':'#182c2b32';p.fillRect(r()*128,r()*128,1+r()*5,4+r()*18);}
  }else if(kind==='glass'){p.fillStyle='#bbd5cf38';p.beginPath();p.moveTo(10,128);p.lineTo(77,0);p.lineTo(105,0);p.lineTo(34,128);p.fill();}
  const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=4;
- const m=new THREE.MeshStandardMaterial({map,roughness,metalness,bumpMap:kind==='glass'?null:map,bumpScale:kind==='brick'?.085:.025});cache.set(kind,m);return m;
+ const m=new THREE.MeshStandardMaterial({map,roughness,metalness,bumpMap:relief&&kind!=='glass'?map:null,bumpScale:kind==='brick'?.085:.025});cache.set(kind,m);return m;
 }

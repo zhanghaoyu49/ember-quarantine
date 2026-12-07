@@ -80,7 +80,7 @@ test('hold, release, two thumbs, freeze, rotate and restore the combat viewport'
     await expect(page.locator('#fire')).not.toHaveClass(/held/);
     await send('touchEnd',[]);
     await page.locator('#pause').tap();await expect.poll(()=>page.evaluate(()=>gameSnapshot().mode)).toBe('paused');
-    await page.locator('.control-details summary').tap();
+    await page.getByText('操作设置',{exact:true}).tap();
     for(const [name,val] of [['stick','floating'],['aim','off'],['scale','1.12'],['inset','12'],['opacity','0.8'],['shake','off']])
       await page.locator('#controls-settings [name='+name+']').selectOption(val);
     await page.locator('#resume').tap();await page.setViewportSize({width:390,height:844});
