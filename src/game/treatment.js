@@ -1,3 +1,4 @@
+import {emitSound} from '../audio/events.js';
 import {healing} from '../raid/items.js';
 const seconds={wrap:.7,kit:1.05,trauma:1.45};
 export function startTreatment(game){
@@ -6,7 +7,7 @@ export function startTreatment(game){
  if(p.hp>=100||!p.med){game.notify(p.hp>=100?'生命已满':'医疗包不足');return;}
  const item=bag.items.find(i=>i.type===game.pack.medType)||bag.items.find(i=>healing[i.type]);
  if(!item)return;
- p.reload=0;p.treatment={id:item.id,duration:seconds[item.type],left:seconds[item.type]};
+ emitSound(game,p,'medical');p.reload=0;p.treatment={id:item.id,duration:seconds[item.type],left:seconds[item.type]};
  game.notify('治疗中 · 开火或受击会中断');
 }
 export function advanceTreatment(game,dt,interrupted){

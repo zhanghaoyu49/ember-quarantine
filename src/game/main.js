@@ -1,12 +1,12 @@
 import {FrameClock} from './frameClock.js';
 import {roomAt} from '../world/fixtures.js';
 import {regionAt,regions} from '../world/districts.js';
-import {weaponArt} from './outfitArt.js';
+import {emitSound} from '../audio/events.js';
 import {controlSettings} from './controlSettings.js';
 import { Game } from './engine.js';
 import { createRenderer } from './renderer3d.js';
 import { createInput } from './input.js';
-import { AudioFx } from './audio.js';
+import {AudioManager} from '../audio/manager.js';
 import { ZONES,dist } from './config.js';
 import { DISTRICT_INFO } from './layout.js';
 import {tables} from '../raid/containers.js';
@@ -14,10 +14,10 @@ import {items} from '../raid/items.js';
 import {shelter} from '../ui/shelter.js';
 import {mountInventory} from '../ui/raidInventory.js';
 const $=id=>document.getElementById(id);
-const audio=new AudioFx();
+const audio=new AudioManager();audio.settings($('mix-settings'));
 
-let feedTime=0,lastSound=null,nextFootstep=0;
-const game=new Game(msg=>{$('feed').textContent=msg;feedTime=3;if(msg.startsWith('获得'))audio.tone(660,.18);});
+let feedTime=0;
+const game=new Game(msg=>{$('feed').textContent=msg;feedTime=3;if(msg.startsWith('获得'))audio.ui();});
 let render=null;
 const clock=new FrameClock();
 let scheduled=false;
@@ -29,7 +29,7 @@ quality.onchange=()=>render?.setQuality?.(quality.value);
 const settings=controlSettings();
 const input=createInput({unproject:(x,y)=>render?.unproject(x,y)},game,settings);
 const refreshPack=mountInventory(game,audio);
-game.onEquipmentChanged=()=>{input.reset();updateHud();};
+game.onEquipmentChanged=()=>{emitSound(game,game.player,'gear');input.reset();updateHud();};
 let prior='ready',last=performance.now(),uiTime=0;
 function setOverlay(mode){
   clock.reset();input.reset();input.syncViewport();if(mode!=='playing')document.querySelector('.mapbox').classList.remove('expanded');
@@ -37,7 +37,7 @@ function setOverlay(mode){
   if(mode==='paused'){$('headline').innerHTML='行动<span>暂停</span>';$('sub').textContent='战场时间已冻结';$('bodycopy').textContent='继续行动，或调整设备方向后返回战场。';$('resume').innerHTML='继续行动 <span>↗</span>';}
 
 }
-const base=shelter(game,kit=>{audio.init();render??=createRenderer($('world'),$('map'));quality.disabled=!render.setQuality;render.setQuality?.(quality.value);schedule();game.start(import.meta.env.DEV?window.raidQA?.seed:undefined,kit,import.meta.env.DEV?window.raidQA?.tuning:undefined);render.cam={x:game.player.x,y:game.player.y};last=performance.now();prior='playing';setOverlay('playing');});
+const base=shelter(game,kit=>{audio.clear();audio.init();render??=createRenderer($('world'),$('map'));quality.disabled=!render.setQuality;render.setQuality?.(quality.value);schedule();game.start(import.meta.env.DEV?window.raidQA?.seed:undefined,kit,import.meta.env.DEV?window.raidQA?.tuning:undefined);render.cam={x:game.player.x,y:game.player.y};last=performance.now();prior='playing';setOverlay('playing');});
 $('resume').onclick=()=>{schedule();game.mode='playing';last=performance.now();prior='playing';setOverlay('playing');};
 $('landscape').onclick=async()=>{
   const hint=$('rotate-hint');
@@ -48,7 +48,7 @@ $('landscape').onclick=async()=>{
   }catch{ /* A browser can require the user to rotate the device. */ }
   hint.textContent=matchMedia('(orientation: portrait)').matches?'请将手机横放，横屏布局会自动启用。':'';
 };
-$('pause').onclick=()=>{if(game.mode==='playing'){audio.ambience('off');game.mode='paused';prior='paused';setOverlay('paused');}};
+$('pause').onclick=()=>{if(game.mode==='playing'){audio.clear();game.mode='paused';prior='paused';setOverlay('paused');}};
 const mapBox=document.querySelector('.mapbox');
 function toggleMap(){if(game.mode==='playing'){mapBox.classList.toggle('expanded');mapBox.setAttribute('aria-expanded',String(mapBox.classList.contains('expanded')));render?.minimap(game);}}
 mapBox.onclick=toggleMap;mapBox.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.stopPropagation();e.preventDefault();toggleMap();}};
@@ -100,16 +100,12 @@ function frame(now){
   const elapsed=Math.min(.25,realElapsed);
   const dt=Math.min(.05,elapsed);
   last=now;
-  const prevShots=game.shots,prevHp=game.player.hp;
   const controls=input();
   clock.advance(game,realElapsed,controls);
   render?.monitor?.add('logic',performance.now()-begin);
-  audio.ambience(game.mode!=='playing'?'off':game.player.layer==='platform'?'platform':roomAt(game.city,game.player)?'room':'street');
-  if(game.sound&&lastSound!==game.sound){lastSound=game.sound;const s=game.sound;audio.tone(s.type==='shot'?134:78,.09,'triangle',s.gain*.045,s.pan);}
-  if(game.mode==='playing'&&game.player.moving&&now>=nextFootstep){
-    const underground=game.player.layer==='platform',interior=roomAt(game.city,game.player);audio.tone(underground?165:interior?112:72,.045,underground?'square':'triangle',.018);nextFootstep=now+360;
-  }
-  if(game.shots>prevShots)audio.tone(...weaponArt[game.equipment.weapon.type].sound,.035);if(game.player.hp<prevHp)audio.tone(70,.14,'triangle',.08);
+  const below=game.player.layer==='platform';
+  if(game.mode==='playing')audio.update(game,below?'platform':regionAt(game.player.x,game.player.y),below||!!roomAt(game.city,game.player));
+  else{audio.clear();audio.environment('shelter',true);}
   if(game.mode!==prior){prior=game.mode;setOverlay(prior);}
   if(game.mode==='playing'){const startDraw=performance.now();if(render.view)render.view.lookAhead=settings.look!=='off';render.shake=settings.shake==='on';render.measure?.(now);render.draw(game,dt);render.monitor?.add('submit',performance.now()-startDraw);render.monitor?.add('frame',realElapsed*1000);}feedTime-=dt;$('feed').style.opacity=feedTime>0?'1':'0';
   base.checkpoint();refreshPack();uiTime+=realElapsed;if(uiTime>=.1&&game.mode==='playing'){uiTime=0;syncBack();updateHud();}if(game.mode==='playing')schedule();
@@ -119,5 +115,5 @@ window.gameSnapshot=()=>({mode:game.mode,player:{...game.player},value:game.valu
 
 // Vite removes the inspection handle from production bundles.
 if(import.meta.env.DEV && new URLSearchParams(location.search).has('qa')){
-  window.raidQA={game,get render(){return render;},updateHud};
+  window.raidQA={game,audio,get render(){return render;},updateHud};
 }

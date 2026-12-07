@@ -1,3 +1,4 @@
+import {emitSound,surfaceAt} from '../audio/events.js';
 import {startTreatment,advanceTreatment} from './treatment.js';
 import {visible} from './perception.js';
 import {groundMotion} from './viewBasis.js';
@@ -23,12 +24,12 @@ export const enemyOutfits={
 export class Game {
   constructor(notify=()=>{}) {this.notify=notify;this.reset();}
   reset(seed,tuning={}){
-    this.sound=null;this.knownRooms=new Set();this.explored={street:new Set(),platform:new Set()};this.impact=null;this.visited=new Set();this.defeats={};this.shots=0;this.seed=seed??crypto.getRandomValues(new Uint32Array(1))[0];this.random=rng(this.seed);this.city=createCity(this.random);activate(this.city,this.seed);this.intel=1;
+    this.audioEvents=[];this.sound=null;this.knownRooms=new Set();this.explored={street:new Set(),platform:new Set()};this.impact=null;this.visited=new Set();this.defeats={};this.shots=0;this.seed=seed??crypto.getRandomValues(new Uint32Array(1))[0];this.random=rng(this.seed);this.city=createCity(this.random);activate(this.city,this.seed);this.intel=1;
     this.player={...SPAWN,hp:100,ammo:30,reserve:120,med:2,angle:0,reload:0,shot:0};
     const counts={};
     this.enemies=this.city.enemies.filter(e=>{
       counts[e.type]=(counts[e.type]||0)+1;return counts[e.type]<=(tuning.count?.[e.type]??Infinity);
-    }).map(e=>({...e,outfit:enemyOutfits[e.type],ammo:e.type==='boss'?5:8,homeX:e.x,homeY:e.y,...ENEMY[e.type],hp:tuning.hp?.[e.type]??ENEMY[e.type].hp,max:tuning.hp?.[e.type]??ENEMY[e.type].hp,attack:(e.y>=63&&e.x<16?10:1)+this.random(),phase:this.random()*6,wind:0}));
+    }).map((e,i)=>({...e,id:e.id??'patrol-'+i,outfit:enemyOutfits[e.type],ammo:e.type==='boss'?5:8,homeX:e.x,homeY:e.y,...ENEMY[e.type],hp:tuning.hp?.[e.type]??ENEMY[e.type].hp,max:tuning.hp?.[e.type]??ENEMY[e.type].hp,attack:(e.y>=63&&e.x<16?10:1)+this.random(),phase:this.random()*6,wind:0}));
     this.equipment={weapon:instance('reed',1,{loaded:30,magazine:[{type:'round',qty:30}]}),armor:null,pack:null,helmet:null};
     this.stats=gear.reed;this.protection=0;this.speed=5.6;
     this.pack=new RaidPack(this);this.pack.sync();this.kills=0;this.left=DURATION;this.mode='ready';this.fx=[];this.extract=0;this.bossDead=false;this.elapsed=0;
@@ -63,7 +64,7 @@ export class Game {
     if(exit){if(this.extract>0)return;if(!this.value){this.notify('背包为空 · 至少带出一件物资');return;}this.extract=3;this.notify('撤离启动 · 留在区域内 3 秒');}
     else this.notify('靠近物资箱或撤离点后再交互');
   }
-  reload(){const p=this.player;if(this.equipment.weapon&&this.mode==='playing'&&p.ammo<this.stats[2]&&p.reserve>0&&!p.reload&&!p.treatment){this.stats=tuned(gear[this.equipment.weapon.type],this.equipment.weapon);p.reloadDuration=this.stats[3];p.reload=this.stats[3];this.notify('正在换弹');}}
+  reload(){const p=this.player;if(this.equipment.weapon&&this.mode==='playing'&&p.ammo<this.stats[2]&&p.reserve>0&&!p.reload&&!p.treatment){this.stats=tuned(gear[this.equipment.weapon.type],this.equipment.weapon);p.reloadDuration=this.stats[3];p.reload=this.stats[3];emitSound(this,p,'reload');this.notify('正在换弹');}}
   heal(){startTreatment(this);}
   target(){const p=this.player;return this.enemies.filter(e=>e.hp>0&&visible(this.city,p,e,Math.min(32,this.stats[4]))).sort((a,b)=>dist(a,p)-dist(b,p))[0];}
   shoot(aim,auto=false){
@@ -76,7 +77,9 @@ export class Game {
     this.equipment.weapon.loaded=p.ammo;this.pack.recordSpent('round',1);p.shot=this.stats[1];const dx=Math.cos(a),dy=Math.sin(a);
     const {distance:reach,enemy:hit,surface}=shotContact(this.city,p,dx,dy,this.stats[4],this.enemies);
     wear(this.equipment.weapon,service.wearPerShot);p.kick=.13;this.shots++;
+    emitSound(this,p,'shot',this.equipment.weapon.type);emitSound(this,p,'casing');
     this.impact={serial:this.shots,layer:p.layer,x:p.x+dx*reach,y:p.y+dy*reach,surface:hit?'actor':surface};
+    emitSound(this,this.impact,'impact');
     this.fx.push({layer:p.layer,kind:'trace',x:p.x,y:p.y,tx:p.x+dx*reach,ty:p.y+dy*reach,life:.11,max:.11,color:'#ffe0a0'});
     if(hit){hit.hp-=hitDamage(this.equipment.weapon.type,this.stats[0],dist(hit,p),this.stats[4],hit);hit.flash=.12;this.fx.push({layer:p.layer,kind:'ring',x:hit.x,y:hit.y,life:.25,max:.25,color:'#ffbc73'});
       if(hit.hp<=0){this.kills++;this.defeats[hit.type]=(this.defeats[hit.type]||0)+1;this.pack.corpse(hit);if(hit.type==='boss')this.bossDead=true;this.notify('敌人倒下 · 可搜索战利品');}}
@@ -95,11 +98,14 @@ export class Game {
     p.shot=Math.max(0,p.shot-dt);
     if(p.reload){p.reload=Math.max(0,p.reload-dt);if(!p.reload){const n=Math.min(this.stats[2]-p.ammo,p.reserve);p.ammo+=n;this.pack.loadAmmo(n);this.equipment.weapon.loaded=p.ammo;}}
     const l=Math.hypot(input.x,input.y);p.moving=l>.02;
+    const oldX=p.x,oldY=p.y;
     if(l>.02){const sx=input.x/Math.max(1,l),sy=input.y/Math.max(1,l),{x:dx,y:dy}=groundMotion(sx,sy);const speed=p.treatment?this.speed*.65:this.speed;move(this.city,p,dx*speed*dt,dy*speed*dt);if(input.inputMode!=='desktop'&&!input.fire)p.angle=Math.atan2(dy,dx);}
+    p.strideDistance=(p.strideDistance||0)+Math.hypot(p.x-oldX,p.y-oldY);
+    if(p.strideDistance>=1.5){p.strideDistance%=1.5;emitSound(this,p,'step',surfaceAt(this.city,p));}
     if(input.aim&&!this.pack.panel)p.angle=Math.atan2(input.aim.y-p.y,input.aim.x-p.x);
     p.aimAngle=p.angle;if(input.fire)this.shoot(input.aim,input.auto);
     advanceEnemies(this,dt);
-    if(p.hp<hpBefore){p.flash=.22;wear(this.equipment.armor,(hpBefore-p.hp)*service.wearPerDamage);wear(this.equipment.helmet,(hpBefore-p.hp)*service.wearPerDamage*.3);refreshEquipment(this);}
+    if(p.hp<hpBefore){emitSound(this,p,'hit');p.flash=.22;wear(this.equipment.armor,(hpBefore-p.hp)*service.wearPerDamage);wear(this.equipment.helmet,(hpBefore-p.hp)*service.wearPerDamage*.3);refreshEquipment(this);}
     advanceTreatment(this,dt,input.fire||p.hp<hpBefore);
     this.pack.discover(dt);this.pack.tick(dt,input,p.hp<hpBefore);
     if(this.extract>0){if(!this.near().exit){this.extract=0;this.notify('撤离已取消 · 离开了撤离区');}else{this.extract-=dt;if(this.extract<=0){this.mode='win';this.extract=0;}}}

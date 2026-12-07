@@ -30,7 +30,7 @@ export function mountInventory(game,audio){
  function pick(id){const p=game.pack,i=p.search?.contents.find(o=>o.id===id);if(!i)return;
   if(!p.take(id)){message('背包没有足够的连续空格');return;}
   const d=items[i.type];message('已拾取 · '+rarity[d.tier]+'　'+d.name,d.tier);
-  audio?.tone(d.tier>=3?790:430,.09,'sine',.04);if(d.tier>=3)setTimeout(()=>audio?.tone(1030,.13,'sine',.035),85);
+  audio?.ui(d.tier>=3);
  }
  function position(target,id){
   const gridEl=target.closest('[data-grid]');if(!gridEl)return;

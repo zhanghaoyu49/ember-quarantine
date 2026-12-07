@@ -1,6 +1,7 @@
 import {roomAt} from '../world/fixtures.js';
 import {layerOf} from '../world/transit.js';
 import {shotContact} from './shotContact.js';
+import {emitSound,surfaceAt} from '../audio/events.js';
 import {heading} from './viewBasis.js';
 
 export function visible(city,observer,object,range=32){
@@ -17,6 +18,7 @@ export function recordExploration(game){
 export function soundCue(game,e,type){
  const p=game.player,dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy),reach=type==='shot'?26:9;
  if(layerOf(e)!==layerOf(p)||d>reach)return;
+ emitSound(game,e,type,type==='shot'?e.outfit?.weapon||'reed':game.city?surfaceAt(game.city,e):'asphalt');
  const t=game.elapsed;
  if(game.sound?.type==='shot'&&type==='step'&&t-game.sound.time<.85)return;
  const side=dx*Math.cos(heading)-dy*Math.sin(heading),down=dx*Math.sin(heading)+dy*Math.cos(heading);

@@ -1,0 +1,403 @@
+{
+  "author": "Ember Quarantine project",
+  "source": "art/soundbank.py · original procedural synthesis",
+  "license": "CC0-1.0",
+  "samples": [
+    {
+      "file": "south.mp3",
+      "event": "ambience",
+      "content": "风与发电机、帆布",
+      "bytes": 48657
+    },
+    {
+      "file": "market.mp3",
+      "event": "ambience",
+      "content": "雨棚滴水与灯牌电流",
+      "bytes": 48657
+    },
+    {
+      "file": "metro.mp3",
+      "event": "ambience",
+      "content": "通风与管道滴水",
+      "bytes": 48657
+    },
+    {
+      "file": "medical.mp3",
+      "event": "ambience",
+      "content": "诊区低频设备",
+      "bytes": 48657
+    },
+    {
+      "file": "homes.mp3",
+      "event": "ambience",
+      "content": "树叶与穿堂风",
+      "bytes": 48657
+    },
+    {
+      "file": "freight.mp3",
+      "event": "ambience",
+      "content": "河风与吊链共鸣",
+      "bytes": 48657
+    },
+    {
+      "file": "shelter.mp3",
+      "event": "ambience",
+      "content": "排风与设备底噪",
+      "bytes": 48657
+    },
+    {
+      "file": "platform.mp3",
+      "event": "ambience",
+      "content": "深层井道共振",
+      "bytes": 48657
+    },
+    {
+      "file": "asphalt-0.wav",
+      "event": "step",
+      "content": "asphalt",
+      "bytes": 14156
+    },
+    {
+      "file": "asphalt-1.wav",
+      "event": "step",
+      "content": "asphalt",
+      "bytes": 14156
+    },
+    {
+      "file": "asphalt-2.wav",
+      "event": "step",
+      "content": "asphalt",
+      "bytes": 14156
+    },
+    {
+      "file": "asphalt-3.wav",
+      "event": "step",
+      "content": "asphalt",
+      "bytes": 14156
+    },
+    {
+      "file": "tile-0.wav",
+      "event": "step",
+      "content": "tile",
+      "bytes": 14156
+    },
+    {
+      "file": "tile-1.wav",
+      "event": "step",
+      "content": "tile",
+      "bytes": 14156
+    },
+    {
+      "file": "tile-2.wav",
+      "event": "step",
+      "content": "tile",
+      "bytes": 14156
+    },
+    {
+      "file": "tile-3.wav",
+      "event": "step",
+      "content": "tile",
+      "bytes": 14156
+    },
+    {
+      "file": "metal-0.wav",
+      "event": "step",
+      "content": "metal",
+      "bytes": 14156
+    },
+    {
+      "file": "metal-1.wav",
+      "event": "step",
+      "content": "metal",
+      "bytes": 14156
+    },
+    {
+      "file": "metal-2.wav",
+      "event": "step",
+      "content": "metal",
+      "bytes": 14156
+    },
+    {
+      "file": "metal-3.wav",
+      "event": "step",
+      "content": "metal",
+      "bytes": 14156
+    },
+    {
+      "file": "wood-0.wav",
+      "event": "step",
+      "content": "wood",
+      "bytes": 14156
+    },
+    {
+      "file": "wood-1.wav",
+      "event": "step",
+      "content": "wood",
+      "bytes": 14156
+    },
+    {
+      "file": "wood-2.wav",
+      "event": "step",
+      "content": "wood",
+      "bytes": 14156
+    },
+    {
+      "file": "wood-3.wav",
+      "event": "step",
+      "content": "wood",
+      "bytes": 14156
+    },
+    {
+      "file": "gravel-0.wav",
+      "event": "step",
+      "content": "gravel",
+      "bytes": 14156
+    },
+    {
+      "file": "gravel-1.wav",
+      "event": "step",
+      "content": "gravel",
+      "bytes": 14156
+    },
+    {
+      "file": "gravel-2.wav",
+      "event": "step",
+      "content": "gravel",
+      "bytes": 14156
+    },
+    {
+      "file": "gravel-3.wav",
+      "event": "step",
+      "content": "gravel",
+      "bytes": 14156
+    },
+    {
+      "file": "water-0.wav",
+      "event": "step",
+      "content": "water",
+      "bytes": 14156
+    },
+    {
+      "file": "water-1.wav",
+      "event": "step",
+      "content": "water",
+      "bytes": 14156
+    },
+    {
+      "file": "water-2.wav",
+      "event": "step",
+      "content": "water",
+      "bytes": 14156
+    },
+    {
+      "file": "water-3.wav",
+      "event": "step",
+      "content": "water",
+      "bytes": 14156
+    },
+    {
+      "file": "reed-0.wav",
+      "event": "shot",
+      "content": "reed",
+      "bytes": 20330
+    },
+    {
+      "file": "reed-1.wav",
+      "event": "shot",
+      "content": "reed",
+      "bytes": 20330
+    },
+    {
+      "file": "reed-2.wav",
+      "event": "shot",
+      "content": "reed",
+      "bytes": 20330
+    },
+    {
+      "file": "pulse-0.wav",
+      "event": "shot",
+      "content": "pulse",
+      "bytes": 20330
+    },
+    {
+      "file": "pulse-1.wav",
+      "event": "shot",
+      "content": "pulse",
+      "bytes": 20330
+    },
+    {
+      "file": "pulse-2.wav",
+      "event": "shot",
+      "content": "pulse",
+      "bytes": 20330
+    },
+    {
+      "file": "larch-0.wav",
+      "event": "shot",
+      "content": "larch",
+      "bytes": 20330
+    },
+    {
+      "file": "larch-1.wav",
+      "event": "shot",
+      "content": "larch",
+      "bytes": 20330
+    },
+    {
+      "file": "larch-2.wav",
+      "event": "shot",
+      "content": "larch",
+      "bytes": 20330
+    },
+    {
+      "file": "kiln-0.wav",
+      "event": "shot",
+      "content": "kiln",
+      "bytes": 20330
+    },
+    {
+      "file": "kiln-1.wav",
+      "event": "shot",
+      "content": "kiln",
+      "bytes": 20330
+    },
+    {
+      "file": "kiln-2.wav",
+      "event": "shot",
+      "content": "kiln",
+      "bytes": 20330
+    },
+    {
+      "file": "orbit-0.wav",
+      "event": "shot",
+      "content": "orbit",
+      "bytes": 20330
+    },
+    {
+      "file": "orbit-1.wav",
+      "event": "shot",
+      "content": "orbit",
+      "bytes": 20330
+    },
+    {
+      "file": "orbit-2.wav",
+      "event": "shot",
+      "content": "orbit",
+      "bytes": 20330
+    },
+    {
+      "file": "zenith-0.wav",
+      "event": "shot",
+      "content": "zenith",
+      "bytes": 20330
+    },
+    {
+      "file": "zenith-1.wav",
+      "event": "shot",
+      "content": "zenith",
+      "bytes": 20330
+    },
+    {
+      "file": "zenith-2.wav",
+      "event": "shot",
+      "content": "zenith",
+      "bytes": 20330
+    },
+    {
+      "file": "reload-0.wav",
+      "event": "effect",
+      "content": "reload",
+      "bytes": 12832
+    },
+    {
+      "file": "reload-1.wav",
+      "event": "effect",
+      "content": "reload",
+      "bytes": 12832
+    },
+    {
+      "file": "casing-0.wav",
+      "event": "effect",
+      "content": "casing",
+      "bytes": 12832
+    },
+    {
+      "file": "casing-1.wav",
+      "event": "effect",
+      "content": "casing",
+      "bytes": 12832
+    },
+    {
+      "file": "impact-0.wav",
+      "event": "effect",
+      "content": "impact",
+      "bytes": 12832
+    },
+    {
+      "file": "impact-1.wav",
+      "event": "effect",
+      "content": "impact",
+      "bytes": 12832
+    },
+    {
+      "file": "hit-0.wav",
+      "event": "effect",
+      "content": "hit",
+      "bytes": 12832
+    },
+    {
+      "file": "hit-1.wav",
+      "event": "effect",
+      "content": "hit",
+      "bytes": 12832
+    },
+    {
+      "file": "medical-0.wav",
+      "event": "effect",
+      "content": "medical",
+      "bytes": 12832
+    },
+    {
+      "file": "medical-1.wav",
+      "event": "effect",
+      "content": "medical",
+      "bytes": 12832
+    },
+    {
+      "file": "gear-0.wav",
+      "event": "effect",
+      "content": "gear",
+      "bytes": 12832
+    },
+    {
+      "file": "gear-1.wav",
+      "event": "effect",
+      "content": "gear",
+      "bytes": 12832
+    },
+    {
+      "file": "ui-0.wav",
+      "event": "effect",
+      "content": "ui",
+      "bytes": 12832
+    },
+    {
+      "file": "ui-1.wav",
+      "event": "effect",
+      "content": "ui",
+      "bytes": 12832
+    },
+    {
+      "file": "rare-0.wav",
+      "event": "effect",
+      "content": "rare",
+      "bytes": 12832
+    },
+    {
+      "file": "rare-1.wav",
+      "event": "effect",
+      "content": "rare",
+      "bytes": 12832
+    }
+  ]
+}
