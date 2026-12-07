@@ -1,0 +1,9 @@
+#base-hud{position:absolute;inset:0;z-index:3;pointer-events:none}
+#base-hud header{position:absolute;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));display:flex;gap:8px;align-items:center;background:#12242ae8;padding:6px 8px;border-left:3px solid #d2a96b}
+#base-hud button{pointer-events:auto;min-width:44px;min-height:44px;background:#203439;color:#e6d9b8;border:1px solid #718b83;padding:5px 12px}
+#base-action{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));border-radius:6px}
+#base-action:disabled{opacity:.68}
+.inside-base :is(.top,.mission,.mapbox,.hud,.actions,.desktop-help,#prompt,#feed,#sound-cue,#bag-toggle,#recover-view){display:none!important}
+.inside-base .touch{z-index:4}.inside-base #world{cursor:default}
+#mix-settings{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}#mix-settings label{display:grid;font-size:.8rem}#mix-settings input{min-width:0;width:100%}
+@media(max-width:520px){#base-hud header{gap:3px;font-size:12px;max-width:96vw}#base-hud button{padding:4px 8px}}

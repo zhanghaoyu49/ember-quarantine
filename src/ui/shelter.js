@@ -20,7 +20,7 @@ const sections={home:'安全屋',stock:'仓库',plan:'出击配装',shop:'商人
 const money=n=>'¥'+Math.round(n).toLocaleString();
 const btn=(key,label,attrs='')=>'<button data-op="'+key+'" '+attrs+'>'+label+'</button>';
 const option=(v,label,sel)=>'<option value="'+v+'" '+(v===sel?'selected':'')+'>'+label+'</option>';
-export function shelter(game,launch){
+export function shelter(game,launch,visit){
  const host=document.querySelector('#shelter');
  let tab='home',status='',activeId=null,lastSafe='',busy=false;
  function current(){return readSave(localStorage);}
@@ -70,7 +70,7 @@ export function shelter(game,launch){
   }else if(tab==='report'&&s.last){content=reportView(s);
   }
   host.dataset.tab=tab;
-  const links=Object.entries(sections).map(([k,v])=>btn(k,v,'aria-current="'+(k===tab)+'"')).join('')+(s.last?btn('report','行动记录'):'');
+  const links=Object.entries(sections).map(([k,v])=>btn(k,v,'aria-current="'+(k===tab)+'"')).join('')+(tab!=='home'&&tab!=='report'?btn('visit','进入基地'):'')+(s.last?btn('report','行动记录'):'');
   const menuButton=phone.matches?btn('menu',sections[tab]||'行动记录','id="shelter-menu-toggle" aria-label="避难所导航" aria-controls="shelter-menu" aria-expanded="'+menuOpen+'"'):'';
   const backdrop=menuOpen?btn('dismiss-menu','','class="menu-backdrop" tabindex="-1" aria-label="关闭导航"'):'';
   patch(host,'<div class="shelter-shell"><header><strong class="wordmark"><i></i>余烬封锁区</strong>'+menuButton+backdrop+'<nav id="shelter-menu" aria-label="避难所" '+(phone.matches&&!menuOpen?'hidden':'')+'>'+links+(phone.matches?displaySettings():'')+'</nav><div class="accounts"><span><small>可用现金</small><b id="cash">'+money(s.cash)+'</b></span><span><small>仓库估值</small><b>'+money(total(s.stock))+'</b></span></div></header><main '+(menuOpen?'inert':'')+'>'+content+'</main><output role="status">'+status+'</output></div>');
@@ -98,6 +98,7 @@ export function shelter(game,launch){
    if(cell&&stock.u.id){await action(s=>stock.move(s,stock.u.id,Number(cell.dataset.cell)));return;}
   }
   const t=e.target.closest('[data-op]');if(!t||busy)return;const op=t.dataset.op;
+  if(op==='visit'){if(current().active){status='请先结算中断的行动';draw();return;}if(visit(current()))host.hidden=true;else{status='三维基地需要 WebGL，可继续使用设施快捷菜单';draw();}return;}
   if(op==='menu'){if(menuOpen)closeMenu();else{menuOpen=true;draw();}return;}
   if(op==='dismiss-menu'){closeMenu();return;}
   if(op==='back-grid'){host.querySelector('.stock-surface').scrollIntoView({block:'start'});return;}
@@ -144,7 +145,7 @@ export function shelter(game,launch){
    b.onclick=()=>{if(window.confirm('保留当前故障档副本，并恢复迁移前的资产？')){recoverBackup(localStorage);location.reload();}};}
  });
  window.addEventListener('storage',()=>{if(!host.hidden)draw();});
- return {finish,checkpoint,back,backAvailable:()=>!host.hidden&&(menuOpen||tab!=='home'||confirmLoss)};
+ return {open(to,key){host.hidden=false;if(key)station=key;navigate(to);},finish,checkpoint,back,backAvailable:()=>!host.hidden&&(menuOpen||tab!=='home'||confirmLoss)};
 }
 import {grid,transfer} from '../raid/inventory.js';
 function makePocket(s){return {...grid(s.levels.security,1,true),items:s.pocket};}

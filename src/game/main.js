@@ -1,3 +1,6 @@
+import {SceneManager} from '../base/sceneManager.js';
+import {stationAt} from '../base/layout.js';
+import '../ui/styles/base.css';
 import {FrameClock} from './frameClock.js';
 import {roomAt} from '../world/fixtures.js';
 import {regionAt,regions} from '../world/districts.js';
@@ -19,15 +22,16 @@ const audio=new AudioManager();audio.settings($('mix-settings'));
 let feedTime=0;
 const game=new Game(msg=>{$('feed').textContent=msg;feedTime=3;if(msg.startsWith('获得'))audio.ui();});
 let render=null;
+const scenes=new SceneManager();
 const clock=new FrameClock();
 let scheduled=false;
 function schedule(){if(!scheduled&&!document.hidden){scheduled=true;requestAnimationFrame(frame);}}
-document.addEventListener('visibilitychange',()=>{clock.reset();last=performance.now();if(!document.hidden&&game.mode==='playing')schedule();});
+document.addEventListener('visibilitychange',()=>{clock.reset();last=performance.now();if(!document.hidden&&['base','playing'].includes(game.mode))schedule();});
 const quality=$('quality');
 
 quality.onchange=()=>render?.setQuality?.(quality.value);
 const settings=controlSettings();
-const input=createInput({unproject:(x,y)=>render?.unproject(x,y)},game,settings);
+const input=createInput({unproject:(x,y)=>scenes.active?scenes.aim(x,y):render?.unproject(x,y)},game,settings,()=>scenes.active?openStation():game.interact());
 const refreshPack=mountInventory(game,audio);
 game.onEquipmentChanged=()=>{emitSound(game,game.player,'gear');input.reset();updateHud();};
 let prior='ready',last=performance.now(),uiTime=0;
@@ -37,7 +41,19 @@ function setOverlay(mode){
   if(mode==='paused'){$('headline').innerHTML='行动<span>暂停</span>';$('sub').textContent='战场时间已冻结';$('bodycopy').textContent='继续行动，或调整设备方向后返回战场。';$('resume').innerHTML='继续行动 <span>↗</span>';}
 
 }
-const base=shelter(game,kit=>{audio.clear();audio.init();render??=createRenderer($('world'),$('map'));quality.disabled=!render.setQuality;render.setQuality?.(quality.value);schedule();game.start(import.meta.env.DEV?window.raidQA?.seed:undefined,kit,import.meta.env.DEV?window.raidQA?.tuning:undefined);render.cam={x:game.player.x,y:game.player.y};last=performance.now();prior='playing';setOverlay('playing');});
+function ensureRenderer(){render??=createRenderer($('world'),$('map'));return render;}
+function baseHud(on){$('base-hud').hidden=!on;document.body.classList.toggle('inside-base',on);}
+function visit(save){
+ audio.init();if(!scenes.enter(ensureRenderer(),save))return false;
+ input.reset();clock.reset();game.mode='base';baseHud(true);last=performance.now();audio.environment('shelter',true);schedule();return true;
+}
+function openMenu(page='home',station){
+ scenes.leave();baseHud(false);input.reset();game.mode='ready';base.open(page,station);
+}
+function openStation(){const b=stationAt(scenes.p);if(b)openMenu(b.page,b.id);}
+$('base-menu').onclick=()=>openMenu();$('base-action').onclick=openStation;
+$('base-map').onclick=()=>{scenes.overview=!scenes.overview;$('base-map').textContent=scenes.overview?'跟随':'全景';};
+const base=shelter(game,kit=>{scenes.leave(true);baseHud(false);audio.clear();audio.init();ensureRenderer();quality.disabled=!render.setQuality;render.setQuality?.(quality.value);schedule();game.start(import.meta.env.DEV?window.raidQA?.seed:undefined,kit,import.meta.env.DEV?window.raidQA?.tuning:undefined);render.cam={x:game.player.x,y:game.player.y};last=performance.now();prior='playing';setOverlay('playing');},visit);
 $('resume').onclick=()=>{schedule();game.mode='playing';last=performance.now();prior='playing';setOverlay('playing');};
 $('landscape').onclick=async()=>{
   const hint=$('rotate-hint');
@@ -53,6 +69,7 @@ const mapBox=document.querySelector('.mapbox');
 function toggleMap(){if(game.mode==='playing'){mapBox.classList.toggle('expanded');mapBox.setAttribute('aria-expanded',String(mapBox.classList.contains('expanded')));render?.minimap(game);}}
 mapBox.onclick=toggleMap;mapBox.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.stopPropagation();e.preventDefault();toggleMap();}};
 function back(){
+  if(scenes.active){openMenu();return true;}
   if(mapBox.classList.contains('expanded')){toggleMap();return true;}
   if(base.back())return true;
   if(game.pack.panel){game.pack.close();return true;}
@@ -64,7 +81,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&back()){e.preventDefa
 let armBack=false,removingBackEntry=false;
 function syncBack(){
  if(removingBackEntry||((game.mode==='win'||game.mode==='lose')&&$('shelter').hidden))return;
- const active=base.backAvailable()||game.mode==='playing'||game.mode==='paused';
+ const active=scenes.active||base.backAvailable()||game.mode==='playing'||game.mode==='paused';
  if(active&&!armBack){if(!history.state?.eqPanel)history.pushState({eqPanel:true},'');armBack=true;}
  else if(!active&&armBack){armBack=false;if(history.state?.eqPanel){removingBackEntry=true;history.back();}}
 }
@@ -100,6 +117,11 @@ function frame(now){
   const elapsed=Math.min(.25,realElapsed);
   const dt=Math.min(.05,elapsed);
   last=now;
+  if(scenes.active){
+   const b=scenes.step(input(),Math.min(.1,realElapsed));
+   const action=$('base-action');action.disabled=!b;action.textContent=b?(b.id==='launch'?'出击配装':b.title)+' · 交互':'靠近设施可交互';
+   syncBack();schedule();return;
+  }
   const controls=input();
   clock.advance(game,realElapsed,controls);
   render?.monitor?.add('logic',performance.now()-begin);
@@ -115,5 +137,5 @@ window.gameSnapshot=()=>({mode:game.mode,player:{...game.player},value:game.valu
 
 // Vite removes the inspection handle from production bundles.
 if(import.meta.env.DEV && new URLSearchParams(location.search).has('qa')){
-  window.raidQA={game,audio,get render(){return render;},updateHud};
+  window.raidQA={game,audio,scenes,get render(){return render;},updateHud};
 }
