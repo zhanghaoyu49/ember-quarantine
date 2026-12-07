@@ -1,3 +1,4 @@
+import {streetSection,paintStreetDetails} from './streetscape.js';
 import {channel,bridges,riverY,roads,places,districts,viaduct,cordon} from './geography.js';
 export function trace(c,points){
  c.beginPath();for(const [i,[x,y]] of points.entries())i?c.lineTo(x,y):c.moveTo(x,y);
@@ -29,7 +30,7 @@ function laneMarks(c){
   }
  }
 }
-export function paintGround(c,detail=false){
+export function paintGround(c,detail=false,city){
  c.save();c.lineJoin='round';c.lineCap='butt';
  for(const [kind,x,y,w,d] of places){
   c.fillStyle=paving[kind];c.fillRect(x,y,w,d);
@@ -41,16 +42,45 @@ export function paintGround(c,detail=false){
     for(let u=x+(Math.round((z-y)/base)%2)*base;u<x+w;u+=base*2)stroke(c,[[u,z],[u,z+base]],.055,'#39464338');
    }c.restore();
   }
-  if(detail&&kind==='parking'){
+  if(detail&&kind==='parking'&&!city){
    for(let px=x+1;px<x+w-2;px+=2.6)stroke(c,[[px,y+1],[px,y+5],[px+2.5,y+5]],.1,'#939d92');
   }else if(detail&&kind==='park'){
    stroke(c,[[x,y+d*.75],[x+w*.45,y+d*.45],[x+w,y+d*.55]],1.4,'#868477');
   }
  }
- // Draw every shoulder first, then every carriageway: no curbs across intersections.
- for(const [width,points] of roads)stroke(c,points,width+(width>=5?.9:.42),'#747d77');
- for(const [width,points] of roads)stroke(c,points,width,'#414c50');
- if(detail)laneMarks(c);
+ if(detail&&city){
+  // Actual parked cars define the orientation and footprint of their bays.
+  c.strokeStyle='#979b8a';c.lineWidth=.09;
+  for(const p of city.props.filter(p=>p.kind==='car')){
+   c.save();c.translate(p.x,p.y);c.rotate(-p.rot*Math.PI/2);
+   trace(c,[[-1.22,2],[-1.22,-2],[1.22,-2],[1.22,2]]);c.stroke();c.restore();
+  }
+ }
+ c.save();
+ const buildings=city?.buildings||[];
+ if(buildings.length){
+  c.beginPath();c.rect(-1,-1,254,254);
+  // Union the footprints as strips; adjacent wings must not create even-odd holes.
+  const edges=[...new Set(buildings.flatMap(b=>[b.x,b.x+b.w]))].sort((a,b)=>a-b);
+  for(let i=1;i<edges.length;i++){
+   const left=edges[i-1],right=edges[i],mid=(left+right)/2;
+   const spans=buildings.filter(b=>b.x<mid&&mid<b.x+b.w).sort((a,b)=>a.y-b.y);
+   let top=0,bottom=-1;
+   for(const b of spans){
+    if(b.y>bottom){if(bottom>top)c.rect(left,top,right-left,bottom-top);top=b.y;}
+    bottom=Math.max(bottom,b.y+b.d);
+   }
+   if(bottom>top)c.rect(left,top,right-left,bottom-top);
+  }
+  c.clip('evenodd');
+ }
+ // Paint minor streets first in each pass so an alley never interrupts an arterial.
+ const ordered=roads.slice().sort((a,b)=>a[0]-b[0]);
+ for(const [width,p] of ordered)stroke(c,p,width+2*streetSection(width).walk,'#798079');
+ for(const [width,p] of ordered)stroke(c,p,width+.13,'#969a8f');
+ for(const [width,p] of ordered)stroke(c,p,width,streetSection(width).surface);
+ if(detail){laneMarks(c);paintStreetDetails(c,buildings);}
+ c.restore();
  const bank=offset=>channel.map(([x,y])=>[x,y+offset]);
  const strip=(a,b,color)=>{trace(c,[...bank(a),...bank(b).reverse()]);c.closePath();c.fillStyle=color;c.fill();};
  strip(-7,7,'#64746f');strip(-5,5,'#264e5b');

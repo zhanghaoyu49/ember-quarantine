@@ -14,7 +14,7 @@ export function atlasBase(canvas,city,layer,expanded,intel){
   c.fillStyle='#758b86';for(const p of platforms)c.fillRect(p.x,p.y,p.w,p.d);
   c.fillStyle='#394b50';for(const p of undergroundObstacles)c.fillRect(p.x,p.y,p.w,p.d);
  }else{
-  districtBase(c,id=>regions[id].color+'25');paintGround(c);
+  districtBase(c,id=>regions[id].color+'25');paintGround(c,false,city);
   for(const b of city.buildings){
    c.fillStyle=b.recess||b.interior?'#8b9c85':'#6a7776';c.fillRect(b.x,b.y,b.w,b.d);
    if(b.recess){c.fillStyle='#697875';c.fillRect(b.x,b.y,b.w,b.d-b.recess);}

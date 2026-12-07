@@ -78,7 +78,7 @@ export function fitTower(group){
 export function streetSurface(city){
   const c=document.createElement('canvas');c.width=c.height=3072;
   const ctx=c.getContext('2d'),s=c.width/SIZE,r=rng(243);
-  ctx.scale(s,s);paintGround(ctx,true);
+  ctx.scale(s,s);paintGround(ctx,true,city);
   for(const b of city.buildings){
     for(let n=0;n<8;n++){
       const x=b.x+b.w*r(),z=b.y+b.d+r()*1.25;
@@ -100,7 +100,6 @@ export function streetSurface(city){
   ctx.fillStyle='rgba(200,167,104,.7)';
   ctx.save();ctx.translate(0,168);
   for(let z=64;z<84;z+=1.5)for(const x of [4.3,11.8])ctx.fillRect(x,z,.11,.96);
-  for(let x=4.4;x<11.5;x+=.75)ctx.fillRect(x,67.6,.34,.84);
   ctx.save();ctx.translate(5.2,80);ctx.fillStyle='rgba(223,206,152,.72)';
   ctx.font='bold 1.1px sans-serif';ctx.fillText('SOUTH  /  07',0,0);ctx.restore();
   for(let i=0;i<480;i++){

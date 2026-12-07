@@ -16,7 +16,6 @@ function spill(g,x,y,r,color){const grad=g.createRadialGradient(x,y,.12,x,y,r);g
 export function districtDecals(city,tunnel){
  const market=sheet(22,12,g=>{
   for(const x of [3,7,11,16]){spill(g,x,3,3.4,'#ec934d88');stripe(g,x-1.7,3.9,3.4,.085,'#e9b477');}
-  for(let x=6;x<16;x+=1.1)stripe(g,x,8,.53,2.3,'#dbd1b48f');
   ink(g,'夜 市',8,6.4,1.1,'#ecc194bb');
  });
  market.position.set(106,.19,171);city.add(market);
