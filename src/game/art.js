@@ -1,3 +1,4 @@
+import {pitchedSection} from '../world/roofSections.js';
 import {regionAt} from '../world/districts.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -70,15 +71,30 @@ export function label(text,color='#c9e5df',width=256){
 }
 export function buildingAsset(b){
   const d=DISTRICTS[districtAt(b.x,b.y)],r=rng(91+b.id*87),a=new Batch();
-  const wall=mat(d.wall),trim=mat(d.trim),roof=mat(d.roof),glass=mat(d.glass,.25,.15),lit=mat(d.glow,.7,0,1.2),w=b.w,h=b.h,z=b.d;
+  const wall=mat(d.wall),trim=mat(d.trim),roof=mat(d.roof),glass=mat(d.glass,.25,0),lit=mat(d.glow,.7,0,1.2),w=b.w,h=b.h,z=b.d;
   a.box(w/2,0,z/2,w,h,z,wall);a.box(w/2,0,z/2,w+.22,.28,z+.22,trim);a.box(w/2,h-.14,z/2,w+.25,.28,z+.25,roof);
-  for(let k=1.15;k<h-.35;k+=1.35){a.box(w/2,k-.15,z+.035,w,.12,.14,trim);a.box(w+.035,k-.15,z/2,.14,.12,z,trim);
-    for(let x=.68;x<w-.4;x+=1.15){a.box(x,k,z+.045,.85,.74,.13,trim);a.box(x,k+.08,z+.12,.67,.56,.035,r()<.13?lit:glass);a.box(x,k+.08,z+.15,.045,.56,.06,trim);}
-    for(let y=.68;y<z-.4;y+=1.15){a.box(w+.045,k,y,.13,.74,.85,trim);a.box(w+.12,k+.08,y,.035,.56,.67,r()<.11?lit:glass);}}
+  const bay=b.style==='residential'?2.15:1.62;
+  for(let k=1.15;k<h-.35;k+=1.8){a.box(w/2,k-.15,z+.035,w,.12,.14,trim);a.box(w+.035,k-.15,z/2,.14,.12,z,trim);
+    for(let x=.68;x<w-.4;x+=bay){a.box(x,k,z+.045,.85,.74,.13,trim);a.box(x,k+.08,z+.12,.67,.56,.035,r()<.13?lit:glass);a.box(x,k+.08,z+.15,.045,.56,.06,trim);}
+    for(let y=.68;y<z-.4;y+=bay){a.box(w+.045,k,y,.13,.74,.85,trim);a.box(w+.12,k+.08,y,.035,.56,.67,r()<.11?lit:glass);}}
   for(let x=0;x<=w+.01;x+=Math.max(2,w/4))a.box(x,0,z+.09,.16,h,.22,trim);
   for(let y=0;y<=z+.01;y+=Math.max(2,z/4))a.box(w+.09,0,y,.22,h,.16,trim);
-  for(const y of [.12,z-.12])a.box(w/2,h,y,w,.38,.18,trim);for(const x of [.12,w-.12])a.box(x,h,z/2,.18,.38,z,trim);
-  a.box(1.5,h,.9,1.7,.9,1.2,roof);a.box(1.5,h+.91,.9,1.82,.1,1.32,trim);a.box(w-1.6,h,z-1.4,1.4,.65,1.15,trim);for(let k=0;k<4;k++)a.box(w-2.05+k*.3,h+.66,z-1.4,.12,.04,1,wall);
+  if(b.style==='residential'&&h<5.5){
+    const rise=Math.min(1.48,z*.18),tiles=mat(b.id%3===0?0x825e50:0x655b52);
+    a.part(pitchedSection,w/2,h,z/2,w+.26,rise,z+.24,tiles);
+    a.box(w/2,h+rise-.04,z/2,w+.3,.1,.15,roof);
+    for(const edge of [0,z])a.box(w/2,h-.03,edge,w+.28,.13,.15,trim);
+    a.box(w-.25,.1,z+.09,.12,h-.08,.13,trim);
+  }else{
+    for(const y of [.12,z-.12])a.box(w/2,h,y,w,.29,.18,trim);
+    for(const x of [.12,w-.12])a.box(x,h,z/2,.18,.29,z,trim);
+    // One service bay per street frontage; attached wings share their plant.
+    if(b.uid===b.site){
+      const x=w*.27,y=z*.35;
+      a.box(x,h,y,1.84,.16,1.36,trim);a.box(x,h+.16,y,1.66,.61,1.18,roof);
+      for(let k=-2;k<=2;k++)a.box(x+k*.26,h+.77,y,.1,.04,.94,wall);
+    }
+  }
   if(d===DISTRICTS.commercial){a.box(w/2,.3,z+.22,w-.5,.9,.14,glass);a.box(w/2,1.35,z+.6,w+.4,.13,1.3,trim);a.box(w/2,1.49,z+1.2,w+.35,.1,.08,lit);a.box(w-.6,2,z+.27,.75,2.9,.22,lit);}
   else if(d===DISTRICTS.freight){for(let x=1;x<w;x+=1.05)a.box(x,0,z+.08,.11,h,.12,trim);a.box(w*.5,.1,z+.1,w*.55,2.4,.2,trim);for(let k=0;k<7;k++)a.box(w*.5,.2+k*.32,z+.24,w*.54,.055,.06,roof);}
   else{a.box(w*.5,.02,z+.15,2.1,2.25,.15,glass);a.box(w*.5,2.25,z+.55,3.2,.18,1.3,trim);}

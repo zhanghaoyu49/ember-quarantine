@@ -1,9 +1,10 @@
+import {northlightSection} from '../world/roofSections.js';
 import { Batch,mat,label } from './art.js';
 import { rng } from './config.js';
 export function landmarkBuilding(b){
   if(!['station','hotel','warehouse','barracks','market','office'].includes(b.style))return null;
   const a=new Batch(),r=rng(31+b.id*179),w=b.w,d=b.d,h=b.h;
-  const concrete=mat(0x7a8481),dark=mat(0x303e42),steel=mat(0x586b70,.48,.35),glass=mat(0x26424b,.24,.28),warm=mat(0xffc779,.65,0,.9),teal=mat(0x63ddcd,.62,0,1.15);
+  const concrete=mat(0x7a8481),dark=mat(0x303e42),steel=mat(0x586b70,.48,.35),glass=mat(0x26424b,.24,0),warm=mat(0xffc779,.65,0,.9),teal=mat(0x63ddcd,.62,0,1.15);
   const tags=[];
   function sign(text,x,y,z,color='#b7e4d6',width=2.5){
     const s=label(text,color,256);s.position.set(x,y,z);s.scale.set(width,.52,1);s.material.depthTest=true;tags.push(s);
@@ -31,7 +32,12 @@ export function landmarkBuilding(b){
     sign('夜航 HOTEL',w/2,3.02,d+.7,'#f3b8d8',2.9);
   }else if(b.style==='warehouse'){
     const rust=mat(0x796554),roof=mat(0x4d5b5c,.8,.15);a.box(w/2,0,d/2,w,h*.72,d,rust);a.box(w/2,h*.72,d/2,w+.16,.16,d+.16,roof);
-    for(let k=0;k<3;k++){const z=(k+.5)*d/3;for(let s=0;s<5;s++)a.box(w/2,h*.88-s*.10,z-d/6+(s+.5)*d/15,w+.12,.12,d/15+.03,roof);a.box(w/2,h*.74,z-d/6+.03,w,.65,.09,glass);}
+    const bays=Math.max(1,Math.round(d/4)),depth=d/bays,rise=Math.min(1.3,h*.26);
+    for(let k=0;k<bays;k++){
+      const z=k*depth;
+      a.part(northlightSection,w/2,h*.72+.14,z+depth/2,w+.18,rise,depth,roof);
+      a.box(w/2,h*.72+.2,z-.016,w*.91,rise*.75,.046,glass);
+    }
     for(let x=.3;x<w;x+=.95)a.box(x,.18,d+.04,.12,h*.65,.13,dark);
     for(const x of [w*.28,w*.73]){a.box(x,0,d+.10,w*.36,h*.52,.22,dark);for(let k=.25;k<h*.49;k+=.32)a.box(x,k,d+.24,w*.34,.06,.07,steel);a.box(x,h*.54,d+.18,.55,.16,.1,warm);}
     sign(b.sign,w/2,h*.78,d+.25,'#e9bd81',2.3);

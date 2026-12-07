@@ -6,7 +6,6 @@ import {FrameMonitor} from './frameMonitor.js';
 import {CameraController,lenses} from './cameraController.js';
 import {riverWater} from '../world/riverWater.js';
 import {streetKits} from '../world/landmarkKits.js';
-import {roads,inWater} from '../world/geography.js';
 import {civicWorks} from '../world/riverArt.js';
 import {roomAt} from '../world/fixtures.js';
 import {freightHall} from '../world/setpieces.js';
@@ -100,14 +99,8 @@ export class Renderer3D {
     }
     this.city=g.city;this.crates=new Map();this.actors=[];this.markers=[];this.lamps=[];this.exits=[];
     const tex=texture(28);tex.repeat.set(72,72);const asphalt=new THREE.MeshStandardMaterial({color:0x56656b,map:tex,roughness:.69,metalness:.15});this.groundMaterial=asphalt;asphalt.bumpMap=this.quality==='low'?null:tex;asphalt.bumpScale=.042;const ground=new THREE.Mesh(new THREE.PlaneGeometry(SIZE,SIZE),asphalt);ground.rotation.x=-Math.PI/2;ground.position.set(SIZE/2,-.035,SIZE/2);ground.receiveShadow=true;this.cityRoot.add(ground);
-    const a=new Batch(),r=rng(209),pave=mat(0x626f6e),curb=mat(0x78817c),wet=mat(0x324b57,.19,.42);
+    const a=new Batch(),pave=mat(0x626f6e),curb=mat(0x78817c);
     for(const b of g.city.buildings){const x=b.x-.4,z=b.y-.4;a.box(x+(b.w+.8)/2,-.012,z+(b.d+.8)/2,b.w+.8,.08,b.d+.8,pave);a.box(x+(b.w+.8)/2,.065,z+b.d+.8,b.w+.8,.07,.13,curb);a.box(x+b.w+.8,.065,z+(b.d+.8)/2,.13,.07,b.d+.8,curb);}
-    for(let i=0;i<130;i++){
-      const [width,points]=roads[Math.floor(r()*roads.length)],segment=Math.floor(r()*(points.length-1));
-      const [x0,z0]=points[segment],[x1,z1]=points[segment+1],t=r();
-      const x=x0+(x1-x0)*t+(r()-.5)*width*.6,z=z0+(z1-z0)*t;
-      if(!inWater(x,z))a.box(x,.01,z,.4+r()*1.2,.012,.5+r()*1.4,wet,r()*Math.PI);
-    }
     this.cityRoot.add(freightHall(),buildBackdrop(),streetSurface(g.city),towerBeam());this.water=riverWater();this.cityRoot.add(civicWorks(),streetKits(),this.water);this.cityRoot.add(a.finish(false));
     this.gateArt=g.city.gates.map(gate=>{
       const frame=new Batch(),steel=mat(0x677676,.45,.5),amber=mat(0xf1ac5b,.5,0,1);
