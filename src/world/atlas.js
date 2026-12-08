@@ -1,4 +1,4 @@
-import {visible} from '../game/perception.js';
+import {playerSees} from '../game/playerVision.js';
 import {yardKits} from './yardFixtures.js';
 import {sideWalls,sidePassage,interiorWalls} from './access.js';
 import {districts} from './geography.js';
@@ -62,9 +62,9 @@ export function drawMap(renderer,game){
  if(layer==='street')for(const gate of game.city.gates){
   c.fillStyle=gate.box.key?'#ed9b5a':'#81cfb2';c.fillRect(gate.handle.x-.8,gate.handle.y-.8,1.6,1.6);
  }
- for(const b of game.city.boxes)if(layerOf(b)===layer&&b.discovered&&(!b.opened||b.contents.length)){
+ for(const b of game.city.boxes)if(layerOf(b)===layer&&b.discovered&&(!['loose','body'].includes(b.kind)||playerSees(game.city,p,b))&&(!b.opened||b.contents.length)){
   c.fillStyle='#f3c06d';c.fillRect(b.x-1,b.y-1,2,2);
  }
- for(const e of game.enemies)if(e.hp>0&&visible(game.city,p,e,18)){c.fillStyle='#df806b';c.fillRect(e.x-1.5,e.y-1.5,3,3);}
+ for(const e of game.enemies)if(e.hp>0&&playerSees(game.city,p,e,18)){c.fillStyle='#df806b';c.fillRect(e.x-1.5,e.y-1.5,3,3);}
  c.save();c.translate(p.x,p.y);c.rotate(p.angle);c.fillStyle='#d3ffee';c.beginPath();c.moveTo(4.5,0);c.lineTo(-2.7,-2.6);c.lineTo(-2.7,2.6);c.closePath();c.fill();c.restore();c.setTransform(1,0,0,1,0,0);
 }

@@ -27,6 +27,6 @@ export function eventMarker(e){
   for(const z of [-.9,.9])for(let n=0;n<3;n++)a.box(x+n*.55,0,z,.53,.42,.6,sand);
   a.cylinder(x,.05,0,.06,2.8,steel);a.box(x+.36,2.05,0,.72,.68,.06,mat(0xb86950));
  }
- group.add(a.finish());const tag=label(eventTypes[e.kind].name,'#ffce92');tag.position.set(0,3.15,0);group.add(tag);
+ group.add(a.finish());const tag=label(eventTypes[e.kind].name,'#ffce92');tag.position.set(0,3.15,0);group.add(tag);group.userData.tag=tag;
  group.position.set(e.x,0,e.y);return group;
 }

@@ -2,7 +2,7 @@ import {curbRuns} from '../world/frontages.js';
 import {materialQuality} from '../world/finishes.js';
 import {districtDecals} from '../world/districtDecals.js';
 import {detailDisplay} from '../world/detailAssets.js';
-import {visible} from './perception.js';
+import {playerSees} from './playerVision.js';
 import {FrameMonitor} from './frameMonitor.js';
 import {CameraController,lenses} from './cameraController.js';
 import {riverWater} from '../world/riverWater.js';
@@ -168,7 +168,11 @@ export class Renderer3D {
     this.sun.color.set(below?0xbbc8bf:palette[0]);this.sun.intensity=below?1.03:room?palette[1]*.9:palette[1];
     this.scene.fog.color.set(below?0x293335:palette[2]);this.scene.background.set(below?0x19252a:0x142a36);
 
-    this.eventNodes.forEach((obj,i)=>obj.visible=!below&&dist(p,g.city.operations[i])<32);
+    this.eventNodes.forEach((obj,i)=>{
+      const site=g.city.operations[i],point=site.parking||site;
+      obj.visible=!below&&dist(p,point)<32;
+      obj.userData.tag.visible=obj.visible&&playerSees(g.city,p,point);
+    });
     this.gateArt.forEach((obj,i)=>obj.visible=!!g.city.gates[i].box.key);
     if(!below){
       const start=performance.now();
@@ -189,9 +193,10 @@ export class Renderer3D {
         const o=this.crates.get(b);releaseNode(o.group);releaseNode(o.s);this.crates.delete(b);
       }
     }
-    for(const o of this.crates.values()){o.group.visible=(o.b.kind!=='loose'||o.b.contents.length>0)&&visible(g.city,p,o.b,33);o.lid.rotation.x+=((o.b.opened?-1.2:0)-o.lid.rotation.x)*Math.min(1,dt*7);o.s.visible=o.b.discovered&&(!o.b.opened||o.b.contents.length>0)&&visible(g.city,p,o.b,2.7);}for(const o of this.markers)o.s.visible=dist(o.z,p)<12;for(const o of this.exits){o.m2.scale.setScalar(1+Math.sin(this.t*2.8)*.035);o.beam.material.opacity=.23+Math.sin(this.t*2)*.08;o.s.visible=dist(o.e,p)<5;}
-    updateActor(this.player,p,this.t,dt,this.camera,true);let boss=null;for(const slot of this.actors){
-      const e=slot.e,seen=visible(g.city,p,e);
+    for(const o of this.crates.values()){o.group.visible=(o.b.kind!=='loose'||o.b.contents.length>0)&&playerSees(g.city,p,o.b,33);o.lid.rotation.x+=((o.b.opened?-1.2:0)-o.lid.rotation.x)*Math.min(1,dt*7);o.s.visible=o.b.discovered&&(!o.b.opened||o.b.contents.length>0)&&playerSees(g.city,p,o.b,2.7);}for(const o of this.markers)o.s.visible=dist(o.z,p)<12;for(const o of this.exits){o.m2.scale.setScalar(1+Math.sin(this.t*2.8)*.035);o.beam.material.opacity=.23+Math.sin(this.t*2)*.08;o.s.visible=dist(o.e,p)<5;}
+    updateActor(this.player,p,this.t,dt,this.camera,true);let boss=null,strike=null;for(const slot of this.actors){
+      const e=slot.e,seen=playerSees(g.city,p,e);
+      if(e.hp>0&&e.strike&&e.wind>0&&playerSees(g.city,p,e.strike))strike=e;
       if(!seen){if(slot.a)slot.a.model.visible=false;continue;}
       if(!slot.a){slot.a=makeActor(e);this.dynamic.add(slot.a.model);}
       const a=slot.a;updateActor(a,e,this.t,dt,this.camera);if(e.type==='boss'&&e.hp>0&&a.model.visible)boss=e;}
@@ -199,9 +204,9 @@ export class Renderer3D {
       this.bossMarker.userData.stage=boss.vent>0?4:boss.stage;
       const sign=label(['守卫','装甲压制','装甲破损','强攻','散热 · 反击'][this.bossMarker.userData.stage]||'守卫','#ffca83');
       this.bossMarker.material.map.dispose();this.bossMarker.material.map=sign.material.map;sign.material.dispose();
-    }if(boss)this.bossMarker.position.set(boss.x,4.1,boss.y);this.telegraph.visible=!!boss&&boss.wind>0&&dist(boss,p)<20;if(this.telegraph.visible){const point=boss.strike||boss;this.telegraph.position.set(point.x,.07,point.y);this.telegraph.scale.setScalar(boss.strike?3.2:1.4);this.telegraph.material.opacity=.5+.4*Math.sin(this.t*18);}
-    this.updateImpacts(g.impact,dt,layerOf(p),g.city);
-    this.traces.forEach(l=>l.visible=false);this.rings.forEach(l=>l.visible=false);let i=0,j=0;for(const f of g.fx){if(layerOf(f)!==layerOf(p))continue;if(f.kind==='trace'&&i<this.traces.length){const l=this.traces[i++],a=l.geometry.attributes.position;l.visible=true;a.setXYZ(0,f.x,.94,f.y);a.setXYZ(1,f.tx,.88,f.ty);a.needsUpdate=true;l.material.color.set(f.color);l.material.opacity=f.life/f.max;}else if(f.kind==='ring'&&j<this.rings.length){const l=this.rings[j++];l.visible=true;l.position.set(f.x,.09,f.y);l.scale.setScalar(.35+(1-f.life/f.max)*1.8);l.material.color.set(f.color);l.material.opacity=f.life/f.max;}}
+    }if(boss)this.bossMarker.position.set(boss.x,4.1,boss.y);this.telegraph.visible=!!strike;if(strike){const point=strike.strike;this.telegraph.position.set(point.x,.07,point.y);this.telegraph.scale.setScalar(3.2);this.telegraph.material.opacity=.5+.4*Math.sin(this.t*18);}
+    this.updateImpacts(g.impact,dt,layerOf(p),g.city,p);
+    this.traces.forEach(l=>l.visible=false);this.rings.forEach(l=>l.visible=false);let i=0,j=0;for(const f of g.fx){if(!playerSees(g.city,p,f))continue;if(f.kind==='trace'&&i<this.traces.length){const l=this.traces[i++],a=l.geometry.attributes.position;l.visible=true;a.setXYZ(0,f.x,.94,f.y);a.setXYZ(1,f.tx,.88,f.ty);a.needsUpdate=true;l.material.color.set(f.color);l.material.opacity=f.life/f.max;}else if(f.kind==='ring'&&j<this.rings.length){const l=this.rings[j++];l.visible=true;l.position.set(f.x,.09,f.y);l.scale.setScalar(.35+(1-f.life/f.max)*1.8);l.material.color.set(f.color);l.material.opacity=f.life/f.max;}}
     const data=this.rainData;
     const count=this.quality==='low'?100:this.quality==='medium'?220:350;
     this.rain.geometry.setDrawRange(0,count*2);
@@ -210,7 +215,7 @@ export class Renderer3D {
         d.cover=roomAt(g.city,{x,y:z});d.roofX=x;d.roofZ=z;
       }const cover=d.cover;
       if(cover&&d.y<cover.h){data.fill(-200,k,k+6);return;}
-      data[k]=d.x+p.x;data[k+1]=d.y;data[k+2]=d.z+p.y;data[k+3]=d.x+p.x+.12;data[k+4]=d.y+.7;data[k+5]=d.z+p.y+.03;});this.rain.geometry.attributes.position.needsUpdate=true;this.post.draw(this.scene,this.camera);
+      data[k]=d.x+p.x;data[k+1]=d.y;data[k+2]=d.z+p.y;data[k+3]=d.x+p.x+.12;data[k+4]=d.y+.7;data[k+5]=d.z+p.y+.03;});this.rain.geometry.attributes.position.needsUpdate=true;this.post.draw(this.scene,this.camera,g,this.t);
   }
   minimap(g){LegacyRenderer.prototype.minimap.call(this,g);}
 }
