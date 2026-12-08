@@ -76,7 +76,7 @@ export class Batch {
 }
 export function label(text,color='#c9e5df',width=256){
   const c=document.createElement('canvas');c.width=width;c.height=64;const ctx=c.getContext('2d');ctx.fillStyle='#0c1b22e6';ctx.fillRect(0,0,width,64);ctx.strokeStyle=color;ctx.lineWidth=2;ctx.strokeRect(2,2,width-4,60);ctx.fillStyle=color;ctx.font='bold 25px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,width/2,32,width-12);
-  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false,depthWrite:false,toneMapped:false}));s.scale.set(width/100,.64,1);s.renderOrder=15;return s;
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.userData.ownedCanvas=true;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false,depthWrite:false,toneMapped:false}));s.scale.set(width/100,.64,1);s.renderOrder=15;return s;
 }
 export function buildingAsset(b){
   const d=DISTRICTS[districtAt(b.x,b.y)],r=rng(91+b.id*87),a=new Batch();
