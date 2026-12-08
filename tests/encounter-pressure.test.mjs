@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {rng} from '../src/game/config.js';
 import {Game} from '../src/game/engine.js';
 import {advanceEnemies} from '../src/game/enemyCombat.js';
 import {fireAtPlayer,alertGunshot} from '../src/game/hostileFire.js';
@@ -80,4 +81,15 @@ test('spawn contracts hold after dynamic events across 100 raids',()=>{
    assert(g.enemies.slice(i+1).every(p=>layerOf(e)!==layerOf(p)||Math.hypot(e.x-p.x,e.y-p.y)>2));
   }
  }
+});
+test('exposed unarmored pairs stay within the target survival band across seeds',()=>{
+ let sum=0;
+ for(let seed=1;seed<=24;seed++){
+  const g=lab(2);
+  // Isolate firing variation from changes in the city generator.
+  g.random=rng(seed);
+  while(g.elapsed<30&&g.player.hp>0)tick(g,1);
+  assert(g.player.hp<=0);sum+=g.elapsed;
+ }
+ const mean=sum/24;assert(mean>=8&&mean<=15,'mean seconds '+mean);
 });

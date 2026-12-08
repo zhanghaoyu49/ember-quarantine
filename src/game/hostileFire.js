@@ -25,7 +25,7 @@ export function alertGunshot(game,event){
  }
 }
 export function fireAtPlayer(game,e){
- const p=game.player,range=e.range,d=dist(e,p),angle=e.angle+(game.random()*2-1)*spreadFor(e,d);
+ const p=game.player,range=e.range,d=dist(e,p),angle=e.angle+(game.random()*2-1)*spreadFor(e,d,game.elapsed);
  const dx=Math.cos(angle),dy=Math.sin(angle),hit=shotContact(game.city,e,dx,dy,range,[p]);
  const point={x:e.x+dx*hit.distance,y:e.y+dy*hit.distance,layer:e.layer};
  e.kick=.13;e.ammo--;e.burstLeft--;alertGunshot(game,soundCue(game,e,'shot'));

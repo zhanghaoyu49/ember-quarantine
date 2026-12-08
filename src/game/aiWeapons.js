@@ -31,8 +31,9 @@ export function fighter(site,random,hpOverride){
   ammo:loaded,reserve:boss?0:(weapon==='pulse'?12:4)+Math.floor(random()*8),attack:0,wind:0,phase:random()*6,
   state:site.duty==='watch'?'watch':'patrol'};
 }
-export function spreadFor(e,distance){
+export function spreadFor(e,distance,time){
  const tuned=aiWeapons[e.outfit.weapon],recoil=profiles[e.outfit.weapon].bloom;
- return e.spread*(.85+.4*distance/e.range)*(e.raisedMoving?1.24:1)/
+ const tracking=e.steadyAt?Math.min(1,(time-e.steadyAt.time)/6):0;
+ return (1-.32*tracking)*e.spread*(.85+.4*distance/e.range)*(e.raisedMoving?1.24:1)/
   Math.sqrt(Math.max(.7,e.aimTime/.5))+(tuned.burst-e.burstLeft)*recoil;
 }

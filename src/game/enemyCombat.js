@@ -21,15 +21,17 @@ function approach(city,e,x,y,step){
 }
 function sense(game,e,d,sameFloor){
  const p=game.player,boss=e.type==='boss',reach=Math.max(e.range+3,boss?22:15);
- if(!sameFloor||d>reach||Math.hypot(e.homeX-p.x,e.homeY-p.y)>reach+5){e.sees=false;return;}
+ if(!sameFloor||d>reach||Math.hypot(e.homeX-p.x,e.homeY-p.y)>reach+5){e.sees=false;e.steadyAt=null;return;}
  if(game.elapsed<(e.scanAt||0))return;
  e.scanAt=game.elapsed+.12+.009*e.phase;
  e.sees=visible(game.city,e,p,reach);
  if(e.sees){
+  // A target that stays exposed in the same spot is easier to reacquire after a pause.
+  if(!e.steadyAt||dist(e.steadyAt,p)>.85)e.steadyAt={x:p.x,y:p.y,time:game.elapsed};
   if(!e.lastContact||dist(e.lastContact,p)>2.5)e.path=null;
   e.lastContact={x:p.x,y:p.y,until:game.elapsed+2.6};e.heard=null;
   e.angle=Math.atan2(p.y-e.y,p.x-e.x);
- }
+ }else e.steadyAt=null;
 }
 function navigate(game,e,dt){
  const target=e.lastContact||e.heard;
