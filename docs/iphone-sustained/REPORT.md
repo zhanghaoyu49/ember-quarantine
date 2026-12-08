@@ -35,3 +35,9 @@
 QA_URL='http://localhost:5173/?qa' node tests/iphone-soak.mjs
 QA_BROWSER=webkit SOAK_SECONDS=360 QA_URL='http://localhost:5173/?qa' node tests/iphone-soak.mjs
 ```
+
+## WebKit 六分钟复测
+
+使用 Linux Playwright WebKit 的真实 WebGL 接口、软件渲染及 iPhone 13 横屏参数，继续运行同一六区压力路线 360 秒。采集 3133 个动画回调，结束时仍在战局并有 78 名敌人，环境音峰值为 2 个，页面未报告脚本异常。最长回调间隔为 1511 ms，有 43 次超过 250 ms。本次与浏览器回归共享云端 CPU，用于检查长时间运行及资源生命周期；跨版本计时采用上表的顺序测试。[六分钟 WebKit 采样](webkit-360s.json)
+
+84 项逻辑断言通过，地图校验确认 100 个搜索点及 3 个撤离点。GitHub Actions 已通过从安装、测试、生产构建到 Chromium 和 WebKit 浏览器回归的完整流程。[构建与回归](https://github.com/zhanghaoyu49/ember-quarantine/actions/runs/48022389126)
