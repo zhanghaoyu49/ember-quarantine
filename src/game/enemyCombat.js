@@ -1,3 +1,5 @@
+import {regionAt} from '../world/districts.js';
+import {firingSlots} from './encounterRanks.js';
 import {beginAim,fireAtPlayer,hurt} from './hostileFire.js';
 import {emitSound} from '../audio/events.js';
 
@@ -26,10 +28,9 @@ function sense(game,e,d,sameFloor){
  e.scanAt=game.elapsed+.12+.009*e.phase;
  e.sees=visible(game.city,e,p,reach);
  if(e.sees){
-  // A target that stays exposed in the same spot is easier to reacquire after a pause.
-  if(!e.steadyAt||dist(e.steadyAt,p)>.85)e.steadyAt={x:p.x,y:p.y,time:game.elapsed};
+  e.steadyAt??={time:game.elapsed};
   if(!e.lastContact||dist(e.lastContact,p)>2.5)e.path=null;
-  e.lastContact={x:p.x,y:p.y,until:game.elapsed+2.6};e.heard=null;
+  e.lastContact={x:p.x,y:p.y,until:game.elapsed+7.5};e.heard=null;
   e.angle=Math.atan2(p.y-e.y,p.x-e.x);
  }else e.steadyAt=null;
 }
@@ -62,7 +63,7 @@ function strike(game,e,dt){
  if(layerOf(e)===layerOf(p)&&dist(point,p)<3.2&&visible(game.city,e,p,24)&&visible(game.city,point,p,3.2)){
   hurt(game,e,24);game.notify('重装守卫 · 冲击波命中');
  }
- e.state='pause';game.nextRound=game.elapsed+.36;
+ e.state='pause';game.lastShooter=e.id;game.nextRound=game.elapsed+.36;
 }
 function startStrike(game,e){
  const p=game.player;e.strike={x:p.x,y:p.y,layer:e.layer};
@@ -107,11 +108,13 @@ export function advanceEnemies(game,frameDt){
   }
   if(active(e)){
    e.wind=Math.max(0,e.wind-dt);
-   if(e.wind>0||game.elapsed<game.nextRound)continue;
+   if(e.wind>0||(game.lastShooter!==e.id&&game.elapsed<game.nextRound))continue;
    // Immediately recheck sight at release; a stale observation cannot hit through a corner.
    if(!visible(game.city,e,p,e.range)){resetBurst(e);e.sees=false;continue;}
    e.angle=Math.atan2(p.y-e.y,p.x-e.x);
-   fireAtPlayer(game,e);game.nextRound=game.elapsed+.11;
+   fireAtPlayer(game,e);game.lastShooter=e.id;
+   const contacts=game.enemies.filter(n=>n.hp>0&&n.sees&&n.ammo&&layerOf(n)===layerOf(p)&&dist(n,p)<=n.range).length;
+   game.nextRound=game.elapsed+(contacts>=3?.34:.10);
    if(e.ammo&&e.burstLeft){e.state='burst';e.wind=e.interval;}
    else{resetBurst(e);e.attack=e.cd;}
    continue;
@@ -131,7 +134,7 @@ export function advanceEnemies(game,frameDt){
  // One new warning per grant. Rotate by last grant so a distant rifle isn't starved.
  ready.sort((a,b)=>Number(b.type==='boss')-Number(a.type==='boss')||(a.lastGrant??-1)-(b.lastGrant??-1)||dist(a,p)-dist(b,p));
  const e=ready[0],owners=game.enemies.filter(active);
- if(owners.some(o=>o.type==='boss')||owners.length>=(e.type==='boss'?1:2))return;
+ if(owners.some(o=>o.type==='boss')||owners.length>=(e.type==='boss'?1:firingSlots[regionAt(p.x,p.y)]))return;
  if(!visible(game.city,e,p,e.range))return;
  if(e.type==='boss')startStrike(game,e);else beginAim(game,e);
  e.lastGrant=game.elapsed;game.nextVolley=game.elapsed+.20;

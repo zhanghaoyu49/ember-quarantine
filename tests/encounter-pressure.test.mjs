@@ -19,7 +19,8 @@ function lab(count=1){
 }
 const tick=(g,n)=>{for(let i=0;i<n;i++){g.elapsed+=.05;advanceEnemies(g,.05);}};
 test('every observer can acquire a target, but only two can own warnings or bursts',()=>{
- const g=lab(6);let max=0,first=0;
+ const g=lab(6);for(const p of [g.player,...g.enemies]){p.x-=35;p.y+=170;}
+ g.enemies.forEach(e=>{e.homeX=e.x;e.homeY=e.y;});let max=0,first=0;
  for(let i=0;i<120;i++){tick(g,1);const active=g.enemies.filter(e=>['aim','burst'].includes(e.state));
   max=Math.max(max,active.length);if(!first&&g.player.hp<100)first=g.elapsed;
   assert(g.enemies.every(e=>e.lastContact));}
@@ -39,9 +40,9 @@ test('hostile rays miss, hit armor once, and stop on solid cover and on closed g
 });
 test('a wall raised during aim cancels the shot and last known position stops tracking',()=>{
  const g=lab(),e=g.enemies[0];tick(g,2);const found={...e.lastContact};
- g.city.solids=[{x:52,y:45,w:1,d:12}];g.player.y+=2;
+ g.city.solids=[{x:52,y:0,w:1,d:252}];g.player.y+=2;
  tick(g,14);assert.equal(g.player.hp,100);assert.equal(e.lastContact.y,found.y);assert.equal(e.state,'search');
- tick(g,60);assert.equal(e.lastContact,null);
+ tick(g,100);assert.deepEqual(e.lastContact,found);tick(g,55);assert.equal(e.lastContact,null);
 });
 test('gunfire alerts at most two same-floor listeners, using a bounded snapshot of the source',()=>{
  const g=lab(6);g.enemies[0].layer='platform';
@@ -50,7 +51,7 @@ test('gunfire alerts at most two same-floor listeners, using a bounded snapshot 
  assert(!g.enemies[0].heard);assert(g.enemies.every(e=>!e.lastContact));
  const first=g.enemies.find(e=>e.heard);g.player.x=98;tick(g,25);
  alertGunshot(g,shot);assert.equal(g.enemies.filter(e=>e.heard).length,2);
- assert.equal(first.heard.x,50);tick(g,90);assert(!first.heard);
+ assert.equal(first.heard.x,50);tick(g,110);assert(first.heard);tick(g,45);assert(!first.heard);
  const far=g.enemies[1];Object.assign(far,{x:61,y:50,homeX:61,homeY:50});
  g.enemies=[far];g.city.solids=[{x:55,y:40,w:1,d:20}];alertGunshot(g,shot);assert(!far.heard);
 });
@@ -91,5 +92,40 @@ test('exposed unarmored pairs stay within the target survival band across seeds'
   while(g.elapsed<30&&g.player.hp>0)tick(g,1);
   assert(g.player.hp<=0);sum+=g.elapsed;
  }
- const mean=sum/24;assert(mean>=8&&mean<=15,'mean seconds '+mean);
+ const mean=sum/24;assert(mean>=4.5&&mean<=7,'mean seconds '+mean);
+});
+
+test('rank quotas keep the warden independent and elite field gear follows the corpse',()=>{
+ for(const seed of [1,42,8317]){
+  const g=new Game();g.start(seed);
+  const counts=Object.groupBy(g.enemies.filter(e=>e.type!=='boss'),e=>e.rank);
+  assert.deepEqual([counts.regular.length,counts.veteran.length,counts.elite.length],[46,23,8]);
+  assert(counts.elite.every(e=>['medical','metro','freight'].includes(e.region)));
+  assert.equal(g.enemies.find(e=>e.type==='boss').rank,null);
+  const e=counts.elite[0],prior=e.equipmentState.weapon.condition;
+  e.angle=0;e.burstLeft=1;fireAtPlayer(g,e);
+  const gun=g.pack.corpse(e).contents.find(i=>i.type===e.outfit.weapon);
+  assert(gun.condition<prior);assert.equal(gun.condition,e.equipmentState.weapon.condition);
+ }
+});
+test('continuous moving contact retains tracking and furniture interrupts it',()=>{
+ const g=lab(),e=g.enemies[0];tick(g,3);const first=e.steadyAt.time;
+ for(let i=0;i<45;i++){g.player.y+=.045;tick(g,1);}
+ assert.equal(e.steadyAt.time,first);
+ g.city.solids=[{x:52,y:0,w:1,d:252}];tick(g,6);assert.equal(e.steadyAt,null);
+});
+test('high-risk contacts can hold three warnings, and the warden strike owns its warning window',()=>{
+ const g=lab(6);let peak=0;
+ for(let i=0;i<150;i++){g.player.hp=100;tick(g,1);peak=Math.max(peak,g.enemies.filter(e=>['aim','burst'].includes(e.state)).length);}
+ assert.equal(peak,3);
+ const raid=new Game();raid.start(806);const boss=raid.enemies.find(e=>e.type==='boss');
+ Object.assign(boss,{x:53,y:51,homeX:53,homeY:51});g.enemies.push(boss);let wind=false;
+ for(let i=0;i<400;i++){g.player.hp=100;tick(g,1);if(boss.strike){wind=true;assert(!g.enemies.some(e=>e!==boss&&['aim','burst'].includes(e.state)));}}
+ assert(wind);
+});
+test('nonlethal player hits preserve an enemy aim timer and its scheduled return shot',()=>{
+ const g=lab(),e=g.enemies[0];tick(g,1);const wind=e.wind;
+ assert.equal(e.state,'aim');g.shoot({x:e.x,y:e.y});assert(e.hp>0&&e.hp<e.max);
+ assert(e.flash>0);assert.equal(e.wind,wind);assert.equal(e.state,'aim');
+ const ammo=e.ammo;tick(g,Math.ceil(wind/.05)+1);assert(e.ammo<ammo);
 });

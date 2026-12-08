@@ -1,0 +1,755 @@
+{
+  "seeds": 64,
+  "metric": 7.085,
+  "accuracy": {
+    "reed": {
+      "0.25-still": {
+        "shots": 613,
+        "hits": 613,
+        "hitRate": 1,
+        "shotsPerSecond": 0.877,
+        "damagePerHit": 9,
+        "dps": 7.892,
+        "meanFirstShot": 0.507,
+        "endurance": 19.974,
+        "volleys": 315
+      },
+      "0.25-moving": {
+        "shots": 613,
+        "hits": 613,
+        "hitRate": 1,
+        "shotsPerSecond": 0.877,
+        "damagePerHit": 9,
+        "dps": 7.892,
+        "meanFirstShot": 0.507,
+        "endurance": 19.974,
+        "volleys": 315
+      },
+      "0.5-still": {
+        "shots": 613,
+        "hits": 418,
+        "hitRate": 0.682,
+        "shotsPerSecond": 0.877,
+        "damagePerHit": 9,
+        "dps": 5.381,
+        "meanFirstShot": 0.507,
+        "endurance": 19.974,
+        "volleys": 315
+      },
+      "0.5-moving": {
+        "shots": 613,
+        "hits": 313,
+        "hitRate": 0.511,
+        "shotsPerSecond": 0.877,
+        "damagePerHit": 9,
+        "dps": 4.03,
+        "meanFirstShot": 0.507,
+        "endurance": 19.974,
+        "volleys": 315
+      },
+      "0.85-still": {
+        "shots": 613,
+        "hits": 231,
+        "hitRate": 0.377,
+        "shotsPerSecond": 0.877,
+        "damagePerHit": 7.488,
+        "dps": 2.474,
+        "meanFirstShot": 0.507,
+        "endurance": 19.974,
+        "volleys": 315
+      },
+      "0.85-moving": {
+        "shots": 613,
+        "hits": 164,
+        "hitRate": 0.268,
+        "shotsPerSecond": 0.877,
+        "damagePerHit": 7.488,
+        "dps": 1.757,
+        "meanFirstShot": 0.507,
+        "endurance": 19.974,
+        "volleys": 315
+      },
+      "5-still": {
+        "shots": 613,
+        "hits": 589,
+        "hitRate": 0.961,
+        "shotsPerSecond": 0.877,
+        "damagePerHit": 9,
+        "dps": 7.583,
+        "meanFirstShot": 0.507,
+        "endurance": 19.974,
+        "volleys": 315
+      }
+    },
+    "pulse": {
+      "0.25-still": {
+        "shots": 611,
+        "hits": 610,
+        "hitRate": 0.998,
+        "shotsPerSecond": 1.157,
+        "damagePerHit": 6,
+        "dps": 6.93,
+        "meanFirstShot": 0.408,
+        "endurance": 22.007,
+        "volleys": 229
+      },
+      "0.25-moving": {
+        "shots": 611,
+        "hits": 604,
+        "hitRate": 0.989,
+        "shotsPerSecond": 1.157,
+        "damagePerHit": 6,
+        "dps": 6.861,
+        "meanFirstShot": 0.408,
+        "endurance": 22.007,
+        "volleys": 229
+      },
+      "0.5-still": {
+        "shots": 611,
+        "hits": 387,
+        "hitRate": 0.633,
+        "shotsPerSecond": 1.157,
+        "damagePerHit": 6,
+        "dps": 4.396,
+        "meanFirstShot": 0.408,
+        "endurance": 22.007,
+        "volleys": 229
+      },
+      "0.5-moving": {
+        "shots": 611,
+        "hits": 300,
+        "hitRate": 0.491,
+        "shotsPerSecond": 1.157,
+        "damagePerHit": 6,
+        "dps": 3.408,
+        "meanFirstShot": 0.408,
+        "endurance": 22.007,
+        "volleys": 229
+      },
+      "0.85-still": {
+        "shots": 611,
+        "hits": 211,
+        "hitRate": 0.345,
+        "shotsPerSecond": 1.157,
+        "damagePerHit": 4.992,
+        "dps": 1.994,
+        "meanFirstShot": 0.408,
+        "endurance": 22.007,
+        "volleys": 229
+      },
+      "0.85-moving": {
+        "shots": 611,
+        "hits": 149,
+        "hitRate": 0.244,
+        "shotsPerSecond": 1.157,
+        "damagePerHit": 4.992,
+        "dps": 1.408,
+        "meanFirstShot": 0.408,
+        "endurance": 22.007,
+        "volleys": 229
+      },
+      "5-still": {
+        "shots": 611,
+        "hits": 408,
+        "hitRate": 0.668,
+        "shotsPerSecond": 1.157,
+        "damagePerHit": 6,
+        "dps": 4.635,
+        "meanFirstShot": 0.408,
+        "endurance": 22.007,
+        "volleys": 229
+      }
+    },
+    "larch": {
+      "0.25-still": {
+        "shots": 613,
+        "hits": 613,
+        "hitRate": 1,
+        "shotsPerSecond": 0.663,
+        "damagePerHit": 12.96,
+        "dps": 8.592,
+        "meanFirstShot": 0.637,
+        "endurance": 26.417,
+        "volleys": 315
+      },
+      "0.25-moving": {
+        "shots": 613,
+        "hits": 613,
+        "hitRate": 1,
+        "shotsPerSecond": 0.663,
+        "damagePerHit": 12.96,
+        "dps": 8.592,
+        "meanFirstShot": 0.637,
+        "endurance": 26.417,
+        "volleys": 315
+      },
+      "0.5-still": {
+        "shots": 613,
+        "hits": 528,
+        "hitRate": 0.861,
+        "shotsPerSecond": 0.663,
+        "damagePerHit": 12.96,
+        "dps": 7.401,
+        "meanFirstShot": 0.637,
+        "endurance": 26.417,
+        "volleys": 315
+      },
+      "0.5-moving": {
+        "shots": 613,
+        "hits": 383,
+        "hitRate": 0.625,
+        "shotsPerSecond": 0.663,
+        "damagePerHit": 12.96,
+        "dps": 5.368,
+        "meanFirstShot": 0.637,
+        "endurance": 26.417,
+        "volleys": 315
+      },
+      "0.85-still": {
+        "shots": 613,
+        "hits": 278,
+        "hitRate": 0.454,
+        "shotsPerSecond": 0.663,
+        "damagePerHit": 10.783,
+        "dps": 3.242,
+        "meanFirstShot": 0.637,
+        "endurance": 26.417,
+        "volleys": 315
+      },
+      "0.85-moving": {
+        "shots": 613,
+        "hits": 192,
+        "hitRate": 0.313,
+        "shotsPerSecond": 0.663,
+        "damagePerHit": 10.783,
+        "dps": 2.239,
+        "meanFirstShot": 0.637,
+        "endurance": 26.417,
+        "volleys": 315
+      },
+      "5-still": {
+        "shots": 613,
+        "hits": 613,
+        "hitRate": 1,
+        "shotsPerSecond": 0.663,
+        "damagePerHit": 12.96,
+        "dps": 8.592,
+        "meanFirstShot": 0.637,
+        "endurance": 26.417,
+        "volleys": 315
+      }
+    },
+    "kiln": {
+      "0.25-still": {
+        "shots": 601,
+        "hits": 601,
+        "hitRate": 1,
+        "shotsPerSecond": 0.36,
+        "damagePerHit": 17.68,
+        "dps": 6.361,
+        "meanFirstShot": 0.853,
+        "endurance": 42.835,
+        "volleys": 601
+      },
+      "0.25-moving": {
+        "shots": 601,
+        "hits": 601,
+        "hitRate": 1,
+        "shotsPerSecond": 0.36,
+        "damagePerHit": 17.68,
+        "dps": 6.361,
+        "meanFirstShot": 0.853,
+        "endurance": 42.835,
+        "volleys": 601
+      },
+      "0.5-still": {
+        "shots": 601,
+        "hits": 601,
+        "hitRate": 1,
+        "shotsPerSecond": 0.36,
+        "damagePerHit": 17.68,
+        "dps": 6.361,
+        "meanFirstShot": 0.853,
+        "endurance": 42.835,
+        "volleys": 601
+      },
+      "0.5-moving": {
+        "shots": 601,
+        "hits": 601,
+        "hitRate": 1,
+        "shotsPerSecond": 0.36,
+        "damagePerHit": 17.68,
+        "dps": 6.361,
+        "meanFirstShot": 0.853,
+        "endurance": 42.835,
+        "volleys": 601
+      },
+      "0.85-still": {
+        "shots": 601,
+        "hits": 430,
+        "hitRate": 0.715,
+        "shotsPerSecond": 0.36,
+        "damagePerHit": 14.71,
+        "dps": 3.786,
+        "meanFirstShot": 0.853,
+        "endurance": 42.835,
+        "volleys": 601
+      },
+      "0.85-moving": {
+        "shots": 601,
+        "hits": 323,
+        "hitRate": 0.537,
+        "shotsPerSecond": 0.36,
+        "damagePerHit": 14.71,
+        "dps": 2.844,
+        "meanFirstShot": 0.853,
+        "endurance": 42.835,
+        "volleys": 601
+      },
+      "5-still": {
+        "shots": 601,
+        "hits": 601,
+        "hitRate": 1,
+        "shotsPerSecond": 0.36,
+        "damagePerHit": 17.637,
+        "dps": 6.345,
+        "meanFirstShot": 0.853,
+        "endurance": 42.835,
+        "volleys": 601
+      }
+    },
+    "orbit": {
+      "0.25-still": {
+        "shots": 613,
+        "hits": 613,
+        "hitRate": 1,
+        "shotsPerSecond": 0.837,
+        "damagePerHit": 11.02,
+        "dps": 9.229,
+        "meanFirstShot": 0.667,
+        "endurance": 20.913,
+        "volleys": 240
+      },
+      "0.25-moving": {
+        "shots": 613,
+        "hits": 613,
+        "hitRate": 1,
+        "shotsPerSecond": 0.837,
+        "damagePerHit": 11.02,
+        "dps": 9.229,
+        "meanFirstShot": 0.667,
+        "endurance": 20.913,
+        "volleys": 240
+      },
+      "0.5-still": {
+        "shots": 613,
+        "hits": 441,
+        "hitRate": 0.719,
+        "shotsPerSecond": 0.837,
+        "damagePerHit": 11.02,
+        "dps": 6.64,
+        "meanFirstShot": 0.667,
+        "endurance": 20.913,
+        "volleys": 240
+      },
+      "0.5-moving": {
+        "shots": 613,
+        "hits": 333,
+        "hitRate": 0.543,
+        "shotsPerSecond": 0.837,
+        "damagePerHit": 11.02,
+        "dps": 5.014,
+        "meanFirstShot": 0.667,
+        "endurance": 20.913,
+        "volleys": 240
+      },
+      "0.85-still": {
+        "shots": 613,
+        "hits": 233,
+        "hitRate": 0.38,
+        "shotsPerSecond": 0.837,
+        "damagePerHit": 9.169,
+        "dps": 2.919,
+        "meanFirstShot": 0.667,
+        "endurance": 20.913,
+        "volleys": 240
+      },
+      "0.85-moving": {
+        "shots": 613,
+        "hits": 171,
+        "hitRate": 0.279,
+        "shotsPerSecond": 0.837,
+        "damagePerHit": 9.169,
+        "dps": 2.142,
+        "meanFirstShot": 0.667,
+        "endurance": 20.913,
+        "volleys": 240
+      },
+      "5-still": {
+        "shots": 613,
+        "hits": 605,
+        "hitRate": 0.987,
+        "shotsPerSecond": 0.837,
+        "damagePerHit": 11.02,
+        "dps": 9.109,
+        "meanFirstShot": 0.667,
+        "endurance": 20.913,
+        "volleys": 240
+      }
+    },
+    "zenith": {
+      "0.25-still": {
+        "shots": 602,
+        "hits": 602,
+        "hitRate": 1,
+        "shotsPerSecond": 0.251,
+        "damagePerHit": 24.84,
+        "dps": 6.244,
+        "meanFirstShot": 1.29,
+        "endurance": 54.427,
+        "volleys": 602
+      },
+      "0.25-moving": {
+        "shots": 602,
+        "hits": 602,
+        "hitRate": 1,
+        "shotsPerSecond": 0.251,
+        "damagePerHit": 24.84,
+        "dps": 6.244,
+        "meanFirstShot": 1.29,
+        "endurance": 54.427,
+        "volleys": 602
+      },
+      "0.5-still": {
+        "shots": 602,
+        "hits": 602,
+        "hitRate": 1,
+        "shotsPerSecond": 0.251,
+        "damagePerHit": 24.84,
+        "dps": 6.244,
+        "meanFirstShot": 1.29,
+        "endurance": 54.427,
+        "volleys": 602
+      },
+      "0.5-moving": {
+        "shots": 602,
+        "hits": 602,
+        "hitRate": 1,
+        "shotsPerSecond": 0.251,
+        "damagePerHit": 24.84,
+        "dps": 6.244,
+        "meanFirstShot": 1.29,
+        "endurance": 54.427,
+        "volleys": 602
+      },
+      "0.85-still": {
+        "shots": 602,
+        "hits": 486,
+        "hitRate": 0.807,
+        "shotsPerSecond": 0.251,
+        "damagePerHit": 20.667,
+        "dps": 4.194,
+        "meanFirstShot": 1.29,
+        "endurance": 54.427,
+        "volleys": 602
+      },
+      "0.85-moving": {
+        "shots": 602,
+        "hits": 348,
+        "hitRate": 0.578,
+        "shotsPerSecond": 0.251,
+        "damagePerHit": 20.667,
+        "dps": 3.003,
+        "meanFirstShot": 1.29,
+        "endurance": 54.427,
+        "volleys": 602
+      },
+      "5-still": {
+        "shots": 602,
+        "hits": 602,
+        "hitRate": 1,
+        "shotsPerSecond": 0.251,
+        "damagePerHit": 24.84,
+        "dps": 6.244,
+        "meanFirstShot": 1.29,
+        "endurance": 54.427,
+        "volleys": 602
+      }
+    }
+  },
+  "pressure": {
+    "one-regular": {
+      "seconds": {
+        "mean": 40.162,
+        "median": 60.017,
+        "p10": 18.117,
+        "p90": 60.017
+      },
+      "under2s": 0,
+      "censored60": 33,
+      "damage5": 20.25,
+      "roundsUsed": 23,
+      "anyExhausted": 0.640625
+    },
+    "one-veteran": {
+      "seconds": {
+        "mean": 40.162,
+        "median": 60.017,
+        "p10": 18.117,
+        "p90": 60.017
+      },
+      "under2s": 0,
+      "censored60": 33,
+      "damage5": 20.25,
+      "roundsUsed": 23,
+      "anyExhausted": 0.640625
+    },
+    "one-elite": {
+      "seconds": {
+        "mean": 40.162,
+        "median": 60.017,
+        "p10": 18.117,
+        "p90": 60.017
+      },
+      "under2s": 0,
+      "censored60": 33,
+      "damage5": 20.25,
+      "roundsUsed": 23,
+      "anyExhausted": 0.640625
+    },
+    "two-regular": {
+      "seconds": {
+        "mean": 8.998,
+        "median": 8.617,
+        "p10": 8.233,
+        "p90": 10.75
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 49.406,
+      "roundsUsed": 18.563,
+      "anyExhausted": 0
+    },
+    "two-veteran": {
+      "seconds": {
+        "mean": 8.998,
+        "median": 8.617,
+        "p10": 8.233,
+        "p90": 10.75
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 49.406,
+      "roundsUsed": 18.563,
+      "anyExhausted": 0
+    },
+    "two-elite": {
+      "seconds": {
+        "mean": 8.998,
+        "median": 8.617,
+        "p10": 8.233,
+        "p90": 10.75
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 49.406,
+      "roundsUsed": 18.563,
+      "anyExhausted": 0
+    },
+    "three-regular": {
+      "seconds": {
+        "mean": 6.706,
+        "median": 6.383,
+        "p10": 5.917,
+        "p90": 8.267
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 70.922,
+      "roundsUsed": 21.672,
+      "anyExhausted": 0
+    },
+    "three-veteran": {
+      "seconds": {
+        "mean": 6.706,
+        "median": 6.383,
+        "p10": 5.917,
+        "p90": 8.267
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 70.922,
+      "roundsUsed": 21.672,
+      "anyExhausted": 0
+    },
+    "three-elite": {
+      "seconds": {
+        "mean": 6.706,
+        "median": 6.383,
+        "p10": 5.917,
+        "p90": 8.267
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 70.922,
+      "roundsUsed": 21.672,
+      "anyExhausted": 0
+    },
+    "boss-regular": {
+      "seconds": {
+        "mean": 6.849,
+        "median": 6.283,
+        "p10": 5.9,
+        "p90": 8.883
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 51.563,
+      "roundsUsed": 10.234,
+      "anyExhausted": 0
+    },
+    "boss-veteran": {
+      "seconds": {
+        "mean": 6.849,
+        "median": 6.283,
+        "p10": 5.9,
+        "p90": 8.883
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 51.563,
+      "roundsUsed": 10.234,
+      "anyExhausted": 0
+    },
+    "boss-elite": {
+      "seconds": {
+        "mean": 6.849,
+        "median": 6.283,
+        "p10": 5.9,
+        "p90": 8.883
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 51.563,
+      "roundsUsed": 10.234,
+      "anyExhausted": 0
+    },
+    "assault-regular": {
+      "seconds": {
+        "mean": 4.678,
+        "median": 4.65,
+        "p10": 4.6,
+        "p90": 4.85
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 100,
+      "roundsUsed": 9.141,
+      "anyExhausted": 0
+    },
+    "assault-veteran": {
+      "seconds": {
+        "mean": 4.678,
+        "median": 4.65,
+        "p10": 4.6,
+        "p90": 4.85
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 100,
+      "roundsUsed": 9.141,
+      "anyExhausted": 0
+    },
+    "assault-elite": {
+      "seconds": {
+        "mean": 4.678,
+        "median": 4.65,
+        "p10": 4.6,
+        "p90": 4.85
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 100,
+      "roundsUsed": 9.141,
+      "anyExhausted": 0
+    },
+    "heavy-regular": {
+      "seconds": {
+        "mean": 5.089,
+        "median": 4.883,
+        "p10": 4.817,
+        "p90": 6.467
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 98.797,
+      "roundsUsed": 8.125,
+      "anyExhausted": 0
+    },
+    "heavy-veteran": {
+      "seconds": {
+        "mean": 5.089,
+        "median": 4.883,
+        "p10": 4.817,
+        "p90": 6.467
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 98.797,
+      "roundsUsed": 8.125,
+      "anyExhausted": 0
+    },
+    "heavy-elite": {
+      "seconds": {
+        "mean": 5.089,
+        "median": 4.883,
+        "p10": 4.817,
+        "p90": 6.467
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 98.797,
+      "roundsUsed": 8.125,
+      "anyExhausted": 0
+    },
+    "precision-regular": {
+      "seconds": {
+        "mean": 18.051,
+        "median": 18.05,
+        "p10": 17.983,
+        "p90": 18.117
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 24.84,
+      "roundsUsed": 5,
+      "anyExhausted": 0
+    },
+    "precision-veteran": {
+      "seconds": {
+        "mean": 18.051,
+        "median": 18.05,
+        "p10": 17.983,
+        "p90": 18.117
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 24.84,
+      "roundsUsed": 5,
+      "anyExhausted": 0
+    },
+    "precision-elite": {
+      "seconds": {
+        "mean": 18.051,
+        "median": 18.05,
+        "p10": 17.983,
+        "p90": 18.117
+      },
+      "under2s": 0,
+      "censored60": 0,
+      "damage5": 24.84,
+      "roundsUsed": 5,
+      "anyExhausted": 0
+    }
+  }
+}

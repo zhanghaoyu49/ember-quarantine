@@ -23,4 +23,4 @@ for(const seed of [806,910,919,1729])for(const id of ids){
  }
  rows.push({seed,id,x:position.x,y:position.y,layer:layerOf(position),deployed:g.enemies.length,shooters:[...shooters],shots,hits,hp:g.player.hp,seconds:+g.elapsed.toFixed(2)});
 }
-writeFileSync('docs/combat/after/districts.json',JSON.stringify(rows,null,2)+'\n');
+writeFileSync(process.env.DISTRICT_REPORT||'docs/combat/after/districts.json',JSON.stringify(rows,null,2)+'\n');

@@ -1,0 +1,1802 @@
+{
+  "exposed": [
+    {
+      "seed": 1,
+      "seconds": 4.82,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 2,
+      "seconds": 4.73,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 3,
+      "seconds": 4.5,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 4,
+      "seconds": 5.08,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 5,
+      "seconds": 4.47,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 6,
+      "seconds": 4.45,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 7,
+      "seconds": 4.75,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 8,
+      "seconds": 4.72,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 9,
+      "seconds": 4.78,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 10,
+      "seconds": 4.77,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 11,
+      "seconds": 4.55,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 12,
+      "seconds": 4.88,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 13,
+      "seconds": 4.7,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 14,
+      "seconds": 4.65,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 15,
+      "seconds": 4.85,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 16,
+      "seconds": 4.7,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 17,
+      "seconds": 4.52,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 18,
+      "seconds": 4.78,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 19,
+      "seconds": 5.08,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 20,
+      "seconds": 4.8,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 21,
+      "seconds": 4.88,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 22,
+      "seconds": 4.63,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 23,
+      "seconds": 4.3,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 24,
+      "seconds": 4.73,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 25,
+      "seconds": 4.48,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 26,
+      "seconds": 4.45,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 27,
+      "seconds": 4.62,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 28,
+      "seconds": 4.82,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 29,
+      "seconds": 4.63,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 30,
+      "seconds": 4.83,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 31,
+      "seconds": 4.9,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 32,
+      "seconds": 4.85,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    }
+  ],
+  "strafe": [
+    {
+      "seed": 1,
+      "seconds": 6.8,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 2,
+      "seconds": 6.55,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 3,
+      "seconds": 4.67,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 4,
+      "seconds": 7.2,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 5,
+      "seconds": 4.75,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 6,
+      "seconds": 4.85,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 7,
+      "seconds": 4.85,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 8,
+      "seconds": 4.92,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 9,
+      "seconds": 6.53,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 10,
+      "seconds": 8.53,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 11,
+      "seconds": 5.15,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 12,
+      "seconds": 6.5,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 13,
+      "seconds": 4.7,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 14,
+      "seconds": 5.02,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 15,
+      "seconds": 6.7,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 16,
+      "seconds": 5.07,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 17,
+      "seconds": 4.68,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 18,
+      "seconds": 5.05,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 19,
+      "seconds": 7.23,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 20,
+      "seconds": 5.07,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 21,
+      "seconds": 6.87,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 22,
+      "seconds": 5.02,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 23,
+      "seconds": 5.13,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 24,
+      "seconds": 6.63,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 25,
+      "seconds": 6.47,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 26,
+      "seconds": 6.62,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 27,
+      "seconds": 4.83,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 28,
+      "seconds": 5.08,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 29,
+      "seconds": 4.83,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 30,
+      "seconds": 6.67,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 31,
+      "seconds": 6.3,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 32,
+      "seconds": 6.4,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    }
+  ],
+  "cover": [
+    {
+      "seed": 1,
+      "seconds": 6.27,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 2,
+      "seconds": 7.75,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 3,
+      "seconds": 4.48,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 4,
+      "seconds": 5.77,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 5,
+      "seconds": 5.7,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 6,
+      "seconds": 6.48,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 7,
+      "seconds": 6.02,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 8,
+      "seconds": 4.5,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 9,
+      "seconds": 6.38,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 10,
+      "seconds": 5.95,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 11,
+      "seconds": 5.88,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 12,
+      "seconds": 8.32,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 13,
+      "seconds": 4.45,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 14,
+      "seconds": 5.78,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 15,
+      "seconds": 6.47,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 16,
+      "seconds": 6.2,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 17,
+      "seconds": 6.27,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 18,
+      "seconds": 5.68,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 19,
+      "seconds": 6.32,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 20,
+      "seconds": 6.27,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 21,
+      "seconds": 6.27,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 22,
+      "seconds": 4.57,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 23,
+      "seconds": 6.35,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 24,
+      "seconds": 5.88,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 25,
+      "seconds": 6.33,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 26,
+      "seconds": 6.47,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 27,
+      "seconds": 4.47,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 28,
+      "seconds": 6.07,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 29,
+      "seconds": 5.62,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 30,
+      "seconds": 6.3,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 31,
+      "seconds": 6.37,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 32,
+      "seconds": 5.93,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    }
+  ],
+  "cover+medical": [
+    {
+      "seed": 1,
+      "seconds": 10.15,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [
+        {
+          "type": "kit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "seconds": 7.75,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 3,
+      "seconds": 4.48,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 4,
+      "seconds": 5.77,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 5,
+      "seconds": 5.7,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 6,
+      "seconds": 10.37,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [
+        {
+          "type": "kit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "seconds": 6.02,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 8,
+      "seconds": 4.5,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 9,
+      "seconds": 6.38,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 10,
+      "seconds": 5.95,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 11,
+      "seconds": 8.05,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [
+        {
+          "type": "kit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "seed": 12,
+      "seconds": 8.68,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [
+        {
+          "type": "kit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "seed": 13,
+      "seconds": 6.43,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [
+        {
+          "type": "kit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "seed": 14,
+      "seconds": 5.78,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 15,
+      "seconds": 8.35,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [
+        {
+          "type": "kit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "seed": 16,
+      "seconds": 6.2,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 17,
+      "seconds": 8.33,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [
+        {
+          "type": "kit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "seed": 18,
+      "seconds": 5.68,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 19,
+      "seconds": 10.48,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [
+        {
+          "type": "kit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "seed": 20,
+      "seconds": 6.52,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [
+        {
+          "type": "kit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "seed": 21,
+      "seconds": 6.27,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 22,
+      "seconds": 8.3,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [
+        {
+          "type": "kit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "seed": 23,
+      "seconds": 6.35,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 24,
+      "seconds": 5.88,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 25,
+      "seconds": 6.33,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 26,
+      "seconds": 8.38,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [
+        {
+          "type": "kit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "seed": 27,
+      "seconds": 4.47,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 28,
+      "seconds": 6.35,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 29,
+      "seconds": 5.62,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 30,
+      "seconds": 6.57,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    },
+    {
+      "seed": 31,
+      "seconds": 8.37,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [
+        {
+          "type": "kit",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "seed": 32,
+      "seconds": 5.93,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": []
+    }
+  ],
+  "armor": [
+    {
+      "seed": 1,
+      "seconds": 10.53,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8600000000000001
+    },
+    {
+      "seed": 2,
+      "seconds": 9.23,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8600000000000001
+    },
+    {
+      "seed": 3,
+      "seconds": 8.83,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.86
+    },
+    {
+      "seed": 4,
+      "seconds": 9.35,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8599999999999999
+    },
+    {
+      "seed": 5,
+      "seconds": 8.8,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.86
+    },
+    {
+      "seed": 6,
+      "seconds": 9.02,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.86
+    },
+    {
+      "seed": 7,
+      "seconds": 8.8,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8600000000000001
+    },
+    {
+      "seed": 8,
+      "seconds": 8.9,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8599999999999999
+    },
+    {
+      "seed": 9,
+      "seconds": 8.87,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8600000000000001
+    },
+    {
+      "seed": 10,
+      "seconds": 8.92,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8600000000000001
+    },
+    {
+      "seed": 11,
+      "seconds": 8.27,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8600000000000001
+    },
+    {
+      "seed": 12,
+      "seconds": 8.9,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8599999999999999
+    },
+    {
+      "seed": 13,
+      "seconds": 8.85,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8600000000000002
+    },
+    {
+      "seed": 14,
+      "seconds": 8.65,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8600000000000001
+    },
+    {
+      "seed": 15,
+      "seconds": 8.67,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8600000000000001
+    },
+    {
+      "seed": 16,
+      "seconds": 8.8,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.86
+    },
+    {
+      "seed": 17,
+      "seconds": 7.18,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8599999999999999
+    },
+    {
+      "seed": 18,
+      "seconds": 8.52,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.86
+    },
+    {
+      "seed": 19,
+      "seconds": 10.92,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.86
+    },
+    {
+      "seed": 20,
+      "seconds": 9.07,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.86
+    },
+    {
+      "seed": 21,
+      "seconds": 8.92,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8600000000000001
+    },
+    {
+      "seed": 22,
+      "seconds": 9.03,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.86
+    },
+    {
+      "seed": 23,
+      "seconds": 8.95,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8599999999999999
+    },
+    {
+      "seed": 24,
+      "seconds": 9.05,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8600000000000002
+    },
+    {
+      "seed": 25,
+      "seconds": 9.22,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8599999999999999
+    },
+    {
+      "seed": 26,
+      "seconds": 8.75,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8600000000000001
+    },
+    {
+      "seed": 27,
+      "seconds": 8.78,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.86
+    },
+    {
+      "seed": 28,
+      "seconds": 8.93,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.86
+    },
+    {
+      "seed": 29,
+      "seconds": 8.37,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8600000000000001
+    },
+    {
+      "seed": 30,
+      "seconds": 8.92,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8599999999999999
+    },
+    {
+      "seed": 31,
+      "seconds": 9.23,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.86
+    },
+    {
+      "seed": 32,
+      "seconds": 8.52,
+      "survived": false,
+      "health": 0,
+      "kills": 0,
+      "spent": [],
+      "armorCondition": 0.8599999999999999
+    }
+  ],
+  "returnFire": [
+    {
+      "seed": 1,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 69.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 69.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 69.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 80.6,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 61.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 6,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 61.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 72.6,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 8,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 69.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 61.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 10,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 69.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 69.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 12,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 80.6,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 13,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 61.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 14,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 77.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 15,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 69.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 16,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 69.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 69.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 18,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 69.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 77.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 20,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 72.6,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 21,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 69.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 22,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 69.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 23,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 69.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 24,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 69.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 25,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 61.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 26,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 61.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 27,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 69.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 28,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 69.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 61.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 30,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 92,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 31,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 61.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    },
+    {
+      "seed": 32,
+      "seconds": 1.3,
+      "survived": true,
+      "health": 69.2,
+      "kills": 2,
+      "spent": [
+        {
+          "type": "round",
+          "qty": 8
+        }
+      ]
+    }
+  ]
+}
