@@ -9,6 +9,7 @@ import {service} from '../raid/balance.js';
 import {regionAt} from '../world/districts.js';
 import {activate} from '../operations/events.js';
 import {stairs,layerOf,metroLayer} from '../world/transit.js';
+import {encounterRanks} from './encounterRanks.js';
 import {fighter} from './aiWeapons.js';
 import {alertGunshot} from './hostileFire.js';
 import {advanceEnemies} from './enemyCombat.js';
@@ -23,11 +24,11 @@ export class Game {
   reset(seed,tuning={}){
     this.audioEvents=[];this.sound=null;this.knownRooms=new Set();this.explored={street:new Set(),platform:new Set()};this.impact=null;this.visited=new Set();this.defeats={};this.shots=0;this.seed=seed??crypto.getRandomValues(new Uint32Array(1))[0];this.random=rng(this.seed);this.city=createCity(this.random);activate(this.city,this.seed);this.intel=1;
     this.player={...SPAWN,hp:100,ammo:30,reserve:120,med:2,angle:0,reload:0,shot:0};
-    const counts={};
+    const counts={},ranks=encounterRanks(this.city.enemies,this.seed);
     this.enemies=this.city.enemies.filter(e=>{
       counts[e.type]=(counts[e.type]||0)+1;return counts[e.type]<=(tuning.count?.[e.type]??Infinity);
-    }).map(e=>fighter(e,this.random,tuning.hp?.[e.type]));
-    this.nextAlert=0;this.nextVolley=0;this.nextRound=0;this.wound=null;this.impactSerial=0;
+    }).map(e=>fighter(e,this.random,tuning.hp?.[e.type],ranks.get(e.id)));
+    this.nextAlert=0;this.nextVolley=0;this.nextRound=0;this.lastShooter=null;this.wound=null;this.impactSerial=0;
     this.equipment={weapon:instance('reed',1,{loaded:30,magazine:[{type:'round',qty:30}]}),armor:null,pack:null,helmet:null};
     this.stats=gear.reed;this.protection=0;this.speed=5.6;
     this.pack=new RaidPack(this);this.pack.sync();this.kills=0;this.left=DURATION;this.mode='ready';this.fx=[];this.extract=0;this.bossDead=false;this.elapsed=0;
@@ -79,7 +80,10 @@ export class Game {
     this.impact={serial:++this.impactSerial,layer:p.layer,x:p.x+dx*reach,y:p.y+dy*reach,surface:hit?(hit.type==='scout'?'actor':'armor'):surface};
     emitSound(this,this.impact,'impact');
     this.fx.push({layer:p.layer,kind:'trace',x:p.x,y:p.y,tx:p.x+dx*reach,ty:p.y+dy*reach,life:.11,max:.11,color:'#ffe0a0'});
-    if(hit){hit.hp-=hitDamage(this.equipment.weapon.type,this.stats[0],dist(hit,p),this.stats[4],hit);hit.flash=.12;this.fx.push({layer:p.layer,kind:'ring',x:hit.x,y:hit.y,life:.25,max:.25,color:'#ffbc73'});
+    if(hit){const damage=hitDamage(this.equipment.weapon.type,this.stats[0],dist(hit,p),this.stats[4],hit);
+      const wearAmount=Math.min(damage,hit.hp)*service.wearPerDamage;
+      wear(hit.equipmentState?.armor,wearAmount);wear(hit.equipmentState?.helmet,wearAmount*.3);
+      hit.hp-=damage;hit.flash=.12;this.fx.push({layer:p.layer,kind:'ring',x:hit.x,y:hit.y,life:.25,max:.25,color:'#ffbc73'});
       if(hit.hp<=0){this.kills++;this.defeats[hit.type]=(this.defeats[hit.type]||0)+1;this.pack.corpse(hit);if(hit.type==='boss')this.bossDead=true;this.notify('敌人倒下 · 可搜索战利品');}}
     return true;
   }

@@ -68,7 +68,8 @@ export class RaidPack{
     if(!boss&&random()<.27)b.contents.push(instance(random()<.5?'wrap':'cloth',1,{found:true}));
     if(enemy.reserve)b.contents.push(instance('round',enemy.reserve,{found:true}));
     for(const i of b.contents)if(items[i.type].equip){
-      i.salvageRate=salvageRates[enemy.type];i.condition=boss?.85:enemy.type==='guard'?.64:.52;
+      i.salvageRate=salvageRates[enemy.type];const slot=Object.keys(outfit).find(key=>outfit[key]===i.type);
+      i.condition=enemy.equipmentState?.[slot]?.condition??(boss?.85:enemy.type==='guard'?.64:.52);
     }
     if(boss)b.contents.find(i=>i.type==='core').salvageRate=recoveredCoreRate;
     const gun=b.contents.find(i=>i.type===outfit.weapon);

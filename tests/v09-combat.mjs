@@ -16,4 +16,4 @@ for(const weapon of Object.keys(gear))for(const type of Object.keys(ENEMY))for(c
  assert.equal(game.kills,1,weapon+'/'+type+'/'+ratio+' hp '+e.hp);assert(e.hp<=0);
  rows.push({weapon,type,rangeRatio:ratio,hp:ENEMY[type].hp,rounds:game.shots,seconds:+game.elapsed.toFixed(2)});
 }
-await writeFile('docs/v09/combat.json',JSON.stringify(rows,null,2)+'\n');
+await writeFile(process.env.COMBAT_REPORT||'docs/v09/combat.json',JSON.stringify(rows,null,2)+'\n');

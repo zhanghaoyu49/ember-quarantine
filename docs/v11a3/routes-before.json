@@ -1,0 +1,262 @@
+[
+  {
+    "seed": 806,
+    "route": 0,
+    "underEquipped": false,
+    "result": "win",
+    "seconds": 61.3,
+    "distance": 250,
+    "regions": [
+      "south"
+    ],
+    "searched": 7,
+    "encountered": 4,
+    "kills": 4,
+    "shots": 16,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 16
+      }
+    ],
+    "estimate": 703,
+    "net": 703,
+    "bossSeconds": null,
+    "stages": 1
+  },
+  {
+    "seed": 902,
+    "route": 0,
+    "underEquipped": false,
+    "result": "win",
+    "seconds": 60.7,
+    "distance": 246,
+    "regions": [
+      "south"
+    ],
+    "searched": 7,
+    "encountered": 4,
+    "kills": 4,
+    "shots": 16,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 16
+      }
+    ],
+    "estimate": 1190,
+    "net": 1190,
+    "bossSeconds": null,
+    "stages": 1
+  },
+  {
+    "seed": 807,
+    "route": 1,
+    "underEquipped": false,
+    "result": "lose",
+    "seconds": 223,
+    "distance": 995,
+    "regions": [
+      "south",
+      "market",
+      "platform",
+      "metro",
+      "medical",
+      "freight",
+      "homes"
+    ],
+    "searched": 12,
+    "encountered": 32,
+    "kills": 17,
+    "shots": 156,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 156
+      },
+      {
+        "type": "kit",
+        "qty": 4
+      },
+      {
+        "type": "wrap",
+        "qty": 2
+      }
+    ],
+    "estimate": 3905,
+    "net": -2193,
+    "bossSeconds": null,
+    "stages": 1,
+    "problem": "Route failed {\"index\":1,\"last\":\"exit1\",\"x\":222.78037644430955,\"y\":202,\"hp\":0,\"ammo\":0,\"reserve\":0}"
+  },
+  {
+    "seed": 910,
+    "route": 1,
+    "underEquipped": false,
+    "result": "win",
+    "seconds": 231.2,
+    "distance": 1029.3,
+    "regions": [
+      "south",
+      "market",
+      "platform",
+      "metro",
+      "medical",
+      "freight",
+      "homes"
+    ],
+    "searched": 12,
+    "encountered": 34,
+    "kills": 17,
+    "shots": 156,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 156
+      },
+      {
+        "type": "kit",
+        "qty": 3
+      },
+      {
+        "type": "wrap",
+        "qty": 3
+      }
+    ],
+    "estimate": 3205,
+    "net": 2557,
+    "bossSeconds": null,
+    "stages": 1
+  },
+  {
+    "seed": 808,
+    "route": 2,
+    "underEquipped": false,
+    "result": "win",
+    "seconds": 215.8,
+    "distance": 803.9,
+    "regions": [
+      "south",
+      "market",
+      "platform",
+      "metro",
+      "freight"
+    ],
+    "searched": 8,
+    "encountered": 17,
+    "kills": 15,
+    "shots": 94,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 94
+      },
+      {
+        "type": "trauma",
+        "qty": 1
+      }
+    ],
+    "estimate": 4420,
+    "net": 3952,
+    "bossSeconds": 69.4,
+    "stages": 3
+  },
+  {
+    "seed": 919,
+    "route": 2,
+    "underEquipped": false,
+    "result": "lose",
+    "seconds": 163.6,
+    "distance": 610,
+    "regions": [
+      "south",
+      "market",
+      "platform",
+      "metro",
+      "freight"
+    ],
+    "searched": 7,
+    "encountered": 18,
+    "kills": 14,
+    "shots": 69,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 69
+      },
+      {
+        "type": "trauma",
+        "qty": 1
+      }
+    ],
+    "estimate": 3650,
+    "net": -3820,
+    "bossSeconds": null,
+    "stages": 3,
+    "problem": "Route failed {\"index\":2,\"last\":\"warden\",\"x\":226.05667749043423,\"y\":23.000386986052252,\"hp\":0,\"ammo\":0,\"reserve\":51}"
+  },
+  {
+    "seed": 918,
+    "route": 2,
+    "underEquipped": true,
+    "result": "lose",
+    "seconds": 113.3,
+    "distance": 499,
+    "regions": [
+      "south",
+      "market",
+      "platform",
+      "metro",
+      "freight"
+    ],
+    "searched": 7,
+    "encountered": 14,
+    "kills": 11,
+    "shots": 60,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 60
+      }
+    ],
+    "estimate": 1630,
+    "net": 0,
+    "bossSeconds": null,
+    "stages": 1,
+    "problem": "Route failed {\"index\":2,\"last\":\"warden\",\"x\":228,\"y\":88,\"hp\":0,\"ammo\":0,\"reserve\":0}"
+  },
+  {
+    "seed": 920,
+    "route": 2,
+    "underEquipped": true,
+    "result": "lose",
+    "seconds": 139.3,
+    "distance": 598.5,
+    "regions": [
+      "south",
+      "market",
+      "platform",
+      "metro",
+      "freight"
+    ],
+    "searched": 7,
+    "encountered": 19,
+    "kills": 15,
+    "shots": 84,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 84
+      },
+      {
+        "type": "wrap",
+        "qty": 1
+      }
+    ],
+    "estimate": 2305,
+    "net": 0,
+    "bossSeconds": null,
+    "stages": 1,
+    "problem": "Route failed {\"index\":2,\"last\":\"warden\",\"x\":225.98643089105923,\"y\":24,\"hp\":0,\"ammo\":0,\"reserve\":0}"
+  }
+]
