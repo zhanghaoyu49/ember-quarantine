@@ -35,3 +35,14 @@ test('every raster sector matches the projectile blocker on street, boundary and
   }
  }
 });
+test('manual blind fire preserves damage and settlement without remote kill confirmation',()=>{
+ const notes=[],g=new Game(v=>notes.push(v));g.start(806);
+ const e=g.enemies.find(o=>o.type==='scout');
+ Object.assign(g.player,origin);Object.assign(e,target(0,33),{hp:1});
+ g.city.solids=[];g.city.solidIndex=null;g.city.gates=[];g.enemies=[e];
+ g.stats=[...g.stats];g.stats[4]=36;
+ assert(!g.target());g.shoot({x:e.x,y:e.y});assert.equal(g.kills,1);assert.equal(g.confirmedKills,0);
+ assert.equal(g.impact,null);assert(!g.fx.some(f=>f.kind==='ring'));assert(!notes.some(n=>n.includes('倒下')));
+ g.player.x=e.x-2;g.pack.discover(.4);assert.equal(g.confirmedKills,1);
+ g.pack.discover(.4);assert.equal(g.confirmedKills,1);
+});

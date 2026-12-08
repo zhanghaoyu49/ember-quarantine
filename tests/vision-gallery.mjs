@@ -14,7 +14,7 @@ try {
   for(let i=0;i<80;i++){await new Promise(requestAnimationFrame);let t=performance.now();if(i>=20)samples.push(t-prev);prev=t;}
   const r=raidQA.render.renderer.info;samples.sort((a,b)=>a-b);return {frames:samples.length,meanMs:samples.reduce((a,b)=>a+b)/samples.length,p95Ms:samples[Math.floor(.95*samples.length)],drawCalls:r.render.calls,triangles:r.render.triangles,...r.memory};
  });
- const views=phone?[['landscape',26,207,-.55],['portrait',26,207,-.55]]:[['checkpoint',26,207,-.55],['market',104,172,.2],['residential',213,174,-1.7],['hospital',33,86,0],['station',117,83,1.55],['underground',117,86,1.55,'platform'],['harbor',229,27,2.1]];
+ const views=phone?[['landscape',26,207,-.55],['portrait',26,207,-.55]]:[['checkpoint',26,207,-.55],['market',104,172,.2],['residential',213,174,-1.7],['hospital',33,86,0],['station',117,83,1.55],['underground',117,86,1.55,'platform'],['harbor',229,27,2.1],['courtyard',194,169,-1.2],['warehouse',199,54,.32]];
  if(process.env.VARIANTS)for(const style of ['A','B','C','omni'])views.push(['sample-'+style,26,207,-.55,'street',style]);
  for(const [id,x,y,angle,layer='street',style] of views){
   if(process.env.SHOTS&&!process.env.SHOTS.split(',').includes(id))continue;

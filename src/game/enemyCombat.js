@@ -3,6 +3,7 @@ import {firingSlots} from './encounterRanks.js';
 import {beginAim,fireAtPlayer,hurt} from './hostileFire.js';
 import {emitSound} from '../audio/events.js';
 
+import {playerSees} from './playerVision.js';
 import {soundCue,visible} from './perception.js';
 import {localDetour} from '../world/localNavigation.js';
 import {updateWarden} from './engagement.js';
@@ -58,7 +59,7 @@ function navigate(game,e,dt){
 function strike(game,e,dt){
  e.wind=Math.max(0,e.wind-dt);if(e.wind>0)return;
  const point=e.strike,p=game.player;e.strike=null;
- if(e.stage===3){e.vent=3.6;game.notify('守卫散热 · 核心暴露');}
+ if(e.stage===3){e.vent=3.6;if(playerSees(game.city,p,e))game.notify('守卫散热 · 核心暴露');}
  game.fx.push({layer:e.layer,kind:'ring',x:point.x,y:point.y,life:.6,max:.6,color:'#ff633f'});
  if(layerOf(e)===layerOf(p)&&dist(point,p)<3.2&&visible(game.city,e,p,24)&&visible(game.city,point,p,3.2)){
   hurt(game,e,24);game.notify('重装守卫 · 冲击波命中');
@@ -88,7 +89,7 @@ export function advanceEnemies(game,frameDt){
   e.aiDebt=0;e.flash=Math.max(0,(e.flash||0)-dt);e.kick=Math.max(0,(e.kick||0)-dt);e.attack-=dt;
   sense(game,e,d,sameFloor);
   if(e.strike){strike(game,e,dt);continue;}
-  if(boss&&updateWarden(game,e,dt,e.sees)){e.state='vent';continue;}
+  if(boss&&updateWarden(game,e,dt,e.sees&&playerSees(game.city,p,e))){e.state='vent';continue;}
   if(sameFloor&&d<9&&game.elapsed>=(e.nextFootstep||0)){
    if(e.footAt&&dist(e,e.footAt)>.35)soundCue(game,e,'step');
    e.footAt={x:e.x,y:e.y};e.nextFootstep=game.elapsed+.56;
