@@ -76,3 +76,9 @@ node tests/threat-lab.mjs /tmp/threat-final.json
 node tests/verify-threat-samples.mjs docs/v11a3/stage-0.json /tmp/threat-final.json
 node tests/threat-survival.mjs /tmp/counterplay.json
 ```
+
+## 发布回归
+
+发布源码 `b0cc663` 已执行锁文件安装、地图验证、88 项逻辑用例和 Vite 生产构建。设置 `REQUIRE_WEBGL=1` 后运行生产版 Playwright 回归，18 项通过，8 项按平台跳过。桌面和手机视口均以 WebGL 进入战局。触屏专项覆盖 Chromium 与 WebKit 的连续 100 次开火和视口稳定；双拇指协议测试在 Chromium 执行。[源码评审](https://github.com/zhanghaoyu49/ember-quarantine/pull/4) · [GitHub 回归任务](https://github.com/zhanghaoyu49/ember-quarantine/actions/runs/48086063433)
+
+试玩使用原有战斗版域名和存档位置。[GitHub Pages](https://zhanghaoyu49.github.io/ember-quarantine/combat/) · [Vercel](https://ember-quarantine-combat-review.vercel.app/)
