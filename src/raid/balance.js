@@ -11,7 +11,7 @@ export const yields={
  south:{fill:.64,regional:.29},homes:{fill:.72,regional:.45},market:{fill:.70,regional:.42},
  medical:{fill:.80,regional:.52},metro:{fill:.79,regional:.53},freight:{fill:.77,regional:.47}
 };
-export const salvage={scout:.27,guard:.49,boss:.62};
+export const salvage={scout:.215,guard:.32,boss:.62};
 export const recoveredCoreRate=.36;
 export const service={repairFraction:.58,wearPerShot:.00035,wearPerDamage:.0014,minCondition:.35};
 // Suppliers can reproduce construction samples previously brought out alive.

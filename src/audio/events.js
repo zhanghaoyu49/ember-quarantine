@@ -26,7 +26,7 @@ export function emitSound(game,source,type,sample=type){
  const event={sourceId:source===game.player?'player':source.id??source.uid??'impact',type,sample,bus,range,gain,priority,
   x:source.x,y:source.y,layer:layerOf(source),time:game.elapsed,occluded:null};
  if(queue.length>=64){const weakest=queue.reduce((i,e,n)=>e.priority<queue[i].priority?n:i,0);if(queue[weakest].priority>priority)return;queue.splice(weakest,1);}
- queue.push(event);
+ queue.push(event);return event;
 }
 export function acousticPath(player,event,blocked){
  const dx=event.x-player.x,dy=event.y-player.y,d=Math.hypot(dx,dy);

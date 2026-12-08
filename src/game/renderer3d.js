@@ -150,7 +150,7 @@ export class Renderer3D {
     const previous=this.actors.filter(o=>o.a);
     for(const {a} of previous)a.model.visible=false;
     this.actors=g.enemies.map(e=>{
-      const i=previous.findIndex(o=>o.e.type===e.type);
+      const i=previous.findIndex(o=>o.e.type===e.type&&o.e.style===e.style);
       const a=i<0?null:previous.splice(i,1)[0].a;
       if(a){a.lastX=e.x;a.lastY=e.y;}return {e,a};
     });

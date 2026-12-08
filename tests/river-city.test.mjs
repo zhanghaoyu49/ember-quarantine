@@ -43,7 +43,7 @@ test('water stops walking while allowing sight, bridge approaches and three stai
 test('authored search sites stay in their intended districts and random patrols spawn clear',()=>{
  for(let seed=10;seed<30;seed++){
   const city=createCity(rng(seed));
-  assert.equal(city.enemies.length,52);
+  assert.equal(city.enemies.length,78);
   for(const e of city.enemies)assert(!blocked(city,e.x,e.y,.45,e.layer),e.id);
   for(const b of city.boxes.filter(b=>!b.layer))assert.equal(regionAt(b.x,b.y),b.region,b.id);
  }

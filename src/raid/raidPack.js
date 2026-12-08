@@ -60,9 +60,19 @@ export class RaidPack{
   drop(g,i){g.items.splice(g.items.indexOf(i),1);this.ground(i);this.sync();}
   ground(i){const b=prepare({x:this.game.player.x,y:this.game.player.y,layer:this.game.player.layer},'loose',this.game.random);b.discarded=true;b.contents=[i];b.opened=true;b.revealed=1;
     this.game.city.boxes.push(b);}
-  corpse(enemy){const b=prepare({x:enemy.x,y:enemy.y,layer:enemy.layer},'body',this.game.random,enemy.type==='boss'?['core',enemy.outfit.weapon,enemy.outfit.armor,'drive']:[enemy.outfit.weapon,enemy.outfit.armor,enemy.outfit.helmet,'round']);const gun=b.contents.find(i=>i.type===enemy.outfit.weapon);
-    for(const i of b.contents)if(items[i.type].equip){i.salvageRate=salvageRates[enemy.type];i.condition=enemy.type==='boss'?.85:enemy.type==='guard'?.75:.64;}
-    if(b.boss||enemy.type==='boss')b.contents.find(i=>i.type==='core').salvageRate=recoveredCoreRate;
-    gun.loaded=enemy.ammo??6;gun.magazine=gun.loaded?[{type:'round',qty:gun.loaded,found:true}]:[];
-    b.boss=enemy.type==='boss';this.game.city.boxes.push(b);}
+  corpse(enemy){
+    if(enemy.body)return enemy.body;
+    const boss=enemy.type==='boss',outfit=enemy.outfit,random=this.game.random;
+    const goods=boss?['core',outfit.weapon,outfit.armor,'drive']:[outfit.weapon,outfit.armor,outfit.helmet];
+    const b=prepare({x:enemy.x,y:enemy.y,layer:enemy.layer,drawLimit:0},'body',random,goods);
+    if(!boss&&random()<.27)b.contents.push(instance(random()<.5?'wrap':'cloth',1,{found:true}));
+    if(enemy.reserve)b.contents.push(instance('round',enemy.reserve,{found:true}));
+    for(const i of b.contents)if(items[i.type].equip){
+      i.salvageRate=salvageRates[enemy.type];i.condition=boss?.85:enemy.type==='guard'?.64:.52;
+    }
+    if(boss)b.contents.find(i=>i.type==='core').salvageRate=recoveredCoreRate;
+    const gun=b.contents.find(i=>i.type===outfit.weapon);
+    gun.loaded=enemy.ammo;gun.magazine=gun.loaded?[{type:'round',qty:gun.loaded,found:true}]:[];
+    b.boss=boss;this.game.city.boxes.push(b);enemy.body=b;return b;
+  }
 }

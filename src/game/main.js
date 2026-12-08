@@ -104,7 +104,7 @@ function updateHud(){
   $('heal').textContent=p.treatment?'治疗 '+p.treatment.left.toFixed(1)+'s':'治疗 '+p.med;
   $('reload').textContent=p.reload?Math.ceil(100*(1-p.reload/game.stats[3]))+'%':p.ammo===0?'空仓':'换弹';
   $('fire').classList.toggle('empty',p.ammo===0);
-  $('sound-cue').textContent=game.sound&&game.elapsed-game.sound.time<1?game.sound.direction+' · '+(game.sound.type==='shot'?'枪声':'脚步'):'';
+  $('sound-cue').textContent=game.wound&&game.elapsed-game.wound.time<.9?game.wound.direction+' · 受击':game.sound&&game.elapsed-game.sound.time<1?game.sound.direction+' · '+(game.sound.type==='shot'?'枪声':'脚步'):'';
   const interactHint=matchMedia('(pointer:coarse)').matches?'点按交互':'[E]';
   $('prompt').textContent=game.mode!=='playing'?'':game.extract>0?'撤离中 '+Math.ceil(game.extract)+' 秒':n.action==='gate'?interactHint+' 解锁 · '+items[n.gate.box.key].name:n.action==='box'&&n.box.discovered?interactHint+' '+tables[n.box.kind][0]+(n.box.key?' · '+items[n.box.key].name:''):n.action==='stairs'?interactHint+' '+n.stair.name:n.exit?interactHint+' 启动撤离 · 3秒':'';
   $('prompt').classList.toggle('visible',!!$('prompt').textContent);render?.minimap(game);

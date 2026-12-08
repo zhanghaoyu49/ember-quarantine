@@ -9,6 +9,7 @@ const surfaces={
  wall:{color:0xc6bfaa,height:.76,speed:1.5,count:5},
  metal:{color:0xffd178,height:.72,speed:3.2,count:7},
  ground:{color:0x91c8cb,height:.09,speed:1.25,count:4},
+ armor:{color:0xe0c89a,height:.96,speed:2.4,count:5},
  actor:{color:0xd78b67,height:.92,speed:1.9,count:5}
 };
 export function impactPool(root){

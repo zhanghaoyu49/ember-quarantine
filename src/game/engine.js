@@ -9,18 +9,15 @@ import {service} from '../raid/balance.js';
 import {regionAt} from '../world/districts.js';
 import {activate} from '../operations/events.js';
 import {stairs,layerOf,metroLayer} from '../world/transit.js';
+import {fighter} from './aiWeapons.js';
+import {alertGunshot} from './hostileFire.js';
 import {advanceEnemies} from './enemyCombat.js';
 import {shotContact} from './shotContact.js';
-import { DURATION,SPAWN,ENEMY,dist,rng } from './config.js';
+import { DURATION,SPAWN,dist,rng } from './config.js';
 import { createCity,move,lineClear,blocked } from './city.js';
 import {RaidPack} from '../raid/raidPack.js';
 import {total,healing,gear,instance} from '../raid/items.js';
 import {refreshEquipment} from '../raid/fieldEquipment.js';
-export const enemyOutfits={
-  scout:{weapon:'pulse',armor:'vest',helmet:'cap',pack:'sack'},
-  guard:{weapon:'larch',armor:'plate',helmet:'visor',pack:'field'},
-  boss:{weapon:'kiln',armor:'shell',helmet:'visor',pack:'haul'}
-};
 export class Game {
   constructor(notify=()=>{}) {this.notify=notify;this.reset();}
   reset(seed,tuning={}){
@@ -29,7 +26,8 @@ export class Game {
     const counts={};
     this.enemies=this.city.enemies.filter(e=>{
       counts[e.type]=(counts[e.type]||0)+1;return counts[e.type]<=(tuning.count?.[e.type]??Infinity);
-    }).map((e,i)=>({...e,id:e.id??'patrol-'+i,outfit:enemyOutfits[e.type],ammo:e.type==='boss'?5:8,homeX:e.x,homeY:e.y,...ENEMY[e.type],hp:tuning.hp?.[e.type]??ENEMY[e.type].hp,max:tuning.hp?.[e.type]??ENEMY[e.type].hp,attack:(e.y>=63&&e.x<16?10:1)+this.random(),phase:this.random()*6,wind:0}));
+    }).map(e=>fighter(e,this.random,tuning.hp?.[e.type]));
+    this.nextAlert=0;this.nextVolley=0;this.nextRound=0;this.wound=null;this.impactSerial=0;
     this.equipment={weapon:instance('reed',1,{loaded:30,magazine:[{type:'round',qty:30}]}),armor:null,pack:null,helmet:null};
     this.stats=gear.reed;this.protection=0;this.speed=5.6;
     this.pack=new RaidPack(this);this.pack.sync();this.kills=0;this.left=DURATION;this.mode='ready';this.fx=[];this.extract=0;this.bossDead=false;this.elapsed=0;
@@ -77,8 +75,8 @@ export class Game {
     this.equipment.weapon.loaded=p.ammo;this.pack.recordSpent('round',1);p.shot=this.stats[1];const dx=Math.cos(a),dy=Math.sin(a);
     const {distance:reach,enemy:hit,surface}=shotContact(this.city,p,dx,dy,this.stats[4],this.enemies);
     wear(this.equipment.weapon,service.wearPerShot);p.kick=.13;this.shots++;
-    emitSound(this,p,'shot',this.equipment.weapon.type);emitSound(this,p,'casing');
-    this.impact={serial:this.shots,layer:p.layer,x:p.x+dx*reach,y:p.y+dy*reach,surface:hit?'actor':surface};
+    alertGunshot(this,emitSound(this,p,'shot',this.equipment.weapon.type));emitSound(this,p,'casing');
+    this.impact={serial:++this.impactSerial,layer:p.layer,x:p.x+dx*reach,y:p.y+dy*reach,surface:hit?(hit.type==='scout'?'actor':'armor'):surface};
     emitSound(this,this.impact,'impact');
     this.fx.push({layer:p.layer,kind:'trace',x:p.x,y:p.y,tx:p.x+dx*reach,ty:p.y+dy*reach,life:.11,max:.11,color:'#ffe0a0'});
     if(hit){hit.hp-=hitDamage(this.equipment.weapon.type,this.stats[0],dist(hit,p),this.stats[4],hit);hit.flash=.12;this.fx.push({layer:p.layer,kind:'ring',x:hit.x,y:hit.y,life:.25,max:.25,color:'#ffbc73'});
