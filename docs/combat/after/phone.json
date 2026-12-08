@@ -1,0 +1,24 @@
+{
+  "engagedFrames": 0,
+  "shots": 0,
+  "kills": 0,
+  "seed": 806,
+  "quality": "low",
+  "renderer": "webgl",
+  "enemies": 78,
+  "elapsed": 21.79914199999996,
+  "hp": 100,
+  "mode": "playing",
+  "frameMs": {
+    "mean": 74.99687499999999,
+    "p95": 100.09999999999854,
+    "p99": 200
+  },
+  "logicMs": {
+    "mean": 0.7145833330384145,
+    "p95": 2.599999997764826,
+    "p99": 28.899999998509884
+  },
+  "draws": 110,
+  "triangles": 28256
+}

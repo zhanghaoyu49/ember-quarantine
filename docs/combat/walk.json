@@ -1,0 +1,18 @@
+{
+  "seeds": 250,
+  "collisionLayouts": 34,
+  "searchChecks": 25000,
+  "enemyChecks": 19500,
+  "convoys": 116,
+  "signalOnly": 0,
+  "eventTypes": [
+    "elite",
+    "convoy",
+    "cache",
+    "power",
+    "drop"
+  ],
+  "checkedStairs": 3,
+  "checkedBridges": 3,
+  "exits": 3
+}

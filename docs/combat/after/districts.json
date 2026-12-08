@@ -1,0 +1,440 @@
+[
+  {
+    "seed": 806,
+    "id": "south-post-radio-yard",
+    "x": 61.47097271378152,
+    "y": 208.564611104317,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "south-post-radio-yard"
+    ],
+    "shots": 13,
+    "hits": 5,
+    "hp": 71.10769230769229,
+    "seconds": 12
+  },
+  {
+    "seed": 806,
+    "id": "market-post-inn-desk",
+    "x": 129.06561688954008,
+    "y": 207.09815704724372,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "market-post-inn-desk"
+    ],
+    "shots": 8,
+    "hits": 8,
+    "hp": 0,
+    "seconds": 10.75
+  },
+  {
+    "seed": 806,
+    "id": "homes-post-garage",
+    "x": 204.07429725700058,
+    "y": 186.3499128096737,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "homes-post-garage",
+      "homes-patrol-2"
+    ],
+    "shots": 13,
+    "hits": 7,
+    "hp": 37,
+    "seconds": 12
+  },
+  {
+    "seed": 806,
+    "id": "medical-post-emergency",
+    "x": 34.773127974006435,
+    "y": 86.32986272084908,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "medical-patrol-3",
+      "medical-post-emergency"
+    ],
+    "shots": 11,
+    "hits": 10,
+    "hp": 0,
+    "seconds": 5
+  },
+  {
+    "seed": 806,
+    "id": "metro-post-ticket-hall",
+    "x": 135.510243550608,
+    "y": 63.60719316542528,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "metro-post-ticket-hall"
+    ],
+    "shots": 8,
+    "hits": 8,
+    "hp": 0,
+    "seconds": 10.75
+  },
+  {
+    "seed": 806,
+    "id": "metro-post-control",
+    "x": 107,
+    "y": 76,
+    "layer": "platform",
+    "deployed": 78,
+    "shooters": [
+      "metro-post-control",
+      "metro-patrol-7"
+    ],
+    "shots": 25,
+    "hits": 7,
+    "hp": 50.797600168567996,
+    "seconds": 12
+  },
+  {
+    "seed": 806,
+    "id": "freight-post-bonded-east",
+    "x": 225.66997769172303,
+    "y": 56.32551920134574,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "freight-post-bonded-east"
+    ],
+    "shots": 12,
+    "hits": 10,
+    "hp": 0,
+    "seconds": 12
+  },
+  {
+    "seed": 910,
+    "id": "south-post-radio-yard",
+    "x": 60.62834175865554,
+    "y": 209.56043764556495,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "south-post-radio-yard"
+    ],
+    "shots": 9,
+    "hits": 7,
+    "hp": 37,
+    "seconds": 12
+  },
+  {
+    "seed": 910,
+    "id": "market-post-inn-desk",
+    "x": 126.89817940932699,
+    "y": 207.78951391903684,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "market-post-inn-desk",
+      "market-patrol-4"
+    ],
+    "shots": 14,
+    "hits": 9,
+    "hp": 0,
+    "seconds": 10.85
+  },
+  {
+    "seed": 910,
+    "id": "homes-post-garage",
+    "x": 204.90480670860035,
+    "y": 187.53172833653718,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "homes-post-garage",
+      "homes-patrol-1",
+      "homes-patrol-2"
+    ],
+    "shots": 30,
+    "hits": 8,
+    "hp": 55.058676496614595,
+    "seconds": 12
+  },
+  {
+    "seed": 910,
+    "id": "medical-post-emergency",
+    "x": 38.215863776676436,
+    "y": 85.55784235175685,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "medical-patrol-3",
+      "medical-post-emergency"
+    ],
+    "shots": 10,
+    "hits": 10,
+    "hp": 0,
+    "seconds": 4.95
+  },
+  {
+    "seed": 910,
+    "id": "metro-post-ticket-hall",
+    "x": 137.28440114180557,
+    "y": 60.51876784209162,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "metro-post-ticket-hall"
+    ],
+    "shots": 8,
+    "hits": 8,
+    "hp": 0,
+    "seconds": 10.8
+  },
+  {
+    "seed": 910,
+    "id": "metro-post-control",
+    "x": 107,
+    "y": 76,
+    "layer": "platform",
+    "deployed": 78,
+    "shooters": [
+      "metro-post-control",
+      "metro-patrol-7"
+    ],
+    "shots": 14,
+    "hits": 9,
+    "hp": 18.590291898993904,
+    "seconds": 12
+  },
+  {
+    "seed": 910,
+    "id": "freight-post-bonded-east",
+    "x": 225.30543862539344,
+    "y": 57.93613692652434,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "freight-post-bonded-east"
+    ],
+    "shots": 10,
+    "hits": 10,
+    "hp": 0,
+    "seconds": 11.4
+  },
+  {
+    "seed": 919,
+    "id": "south-post-radio-yard",
+    "x": 59.97297168383375,
+    "y": 210.4002372880932,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "south-post-radio-yard"
+    ],
+    "shots": 10,
+    "hits": 6,
+    "hp": 46,
+    "seconds": 12
+  },
+  {
+    "seed": 919,
+    "id": "market-post-inn-desk",
+    "x": 128.7384753026161,
+    "y": 207.7481824231296,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "market-post-inn-desk",
+      "market-patrol-4"
+    ],
+    "shots": 22,
+    "hits": 10,
+    "hp": 0,
+    "seconds": 11.8
+  },
+  {
+    "seed": 919,
+    "id": "homes-post-garage",
+    "x": 205.60266127437353,
+    "y": 186.4659305207897,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "homes-post-garage",
+      "homes-patrol-1"
+    ],
+    "shots": 25,
+    "hits": 8,
+    "hp": 51.5798040564377,
+    "seconds": 12
+  },
+  {
+    "seed": 919,
+    "id": "medical-post-emergency",
+    "x": 34.41941291381606,
+    "y": 86.36866949308586,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "medical-patrol-3",
+      "medical-post-emergency"
+    ],
+    "shots": 11,
+    "hits": 10,
+    "hp": 0,
+    "seconds": 5.1
+  },
+  {
+    "seed": 919,
+    "id": "metro-post-ticket-hall",
+    "x": 136.2208032183946,
+    "y": 63.938215628000044,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "metro-post-ticket-hall"
+    ],
+    "shots": 11,
+    "hits": 7,
+    "hp": 22.860000000000024,
+    "seconds": 12
+  },
+  {
+    "seed": 919,
+    "id": "metro-post-control",
+    "x": 107,
+    "y": 76,
+    "layer": "platform",
+    "deployed": 78,
+    "shooters": [
+      "metro-post-control",
+      "metro-patrol-7"
+    ],
+    "shots": 13,
+    "hits": 8,
+    "hp": 27.58713928843916,
+    "seconds": 12
+  },
+  {
+    "seed": 919,
+    "id": "freight-post-bonded-east",
+    "x": 226.16812274465337,
+    "y": 58.21974807581864,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "freight-post-bonded-east"
+    ],
+    "shots": 4,
+    "hits": 3,
+    "hp": 49.6602181818182,
+    "seconds": 12
+  },
+  {
+    "seed": 1729,
+    "id": "south-post-radio-yard",
+    "x": 62.45632713288069,
+    "y": 210.62906214524992,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "south-post-radio-yard"
+    ],
+    "shots": 10,
+    "hits": 8,
+    "hp": 28,
+    "seconds": 12
+  },
+  {
+    "seed": 1729,
+    "id": "market-post-inn-desk",
+    "x": 126.96960454480723,
+    "y": 206.71314916550182,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "market-post-inn-desk",
+      "market-patrol-3",
+      "market-patrol-4"
+    ],
+    "shots": 18,
+    "hits": 10,
+    "hp": 0,
+    "seconds": 10
+  },
+  {
+    "seed": 1729,
+    "id": "homes-post-garage",
+    "x": 205.00951839005575,
+    "y": 188.30641145887785,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "homes-post-garage",
+      "homes-patrol-2",
+      "homes-patrol-1"
+    ],
+    "shots": 30,
+    "hits": 13,
+    "hp": 24.969887868228817,
+    "seconds": 12
+  },
+  {
+    "seed": 1729,
+    "id": "medical-post-emergency",
+    "x": 34.07649709711784,
+    "y": 86.41887988286015,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "medical-patrol-3",
+      "medical-post-emergency"
+    ],
+    "shots": 10,
+    "hits": 9,
+    "hp": 0,
+    "seconds": 5.1
+  },
+  {
+    "seed": 1729,
+    "id": "metro-post-ticket-hall",
+    "x": 137.4166875835508,
+    "y": 60.60821383190341,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "metro-post-ticket-hall"
+    ],
+    "shots": 11,
+    "hits": 8,
+    "hp": 11.840000000000025,
+    "seconds": 12
+  },
+  {
+    "seed": 1729,
+    "id": "metro-post-control",
+    "x": 107,
+    "y": 76,
+    "layer": "platform",
+    "deployed": 78,
+    "shooters": [
+      "metro-post-control",
+      "metro-patrol-7"
+    ],
+    "shots": 18,
+    "hits": 7,
+    "hp": 59.550769230769205,
+    "seconds": 12
+  },
+  {
+    "seed": 1729,
+    "id": "freight-post-bonded-east",
+    "x": 225.80969347804785,
+    "y": 56.74475151230581,
+    "layer": "street",
+    "deployed": 78,
+    "shooters": [
+      "freight-post-bonded-east"
+    ],
+    "shots": 4,
+    "hits": 4,
+    "hp": 32.88029090909093,
+    "seconds": 12
+  }
+]

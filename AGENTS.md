@@ -83,3 +83,5 @@
 ## 城市环境美术复验
 
 道路、车位、摊位和功能设施移位后，核对碰撞占地、门洞净宽、实物挂件和灯光锚点。与基准分支对照时，运行 `tests/environment-footprints.mjs` 和 `tests/v10b-walk.mjs`。同机位、画质、种子和软件 WebGL 性能采样方式见 [环境精修报告](docs/environment/REPORT.md)。
+
+敌方主动攻击改动运行 `node --test tests/encounter-pressure.test.mjs`。战斗压力测试采用同一批种子、游戏武器、无甲暴露目标，区分独立压力场、全城常驻 AI 与完整撤离路线。改动人数或掉落必须复测 `tests/v10b-walk.mjs`、`tests/v09-routes.mjs` 和 30 局经济模拟。参见 [战斗复验记录](docs/combat/REPORT.md)。

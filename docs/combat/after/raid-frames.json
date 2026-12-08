@@ -1,0 +1,56 @@
+[
+  {
+    "stage": "contact",
+    "x": 24,
+    "y": 218.73344,
+    "elapsed": 20.84994000000016,
+    "shots": 0,
+    "kills": 0,
+    "hp": 100,
+    "enemies": 78,
+    "states": [
+      {
+        "id": "south-patrol-0",
+        "state": "aim",
+        "ammo": 10
+      }
+    ],
+    "renderer": "webgl"
+  },
+  {
+    "stage": "fire",
+    "x": 24,
+    "y": 217,
+    "elapsed": 21.199940000000165,
+    "shots": 0,
+    "kills": 0,
+    "hp": 100,
+    "enemies": 78,
+    "states": [
+      {
+        "id": "south-patrol-0",
+        "state": "burst",
+        "ammo": 9
+      }
+    ],
+    "renderer": "webgl"
+  },
+  {
+    "stage": "clear",
+    "x": 27.533119999999997,
+    "y": 207,
+    "elapsed": 23.899940000000203,
+    "shots": 6,
+    "kills": 1,
+    "hp": 100,
+    "enemies": 78,
+    "states": [
+      {
+        "id": "south-patrol-0",
+        "state": "aim",
+        "ammo": 7
+      }
+    ],
+    "renderer": "webgl"
+  }
+]

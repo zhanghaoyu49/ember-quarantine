@@ -75,4 +75,4 @@ for(let policy=0;policy<4;policy++)for(const risk of [-.12,.08]){
  }
  output.push({strategy:plans[policy]||'轮换建设',assumedSuccess:policy<3?[.90,.77,.62][policy]+risk:null,risk,samples:trips.length,failRate:1-mean(trips.map(t=>Number(t.win))),meanNet:mean(trips.map(t=>t.net)),medianNet:median(trips.map(t=>t.net)),netPerMinute:mean(trips.map(t=>t.net))/mean(trips.map(t=>t.minutes)),meanShots:mean(trips.map(t=>t.shots)),meanMeds:mean(trips.map(t=>t.meds)),medianAssetsAfter30:median(end),allMax:completed.filter(Boolean).length,firstLevel3Median:median(milestones.flatMap(m=>m[1]?[m[1]]:[]))??null,upgraded:milestones.filter(m=>m[0]!=null).length,level3:milestones.filter(m=>m[1]!=null).length,firstUpgradeMedian:median(milestones.flatMap(m=>m[0]?[m[0]]:[])),example});
 }
-writeFileSync('docs/v09/economy.json',JSON.stringify({seeds,raidsPerSave:30,output},null,2)+'\n');
+writeFileSync(process.env.ECONOMY_REPORT||'docs/v09/economy.json',JSON.stringify({seeds,raidsPerSave:30,output},null,2)+'\n');
