@@ -10,15 +10,22 @@ import {prepareBuilding} from '../game/buildingFade.js';
 import {buildingAsset,propAsset} from '../game/art.js';
 import {gateAsset,fitBarracks,fitTower,fitTransport} from '../game/checkpoint.js';
 
+function releaseOwnedMap(texture){
+ if(!texture)return;
+ texture.dispose();
+ // WebKit can retain the 2D backing store until GC, beyond the texture's GPU lifetime.
+ if(texture.isCanvasTexture){texture.image.width=0;texture.image.height=0;}
+}
+
 export function releaseNode(root){
  root.removeFromParent();
  root.traverse(n=>{
-  if(n.isSprite){n.material.map?.dispose();n.material.dispose();}
+  if(n.isSprite){if(n.material.map?.userData.ownedCanvas)releaseOwnedMap(n.material.map);n.material.dispose();}
   else if(n.isInstancedMesh)n.dispose();
   else {
    n.geometry?.dispose();
    if(n.userData.ownsMaterial)n.material.dispose();
-   if(n.userData.ownsSignMaterial){n.material.map.dispose();n.material.dispose();}
+   if(n.userData.ownsSignMaterial){releaseOwnedMap(n.material.map);n.material.dispose();}
   }
  });
 }
@@ -61,5 +68,5 @@ export function cityScenery(root,city){
    b.variants?.forEach(m=>m.dispose());
   }
   releaseNode(group);
- });
+ },16);
 }

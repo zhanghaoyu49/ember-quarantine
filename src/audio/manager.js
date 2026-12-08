@@ -10,7 +10,10 @@ export class AudioManager{
   this.voices=new Set();this.loops=new Set();this.buffers=new Map();this.walls=new Map();this.serial=0;this.generation=0;this.bytes=0;
   this.limit=matchMedia('(pointer:coarse)').matches?14:28;
   const resume=()=>{if(!document.hidden)this.init();};
-  document.addEventListener('pointerdown',resume,{capture:true});document.addEventListener('keydown',resume,{capture:true});
+  // Touch activation is granted on release in Safari. Mouse activation is granted on press.
+  document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')resume();},{capture:true});
+  document.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')resume();},{capture:true});
+  document.addEventListener('keydown',resume,{capture:true});
   window.addEventListener('blur',()=>this.ctx?.suspend().catch(()=>{}));window.addEventListener('focus',()=>{if(this.ctx)resume();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)this.ctx?.suspend().catch(()=>{});else if(this.ctx)resume();});
  }
@@ -24,6 +27,10 @@ export class AudioManager{
    this.echo=a.createDelay(.2);this.echo.delayTime.value=.069;this.roomGain=a.createGain();this.roomGain.gain.value=0;
    this.bus.spatial.connect(this.echo).connect(this.roomGain).connect(this.bus.master);
   }if(this.ctx.state!=='running')this.ctx.resume().catch(()=>{});
+   if(this.ambient?.blocked&&performance.now()>=(this.ambient.retryAfter||0)){
+    this.ambient.retryAfter=performance.now()+1000;
+    this.startAmbience(this.ambient);
+   }
   }catch{/* Text cues remain available without an audio device. */}
  }
  settings(host){
@@ -36,19 +43,43 @@ export class AudioManager{
    slider.oninput=()=>{this.levels[key]=Number(slider.value)/100;if(this.ctx)ramp(this.bus[key].gain,this.levels[key],this.ctx.currentTime);try{localStorage.setItem('ember-mix',JSON.stringify(this.levels));}catch{}};
   }
  }
+ startAmbience(loop){
+  // Retry the same decoder from a user gesture or lifecycle resume, never from the frame loop.
+  loop.blocked=false;
+  loop.media.play().catch(()=>{if(this.ambient===loop)loop.blocked=true;});
+ }
+ releaseAmbience(loop){
+  clearTimeout(loop.timer);
+  loop.media.pause();
+  for(const node of loop.nodes)node.disconnect();
+  loop.media.removeAttribute('src');loop.media.load();this.loops.delete(loop);
+ }
  environment(zone,inside=false){
   const a=this.ctx;if(!a)return;
-  const key=zone+'-'+inside;if(key===this.zone)return;this.zone=key;
+  const key=zone+'-'+inside;if(key===this.zone)return;
+  this.zone=key;
   const t=a.currentTime;ramp(this.roomGain.gain,inside?.13:.012,t);
-  for(const loop of this.loops){if(loop.retiring)continue;loop.retiring=true;loop.gain.gain.setTargetAtTime(0,t,.23);
-   setTimeout(()=>{loop.media.pause();loop.media.removeAttribute('src');loop.media.load();for(const n of loop.nodes)n.disconnect();this.loops.delete(loop);},1000);}
+  if(this.ambient?.name===zone){
+   ramp(this.ambient.filter.frequency,inside?850:8800,t);
+   return;
+  }
+  // Only the current loop and the most recent fade-out need live media elements.
+  for(const loop of this.loops)if(loop!==this.ambient)this.releaseAmbience(loop);
+  const previous=this.ambient;this.ambient=null;
+  if(previous){
+   if(zone==='off'||previous.blocked)this.releaseAmbience(previous);
+   else{
+    previous.gain.gain.setTargetAtTime(0,t,.23);
+    previous.timer=setTimeout(()=>this.releaseAmbience(previous),1000);
+   }
+  }
   if(zone==='off')return;
   const media=new Audio(url(zone+'.mp3'));media.loop=true;
   const source=a.createMediaElementSource(media),filter=a.createBiquadFilter(),gain=a.createGain();
   filter.frequency.value=inside?850:8800;gain.gain.value=0;
   source.connect(filter).connect(gain).connect(this.bus.ambience);gain.gain.setTargetAtTime(.52,t,.3);
-  const loop={media,gain,nodes:[source,filter,gain]};this.loops.add(loop);
-  media.play().catch(()=>{if(!loop.retiring)this.zone=null;});
+  const loop={name:zone,media,filter,gain,nodes:[source,filter,gain]};
+  this.ambient=loop;this.loops.add(loop);this.startAmbience(loop);
  }
  buffer(key){
   if(!this.buffers.has(key))this.buffers.set(key,fetch(url(key+'.wav')).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer();}).then(b=>this.ctx.decodeAudioData(b)).then(b=>{this.bytes+=b.length*b.numberOfChannels*4;return b;}).catch(()=>{this.buffers.delete(key);return null;}));
@@ -79,7 +110,10 @@ export class AudioManager{
  update(game,zone,room){
   const events=game.audioEvents.splice(0);if(!this.ctx)return;
   const p=game.player,listener=this.ctx.listener;
-  listener.setPosition(p.x,.9,p.y);listener.setOrientation(-Math.sin(heading),0,-Math.cos(heading),0,1,0);
+  if(p.x!==this.listenerX||p.y!==this.listenerY){
+   listener.setPosition(p.x,.9,p.y);this.listenerX=p.x;this.listenerY=p.y;
+  }
+  if(!this.oriented){listener.setOrientation(-Math.sin(heading),0,-Math.cos(heading),0,1,0);this.oriented=true;}
   this.environment(zone,room);
   for(const e of events){
    let wall=this.walls.get(e.sourceId);if(!wall||wall.layer!==e.layer||wall.time+.22<game.elapsed||Math.hypot(wall.x-e.x,wall.y-e.y)>1.5){
@@ -88,6 +122,6 @@ export class AudioManager{
    e.occluded=wall.blocked;this.play(e,acousticPath(p,e,e.occluded));
   }
  }
- clear(){this.generation++;this.walls.clear();for(const v of this.voices)v.stop();this.environment('off');}
+ clear(){this.listenerX=undefined;this.generation++;this.walls.clear();for(const v of this.voices)v.stop();this.environment('off');}
  stats(){return {voices:this.voices.size,budget:this.limit,loops:this.loops.size,decodedBytes:this.bytes,cached:this.buffers.size,state:this.ctx?.state};}
 }

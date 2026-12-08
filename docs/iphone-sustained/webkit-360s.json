@@ -1,0 +1,345 @@
+{
+  "backend": "webgl",
+  "quality": "low",
+  "route": [
+    [
+      8,
+      243
+    ],
+    [
+      91,
+      221.7
+    ],
+    [
+      43.5,
+      41.7
+    ],
+    [
+      119.5,
+      54.400000000000006
+    ],
+    [
+      202.5,
+      53.1
+    ],
+    [
+      194.7,
+      175.7
+    ]
+  ],
+  "frames": {
+    "n": 3133,
+    "p95": 195,
+    "p99": 263,
+    "max": 1511,
+    "over250": 43
+  },
+  "stream": {
+    "n": 358,
+    "p95": 10,
+    "p99": 42,
+    "max": 53,
+    "over250": 0
+  },
+  "peak": {
+    "loops": 2
+  },
+  "samples": [
+    {
+      "seconds": 0.4,
+      "x": 8,
+      "y": 243,
+      "geometries": 104,
+      "textures": 15,
+      "actors": 78
+    },
+    {
+      "seconds": 10,
+      "x": 91,
+      "y": 221.7,
+      "geometries": 115,
+      "textures": 18,
+      "actors": 78
+    },
+    {
+      "seconds": 20,
+      "x": 43.5,
+      "y": 41.7,
+      "geometries": 140,
+      "textures": 26,
+      "actors": 78
+    },
+    {
+      "seconds": 30,
+      "x": 119.5,
+      "y": 54.400000000000006,
+      "geometries": 127,
+      "textures": 34,
+      "actors": 78
+    },
+    {
+      "seconds": 40,
+      "x": 202.5,
+      "y": 53.1,
+      "geometries": 158,
+      "textures": 34,
+      "actors": 78
+    },
+    {
+      "seconds": 50,
+      "x": 194.7,
+      "y": 175.7,
+      "geometries": 192,
+      "textures": 35,
+      "actors": 78
+    },
+    {
+      "seconds": 60.1,
+      "x": 8,
+      "y": 243,
+      "geometries": 250,
+      "textures": 34,
+      "actors": 78
+    },
+    {
+      "seconds": 70.1,
+      "x": 91,
+      "y": 221.7,
+      "geometries": 238,
+      "textures": 35,
+      "actors": 78
+    },
+    {
+      "seconds": 80,
+      "x": 43.5,
+      "y": 41.7,
+      "geometries": 237,
+      "textures": 32,
+      "actors": 78
+    },
+    {
+      "seconds": 90,
+      "x": 119.5,
+      "y": 54.400000000000006,
+      "geometries": 215,
+      "textures": 38,
+      "actors": 78
+    },
+    {
+      "seconds": 100,
+      "x": 202.5,
+      "y": 53.1,
+      "geometries": 215,
+      "textures": 36,
+      "actors": 78
+    },
+    {
+      "seconds": 110,
+      "x": 194.7,
+      "y": 175.7,
+      "geometries": 216,
+      "textures": 36,
+      "actors": 78
+    },
+    {
+      "seconds": 120.1,
+      "x": 8,
+      "y": 243,
+      "geometries": 272,
+      "textures": 34,
+      "actors": 78
+    },
+    {
+      "seconds": 130,
+      "x": 91,
+      "y": 221.7,
+      "geometries": 260,
+      "textures": 35,
+      "actors": 78
+    },
+    {
+      "seconds": 140.1,
+      "x": 43.5,
+      "y": 41.7,
+      "geometries": 259,
+      "textures": 32,
+      "actors": 78
+    },
+    {
+      "seconds": 150,
+      "x": 119.5,
+      "y": 54.400000000000006,
+      "geometries": 226,
+      "textures": 38,
+      "actors": 78
+    },
+    {
+      "seconds": 160,
+      "x": 202.5,
+      "y": 53.1,
+      "geometries": 226,
+      "textures": 36,
+      "actors": 78
+    },
+    {
+      "seconds": 170,
+      "x": 194.7,
+      "y": 175.7,
+      "geometries": 227,
+      "textures": 36,
+      "actors": 78
+    },
+    {
+      "seconds": 180,
+      "x": 8,
+      "y": 243,
+      "geometries": 272,
+      "textures": 34,
+      "actors": 78
+    },
+    {
+      "seconds": 190,
+      "x": 91,
+      "y": 221.7,
+      "geometries": 260,
+      "textures": 35,
+      "actors": 78
+    },
+    {
+      "seconds": 200,
+      "x": 43.5,
+      "y": 41.7,
+      "geometries": 259,
+      "textures": 32,
+      "actors": 78
+    },
+    {
+      "seconds": 210,
+      "x": 119.5,
+      "y": 54.400000000000006,
+      "geometries": 226,
+      "textures": 38,
+      "actors": 78
+    },
+    {
+      "seconds": 220,
+      "x": 202.5,
+      "y": 53.1,
+      "geometries": 226,
+      "textures": 36,
+      "actors": 78
+    },
+    {
+      "seconds": 230,
+      "x": 194.7,
+      "y": 175.7,
+      "geometries": 227,
+      "textures": 36,
+      "actors": 78
+    },
+    {
+      "seconds": 240,
+      "x": 8,
+      "y": 243,
+      "geometries": 272,
+      "textures": 34,
+      "actors": 78
+    },
+    {
+      "seconds": 250,
+      "x": 91,
+      "y": 221.7,
+      "geometries": 260,
+      "textures": 35,
+      "actors": 78
+    },
+    {
+      "seconds": 260,
+      "x": 43.5,
+      "y": 41.7,
+      "geometries": 259,
+      "textures": 32,
+      "actors": 78
+    },
+    {
+      "seconds": 270.1,
+      "x": 119.5,
+      "y": 54.400000000000006,
+      "geometries": 226,
+      "textures": 38,
+      "actors": 78
+    },
+    {
+      "seconds": 280,
+      "x": 202.5,
+      "y": 53.1,
+      "geometries": 226,
+      "textures": 36,
+      "actors": 78
+    },
+    {
+      "seconds": 290,
+      "x": 194.7,
+      "y": 175.7,
+      "geometries": 227,
+      "textures": 36,
+      "actors": 78
+    },
+    {
+      "seconds": 300.1,
+      "x": 8,
+      "y": 243,
+      "geometries": 272,
+      "textures": 34,
+      "actors": 78
+    },
+    {
+      "seconds": 310,
+      "x": 91,
+      "y": 221.7,
+      "geometries": 260,
+      "textures": 35,
+      "actors": 78
+    },
+    {
+      "seconds": 320,
+      "x": 43.5,
+      "y": 41.7,
+      "geometries": 259,
+      "textures": 32,
+      "actors": 78
+    },
+    {
+      "seconds": 330.1,
+      "x": 119.5,
+      "y": 54.400000000000006,
+      "geometries": 226,
+      "textures": 38,
+      "actors": 78
+    },
+    {
+      "seconds": 340,
+      "x": 202.5,
+      "y": 53.1,
+      "geometries": 226,
+      "textures": 36,
+      "actors": 78
+    },
+    {
+      "seconds": 350.1,
+      "x": 194.7,
+      "y": 175.7,
+      "geometries": 227,
+      "textures": 36,
+      "actors": 78
+    },
+    {
+      "seconds": 360,
+      "x": 8,
+      "y": 243,
+      "geometries": 272,
+      "textures": 34,
+      "actors": 78
+    }
+  ]
+}
