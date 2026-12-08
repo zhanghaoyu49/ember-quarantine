@@ -16,7 +16,7 @@ export function blocked(city,x,y,r=.45,layer,sight=false){
 function intersects(a,b,pad=.1){
   return a.x<b.x+b.w+pad&&a.x+a.w+pad>b.x&&a.y<b.y+b.d+pad&&a.y+a.d+pad>b.y;
 }
-function nearbyFree(city,o,accept=()=>true){
+export function nearbyFree(city,o,accept=()=>true){
   if(accept(o.x,o.y)&&!blocked(city,o.x,o.y,.45,o.layer))return {...o};
   for(let r=.5;r<9;r+=.5)for(let i=0;i<24;i++){
     const angle=i*Math.PI/12,x=o.x+Math.cos(angle)*r,y=o.y+Math.sin(angle)*r;
@@ -63,11 +63,17 @@ export function createCity(random=()=>0){
     if(!b.key&&b.region!=='south'&&b.table==='tools'&&random()<.15){point.kind='military';point.table='military';}
     return point;
   });
-  city.enemies=plan.encounters.map(e=>{
-    if(e.layer)return {...e};
-    return nearbyFree(city,{...e,x:e.x+(random()-.5)*3,y:e.y+(random()-.5)*3});
-  }).filter(Boolean);
-  city.gates=vaultGates(city);return city;
+  city.gates=vaultGates(city);
+  for(const e of plan.encounters){
+    const start=e.layer?e:{...e,x:e.x+(random()-.5)*3,y:e.y+(random()-.5)*3};
+    const point=nearbyFree(city,start,(x,y)=>
+      (e.layer||regionAt(x,y)===e.region)&&Math.hypot(x-SPAWN.x,y-SPAWN.y)>16&&
+      EXITS.every(exit=>Math.hypot(x-exit.x,y-exit.y)>5)&&
+      city.enemies.every(other=>layerOf(other)!==layerOf(e)||Math.hypot(other.x-x,other.y-y)>2));
+    if(!point)throw Error('敌方驻点不可用 '+e.id);
+    city.enemies.push(point);
+  }
+  return city;
 }
 export function move(city,o,dx,dy){
   if(!blocked(city,o.x+dx,o.y,.45,o.layer))o.x+=dx;

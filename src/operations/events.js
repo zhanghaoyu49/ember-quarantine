@@ -2,7 +2,8 @@ import {collisionIndex} from '../world/spatial.js';
 import {stairs} from '../world/transit.js';
 import {bridges,riverY} from '../world/geography.js';
 import {rng} from '../game/config.js';
-import {regions} from '../world/districts.js';
+import {nearbyFree} from '../game/city.js';
+import {regions,regionAt} from '../world/districts.js';
 import {searchPoints} from '../world/plan.js';
 export const eventTypes={
  convoy:{name:'军用运输车队',areas:['freight','metro'],table:'military',goods:['round','gear'],signal:'补给车无线电',detail:'遗留军需与替换零件'},
@@ -31,7 +32,11 @@ export function activate(city,seed){
   if(e.kind==='cache')b.fixed.push(seed%2?'map':'idol');
   if(e.kind==='elite'){
    const guard=city.enemies.find(a=>a.type==='guard'&&a.region===e.region);
-   if(guard)Object.assign(guard,{x:b.x,y:b.y,elite:true});
+   if(guard){
+    const post=nearbyFree(city,b,(x,y)=>regionAt(x,y)===e.region&&city.exits.every(p=>Math.hypot(p.x-x,p.y-y)>5)&&
+      city.enemies.every(p=>p===guard||p.layer||Math.hypot(p.x-x,p.y-y)>2));
+    if(post)Object.assign(guard,{x:post.x,y:post.y,elite:true});
+   }
   }
   const event={...e,x:b.x,y:b.y};
   if(e.kind==='convoy'){

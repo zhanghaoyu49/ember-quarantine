@@ -1,0 +1,3526 @@
+{
+  "seeds": 128,
+  "raidsPerSave": 30,
+  "output": [
+    {
+      "strategy": "拾荒",
+      "assumedSuccess": 0.78,
+      "risk": -0.12,
+      "samples": 3840,
+      "failRate": 0.22031250000000002,
+      "meanNet": 419.4302083333333,
+      "medianNet": 692,
+      "netPerMinute": 278.98953589583095,
+      "meanShots": 18.976822916666666,
+      "meanMeds": 0.29973958333333334,
+      "medianAssetsAfter30": 11146,
+      "allMax": 0,
+      "firstLevel3Median": null,
+      "upgraded": 128,
+      "level3": 0,
+      "firstUpgradeMedian": 1,
+      "example": [
+        {
+          "raid": 1,
+          "wins": 1,
+          "cash": 2120,
+          "stock": 934,
+          "assets": 3354,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 2,
+          "wins": 1,
+          "cash": 2048,
+          "stock": 0,
+          "assets": 2348,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 3,
+          "wins": 2,
+          "cash": 1052,
+          "stock": 1121,
+          "assets": 2473,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 4,
+          "wins": 2,
+          "cash": 984,
+          "stock": 185,
+          "assets": 1469,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 5,
+          "wins": 3,
+          "cash": 1974,
+          "stock": 169,
+          "assets": 2443,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 6,
+          "wins": 4,
+          "cash": 1304,
+          "stock": 509,
+          "assets": 2113,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 7,
+          "wins": 4,
+          "cash": 1281,
+          "stock": 410,
+          "assets": 1991,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 8,
+          "wins": 5,
+          "cash": 1094,
+          "stock": 1256,
+          "assets": 2650,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 9,
+          "wins": 6,
+          "cash": 2093,
+          "stock": 1684,
+          "assets": 4077,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 10,
+          "wins": 7,
+          "cash": 2468,
+          "stock": 1959,
+          "assets": 4727,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 11,
+          "wins": 8,
+          "cash": 3340,
+          "stock": 2603,
+          "assets": 6243,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 12,
+          "wins": 9,
+          "cash": 2668,
+          "stock": 2535,
+          "assets": 5503,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 13,
+          "wins": 10,
+          "cash": 3113,
+          "stock": 2732,
+          "assets": 6145,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 14,
+          "wins": 11,
+          "cash": 4043,
+          "stock": 2747,
+          "assets": 7090,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 15,
+          "wins": 12,
+          "cash": 4841,
+          "stock": 2912,
+          "assets": 8053,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 16,
+          "wins": 13,
+          "cash": 5480,
+          "stock": 2980,
+          "assets": 8760,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 17,
+          "wins": 14,
+          "cash": 6451,
+          "stock": 3066,
+          "assets": 9817,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 18,
+          "wins": 14,
+          "cash": 6423,
+          "stock": 2110,
+          "assets": 8833,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 19,
+          "wins": 15,
+          "cash": 5671,
+          "stock": 3323,
+          "assets": 9294,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 20,
+          "wins": 16,
+          "cash": 6019,
+          "stock": 3425,
+          "assets": 9744,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 21,
+          "wins": 16,
+          "cash": 6019,
+          "stock": 2455,
+          "assets": 8774,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 22,
+          "wins": 17,
+          "cash": 5006,
+          "stock": 3395,
+          "assets": 8701,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 23,
+          "wins": 18,
+          "cash": 4976,
+          "stock": 3240,
+          "assets": 8516,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 24,
+          "wins": 19,
+          "cash": 6361,
+          "stock": 3056,
+          "assets": 9717,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 25,
+          "wins": 20,
+          "cash": 6649,
+          "stock": 3155,
+          "assets": 10104,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 26,
+          "wins": 21,
+          "cash": 7329,
+          "stock": 3163,
+          "assets": 10792,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 27,
+          "wins": 22,
+          "cash": 7850,
+          "stock": 3381,
+          "assets": 11531,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 28,
+          "wins": 23,
+          "cash": 8599,
+          "stock": 3468,
+          "assets": 12367,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 29,
+          "wins": 24,
+          "cash": 9935,
+          "stock": 3482,
+          "assets": 13717,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 30,
+          "wins": 25,
+          "cash": 10574,
+          "stock": 3435,
+          "assets": 14309,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        }
+      ]
+    },
+    {
+      "strategy": "拾荒",
+      "assumedSuccess": 0.98,
+      "risk": 0.08,
+      "samples": 3840,
+      "failRate": 0.019791666666666652,
+      "meanNet": 853.6190104166667,
+      "medianNet": 873,
+      "netPerMinute": 535.9579337870591,
+      "meanShots": 18.976822916666666,
+      "meanMeds": 0.29973958333333334,
+      "medianAssetsAfter30": 24008,
+      "allMax": 0,
+      "firstLevel3Median": null,
+      "upgraded": 128,
+      "level3": 0,
+      "firstUpgradeMedian": 1,
+      "example": [
+        {
+          "raid": 1,
+          "wins": 1,
+          "cash": 2120,
+          "stock": 934,
+          "assets": 3354,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 2,
+          "wins": 1,
+          "cash": 2048,
+          "stock": 0,
+          "assets": 2348,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 3,
+          "wins": 2,
+          "cash": 1052,
+          "stock": 1121,
+          "assets": 2473,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 4,
+          "wins": 3,
+          "cash": 2040,
+          "stock": 1282,
+          "assets": 3622,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 5,
+          "wins": 4,
+          "cash": 2647,
+          "stock": 1565,
+          "assets": 4512,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 6,
+          "wins": 5,
+          "cash": 782,
+          "stock": 1605,
+          "assets": 2687,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 7,
+          "wins": 6,
+          "cash": 1662,
+          "stock": 1909,
+          "assets": 3871,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 8,
+          "wins": 7,
+          "cash": 2565,
+          "stock": 2241,
+          "assets": 5106,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 9,
+          "wins": 8,
+          "cash": 3617,
+          "stock": 2634,
+          "assets": 6551,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 10,
+          "wins": 9,
+          "cash": 4115,
+          "stock": 2804,
+          "assets": 7219,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 11,
+          "wins": 10,
+          "cash": 5407,
+          "stock": 3028,
+          "assets": 8735,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 12,
+          "wins": 11,
+          "cash": 6125,
+          "stock": 3070,
+          "assets": 9495,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 13,
+          "wins": 12,
+          "cash": 6535,
+          "stock": 3302,
+          "assets": 10137,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 14,
+          "wins": 13,
+          "cash": 7465,
+          "stock": 3317,
+          "assets": 11082,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 15,
+          "wins": 14,
+          "cash": 8428,
+          "stock": 3317,
+          "assets": 12045,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 16,
+          "wins": 15,
+          "cash": 9067,
+          "stock": 3385,
+          "assets": 12752,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 17,
+          "wins": 16,
+          "cash": 10098,
+          "stock": 3411,
+          "assets": 13809,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 18,
+          "wins": 17,
+          "cash": 11062,
+          "stock": 3385,
+          "assets": 14747,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 19,
+          "wins": 18,
+          "cash": 12061,
+          "stock": 3393,
+          "assets": 15754,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 20,
+          "wins": 19,
+          "cash": 12479,
+          "stock": 3425,
+          "assets": 16204,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 21,
+          "wins": 20,
+          "cash": 13169,
+          "stock": 3425,
+          "assets": 16894,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 22,
+          "wins": 21,
+          "cash": 13642,
+          "stock": 3465,
+          "assets": 17407,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 23,
+          "wins": 22,
+          "cash": 13647,
+          "stock": 3275,
+          "assets": 17222,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 24,
+          "wins": 23,
+          "cash": 15032,
+          "stock": 3091,
+          "assets": 18423,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 25,
+          "wins": 24,
+          "cash": 15355,
+          "stock": 3155,
+          "assets": 18810,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 26,
+          "wins": 25,
+          "cash": 16035,
+          "stock": 3163,
+          "assets": 19498,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 27,
+          "wins": 26,
+          "cash": 16556,
+          "stock": 3381,
+          "assets": 20237,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 28,
+          "wins": 27,
+          "cash": 17305,
+          "stock": 3468,
+          "assets": 21073,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 29,
+          "wins": 28,
+          "cash": 18641,
+          "stock": 3482,
+          "assets": 22423,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 30,
+          "wins": 29,
+          "cash": 19280,
+          "stock": 3435,
+          "assets": 23015,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        }
+      ]
+    },
+    {
+      "strategy": "战术",
+      "assumedSuccess": 0.65,
+      "risk": -0.12,
+      "samples": 3840,
+      "failRate": 0.35,
+      "meanNet": 1137.1658854166667,
+      "medianNet": 2293,
+      "netPerMinute": 299.5164900301564,
+      "meanShots": 61.985677083333336,
+      "meanMeds": 0.7575520833333333,
+      "medianAssetsAfter30": 26982,
+      "allMax": 0,
+      "firstLevel3Median": 16,
+      "upgraded": 128,
+      "level3": 81,
+      "firstUpgradeMedian": 4,
+      "example": [
+        {
+          "raid": 1,
+          "wins": 1,
+          "cash": 4395,
+          "stock": 784,
+          "assets": 5899,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 2,
+          "wins": 1,
+          "cash": 1859,
+          "stock": 0,
+          "assets": 2579,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 3,
+          "wins": 2,
+          "cash": 2092,
+          "stock": 914,
+          "assets": 3726,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 4,
+          "wins": 3,
+          "cash": 5220,
+          "stock": 942,
+          "assets": 6882,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 5,
+          "wins": 4,
+          "cash": 4790,
+          "stock": 2186,
+          "assets": 7696,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 6,
+          "wins": 5,
+          "cash": 6284,
+          "stock": 2193,
+          "assets": 9197,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 7,
+          "wins": 5,
+          "cash": 6070,
+          "stock": 180,
+          "assets": 6970,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 8,
+          "wins": 6,
+          "cash": 4712,
+          "stock": 2214,
+          "assets": 7646,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 2,
+            "security": 1
+          }
+        },
+        {
+          "raid": 9,
+          "wins": 6,
+          "cash": 4500,
+          "stock": 235,
+          "assets": 5455,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 2,
+            "security": 1
+          }
+        },
+        {
+          "raid": 10,
+          "wins": 7,
+          "cash": 2646,
+          "stock": 2930,
+          "assets": 6296,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 2,
+            "security": 1
+          }
+        },
+        {
+          "raid": 11,
+          "wins": 8,
+          "cash": 4686,
+          "stock": 4236,
+          "assets": 9642,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 2,
+            "security": 1
+          }
+        },
+        {
+          "raid": 12,
+          "wins": 9,
+          "cash": 8293,
+          "stock": 4904,
+          "assets": 13917,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 2,
+            "security": 1
+          }
+        },
+        {
+          "raid": 13,
+          "wins": 10,
+          "cash": 8451,
+          "stock": 3873,
+          "assets": 13044,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        },
+        {
+          "raid": 14,
+          "wins": 11,
+          "cash": 13642,
+          "stock": 3502,
+          "assets": 17864,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        },
+        {
+          "raid": 15,
+          "wins": 11,
+          "cash": 13273,
+          "stock": 1640,
+          "assets": 15633,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        },
+        {
+          "raid": 16,
+          "wins": 12,
+          "cash": 13429,
+          "stock": 3761,
+          "assets": 17910,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        },
+        {
+          "raid": 17,
+          "wins": 13,
+          "cash": 17131,
+          "stock": 3881,
+          "assets": 21732,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        },
+        {
+          "raid": 18,
+          "wins": 14,
+          "cash": 18719,
+          "stock": 4294,
+          "assets": 23733,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        },
+        {
+          "raid": 19,
+          "wins": 15,
+          "cash": 18512,
+          "stock": 3402,
+          "assets": 22634,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        },
+        {
+          "raid": 20,
+          "wins": 16,
+          "cash": 22731,
+          "stock": 3429,
+          "assets": 26880,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        },
+        {
+          "raid": 21,
+          "wins": 17,
+          "cash": 26956,
+          "stock": 3488,
+          "assets": 31164,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        },
+        {
+          "raid": 22,
+          "wins": 18,
+          "cash": 30412,
+          "stock": 3540,
+          "assets": 34672,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        },
+        {
+          "raid": 23,
+          "wins": 18,
+          "cash": 30212,
+          "stock": 1555,
+          "assets": 32487,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        },
+        {
+          "raid": 24,
+          "wins": 18,
+          "cash": 26978,
+          "stock": 1555,
+          "assets": 29253,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        },
+        {
+          "raid": 25,
+          "wins": 19,
+          "cash": 29009,
+          "stock": 3518,
+          "assets": 33247,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        },
+        {
+          "raid": 26,
+          "wins": 20,
+          "cash": 31955,
+          "stock": 3935,
+          "assets": 36610,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        },
+        {
+          "raid": 27,
+          "wins": 20,
+          "cash": 31642,
+          "stock": 2045,
+          "assets": 34407,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        },
+        {
+          "raid": 28,
+          "wins": 20,
+          "cash": 28408,
+          "stock": 2045,
+          "assets": 31173,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        },
+        {
+          "raid": 29,
+          "wins": 21,
+          "cash": 27684,
+          "stock": 3966,
+          "assets": 32370,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        },
+        {
+          "raid": 30,
+          "wins": 21,
+          "cash": 27356,
+          "stock": 2045,
+          "assets": 30121,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 1
+          }
+        }
+      ]
+    },
+    {
+      "strategy": "战术",
+      "assumedSuccess": 0.85,
+      "risk": 0.08,
+      "samples": 3840,
+      "failRate": 0.14921874999999996,
+      "meanNet": 2374.1661458333333,
+      "medianNet": 3012,
+      "netPerMinute": 588.7541947748109,
+      "meanShots": 62.665625,
+      "meanMeds": 0.7575520833333333,
+      "medianAssetsAfter30": 57269,
+      "allMax": 0,
+      "firstLevel3Median": 15,
+      "upgraded": 128,
+      "level3": 124,
+      "firstUpgradeMedian": 3,
+      "example": [
+        {
+          "raid": 1,
+          "wins": 1,
+          "cash": 4395,
+          "stock": 784,
+          "assets": 5899,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 2,
+          "wins": 2,
+          "cash": 6589,
+          "stock": 1989,
+          "assets": 9298,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 3,
+          "wins": 3,
+          "cash": 8620,
+          "stock": 2139,
+          "assets": 11479,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 4,
+          "wins": 4,
+          "cash": 12778,
+          "stock": 2167,
+          "assets": 15665,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 5,
+          "wins": 5,
+          "cash": 14582,
+          "stock": 2296,
+          "assets": 17598,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 6,
+          "wins": 6,
+          "cash": 16076,
+          "stock": 2303,
+          "assets": 19099,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 7,
+          "wins": 7,
+          "cash": 18572,
+          "stock": 2601,
+          "assets": 21893,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 8,
+          "wins": 8,
+          "cash": 20227,
+          "stock": 2729,
+          "assets": 23676,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 2,
+            "security": 1
+          }
+        },
+        {
+          "raid": 9,
+          "wins": 9,
+          "cash": 20945,
+          "stock": 3255,
+          "assets": 24920,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 10,
+          "wins": 10,
+          "cash": 19142,
+          "stock": 2570,
+          "assets": 22432,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 11,
+          "wins": 11,
+          "cash": 20822,
+          "stock": 4236,
+          "assets": 25778,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 12,
+          "wins": 12,
+          "cash": 24124,
+          "stock": 5209,
+          "assets": 30053,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 13,
+          "wins": 13,
+          "cash": 24202,
+          "stock": 4258,
+          "assets": 29180,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 2
+          }
+        },
+        {
+          "raid": 14,
+          "wins": 14,
+          "cash": 29278,
+          "stock": 4002,
+          "assets": 34000,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 2
+          }
+        },
+        {
+          "raid": 15,
+          "wins": 15,
+          "cash": 31764,
+          "stock": 4454,
+          "assets": 36938,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 2
+          }
+        },
+        {
+          "raid": 16,
+          "wins": 16,
+          "cash": 34937,
+          "stock": 4551,
+          "assets": 40208,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 2
+          }
+        },
+        {
+          "raid": 17,
+          "wins": 17,
+          "cash": 38834,
+          "stock": 4476,
+          "assets": 44030,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 2
+          }
+        },
+        {
+          "raid": 18,
+          "wins": 18,
+          "cash": 36332,
+          "stock": 3614,
+          "assets": 40666,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 19,
+          "wins": 19,
+          "cash": 39790,
+          "stock": 3447,
+          "assets": 43957,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 20,
+          "wins": 20,
+          "cash": 44159,
+          "stock": 3324,
+          "assets": 48203,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 21,
+          "wins": 21,
+          "cash": 48384,
+          "stock": 3383,
+          "assets": 52487,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 22,
+          "wins": 22,
+          "cash": 51840,
+          "stock": 3435,
+          "assets": 55995,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 23,
+          "wins": 23,
+          "cash": 54370,
+          "stock": 3529,
+          "assets": 58619,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 24,
+          "wins": 24,
+          "cash": 58073,
+          "stock": 3434,
+          "assets": 62227,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 25,
+          "wins": 25,
+          "cash": 63013,
+          "stock": 3513,
+          "assets": 67246,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 26,
+          "wins": 26,
+          "cash": 66249,
+          "stock": 3640,
+          "assets": 70609,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 27,
+          "wins": 27,
+          "cash": 69945,
+          "stock": 3618,
+          "assets": 74283,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 28,
+          "wins": 27,
+          "cash": 69588,
+          "stock": 1750,
+          "assets": 72058,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 29,
+          "wins": 28,
+          "cash": 68864,
+          "stock": 3671,
+          "assets": 73255,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 30,
+          "wins": 28,
+          "cash": 68536,
+          "stock": 1750,
+          "assets": 71006,
+          "levels": {
+            "store": 3,
+            "shop": 2,
+            "med": 2,
+            "intel": 3,
+            "security": 3
+          }
+        }
+      ]
+    },
+    {
+      "strategy": "重装",
+      "assumedSuccess": 0.5,
+      "risk": -0.12,
+      "samples": 3840,
+      "failRate": 0.615625,
+      "meanNet": 215.28411458333332,
+      "medianNet": 0,
+      "netPerMinute": 53.97803569531353,
+      "meanShots": 68.22942708333333,
+      "meanMeds": 1.0005208333333333,
+      "medianAssetsAfter30": 4727,
+      "allMax": 0,
+      "firstLevel3Median": null,
+      "upgraded": 35,
+      "level3": 0,
+      "firstUpgradeMedian": 7,
+      "example": [
+        {
+          "raid": 1,
+          "wins": 0,
+          "cash": 1200,
+          "stock": 0,
+          "assets": 1510,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 2,
+          "wins": 1,
+          "cash": 5170,
+          "stock": 0,
+          "assets": 5480,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 3,
+          "wins": 1,
+          "cash": 1846,
+          "stock": 0,
+          "assets": 2156,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 4,
+          "wins": 1,
+          "cash": 1500,
+          "stock": 0,
+          "assets": 1810,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 5,
+          "wins": 1,
+          "cash": 1500,
+          "stock": 0,
+          "assets": 1810,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 6,
+          "wins": 1,
+          "cash": 1500,
+          "stock": 0,
+          "assets": 1810,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 7,
+          "wins": 1,
+          "cash": 1500,
+          "stock": 0,
+          "assets": 1810,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 8,
+          "wins": 1,
+          "cash": 1500,
+          "stock": 0,
+          "assets": 1810,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 9,
+          "wins": 1,
+          "cash": 1500,
+          "stock": 0,
+          "assets": 1810,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 10,
+          "wins": 2,
+          "cash": 4960,
+          "stock": 0,
+          "assets": 5270,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 11,
+          "wins": 3,
+          "cash": 6281,
+          "stock": 1884,
+          "assets": 8475,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 12,
+          "wins": 4,
+          "cash": 10261,
+          "stock": 1828,
+          "assets": 12399,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 13,
+          "wins": 4,
+          "cash": 9794,
+          "stock": 0,
+          "assets": 10104,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 14,
+          "wins": 4,
+          "cash": 6470,
+          "stock": 0,
+          "assets": 6780,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 15,
+          "wins": 4,
+          "cash": 3146,
+          "stock": 0,
+          "assets": 3456,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 16,
+          "wins": 4,
+          "cash": 2906,
+          "stock": 0,
+          "assets": 3216,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 17,
+          "wins": 5,
+          "cash": 4474,
+          "stock": 782,
+          "assets": 5566,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 18,
+          "wins": 5,
+          "cash": 1934,
+          "stock": 0,
+          "assets": 2244,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 19,
+          "wins": 6,
+          "cash": 3982,
+          "stock": 850,
+          "assets": 5142,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 20,
+          "wins": 7,
+          "cash": 7758,
+          "stock": 1975,
+          "assets": 10043,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 21,
+          "wins": 7,
+          "cash": 7398,
+          "stock": 70,
+          "assets": 7778,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 22,
+          "wins": 7,
+          "cash": 4074,
+          "stock": 70,
+          "assets": 4454,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 23,
+          "wins": 8,
+          "cash": 6085,
+          "stock": 1855,
+          "assets": 8250,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 24,
+          "wins": 8,
+          "cash": 5439,
+          "stock": 140,
+          "assets": 5889,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 25,
+          "wins": 9,
+          "cash": 6965,
+          "stock": 1972,
+          "assets": 9247,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 26,
+          "wins": 9,
+          "cash": 6506,
+          "stock": 140,
+          "assets": 6956,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 27,
+          "wins": 10,
+          "cash": 7582,
+          "stock": 2045,
+          "assets": 9937,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 28,
+          "wins": 11,
+          "cash": 11497,
+          "stock": 1855,
+          "assets": 13662,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 29,
+          "wins": 11,
+          "cash": 10851,
+          "stock": 140,
+          "assets": 11301,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 30,
+          "wins": 12,
+          "cash": 13077,
+          "stock": 1855,
+          "assets": 15242,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        }
+      ]
+    },
+    {
+      "strategy": "重装",
+      "assumedSuccess": 0.7,
+      "risk": 0.08,
+      "samples": 3840,
+      "failRate": 0.41536458333333337,
+      "meanNet": 1153.59375,
+      "medianNet": 2865,
+      "netPerMinute": 271.4224165553434,
+      "meanShots": 72.56145833333333,
+      "meanMeds": 1.028125,
+      "medianAssetsAfter30": 35126,
+      "allMax": 0,
+      "firstLevel3Median": 20,
+      "upgraded": 69,
+      "level3": 1,
+      "firstUpgradeMedian": 9,
+      "example": [
+        {
+          "raid": 1,
+          "wins": 0,
+          "cash": 1200,
+          "stock": 0,
+          "assets": 1510,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 2,
+          "wins": 1,
+          "cash": 5170,
+          "stock": 0,
+          "assets": 5480,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 3,
+          "wins": 1,
+          "cash": 1846,
+          "stock": 0,
+          "assets": 2156,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 4,
+          "wins": 1,
+          "cash": 1500,
+          "stock": 0,
+          "assets": 1810,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 5,
+          "wins": 1,
+          "cash": 1500,
+          "stock": 0,
+          "assets": 1810,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 6,
+          "wins": 1,
+          "cash": 1500,
+          "stock": 0,
+          "assets": 1810,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 7,
+          "wins": 1,
+          "cash": 1500,
+          "stock": 0,
+          "assets": 1810,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 8,
+          "wins": 2,
+          "cash": 4885,
+          "stock": 0,
+          "assets": 5195,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 9,
+          "wins": 3,
+          "cash": 6503,
+          "stock": 1905,
+          "assets": 8718,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 10,
+          "wins": 3,
+          "cash": 6143,
+          "stock": 0,
+          "assets": 6453,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 11,
+          "wins": 4,
+          "cash": 7859,
+          "stock": 1923,
+          "assets": 10092,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 12,
+          "wins": 4,
+          "cash": 7535,
+          "stock": 0,
+          "assets": 7845,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 13,
+          "wins": 4,
+          "cash": 4211,
+          "stock": 0,
+          "assets": 4521,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 14,
+          "wins": 4,
+          "cash": 887,
+          "stock": 0,
+          "assets": 1197,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 15,
+          "wins": 4,
+          "cash": 541,
+          "stock": 0,
+          "assets": 851,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 16,
+          "wins": 5,
+          "cash": 3831,
+          "stock": 0,
+          "assets": 4141,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 17,
+          "wins": 6,
+          "cash": 4757,
+          "stock": 2233,
+          "assets": 7300,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 18,
+          "wins": 7,
+          "cash": 8913,
+          "stock": 2185,
+          "assets": 11408,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 19,
+          "wins": 8,
+          "cash": 12848,
+          "stock": 2090,
+          "assets": 15248,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 20,
+          "wins": 8,
+          "cash": 12345,
+          "stock": 280,
+          "assets": 12935,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 21,
+          "wins": 9,
+          "cash": 14011,
+          "stock": 2185,
+          "assets": 16506,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 22,
+          "wins": 10,
+          "cash": 18831,
+          "stock": 2122,
+          "assets": 21263,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 23,
+          "wins": 11,
+          "cash": 23622,
+          "stock": 2110,
+          "assets": 26042,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 24,
+          "wins": 11,
+          "cash": 23159,
+          "stock": 280,
+          "assets": 23749,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 25,
+          "wins": 12,
+          "cash": 24000,
+          "stock": 2168,
+          "assets": 26478,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 26,
+          "wins": 13,
+          "cash": 28843,
+          "stock": 2255,
+          "assets": 31408,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 27,
+          "wins": 13,
+          "cash": 28623,
+          "stock": 280,
+          "assets": 29213,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 28,
+          "wins": 14,
+          "cash": 30169,
+          "stock": 2043,
+          "assets": 32522,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 29,
+          "wins": 14,
+          "cash": 29619,
+          "stock": 280,
+          "assets": 30209,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 30,
+          "wins": 14,
+          "cash": 26295,
+          "stock": 280,
+          "assets": 26885,
+          "levels": {
+            "store": 1,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        }
+      ]
+    },
+    {
+      "strategy": "轮换建设",
+      "assumedSuccess": null,
+      "risk": -0.12,
+      "samples": 3840,
+      "failRate": 0.39583333333333337,
+      "meanNet": 894.1580729166667,
+      "medianNet": 1322,
+      "netPerMinute": 254.12440315480427,
+      "meanShots": 55.080989583333334,
+      "meanMeds": 0.7526041666666666,
+      "medianAssetsAfter30": 6094,
+      "allMax": 34,
+      "firstLevel3Median": 8,
+      "upgraded": 128,
+      "level3": 128,
+      "firstUpgradeMedian": 1,
+      "example": [
+        {
+          "raid": 1,
+          "wins": 1,
+          "cash": 2352,
+          "stock": 934,
+          "assets": 3331,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 2,
+          "wins": 1,
+          "cash": 2280,
+          "stock": 0,
+          "assets": 2325,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 3,
+          "wins": 2,
+          "cash": 1284,
+          "stock": 1121,
+          "assets": 2450,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 4,
+          "wins": 2,
+          "cash": 1216,
+          "stock": 185,
+          "assets": 1446,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 5,
+          "wins": 3,
+          "cash": 2206,
+          "stock": 169,
+          "assets": 2420,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 6,
+          "wins": 3,
+          "cash": 2206,
+          "stock": 131,
+          "assets": 2382,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 7,
+          "wins": 3,
+          "cash": 646,
+          "stock": 115,
+          "assets": 806,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 8,
+          "wins": 3,
+          "cash": 761,
+          "stock": 0,
+          "assets": 806,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 9,
+          "wins": 4,
+          "cash": 1475,
+          "stock": 30,
+          "assets": 1550,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 10,
+          "wins": 5,
+          "cash": 1469,
+          "stock": 2,
+          "assets": 1516,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 11,
+          "wins": 6,
+          "cash": 1763,
+          "stock": 809,
+          "assets": 2617,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 12,
+          "wins": 7,
+          "cash": 1036,
+          "stock": 1085,
+          "assets": 2166,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 13,
+          "wins": 8,
+          "cash": 2934,
+          "stock": 1615,
+          "assets": 4594,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 14,
+          "wins": 8,
+          "cash": 2694,
+          "stock": 1545,
+          "assets": 4284,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 15,
+          "wins": 8,
+          "cash": 1134,
+          "stock": 1545,
+          "assets": 2724,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 16,
+          "wins": 8,
+          "cash": 1119,
+          "stock": 0,
+          "assets": 1164,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 17,
+          "wins": 9,
+          "cash": 3274,
+          "stock": 760,
+          "assets": 4079,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 18,
+          "wins": 10,
+          "cash": 2459,
+          "stock": 3478,
+          "assets": 5982,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 19,
+          "wins": 11,
+          "cash": 4225,
+          "stock": 3694,
+          "assets": 7964,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 20,
+          "wins": 11,
+          "cash": 3693,
+          "stock": 1965,
+          "assets": 5703,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 21,
+          "wins": 12,
+          "cash": 758,
+          "stock": 3591,
+          "assets": 4394,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 3,
+            "security": 2
+          }
+        },
+        {
+          "raid": 22,
+          "wins": 13,
+          "cash": 4415,
+          "stock": 3638,
+          "assets": 8098,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 3,
+            "security": 2
+          }
+        },
+        {
+          "raid": 23,
+          "wins": 13,
+          "cash": 3991,
+          "stock": 1810,
+          "assets": 5846,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 3,
+            "security": 2
+          }
+        },
+        {
+          "raid": 24,
+          "wins": 13,
+          "cash": 796,
+          "stock": 1810,
+          "assets": 2651,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 3,
+            "security": 2
+          }
+        },
+        {
+          "raid": 25,
+          "wins": 14,
+          "cash": 4174,
+          "stock": 1960,
+          "assets": 6179,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 3,
+            "security": 2
+          }
+        },
+        {
+          "raid": 26,
+          "wins": 15,
+          "cash": 4319,
+          "stock": 3924,
+          "assets": 8288,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 3,
+            "security": 2
+          }
+        },
+        {
+          "raid": 27,
+          "wins": 15,
+          "cash": 4067,
+          "stock": 1965,
+          "assets": 6077,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 3,
+            "security": 2
+          }
+        },
+        {
+          "raid": 28,
+          "wins": 15,
+          "cash": 872,
+          "stock": 1965,
+          "assets": 2882,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 3,
+            "security": 2
+          }
+        },
+        {
+          "raid": 29,
+          "wins": 15,
+          "cash": 595,
+          "stock": 1965,
+          "assets": 2605,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 3,
+            "security": 2
+          }
+        },
+        {
+          "raid": 30,
+          "wins": 16,
+          "cash": 3795,
+          "stock": 1160,
+          "assets": 5000,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 3,
+            "intel": 3,
+            "security": 2
+          }
+        }
+      ]
+    },
+    {
+      "strategy": "轮换建设",
+      "assumedSuccess": null,
+      "risk": 0.08,
+      "samples": 3840,
+      "failRate": 0.18645833333333328,
+      "meanNet": 1842.1645833333334,
+      "medianNet": 2500,
+      "netPerMinute": 481.7105165358599,
+      "meanShots": 58.479166666666664,
+      "meanMeds": 0.7653645833333333,
+      "medianAssetsAfter30": 28969,
+      "allMax": 109,
+      "firstLevel3Median": 7,
+      "upgraded": 128,
+      "level3": 128,
+      "firstUpgradeMedian": 1,
+      "example": [
+        {
+          "raid": 1,
+          "wins": 1,
+          "cash": 2352,
+          "stock": 934,
+          "assets": 3331,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 2,
+          "wins": 1,
+          "cash": 2280,
+          "stock": 0,
+          "assets": 2325,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 3,
+          "wins": 2,
+          "cash": 1284,
+          "stock": 1121,
+          "assets": 2450,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 4,
+          "wins": 3,
+          "cash": 2272,
+          "stock": 1282,
+          "assets": 3599,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 5,
+          "wins": 3,
+          "cash": 2163,
+          "stock": 375,
+          "assets": 2583,
+          "levels": {
+            "store": 2,
+            "shop": 1,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 6,
+          "wins": 4,
+          "cash": 2513,
+          "stock": 1054,
+          "assets": 3612,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 1,
+            "intel": 1,
+            "security": 1
+          }
+        },
+        {
+          "raid": 7,
+          "wins": 5,
+          "cash": 1565,
+          "stock": 1167,
+          "assets": 2777,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 8,
+          "wins": 6,
+          "cash": 2487,
+          "stock": 1925,
+          "assets": 4457,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 9,
+          "wins": 7,
+          "cash": 5647,
+          "stock": 2130,
+          "assets": 7822,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 10,
+          "wins": 8,
+          "cash": 5378,
+          "stock": 4590,
+          "assets": 10013,
+          "levels": {
+            "store": 2,
+            "shop": 2,
+            "med": 2,
+            "intel": 1,
+            "security": 2
+          }
+        },
+        {
+          "raid": 11,
+          "wins": 9,
+          "cash": 1958,
+          "stock": 3637,
+          "assets": 5640,
+          "levels": {
+            "store": 2,
+            "shop": 3,
+            "med": 2,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 12,
+          "wins": 10,
+          "cash": 4452,
+          "stock": 3306,
+          "assets": 7803,
+          "levels": {
+            "store": 2,
+            "shop": 3,
+            "med": 2,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 13,
+          "wins": 11,
+          "cash": 1185,
+          "stock": 4071,
+          "assets": 5301,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 2,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 14,
+          "wins": 12,
+          "cash": 3567,
+          "stock": 4370,
+          "assets": 7982,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 2,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 15,
+          "wins": 13,
+          "cash": 2986,
+          "stock": 4393,
+          "assets": 7424,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 3,
+            "intel": 2,
+            "security": 2
+          }
+        },
+        {
+          "raid": 16,
+          "wins": 14,
+          "cash": 3397,
+          "stock": 1870,
+          "assets": 5312,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 3,
+            "intel": 3,
+            "security": 2
+          }
+        },
+        {
+          "raid": 17,
+          "wins": 15,
+          "cash": 4782,
+          "stock": 2752,
+          "assets": 7579,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 3,
+            "intel": 3,
+            "security": 2
+          }
+        },
+        {
+          "raid": 18,
+          "wins": 16,
+          "cash": 3546,
+          "stock": 2162,
+          "assets": 5753,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 3,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 19,
+          "wins": 17,
+          "cash": 6990,
+          "stock": 1973,
+          "assets": 9008,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 3,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 20,
+          "wins": 17,
+          "cash": 4157,
+          "stock": 0,
+          "assets": 4202,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 3,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 21,
+          "wins": 18,
+          "cash": 3570,
+          "stock": 1886,
+          "assets": 5501,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 3,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 22,
+          "wins": 19,
+          "cash": 7637,
+          "stock": 1971,
+          "assets": 9653,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 3,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 23,
+          "wins": 20,
+          "cash": 10439,
+          "stock": 1886,
+          "assets": 12370,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 3,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 24,
+          "wins": 21,
+          "cash": 12948,
+          "stock": 2944,
+          "assets": 15937,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 3,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 25,
+          "wins": 22,
+          "cash": 15686,
+          "stock": 1979,
+          "assets": 17710,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 3,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 26,
+          "wins": 23,
+          "cash": 19389,
+          "stock": 1884,
+          "assets": 21318,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 3,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 27,
+          "wins": 24,
+          "cash": 24342,
+          "stock": 1963,
+          "assets": 26350,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 3,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 28,
+          "wins": 25,
+          "cash": 27574,
+          "stock": 2976,
+          "assets": 30595,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 3,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 29,
+          "wins": 25,
+          "cash": 27546,
+          "stock": 0,
+          "assets": 27591,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 3,
+            "intel": 3,
+            "security": 3
+          }
+        },
+        {
+          "raid": 30,
+          "wins": 26,
+          "cash": 28396,
+          "stock": 1965,
+          "assets": 30406,
+          "levels": {
+            "store": 3,
+            "shop": 3,
+            "med": 3,
+            "intel": 3,
+            "security": 3
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -64,9 +64,26 @@ const patrols={
  homes:[[180,180],[214,173],[206,204],[231,217],[208,234],[242,153],[187,230],[213,209],[193,137]],
  freight:[[186,36],[199,66],[196,103],[232,22],[218,37],[171,69],[203,83],[235,62],[198,10],[211,25],[227,91]]
 };
-for(const [region,points] of Object.entries(patrols))for(const [i,[x,y]] of points.entries()){
- encounters.push({id:region+'-patrol-'+i,x,y,region,type:i<regions[region].scouts?'scout':'guard',
-  layer:region==='metro'&&(i===2||i===7)?'platform':undefined});
+// Retain old patrol IDs and roles. New posts use named locations at facilities,
+// including the underground control room. A watch post stays near its home.
+const originalScouts={south:4,market:7,homes:7,medical:6,metro:6,freight:6};
+const posts={
+ south:[['radio-yard',55,210,'light']],
+ market:[['arcade',89,222,'light'],['inn-desk',122,207,'assault'],['silk-lane',85,195,'light'],['loading',128,242,'heavy'],['cinema',147,176,'assault']],
+ homes:[['garage',199,187,'light'],['school',232,246,'assault'],['bakery',217,193,'light'],['well',220,210,'heavy']],
+ medical:[['emergency',40,89,'assault'],['oxygen',73,41,'heavy'],['clinic',12,101,'light'],['isolation',10,30,'light'],['dispensary',75,19,'precision']],
+ metro:[['ticket-hall',132,60,'assault'],['control',101,76,'light','platform'],['dispatch',132,34,'precision'],['switches',94,36,'heavy'],['exchange',120,98,'light']],
+ freight:[['bonded-east',219,57,'heavy'],['bonded-west',185,47,'assault'],['cold-store',232,85,'assault'],['siding',247,16,'precision'],['weighbridge',166,105,'light'],['quay',202,91,'heavy']]
+};
+for(const [region,points] of Object.entries(patrols)){
+ for(const [i,[x,y]] of points.entries()){
+  const type=i<originalScouts[region]?'scout':'guard';
+  const style=type==='guard'?(i%3===0?'assault':'heavy'):(region!=='south'&&i%4===3?'assault':'light');
+  encounters.push({id:region+'-patrol-'+i,x,y,region,type,style,layer:region==='metro'&&(i===2||i===7)?'platform':undefined});
+ }
+ for(const [name,x,y,style,layer] of posts[region]){
+  encounters.push({id:region+'-post-'+name,x,y,region,style,type:['heavy','precision'].includes(style)?'guard':'scout',duty:'watch',layer});
+ }
 }
 encounters.push({id:'warden',region:'freight',type:'boss',x:225,y:23});
 props.push([8,233,'gate'],[3.2,246,'truck'],[12.7,247,'watchtower'],[5.5,239,'lamp'],[13.5,243,'car'],[239,5,'gate']);

@@ -117,3 +117,7 @@ Linux 可设置 `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium` 使用系统�
 源码位于 main。工作流验证并归档同一份构建，只在检查成功后更新 gh-pages 根目录，由该分支的推送触发 Pages 构建。仓库 Pages 来源为 **Deploy from a branch → gh-pages / (root)**。发布根目录的 version.txt 对应已验证的源码提交。在 GitHub Actions 的 Pages 分支部署记录中核对最终状态和网址。
 
 场景、角色、纹理和音效由项目代码生成。项目未选定开源许可。Three.js 等依赖适用各自许可证。美术参考为 [Cinderwatch](https://kevintngo.github.io/cinderwatch/)。
+
+### 敌情与战利品评审版
+
+六区部署 77 名常规敌人和 1 名守卫 Boss。枪声可能引来附近守卫，移动、隔断视线和抓住换弹间隙都能降低压力。缴获武器保留敌人实际剩余的子弹。进入交战后留意脚下瞄准环和 HUD 的受击方位提示。[分支试玩](https://ember-encounter-review.exuberantdart1.chatgpt.site) · [武器数值、实机截图及回归结果](docs/combat/REPORT.md)

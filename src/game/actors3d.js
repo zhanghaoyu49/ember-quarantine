@@ -8,6 +8,10 @@ export function makeActor(e,player=false){
   const a=new Batch(),g=new THREE.Group(),body=new THREE.Group();
   a.box(0,.82,0,.48,.56,.32,armor);a.box(0,.9,-.21,.37,.38,.15,dark);a.box(0,1.39,0,.265,.29,.27,armor);a.box(0,1.47,.145,.24,.095,.035,mat(player?0x8af0dc:0xffa76b,.3,.15,1.1));a.box(0,.73,0,.48,.12,.36,dark);
   for(const x of [-.16,.16])a.box(x,.93,.19,.13,.19,.12,steel);
+  if(e.style==='precision'){
+    a.box(-.18,1.14,-.14,.19,.43,.16,mat(0x697471));
+    a.box(.18,.87,-.19,.11,.46,.12,dark);
+  }
   if(heavy){for(const x of [-.32,.32])a.box(x,1.13,0,.28,.25,.38,armor);a.box(0,.91,-.29,.54,.51,.23,dark);if(boss){a.box(0,1.57,-.13,.47,.18,.35,steel);a.box(0,1.06,.19,.28,.29,.08,mat(0xff6841,.4,.1,1.8));}}
   body.add(a.finish());g.add(body);
   const legs=[limb(-.14,.8,0,.21,.64,.23,cloth),limb(.14,.8,0,.21,.64,.23,cloth)];legs.forEach(l=>g.add(l));
@@ -61,7 +65,10 @@ export function updateActor(a,e,t,dt,camera,player=false){
   a.body.rotation.x=-.18*Math.min(1,(e.flash||0)/.12)+brace*(e.strike ? .29 : .13);
   a.arms[1].rotation.x-=brace*.33;
   if(!player)a.ring.scale.setScalar(a.k*(e.wind>0?1.3+.21*Math.sin(t*12):1));
-  a.ring.material.color.set(e.wind>0?0xff6542:player?0x8be9bd:0xd0785f);a.ring.material.opacity=e.wind>0?.6+.35*Math.sin(t*24):.75;
+  const precisionAim=e.style==='precision'&&e.state==='aim';
+  if(precisionAim)a.ring.scale.setScalar(a.k*(1+.65*Math.min(1,e.wind/e.aimTime)));
+  a.ring.material.color.set(precisionAim?0xffcf86:e.wind>0?0xff7754:player?0x8be9bd:0xd0785f);
+  a.ring.material.opacity=e.wind>0?.76+.13*Math.sin(t*10):.75;
   if(a.panels){a.panels.visible=e.stage!==3;a.panels.rotation.z=e.stage===2?.32:0;a.body.rotation.x=e.vent>0?.38:e.wind>0?-.18:0;a.fill.material.color.set(e.vent>0?0x95e9d2:e.stage===2?0xe67e4b:0xffbd69);}
   a.health.visible=!player&&(e.hp<e.max||e.type==='boss');a.health.quaternion.copy(camera.quaternion);a.fill.scale.x=player?1:Math.max(0,e.hp/e.max);a.fill.position.x=-(1-a.fill.scale.x)/2;
 }

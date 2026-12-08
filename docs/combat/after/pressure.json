@@ -1,0 +1,152 @@
+{
+  "seeds": 48,
+  "gear": {
+    "reed": [
+      30,
+      0.17,
+      30,
+      1.15,
+      17
+    ],
+    "pulse": [
+      20,
+      0.09,
+      36,
+      1.4,
+      13
+    ],
+    "larch": [
+      48,
+      0.34,
+      18,
+      1.65,
+      23
+    ],
+    "kiln": [
+      68,
+      0.65,
+      8,
+      1.85,
+      11
+    ],
+    "orbit": [
+      38,
+      0.14,
+      24,
+      1.25,
+      20
+    ],
+    "zenith": [
+      92,
+      0.85,
+      6,
+      2.1,
+      28
+    ]
+  },
+  "zoneCounts": {
+    "south": 5,
+    "market": 14,
+    "homes": 13,
+    "medical": 14,
+    "metro": 14,
+    "freight": 18
+  },
+  "pressure": {
+    "one": {
+      "meanSeconds": 28.44,
+      "p10Seconds": 18.8,
+      "p90Seconds": 60.05,
+      "firstHit": 0.81,
+      "maxSingleStep": 6,
+      "meanDamage5s": 21.5,
+      "survived60": 10
+    },
+    "two": {
+      "meanSeconds": 9.61,
+      "p10Seconds": 8.6,
+      "p90Seconds": 11.35,
+      "firstHit": 0.6,
+      "maxSingleStep": 9,
+      "meanDamage5s": 49.5,
+      "survived60": 0
+    },
+    "three": {
+      "meanSeconds": 6.58,
+      "p10Seconds": 5.75,
+      "p90Seconds": 8.1,
+      "firstHit": 0.62,
+      "maxSingleStep": 9,
+      "meanDamage5s": 71.77,
+      "survived60": 0
+    },
+    "boss+two": {
+      "meanSeconds": 6.61,
+      "p10Seconds": 5.8,
+      "p90Seconds": 7.1,
+      "firstHit": 1.3,
+      "maxSingleStep": 24,
+      "meanDamage5s": 65,
+      "survived60": 0
+    },
+    "south": {
+      "meanSeconds": 9.63,
+      "p10Seconds": 8.15,
+      "p90Seconds": 11.55,
+      "firstHit": 0.63,
+      "maxSingleStep": 9,
+      "meanDamage5s": 47.63,
+      "survived60": 0
+    },
+    "market": {
+      "meanSeconds": 7.61,
+      "p10Seconds": 5.05,
+      "p90Seconds": 10.35,
+      "firstHit": 0.65,
+      "maxSingleStep": 17.637139393939393,
+      "meanDamage5s": 69.42,
+      "survived60": 0
+    },
+    "homes": {
+      "meanSeconds": 7.98,
+      "p10Seconds": 5.15,
+      "p90Seconds": 10.35,
+      "firstHit": 0.67,
+      "maxSingleStep": 17.637139393939393,
+      "meanDamage5s": 66.51,
+      "survived60": 0
+    },
+    "medical": {
+      "meanSeconds": 7.82,
+      "p10Seconds": 4.9,
+      "p90Seconds": 10.95,
+      "firstHit": 0.69,
+      "maxSingleStep": 24.840000000000003,
+      "meanDamage5s": 69.3,
+      "survived60": 0
+    },
+    "metro": {
+      "meanSeconds": 7.6,
+      "p10Seconds": 4.9,
+      "p90Seconds": 10.35,
+      "firstHit": 0.71,
+      "maxSingleStep": 24.840000000000003,
+      "meanDamage5s": 70.03,
+      "survived60": 0
+    },
+    "freight": {
+      "meanSeconds": 6.96,
+      "p10Seconds": 4.9,
+      "p90Seconds": 9.85,
+      "firstHit": 0.72,
+      "maxSingleStep": 24.840000000000003,
+      "meanDamage5s": 76.78,
+      "survived60": 0
+    }
+  },
+  "loot": {
+    "fixtures": 50432.63,
+    "bodies": 27788.29,
+    "rounds": 1484.69
+  }
+}
