@@ -85,3 +85,8 @@
 道路、车位、摊位和功能设施移位后，核对碰撞占地、门洞净宽、实物挂件和灯光锚点。与基准分支对照时，运行 `tests/environment-footprints.mjs` 和 `tests/v10b-walk.mjs`。同机位、画质、种子和软件 WebGL 性能采样方式见 [环境精修报告](docs/environment/REPORT.md)。
 
 敌方主动攻击改动运行 `node --test tests/encounter-pressure.test.mjs`。战斗压力测试采用同一批种子、游戏武器、无甲暴露目标，区分独立压力场、全城常驻 AI 与完整撤离路线。改动人数或掉落必须复测 `tests/v10b-walk.mjs`、`tests/v09-routes.mjs` 和 30 局经济模拟。参见 [战斗复验记录](docs/combat/REPORT.md)。
+
+## V1.1B 玩家视野
+
+- 玩家显隐、搜索提示、地图敌标与触屏锁定使用 playerSees。敌人感知继续使用通用 visible。改动遮挡几何后运行 player-vision.test.mjs，并比对同种子 threat-lab 原始结果。
+- 真实 WebGL 截图和同路线性能采样使用 tests/vision-gallery.mjs 与 tests/vision-benchmark.mjs。场景图可通过 VISUAL_ONLY=1 单独采集。

@@ -1,0 +1,41 @@
+{
+  "room": "medical-emergency",
+  "target": {
+    "x": 23,
+    "y": 77
+  },
+  "corner": {
+    "x": 26.5,
+    "y": 82
+  },
+  "door": {
+    "x": 23.5,
+    "y": 81.5
+  },
+  "results": [
+    {
+      "actor": false,
+      "auto": false,
+      "trace": false,
+      "hp": 60
+    },
+    {
+      "actor": true,
+      "auto": true,
+      "trace": true,
+      "hp": 60
+    },
+    {
+      "actor": false,
+      "auto": false,
+      "trace": false,
+      "hp": 60
+    },
+    {
+      "actor": false,
+      "auto": false,
+      "trace": false,
+      "hp": 60
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import {emitSound,surfaceAt} from '../audio/events.js';
 import {startTreatment,advanceTreatment} from './treatment.js';
-import {visible} from './perception.js';
+import {playerSees} from './playerVision.js';
 import {groundMotion} from './viewBasis.js';
 import {tuned} from '../raid/modules.js';
 import {profiles,hitDamage} from './engagement.js';
@@ -28,10 +28,10 @@ export class Game {
     this.enemies=this.city.enemies.filter(e=>{
       counts[e.type]=(counts[e.type]||0)+1;return counts[e.type]<=(tuning.count?.[e.type]??Infinity);
     }).map(e=>fighter(e,this.random,tuning.hp?.[e.type],ranks.get(e.id)));
-    this.nextAlert=0;this.nextVolley=0;this.nextRound=0;this.lastShooter=null;this.wound=null;this.impactSerial=0;
+    this.nextAlert=0;this.nextVolley=0;this.nextRound=0;this.lastShooter=null;this.wound=null;this.warning=null;this.impactSerial=0;
     this.equipment={weapon:instance('reed',1,{loaded:30,magazine:[{type:'round',qty:30}]}),armor:null,pack:null,helmet:null};
     this.stats=gear.reed;this.protection=0;this.speed=5.6;
-    this.pack=new RaidPack(this);this.pack.sync();this.kills=0;this.left=DURATION;this.mode='ready';this.fx=[];this.extract=0;this.bossDead=false;this.elapsed=0;
+    this.pack=new RaidPack(this);this.pack.sync();this.kills=0;this.confirmedKills=0;this.confirmedBoss=false;this.left=DURATION;this.mode='ready';this.fx=[];this.extract=0;this.bossDead=false;this.elapsed=0;
   }
   get loot(){return this.pack.loot;}
   get value(){return total(this.loot);}
@@ -65,7 +65,7 @@ export class Game {
   }
   reload(){const p=this.player;if(this.equipment.weapon&&this.mode==='playing'&&p.ammo<this.stats[2]&&p.reserve>0&&!p.reload&&!p.treatment){this.stats=tuned(gear[this.equipment.weapon.type],this.equipment.weapon);p.reloadDuration=this.stats[3];p.reload=this.stats[3];emitSound(this,p,'reload');this.notify('正在换弹');}}
   heal(){startTreatment(this);}
-  target(){const p=this.player;return this.enemies.filter(e=>e.hp>0&&visible(this.city,p,e,Math.min(32,this.stats[4]))).sort((a,b)=>dist(a,p)-dist(b,p))[0];}
+  target(){const p=this.player;return this.enemies.filter(e=>e.hp>0&&playerSees(this.city,p,e,Math.min(32,this.stats[4]))).sort((a,b)=>dist(a,p)-dist(b,p))[0];}
   shoot(aim,auto=false){
     const p=this.player;if(!this.equipment.weapon||this.mode!=='playing'||p.shot>0||p.reload)return;if(!p.ammo){this.reload();return;}
     const t=auto?this.target():null;
@@ -78,14 +78,20 @@ export class Game {
     wear(this.equipment.weapon,service.wearPerShot);p.kick=.13;this.shots++;
     alertGunshot(this,emitSound(this,p,'shot',this.equipment.weapon.type));emitSound(this,p,'casing');
     this.impact={serial:++this.impactSerial,layer:p.layer,x:p.x+dx*reach,y:p.y+dy*reach,surface:hit?(hit.type==='scout'?'actor':'armor'):surface};
-    emitSound(this,this.impact,'impact');
-    this.fx.push({layer:p.layer,kind:'trace',x:p.x,y:p.y,tx:p.x+dx*reach,ty:p.y+dy*reach,life:.11,max:.11,color:'#ffe0a0'});
+    const observed=!hit||playerSees(this.city,p,hit);
+    if(observed)emitSound(this,this.impact,'impact');
+    else this.impact=null;
+    this.fx.push({layer:p.layer,kind:'trace',x:p.x,y:p.y,tx:p.x+dx*(observed?reach:this.stats[4]),ty:p.y+dy*(observed?reach:this.stats[4]),life:.11,max:.11,color:'#ffe0a0'});
     if(hit){const damage=hitDamage(this.equipment.weapon.type,this.stats[0],dist(hit,p),this.stats[4],hit);
       const wearAmount=Math.min(damage,hit.hp)*service.wearPerDamage;
       wear(hit.equipmentState?.armor,wearAmount);wear(hit.equipmentState?.helmet,wearAmount*.3);
-      hit.hp-=damage;hit.flash=.12;this.fx.push({layer:p.layer,kind:'ring',x:hit.x,y:hit.y,life:.25,max:.25,color:'#ffbc73'});
-      if(hit.hp<=0){this.kills++;this.defeats[hit.type]=(this.defeats[hit.type]||0)+1;this.pack.corpse(hit);if(hit.type==='boss')this.bossDead=true;this.notify('敌人倒下 · 可搜索战利品');}}
+      hit.hp-=damage;hit.flash=.12;if(observed)this.fx.push({layer:p.layer,kind:'ring',x:hit.x,y:hit.y,life:.25,max:.25,color:'#ffbc73'});
+      if(hit.hp<=0){this.kills++;this.defeats[hit.type]=(this.defeats[hit.type]||0)+1;const body=this.pack.corpse(hit);if(observed)this.confirmBody(body);if(hit.type==='boss')this.bossDead=true;if(observed)this.notify('敌人倒下 · 可搜索战利品');}}
     return true;
+  }
+  confirmBody(body){
+    if(body.kind!=='body'||body.confirmed)return;
+    body.confirmed=true;this.confirmedKills++;if(body.boss)this.confirmedBoss=true;
   }
   elapse(dt){
     this.elapsed+=dt;this.left=Math.max(0,this.left-dt);
@@ -101,7 +107,7 @@ export class Game {
     if(p.reload){p.reload=Math.max(0,p.reload-dt);if(!p.reload){const n=Math.min(this.stats[2]-p.ammo,p.reserve);p.ammo+=n;this.pack.loadAmmo(n);this.equipment.weapon.loaded=p.ammo;}}
     const l=Math.hypot(input.x,input.y);p.moving=l>.02;
     const oldX=p.x,oldY=p.y;
-    if(l>.02){const sx=input.x/Math.max(1,l),sy=input.y/Math.max(1,l),{x:dx,y:dy}=groundMotion(sx,sy);const speed=p.treatment?this.speed*.65:this.speed;move(this.city,p,dx*speed*dt,dy*speed*dt);if(input.inputMode!=='desktop'&&!input.fire)p.angle=Math.atan2(dy,dx);}
+    if(l>.02){const sx=input.x/Math.max(1,l),sy=input.y/Math.max(1,l),{x:dx,y:dy}=groundMotion(sx,sy);const speed=p.treatment?this.speed*.65:this.speed;move(this.city,p,dx*speed*dt,dy*speed*dt);if(input.inputMode!=='desktop'&&(!input.fire||!input.auto||!this.target()))p.angle=Math.atan2(dy,dx);}
     p.strideDistance=(p.strideDistance||0)+Math.hypot(p.x-oldX,p.y-oldY);
     if(p.strideDistance>=1.5){p.strideDistance%=1.5;emitSound(this,p,'step',surfaceAt(this.city,p));}
     if(input.aim&&!this.pack.panel)p.angle=Math.atan2(input.aim.y-p.y,input.aim.x-p.x);

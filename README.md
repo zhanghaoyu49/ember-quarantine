@@ -125,3 +125,7 @@ Linux 可设置 `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium` 使用系统�
 ### 敌情与战利品评审版
 
 六区部署 77 名常规敌人和 1 名守卫 Boss。枪声可能引来附近守卫，移动、隔断视线和抓住换弹间隙都能降低压力。缴获武器保留敌人实际剩余的子弹。进入交战后留意脚下瞄准环和 HUD 的受击方位提示。[分支试玩](https://ember-encounter-review.exuberantdart1.chatgpt.site) · [武器数值、实机截图及回归结果](docs/combat/REPORT.md)
+
+### V1.1B 方向性视野
+
+PC 上移动鼠标观察街角，WASD 独立移动。手机用摇杆改变观察方向，开火键从当前可见敌人中选取目标。身后 4 个单位内也可感知同层、无遮挡的敌人。冷灰区域保留地标和道路，可凭枪声和受击方向决定转身或寻找掩体。[验收记录与截图](docs/v11b/REPORT.md)

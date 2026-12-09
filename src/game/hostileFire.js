@@ -2,6 +2,7 @@ import {wear} from '../raid/workshop.js';
 import {service} from '../raid/balance.js';
 import {aiWeapons,spreadFor} from './aiWeapons.js';
 import {shotContact} from './shotContact.js';
+import {playerSees} from './playerVision.js';
 import {dist} from './config.js';
 import {soundCue,screenDirection} from './perception.js';
 import {emitSound,obstruction} from '../audio/events.js';
@@ -10,7 +11,7 @@ import {layerOf} from '../world/transit.js';
 export function hurt(game,source,amount){
  const p=game.player;
  p.hp=Math.max(0,p.hp-amount*(1-game.protection));
- game.wound={time:game.elapsed,direction:screenDirection(source.x-p.x,source.y-p.y)};
+ game.wound={layer:layerOf(source),time:game.elapsed,direction:screenDirection(source.x-p.x,source.y-p.y)};
 }
 export function alertGunshot(game,event){
  if(!event||game.elapsed<(game.nextAlert||0))return;
@@ -44,6 +45,9 @@ export function beginAim(game,e){
  const recent=game.elapsed-(e.firedAt??-Infinity)<8;
  const warning=e.outfit.weapon==='zenith'?.96:e.outfit.weapon==='kiln'?.58:.18;
  e.state='aim';e.wind=(recent?Math.max(warning,e.aimTime*.52):e.aimTime)+.09*game.random();
+ if(game.player&&['zenith','kiln'].includes(e.outfit.weapon)&&!playerSees(game.city,game.player,e)){
+  game.warning={time:game.elapsed,direction:screenDirection(e.x-game.player.x,e.y-game.player.y),layer:layerOf(e)};
+ }
  e.moved=false;
  e.burstLeft=aiWeapons[e.outfit.weapon].burst;
 }

@@ -15,10 +15,17 @@ export const undergroundObstacles=[
  ...[0,1,2,3].map(n=>({x:98.6+n*1.22-.525,y:71.1,w:1.05,d:.88})),
  {x:100.275,y:78.66,w:1.45,d:.68}
 ];
+const segments=track.slice(1).map(([bx,by],i)=>{
+ const [x,y]=track[i],dx=bx-x,dy=by-y;
+ return {x,y,dx,dy,inverse:1/(dx*dx+dy*dy)};
+});
 export function inTransit(x,y,r=.45){
- if(platforms.some(p=>x>=p.x+r&&y>=p.y+r&&x<=p.x+p.w-r&&y<=p.y+p.d-r))return true;
- return track.slice(1).some(([bx,by],i)=>{
-  const [ax,ay]=track[i],dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));
-  return Math.hypot(x-ax-dx*t,y-ay-dy*t)<=2.8-r;
- });
+ for(const p of platforms)if(x>=p.x+r&&y>=p.y+r&&x<=p.x+p.w-r&&y<=p.y+p.d-r)return true;
+ const radius=2.8-r;if(radius<0)return false;
+ for(const s of segments){
+  const px=x-s.x,py=y-s.y,t=Math.max(0,Math.min(1,(px*s.dx+py*s.dy)*s.inverse));
+  const dx=px-s.dx*t,dy=py-s.dy*t;
+  if(dx*dx+dy*dy<=radius*radius)return true;
+ }
+ return false;
 }

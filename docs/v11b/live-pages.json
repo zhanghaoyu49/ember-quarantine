@@ -1,0 +1,10 @@
+{
+  "url": "https://zhanghaoyu49.github.io/ember-quarantine/combat/",
+  "source": "4908003e0842e06ee52361bc1d77fc0a8e822877",
+  "initial": 30,
+  "camera": "PerspectiveCamera",
+  "renderer": "webgl",
+  "mode": "playing",
+  "ammo": 29,
+  "errors": []
+}

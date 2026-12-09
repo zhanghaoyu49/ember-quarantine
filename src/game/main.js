@@ -96,20 +96,20 @@ function updateHud(){
   $('weapon-name').textContent=items[game.equipment.weapon?.type]?.name||'未装备主武器';
   $('hp').textContent=Math.ceil(p.hp);$('hpbar').style.width=p.hp+'%';$('ammo').innerHTML=p.ammo+' <em>/ '+p.reserve+'</em>';
   $('reloadHint').textContent=p.reload?'换弹中…':'R 换弹 · Q 医疗 '+p.med;
-  $('value').textContent='¥'+game.value.toLocaleString();$('kills').textContent='击败 '+game.kills+' · 医疗 '+p.med;
+  $('value').textContent='¥'+game.value.toLocaleString();$('kills').textContent='击败 '+game.confirmedKills+' · 医疗 '+p.med;
   const z=regions[regionAt(p.x,p.y)];$('district').textContent=p.layer==='platform'?'地下维修线':z.name;
   const n=game.near();$('objective').textContent=game.value?'前往撤离点，或继续搜集':'搜集物资，安全撤离';
-  $('hint').textContent=game.bossDead?'重装守卫已击败 · 返回撤离点':(DISTRICT_INFO[z.name]||'北部货运港')+(z.name==='北部货运港'?' · 可选挑战':'');
+  $('hint').textContent=game.confirmedBoss?'重装守卫已击败 · 返回撤离点':(DISTRICT_INFO[z.name]||'北部货运港')+(z.name==='北部货运港'?' · 可选挑战':'');
   const bag=game.pack.bag,used=bag.items.reduce((n,i)=>n+items[i.type].w*items[i.type].h,0);
   $('bag-toggle').textContent='背包 '+used+'/'+bag.w*bag.h;
   $('interact').textContent=n.action==='gate'?'解锁':n.action==='box'&&n.box.discovered?(n.box.kind==='loose'?'拾取':'搜索'):n.action==='exit'?'撤离':n.action==='stairs'?(p.layer==='platform'?'上楼':'下楼'):'交互';
   $('heal').textContent=p.treatment?'治疗 '+p.treatment.left.toFixed(1)+'s':'治疗 '+p.med;
   $('reload').textContent=p.reload?Math.ceil(100*(1-p.reload/game.stats[3]))+'%':p.ammo===0?'空仓':'换弹';
   $('fire').classList.toggle('empty',p.ammo===0);
-  $('sound-cue').textContent=game.wound&&game.elapsed-game.wound.time<.9?game.wound.direction+' · 受击':game.sound&&game.elapsed-game.sound.time<1?game.sound.direction+' · '+(game.sound.type==='shot'?'枪声':'脚步'):'';
+  $('sound-cue').textContent=game.wound&&(game.wound.layer||'street')===(p.layer||'street')&&game.elapsed-game.wound.time<.9?game.wound.direction+' · 受击':game.warning&&game.warning.layer===(p.layer||'street')&&game.elapsed-game.warning.time<.8?game.warning.direction+' · 举枪警戒':game.sound&&(game.sound.layer||'street')===(p.layer||'street')&&game.elapsed-game.sound.time<1?game.sound.direction+' · '+(game.sound.type==='shot'?'枪声':'脚步'):'';
   const interactHint=matchMedia('(pointer:coarse)').matches?'点按交互':'[E]';
   $('prompt').textContent=game.mode!=='playing'?'':game.extract>0?'撤离中 '+Math.ceil(game.extract)+' 秒':n.action==='gate'?interactHint+' 解锁 · '+items[n.gate.box.key].name:n.action==='box'&&n.box.discovered?interactHint+' '+tables[n.box.kind][0]+(n.box.key?' · '+items[n.box.key].name:''):n.action==='stairs'?interactHint+' '+n.stair.name:n.exit?interactHint+' 启动撤离 · 3秒':'';
-  $('prompt').classList.toggle('visible',!!$('prompt').textContent);render?.minimap(game);
+  $('prompt').classList.toggle('visible',!!$('prompt').textContent);if(game.mode!=='playing')render?.minimap(game);
 }
 window.addEventListener('shelterview',syncBack);
 function frame(now){
@@ -142,7 +142,7 @@ function frame(now){
     if(visualDt!==null){
       const startDraw=performance.now();
       if(render.view)render.view.lookAhead=settings.look!=='off';
-      render.shake=settings.shake==='on';render.measure?.(now);render.draw(game,visualDt);
+      render.shake=settings.shake==='on';render.measure?.(now);render.draw(game,visualDt);render.minimap(game);
       render.monitor?.add('submit',performance.now()-startDraw);
     }
     render.monitor?.add('frame',realElapsed*1000);

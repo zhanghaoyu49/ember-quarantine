@@ -60,7 +60,7 @@ test('field equipment arrives once on extraction and is reported lost on death',
 });
 test('swapped weapon damages a target at the new cadence and uses its actual reload time',()=>{
  const {g,b}=encounter(),gun=b.contents[0],loaded=gun.loaded;assert(exchange(g,{id:gun.id}).ok);
- const enemy=g.enemies[0];g.enemies=[enemy];Object.assign(g.player,{x:8,y:75});Object.assign(enemy,{x:8,y:69,hp:90});
+ const enemy=g.enemies[0];g.enemies=[enemy];Object.assign(g.player,{x:8,y:75,angle:-Math.PI/2});Object.assign(enemy,{x:8,y:69,hp:90});
  assert(g.shoot(null,true));assert.equal(enemy.hp,70);assert.equal(g.player.shot,gear.pulse[1]);assert.equal(g.player.ammo,loaded-1);
  assert(!g.shoot(null,true));g.reload();assert.equal(g.player.reload,g.stats[3]);
  enemy.y=59;assert.equal(g.target(),undefined);

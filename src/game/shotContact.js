@@ -2,22 +2,28 @@ import {SIZE} from './config.js';
 import {inTransit,undergroundObstacles,layerOf} from '../world/transit.js';
 
 // Return entry distance into a padded footprint for a unit-length direction.
-function entry(origin,dx,dy,limit,rect,pad){
+export function rectEntry(origin,dx,dy,limit,rect,pad){
  let lo=0,hi=limit;
- for(const [p,v,min,max] of [[origin.x,dx,rect.x-pad,rect.x+rect.w+pad],[origin.y,dy,rect.y-pad,rect.y+rect.d+pad]]){
-  if(Math.abs(v)<1e-9){if(p<=min||p>=max)return Infinity;continue;}
-  const a=(min-p)/v,b=(max-p)/v;
+ const left=rect.x-pad,right=rect.x+rect.w+pad,top=rect.y-pad,bottom=rect.y+rect.d+pad;
+ if(Math.abs(dx)<1e-9){if(origin.x<=left||origin.x>=right)return Infinity;}
+ else{
+  const a=(left-origin.x)/dx,b=(right-origin.x)/dx;
   lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));
   if(lo>hi)return Infinity;
  }
- return lo;
+ if(Math.abs(dy)<1e-9){if(origin.y<=top||origin.y>=bottom)return Infinity;}
+ else{
+  const a=(top-origin.y)/dy,b=(bottom-origin.y)/dy;
+  lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));
+ }
+ return lo<=hi?lo:Infinity;
 }
 export function shotContact(city,p,dx,dy,limit,enemies){
  const end={x:p.x+dx*limit,y:p.y+dy*limit},below=layerOf(p)==='platform';
  let distance=limit,surface='ground',enemy=null;
  const block=(rect)=>{
   if(rect.role==='obstacle')return;
-  const t=entry(p,dx,dy,distance,rect,.1);
+  const t=rectEntry(p,dx,dy,distance,rect,.1);
   if(t<=distance){distance=t;surface=rect.material||'wall';}
  };
  if(below){

@@ -40,3 +40,12 @@ GLB 使用米和 Y 向上，模型原点设在安装点。模型文件自包含�
 `world/plan.js` 维护原巡逻 ID 和新增的具名驻点，`game/city.js`、`operations/events.js` 验证本局落点。`game/aiWeapons.js` 从玩家武器表派生敌方武器与角色风格。`enemyCombat.js` 负责视线采样、最后观察点、开火名额、弹匣和返回驻地。`hostileFire.js` 将实际射线首碰送入伤害、弹道、空间音频及受击方向提示。尸体使用敌人当前弹匣和备弹创建唯一容器。种子压测、六区实测及截图入口见 [战斗报告](docs/combat/REPORT.md)。
 
 等级分配和区域攻击上限在 `src/game/encounterRanks.js`。调整 AI 武器后运行 `tests/threat-lab.mjs`，用 `tests/verify-threat-samples.mjs` 对照旧版同种子数据；`tests/threat-survival.mjs` 单测玩家还击、掩体、护甲和治疗策略。[V1.1A-3 数据](docs/v11a3/REPORT.md)
+
+### 玩家视野与迷雾
+
+| 入口 | 职责 |
+| --- | --- |
+| src/game/playerVision.js | 玩家扇形与近身感知、精确目标遮挡、分楼层极坐标距离缓存 |
+| src/game/visionPass.js、postProcess.js | 从场景深度和摄像机反投影恢复世界坐标，按画质应用冷灰渐变 |
+| src/game/render.js、renderer3d.js、src/world/atlas.js | 实体、粒子、弹道、标签、地面遮罩及小地图 |
+| tests/player-vision.test.mjs、tests/vision-corner.mjs | 边界、门禁、楼层、换向、触控锁敌及医院墙角 |

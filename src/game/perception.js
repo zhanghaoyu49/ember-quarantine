@@ -22,7 +22,7 @@ export function soundCue(game,e,type){
  const t=game.elapsed;
  if(game.sound?.type==='shot'&&type==='step'&&t-game.sound.time<.85)return;
  const direction=screenDirection(dx,dy);
- game.sound={type,time:t,direction,number:(game.sound?.number||0)+1};return event;
+ game.sound={type,time:t,layer:layerOf(e),direction,number:(game.sound?.number||0)+1};return event;
 }
 
 export function screenDirection(dx,dy){

@@ -1,0 +1,60 @@
+{
+  "seed": 806,
+  "phone": false,
+  "renderer": "Chromium SwiftShader",
+  "metrics": {
+    "frames": 60,
+    "meanMs": 1325.3900000000024,
+    "p95Ms": 2135.600000000093,
+    "drawCalls": 114,
+    "triangles": 28643,
+    "geometries": 117,
+    "textures": 19
+  },
+  "errors": [],
+  "views": [
+    [
+      "checkpoint",
+      26,
+      207,
+      -0.55
+    ],
+    [
+      "market",
+      104,
+      172,
+      0.2
+    ],
+    [
+      "residential",
+      213,
+      174,
+      -1.7
+    ],
+    [
+      "hospital",
+      33,
+      86,
+      0
+    ],
+    [
+      "station",
+      117,
+      83,
+      1.55
+    ],
+    [
+      "underground",
+      117,
+      86,
+      1.55,
+      "platform"
+    ],
+    [
+      "harbor",
+      229,
+      27,
+      2.1
+    ]
+  ]
+}

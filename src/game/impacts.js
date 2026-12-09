@@ -1,3 +1,4 @@
+import {playerSees} from './playerVision.js';
 import * as THREE from 'three';
 
 export function impactSurface(city,x,y){
@@ -21,24 +22,27 @@ export function impactPool(root){
   geometry.setAttribute('color',new THREE.BufferAttribute(colors,3).setUsage(THREE.DynamicDrawUsage));
   const points=new THREE.Points(geometry,new THREE.PointsMaterial({size:.105,vertexColors:true,transparent:true,opacity:.88,depthWrite:false}));
   points.frustumCulled=false;root.add(points);let cursor=0,last=0;
-  let lastLayer,lastCity;
-  return (shot,dt,layer,city)=>{
+  let lastLayer,lastCity;const origins=new Array(capacity);const tested=new Map();
+  return (shot,dt,layer,city,observer)=>{
     if(layer!==lastLayer||city!==lastCity){
       life.fill(0);for(let i=0;i<capacity;i++)positions[i*3+1]=-100;
       last=0;lastLayer=layer;lastCity=city;
     }
     if(shot&&(shot.layer||'street')!==layer)shot=null;
+    tested.clear();
     if(shot&&shot.serial!==last){
-      last=shot.serial;const s=surfaces[shot.surface];color.setHex(s.color);
+      last=shot.serial;if(!observer||playerSees(city,observer,shot)){const s=surfaces[shot.surface];color.setHex(s.color);
       for(let n=0;n<s.count;n++){
         const index=cursor++%capacity,k=index*3,a=(n+last)*2.39996;
-        positions.set([shot.x,s.height,shot.y],k);color.toArray(colors,k);
+        origins[index]=shot;positions.set([shot.x,s.height,shot.y],k);color.toArray(colors,k);
         velocity.set([Math.sin(a)*s.speed,1.2+.38*n,Math.cos(a)*s.speed],k);life[index]=.18+n*.026;
       }
-      geometry.attributes.color.needsUpdate=true;
+      geometry.attributes.color.needsUpdate=true;}
     }
     points.visible=false;
-    for(let i=0;i<capacity;i++)if(life[i]>0){const k=i*3;life[i]-=dt;velocity[k+1]-=9*dt;
+    for(let i=0;i<capacity;i++)if(life[i]>0){const k=i*3;const origin=origins[i];
+      if(observer&&!tested.has(origin))tested.set(origin,playerSees(city,observer,origin));
+      if(tested.get(origin)===false)life[i]=0;life[i]-=dt;velocity[k+1]-=9*dt;
       for(let j=0;j<3;j++)positions[k+j]+=velocity[k+j]*dt;
       if(life[i]<=0)positions[k+1]=-100;else points.visible=true;
     }
