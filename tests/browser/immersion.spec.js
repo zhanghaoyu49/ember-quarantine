@@ -17,7 +17,20 @@ test('walkable shelter opens a facility, previews construction and launches a ra
  if(info.project.name==='desktop'){
   const ammo=await page.evaluate(()=>gameSnapshot().player.ammo);
   await page.keyboard.press('Space');await page.waitForTimeout(250);expect(await page.evaluate(()=>gameSnapshot().player.ammo)).toBe(ammo);
-  await page.mouse.move(820,370);await expect.poll(()=>page.evaluate(()=>gameSnapshot().player.aimAngle)).not.toBe(0);
-  await page.mouse.click(820,370);await expect.poll(()=>page.evaluate(()=>gameSnapshot().player.ammo)).toBeLessThan(ammo);
+  const heading=()=>page.evaluate(()=>gameSnapshot().player.angle);
+  const turnFrom=async previous=>{
+   const delta=await heading()-previous;
+   return Math.abs(Math.atan2(Math.sin(delta),Math.cos(delta)));
+  };
+  const initial=await heading();
+  await page.mouse.move(820,370);
+  // Keep the mouse still across the first city draw. On software WebGL the
+  // render queue can occupy most of the usual interaction assertion deadline.
+  await expect.poll(()=>turnFrom(initial),{timeout:60000}).toBeGreaterThan(.3);
+  const first=await heading();
+  await page.mouse.move(440,370);
+  await expect.poll(()=>turnFrom(first)).toBeGreaterThan(Math.PI/2);
+  expect(await page.evaluate(()=>gameSnapshot().player.ammo)).toBe(ammo);
+  await page.mouse.click(440,370);await expect.poll(()=>page.evaluate(()=>gameSnapshot().player.ammo)).toBeLessThan(ammo);
  }
 });
