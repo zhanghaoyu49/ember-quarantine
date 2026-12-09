@@ -1,0 +1,90 @@
+[
+  {
+    "device": "desktop",
+    "revision": "before",
+    "w": 1024,
+    "h": 640,
+    "quality": "medium",
+    "frameMs": {
+      "n": 40,
+      "mean": 2145.4425000000047,
+      "p95": 2946.399999999907
+    },
+    "logicMs": {
+      "n": 40,
+      "mean": 0.6425000000046566,
+      "p95": 2
+    },
+    "draws": 110,
+    "triangles": 28515,
+    "geometries": 120,
+    "textures": 20,
+    "enemies": 78
+  },
+  {
+    "device": "desktop",
+    "revision": "after",
+    "w": 1024,
+    "h": 640,
+    "quality": "medium",
+    "frameMs": {
+      "n": 40,
+      "mean": 2179.3999999999883,
+      "p95": 2864.399999999907
+    },
+    "logicMs": {
+      "n": 40,
+      "mean": 0.4150000000023283,
+      "p95": 1
+    },
+    "draws": 110,
+    "triangles": 28515,
+    "geometries": 120,
+    "textures": 22,
+    "enemies": 78
+  },
+  {
+    "device": "phone",
+    "revision": "before",
+    "w": 844,
+    "h": 390,
+    "quality": "low",
+    "frameMs": {
+      "n": 40,
+      "mean": 331.9875,
+      "p95": 546
+    },
+    "logicMs": {
+      "n": 40,
+      "mean": 1.3274999999906867,
+      "p95": 2.5
+    },
+    "draws": 108,
+    "triangles": 28000,
+    "geometries": 116,
+    "textures": 18,
+    "enemies": 78
+  },
+  {
+    "device": "phone",
+    "revision": "after",
+    "w": 844,
+    "h": 390,
+    "quality": "low",
+    "frameMs": {
+      "n": 40,
+      "mean": 223.71500000001396,
+      "p95": 358.20000000018626
+    },
+    "logicMs": {
+      "n": 40,
+      "mean": 0.5400000000372529,
+      "p95": 1.400000000372529
+    },
+    "draws": 109,
+    "triangles": 28001,
+    "geometries": 117,
+    "textures": 21,
+    "enemies": 78
+  }
+]

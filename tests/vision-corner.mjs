@@ -5,6 +5,7 @@ const pageDir=process.env.EVIDENCE_DIR;
 const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try{
  const page=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
+ page.setDefaultTimeout(150000);page.on('pageerror',e=>console.error(e));
  await page.goto(process.env.QA_URL);await page.waitForSelector('#start');
  await page.evaluate(()=>{raidQA.seed=806;document.querySelector('#quality').value='low';});
  await page.tap('#start');await page.waitForFunction(()=>raidQA.render?.player&&gameSnapshot().renderer==='webgl');

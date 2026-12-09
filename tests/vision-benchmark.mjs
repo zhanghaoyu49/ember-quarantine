@@ -6,6 +6,7 @@ try{
  for(const [device,w,h,touch] of [['desktop',1024,640,false],['phone',844,390,true]]){
   for(const [revision,url] of [['before',process.env.BASE_URL],['after',process.env.QA_URL]]){
    const page=await browser.newPage({viewport:{width:w,height:h},isMobile:touch,hasTouch:touch});
+   page.setDefaultTimeout(150000);
    await page.goto(url);await page.waitForSelector('#start');
    await page.evaluate(t=>{raidQA.seed=806;document.querySelector('#quality').value=t?'low':'medium';},touch);
    await page.click('#start');await page.waitForFunction(()=>raidQA.render?.player&&gameSnapshot().renderer==='webgl');

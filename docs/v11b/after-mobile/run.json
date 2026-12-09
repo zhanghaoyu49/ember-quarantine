@@ -1,0 +1,21 @@
+{
+  "seed": 806,
+  "phone": true,
+  "renderer": "Chromium SwiftShader",
+  "metrics": null,
+  "errors": [],
+  "views": [
+    [
+      "landscape",
+      26,
+      207,
+      -0.55
+    ],
+    [
+      "portrait",
+      26,
+      207,
+      -0.55
+    ]
+  ]
+}

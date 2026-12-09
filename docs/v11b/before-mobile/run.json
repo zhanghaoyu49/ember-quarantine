@@ -1,0 +1,29 @@
+{
+  "seed": 806,
+  "phone": true,
+  "renderer": "Chromium SwiftShader",
+  "metrics": {
+    "frames": 60,
+    "meanMs": 527.0633333333341,
+    "p95Ms": 900.1999999999534,
+    "drawCalls": 112,
+    "triangles": 28128,
+    "geometries": 115,
+    "textures": 18
+  },
+  "errors": [],
+  "views": [
+    [
+      "landscape",
+      26,
+      207,
+      -0.55
+    ],
+    [
+      "portrait",
+      26,
+      207,
+      -0.55
+    ]
+  ]
+}
