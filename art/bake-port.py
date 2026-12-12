@@ -67,12 +67,16 @@ for kind,depth in [('floor',22),('apron',8),('roof',22)]:
             rect(x+.05,0,.04,22,'#879993')
             z=random.choice([3,8,13,18])
             rect(x,z,.68,.06,'#475253')
+        for x in [16.4,32.6]:
+            shadow(x-.68,3.9,1.36,14.2)
+            for z in [5,11,17]:
+                shadow(x-1.2,z-1.2,2.4,2.4)
         for x in [7,35]:
             shadow(x-.3,4,7.6,14)
-        rect(19.1,13.35,10.8,6.8,'#a35132')
-        stamp(24.5,16.5,'B03',4.45,ivory)
-        for z in [13.65,19.7]:
-            rect(19.45,z,10.1,.1,ivory)
+        rect(20.2,13.85,8.6,5.8,'#904e37')
+        stamp(24.5,16.5,'B03',3.54,ivory)
+        for z in [14.08,19.34]:
+            rect(20.5,z,8,.1,ivory)
         for z in [0,21.65,10.9]:
             shadow(0,z,49,.3)
     else:
@@ -86,6 +90,11 @@ for kind,depth in [('floor',22),('apron',8),('roof',22)]:
                 for side in (-1,1):
                     line([(x+side*1.78,z-.98),(x+side*1.78,z+.98),(x+side*1.2,z+.98)],ivory,.08)
         shadow(26.26,14.65,1.48,2.7)
+        for x in [4,10,16,28,34,40]:
+            for z in (2,6,19):
+                light+=pool(x-.1,z+.3,2.2,1.04,[-57,-54,-52])
+        for x,z in [(10,4),(18,19),(29,6),(42,17)]:
+            light+=pool(x,z,6,3,[-23,-19,-12])
         shadow(13.23,0,.35,4.1)
         shadow(0,8.8,6,.35)
         for x in (22.45,26.55):
@@ -116,7 +125,13 @@ for kind,depth in [('floor',22),('apron',8),('roof',22)]:
         for z in [3,5.5]:
             rect(0,z-1.14,49,2.28,'#494c48')
             for dz in [-.72,.72]:shadow(0,z+dz-.12,49,.24)
-        for x in (21.7,27.15):lane(x,.1,.62,7.85)
+        for x in (21.7,27.15):lane(x,.1,.62,7.15)
+        for z in (3,5.5):
+            for x in [22.35,24.52]:
+                rect(x,z-.61,2.1,1.22,'#898979')
+                rect(x,z-.55,2.1,.07,'#d1b678')
+        for x in (3,14.8,34.2,46):
+            light+=pool(x,.6,1.23,.74,[-67,-56,-45])
         for x in (12,36):
             for dx in (0,1.75):
                 rect(x+dx,0,.11,1.5,ivory)

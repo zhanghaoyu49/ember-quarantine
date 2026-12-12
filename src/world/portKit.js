@@ -43,11 +43,20 @@ export function cargoRack(a,b,f,index){
  }
 }
 
-export function loadingPortal(a,x,z,width,side=false){
- const beam=(u,y,v,w,h,d,m)=>side?a.box(x+v,y,z+u,d,h,w,m):a.box(x+u,y,z+v,w,h,d,m);
+export function loadingPortal(a,lower,x,z,width,height,side=false){
+ const beam=(u,y,v,w,h,d,m)=>{
+  const batch=y<2.5?lower:a;
+  if(side)batch.box(x+v,y,z+u,d,h,w,m);
+  else batch.box(x+u,y,z+v,w,h,d,m);
+ };
+ beam(0,3.47,-.175,width,height-3.47,.35,port.trim);
+ for(let i=-3;i<=3;i++)beam(i*.39,3.57,.035,.085,height-3.57,.095,port.lintel);
+ beam(0,height-.32,.04,width+.12,.32,.16,port.frame);
  for(const sign of [-1,1]){
   const jamb=sign*(width/2+.14);
-  beam(jamb,.08,-.12,.28,3.66,.48,port.frame);
+  beam(jamb,.08,-.12,.28,2.45,.48,port.frame);
+  beam(jamb,2.53,-.12,.28,1.21,.48,port.frame);
+  beam(jamb,2.12,-.39,.23,.18,.09,port.glow);
   for(let i=0;i<4;i++)beam(jamb,.18+i*.46,.13,.26,.24,.04,port.stripe);
   beam(jamb,3.2,.42,.16,.3,1.38,port.frame);
  }
@@ -65,4 +74,40 @@ export function verge(a,x,z){
   a.sphere(x+Math.cos(angle)*i*.093,.09,z+Math.sin(angle)*.1,.31,.11+(i%3)*.055,.09,
    mat([0x5e6638,0x727848,0x435336][i%3]),angle);
  }
+}
+
+// Recessed impeller and safety grid, grouped on the same weather curb.
+export function extractor(a,x,y,z){
+ a.box(x,y,z,2.12,.19,2.12,port.frame);
+ a.box(x,y+.19,z,1.94,.48,1.94,port.trim);
+ a.cylinder(x,y+.67,z,.84,.05,port.frame);
+ for(let i=0;i<4;i++)a.box(x,y+.73,z,1.42,.045,.18,port.zinc,i*Math.PI/4);
+ a.cylinder(x,y+.78,z,.23,.08,port.trim);
+ for(let i=-3;i<=3;i++)a.box(x+i*.24,y+.87,z,.038,.032,1.82,port.frame);
+ for(const side of [-1,1])a.box(x,y+.67,z+.9*side,1.94,.22,.08,port.frame);
+}
+
+const wheel=new THREE.CylinderGeometry(1,1,1,12).rotateZ(Math.PI/2).toNonIndexed();
+export function liftTruck(a,x,z,w,d){
+ const tire=mat(0x1b2225),safety=mat(0xd5872b);
+ a.box(x,.31,z-.19,w-.22,.53,d-.53,safety);
+ a.box(x,.82,z-.93,w-.08,.48,.74,safety);
+ a.box(x,1.3,z-.93,w-.19,.048,.58,port.frame);
+ for(const side of [-1,1]){
+  for(const axle of [-.85,.56]){
+   a.part(wheel,x+side*(w/2-.14),.1,z+axle,.24,.67,.335,tire);
+   a.part(wheel,x+side*(w/2-.045),.24,z+axle,.08,.39,.195,port.trim);
+  }
+  a.box(x+side*.58,.79,z+.83,.12,2.43,.16,port.frame);
+  a.box(x+side*.44,.76,z+.83,.065,2.28,.09,port.zinc);
+  a.box(x+side*.43,.14,z+1.06,.14,.1,.58,port.frame);
+  for(const post of [-.76,.46])a.box(x+side*.59,.77,z+post,.089,1.53,.085,port.frame);
+  a.box(x+side*.63,2.3,z-.16,.11,.13,1.5,safety);
+  a.box(x+side*.48,2.21,z+.57,.18,.12,.09,port.china);
+ }
+ a.box(x,3.03,z+.83,1.29,.16,.19,port.frame);
+ a.box(x,.83,z-.18,.72,.34,.68,tire);
+ a.box(x,1.15,z-.46,.72,.5,.15,tire);
+ for(let i=0;i<5;i++)a.box(x,2.31,z-.8+i*.32,1.23,.085,.115,port.frame);
+ a.cylinder(x+.44,2.4,z-.8,.09,.13,port.oxide);
 }

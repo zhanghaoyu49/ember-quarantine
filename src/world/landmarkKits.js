@@ -1,3 +1,4 @@
+import {liftTruck} from './portKit.js';
 import {stalls} from './marketFrontage.js';
 import {yardKits} from './yardFixtures.js';
 import {Batch,mat,label} from '../game/art.js';
@@ -63,8 +64,7 @@ export function streetKits(){
    for(let n=0;n<8;n++)a.box(x+(n-3.5)*.18,.35,z+d/2,.09,.45,.07,dark);
    a.cylinder(x-w*.34,1.21,z,.1,.54,dark);
   }else if(kind==='forklift'){
-   a.box(x,.23,z,w,.74,d,amber);for(const dx of [-.58,.58]){a.box(x+dx,.86,z+.85,.12,2.5,.14,dark);a.box(x+dx,.18,z+1.16,.16,.1,.36,dark);a.box(x+dx,1,z-.74,.1,1.23,.1,dark);}
-   a.box(x,2.23,z-.3,w,.13,1.62,amber);a.box(x,1,z-.25,.67,.26,.7,dark);
+   liftTruck(a,x,z,w,d);
   }else if(kind==='wash'){
    for(const k of [-.31,.31])a.cylinder(x+k,0,z,.32,1.52,finish('plastic'));
    a.box(x,1.54,z,w,.13,.3,cool);

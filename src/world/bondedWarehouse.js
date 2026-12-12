@@ -1,7 +1,7 @@
 import {Batch} from '../game/art.js';
 import {interiorWalls} from './access.js';
 import {fixtures} from './fixtures.js';
-import {plate,port,cargoRack,loadingPortal,verge} from './portKit.js';
+import {plate,port,cargoRack,loadingPortal,verge,extractor} from './portKit.js';
 
 // The B03 clerestory and all upper wall sections leave with the roof.
 // Near returns fade independently; the ground and the stock are never ghosted.
@@ -21,7 +21,7 @@ export function bondedWarehouse(b){
   }
  }
  for(const back of [false,true]){
-  const z=back?.16:d-.16;
+  const z=back ? .16 : d-.16;
   for(let i=0;i<8;i++){
    const x=mid+(i<4?-1:1)*(2+5.6*((i<4?3-i:i-4)+.5));
    const out=back?-1:1;
@@ -41,8 +41,8 @@ export function bondedWarehouse(b){
    for(let k=0;k<6;k++)cap.box(x,3.38+k*.27,z,.51,.115,2.16,port.trim);
   }
  }
- loadingPortal(cap,mid,d,4);
- loadingPortal(cap,w,d*.42+1.5,3,true);
+ loadingPortal(cap,south,mid,d,4,h);
+ loadingPortal(cap,east,w,d*.42+1.5,3,h,true);
  for(const x of [8,41]){
   cap.box(x,3,d+.2,1.72,.29,.5,port.frame);
   cap.box(x,3.02,d+.47,1.42,.15,.1,port.glow);
@@ -60,6 +60,27 @@ export function bondedWarehouse(b){
     cap.box(x+s*1.68,h+.38,5+i*2,3.18,.08,1.8,(i===2||i===5)?port.litGlass:port.glass);
   }
   cap.box(x,h+.38,d/2,.18,.18,14.15,port.zinc);
+ }
+ // Twin banks exhaust to the service side, well clear of the painted roof ID.
+ for(const x of [16.4,32.6]){
+  cap.box(x,h+.04,11,1.16,.36,14,port.trim);
+  for(const z of [5,11,17])extractor(cap,x,h+.09,z);
+  for(const z of [7,9,13,15])cap.box(x,h+.39,z,1.19,.065,.09,port.zinc);
+ }
+ for(const x of [3,14.8,34.2,46]){
+  cap.cylinder(x,2.46,d+.14,.095,h-2.37,port.zinc);
+  south.cylinder(x,.09,d+.14,.095,2.37,port.zinc);
+  for(const y of [.46,2.08])south.box(x,y,d+.14,.24,.075,.24,port.frame);
+  south.box(x,.143,d+.48,.48,.028,.57,port.frame);
+  for(let i=-2;i<=2;i++)south.box(x+i*.087,.173,d+.48,.035,.018,.54,port.trim);
+ }
+ for(const x of [9,40]){
+  fixed.box(x,2.12,.37,2.1,.23,.28,port.frame);
+  fixed.box(x,2.14,.52,1.93,.12,.06,port.glow);
+ }
+ for(const z of [2.8,18.9]){
+  east.box(w-.13,.17,z,.44,1.63,.86,port.teal);
+  for(const q of [-.28,0,.28])east.box(w+.12,1.3,z+q,.07,.32,.115,port.stripe);
  }
  const shell=fixed.finish();
  shell.add(plate('floor',w,d,mid,.104,d/2),plate('apron',w,8,mid,.022,d+4));
