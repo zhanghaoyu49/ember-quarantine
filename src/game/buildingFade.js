@@ -14,7 +14,7 @@ export function prepareBuilding(obj){
     if(node.isMesh)meshes.push(node);
     if(node.isMesh||node.isSprite)surfaces.push({node,original:node.material});
   });
-  return {obj,roof,parts,bounds,meshes,withoutRoof:meshes.filter(n=>n.parent!==roof),surfaces,opacity:1,variants:null};
+  return {obj,roof,stock:roof&&obj.getObjectByName("shelteredStock"),parts,bounds,meshes,withoutRoof:meshes.filter(n=>n.parent!==roof),surfaces,opacity:1,variants:null};
 }
 
 export function updateBuildingFade(building,player,camera,dt){
@@ -36,6 +36,9 @@ export function updateBuildingFade(building,player,camera,dt){
   }
   const opacity=obj.userData.independentWall ? .48 : building.b?.interior ? .42 : .18;
   const target=blocked?opacity:1;
+  // Opt-in only for static racks recessed behind a sealed roof. Restore them
+  // before the first translucent frame. This never touches loot or enemies.
+  if(building.stock)building.stock.visible=!building.roof.visible||blocked||building.opacity<1;
   if(building.opacity===target)return;
   const step=dt*5;
   building.opacity+=THREE.MathUtils.clamp(target-building.opacity,-step,step);

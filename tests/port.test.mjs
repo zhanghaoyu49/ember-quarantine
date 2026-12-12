@@ -1,17 +1,30 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Raycaster,Vector3,Texture,TextureLoader} from 'three';
+import {Raycaster,Vector3,Texture,TextureLoader,PerspectiveCamera} from 'three';
 import {buildings} from '../src/world/plan.js';
 import {fixtures} from '../src/world/fixtures.js';
 import {bondedWarehouse} from '../src/world/bondedWarehouse.js';
-import {prepareBuilding} from '../src/game/buildingFade.js';
+import {prepareBuilding,updateBuildingFade} from '../src/game/buildingFade.js';
 import {releaseNode} from '../src/world/cityScenery.js';
 
 test('B03 shell leaves both simulation passages open, with cutaway and solid rack cover',t=>{
  const b=buildings.find(r=>r.uid==='freight-bonded');
  const load=t.mock.method(TextureLoader.prototype,'load',()=>new Texture());
  const shell=bondedWarehouse(b);
- const {parts,roof}=prepareBuilding(shell);
+ const prepared=prepareBuilding(shell);
+ const {parts,roof,stock}=prepared;
+ const camera=new PerspectiveCamera();
+ camera.position.set(218,32,84);
+ const player={x:203,y:69};
+ updateBuildingFade(prepared,player,camera,.2);
+ assert.equal(stock.visible,false);
+ roof.visible=false;
+ updateBuildingFade(prepared,player,camera,.2);
+ assert.equal(stock.visible,true);
+ roof.visible=true;
+ camera.position.set(200,32,53);
+ updateBuildingFade(prepared,{x:200,y:53},camera,.2);
+ assert.equal(stock.visible,true);
  assert.equal(parts.length,2);
  const hit=(u,y,v,dx,dz,range)=>new Raycaster(
   new Vector3(b.x+u,y,b.y+v),new Vector3(dx,0,dz),0,range

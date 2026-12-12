@@ -23,8 +23,15 @@ try{
     r.scenery.update(g.player,38);r.t=5;r.draw(g,.2);r.draw(g,.2);r.minimap(g);raidQA.updateHud();
     document.querySelector('#feed').style.visibility='hidden';
    },{x,y,angle});
-   await page.waitForFunction(()=>{let ready=true;raidQA.render.cityRoot.traverse(n=>{if(n.material?.map?.source?.data===null)ready=false;});return ready;},{},{timeout:6000}).catch(()=>{});
-   await page.evaluate(()=>raidQA.render.draw(raidQA.game,.2));
+   if(id==='approach'||id==='landscape'){
+    await page.waitForFunction(()=>{
+     const site=raidQA.render.scenery.active.get('building:freight-bonded');
+     let loaded=!!site;
+     site?.group.traverse(n=>{if(n.material?.map&&!n.material.map.image)loaded=false;});
+     return loaded;
+    });
+    await page.evaluate(()=>raidQA.render.draw(raidQA.game,0));
+   }
    await page.screenshot({path:dir+'/'+id+'.jpg',quality:93});console.log(dir,id);
   }
   await page.setViewportSize(viewport);

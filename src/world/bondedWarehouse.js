@@ -1,7 +1,8 @@
+import {DoubleSide} from "three";
 import {Batch} from '../game/art.js';
 import {interiorWalls} from './access.js';
 import {fixtures} from './fixtures.js';
-import {plate,port,cargoRack,loadingPortal,verge,extractor} from './portKit.js';
+import {plate,port,cargoRack,loadingPortal,verge,extractor,canopySpill} from './portKit.js';
 
 // The B03 clerestory and all upper wall sections leave with the roof.
 // Near returns fade independently; the ground and the stock are never ghosted.
@@ -48,9 +49,10 @@ export function bondedWarehouse(b){
   cap.box(x,3.02,d+.47,1.42,.15,.1,port.glow);
  }
  for(const x of [3,14,31,46])verge(fixed,x,d+.31);
- fixtures(b).forEach((f,i)=>{if(f.kind==='rack')cargoRack(fixed,b,f,i);});
+ const stock=new Batch();
+ fixtures(b).forEach((f,i)=>{if(f.kind==='rack')cargoRack(stock,b,f,i);});
  // Small flashing, continuous parapet and north-light frames.
- cap.box(mid,h-.1,d/2,w,.1,d,port.frame);
+
  for(const z of [0,d])cap.box(mid,h,z,w+.22,.23,.25,port.zinc);
  for(const x of [0,w])cap.box(x,h,d/2,.21,.23,d,port.zinc);
  for(const x of [10.5,38.5]){
@@ -82,14 +84,29 @@ export function bondedWarehouse(b){
   east.box(w-.13,.17,z,.44,1.63,.86,port.teal);
   for(const q of [-.28,0,.28])east.box(w+.12,1.3,z+q,.07,.32,.115,port.stripe);
  }
+ // Edge marks stop short of the traffic lane and continue the two door openings.
+ for(const sign of [-1,1]){
+  const u=mid+sign*2.75,v=d*.42+1.5+sign*1.65;
+  fixed.box(u,.027,d+8.87,.13,.009,1.45,port.stripe);
+  fixed.box(u-sign*.35,.027,d+9.59,.82,.009,.14,port.stripe);
+  fixed.box(w+1.34,.027,v,1.65,.009,.11,port.stripe);
+  fixed.box(w+2.15,.027,v-sign*.25,.1,.009,.55,port.stripe);
+ }
  const shell=fixed.finish();
+ const goods=stock.finish();
+ goods.name='shelteredStock';
+ shell.add(goods,canopySpill(w,d*.42+1.5));
  shell.add(plate('floor',w,d,mid,.104,d/2),plate('apron',w,8,mid,.022,d+4));
  shell.traverse(n=>{n.userData.keepVisible=true;});
  for(const batch of [east,south]){
   const part=batch.finish();part.userData.independentWall=true;shell.add(part);
  }
  const roof=cap.finish();
- roof.name='cutawayRoof';roof.add(plate('roof',w,d,mid,h+.012,d/2));
+ roof.name='cutawayRoof';
+ // Opaque panels can reject concealed fragments early on tile-based GPUs.
+ roof.renderOrder=-1;
+ const panel=plate('roof',w,d,mid,h,d/2);
+ panel.material.side=DoubleSide;panel.castShadow=true;roof.add(panel);
  shell.add(roof);shell.position.set(b.x,0,b.y);
  return shell;
 }

@@ -28,6 +28,23 @@ export function cargoRack(a,b,f,index){
   a.box(x+side*(w/2-.055),.1,z+end*(d/2-.055),.11,h-.1,.11,port.frame);
  for(const level of [.17,.94]){
   a.box(x,level,z,w,.105,d,port.oxide);
+  if(level>.9&&index%4===2){
+   // Sealed coolant kegs under a retaining rail.
+   for(const dx of [-.88,0,.88]){
+    a.cylinder(x+dx,1.045,z,.406,.72,port.teal);
+    a.cylinder(x+dx,1.765,z,.416,.042,port.trim);
+    a.cylinder(x+dx+.16,1.807,z+.12,.079,.025,port.stripe);
+   }
+   a.box(x,1.39,z+d/2-.06,w,.08,.07,port.oxide);
+   continue;
+  }
+  if(level>.9&&index%4===3){
+   a.box(x,1.045,z,w-.26,.72,d-.18,port.canvas);
+   a.box(x,1.765,z,w-.34,.055,d-.26,port.canvas);
+   for(const dx of [-.86,.86])a.box(x+dx,1.05,z,.09,.78,d-.154,port.oxide);
+   a.box(x,1.821,z+.26,.45,.012,.24,port.china);
+   continue;
+  }
   const fill=index%3===0?port.canvas:index%3===1?port.crate:port.teal;
   const count=level<.9?3:2;
   for(let i=0;i<count;i++){
@@ -67,11 +84,13 @@ export function loadingPortal(a,lower,x,z,width,height,side=false){
  for(let i=-3;i<=3;i++)beam(i*.45,3.645,.51,.045,.04,1.58,port.zinc);
 }
 
+// Four sloped facets instead of a sphere per blade cluster.
+const blade=new THREE.ConeGeometry(1,1,4,1,true).toNonIndexed();
 // Short clumps root at the wall/kerb seam. No new standing obstacles.
 export function verge(a,x,z){
  for(let i=0;i<9;i++){
   const angle=i*2.4;
-  a.sphere(x+Math.cos(angle)*i*.093,.09,z+Math.sin(angle)*.1,.31,.11+(i%3)*.055,.09,
+  a.part(blade,x+Math.cos(angle)*i*.093,.1,z+Math.sin(angle)*.1,.41,.17+(i%3)*.092,.14,
    mat([0x5e6638,0x727848,0x435336][i%3]),angle);
  }
 }
@@ -110,4 +129,22 @@ export function liftTruck(a,x,z,w,d){
  a.box(x,1.15,z-.46,.72,.5,.15,tire);
  for(let i=0;i<5;i++)a.box(x,2.31,z-.8+i*.32,1.23,.085,.115,port.frame);
  a.cylinder(x+.44,2.4,z-.8,.09,.13,port.oxide);
+}
+
+// A single vertex falloff for the side canopy on the shared road, outside the floor atlas.
+// Depth-tested and rendered below the post-process sight mask, never a dynamic light.
+let spill;
+export function canopySpill(x,z){
+ spill??=new THREE.MeshBasicMaterial({color:0xffa649,transparent:true,blending:THREE.AdditiveBlending,
+  vertexColors:true,depthWrite:false,toneMapped:false});
+ const geo=new THREE.PlaneGeometry(3.4,5.2,10,14).rotateX(-Math.PI/2);
+ const p=geo.attributes.position,color=[];
+ for(let i=0;i<p.count;i++){
+  const u=p.getX(i)/1.7,v=p.getZ(i)/2.6;
+  const energy=.48*(1-u*u)*(1-v*v)*Math.exp(-((u+.57)**2*2+v*v*2.2));
+  color.push(energy,energy,energy);
+ }
+ geo.setAttribute('color',new THREE.Float32BufferAttribute(color,3));
+ const mesh=new THREE.Mesh(geo,spill);mesh.position.set(x+1.73,.076,z);
+ return mesh;
 }
