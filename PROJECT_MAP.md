@@ -49,3 +49,9 @@ GLB 使用米和 Y 向上，模型原点设在安装点。模型文件自包含�
 | src/game/visionPass.js、postProcess.js | 从场景深度和摄像机反投影恢复世界坐标，按画质应用冷灰渐变 |
 | src/game/render.js、renderer3d.js、src/world/atlas.js | 实体、粒子、弹道、标签、地面遮罩及小地图 |
 | tests/player-vision.test.mjs、tests/vision-corner.mjs | 边界、门禁、楼层、换向、触控锁敌及医院墙角 |
+
+## Art Upgrade 1.0 北港标杆
+
+- `src/world/cityScenery.js` 按 `freight-bonded` 选用 `bondedWarehouse.js`，`portKit.js` 提供货架、门棚与机械部件。墙体与货架读取现有 `access.js` 和 `fixtures.js`。
+- `src/game/buildingFade.js` 只剔除标记为 `shelteredStock` 的静态货物。其他建筑不必添加该标记。保税仓切顶时恢复显示。
+- `art/bake-port.py` 生成三张离线贴图。修改布局前读 [美术规范](docs/art-direction.md)，修改后运行 `node --test tests/port.test.mjs` 和 [固定机位测试](docs/art-upgrade/REPORT.md)。

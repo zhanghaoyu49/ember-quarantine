@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>北港保税仓 · 余烬封锁区</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10171a;color:#e9ece6;margin:0 auto;padding:clamp(14px,3vw,42px);max-width:1240px;font:16px/1.6 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(22px,4vw,36px);margin:2px 0;letter-spacing:.03em}
+small{font:600 14px/1.5 system-ui;letter-spacing:.12em;color:#e6ba77}
+a{color:#edc384;text-underline-offset:4px}
+header a{background:#efbf78;color:#16222a;font-weight:bold;text-decoration:none;padding:10px 18px}
+nav{justify-content:start;gap:6px;margin:20px 0 12px}
+button{cursor:pointer;background:#202e33;border:1px solid #3c4c52;color:#c7d3d4;min-height:44px;padding:6px 14px;font:inherit}
+button[aria-pressed=true]{color:#ffcf89;border-color:#ca9e62;background:#383229}
+figure{position:relative;margin:0 auto;background:#080f12;max-width:100%;--cut:45%}
+img{display:block;width:100%;height:auto}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+input{width:100%;height:100%;position:absolute;inset:0;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+figure:focus-within{outline:2px solid #e6ba77}
+i{position:absolute;height:100%;left:var(--cut);top:0;border-left:2px solid #efbf78;pointer-events:none}
+i::before{content:"‹  ›";position:absolute;top:49%;left:-20px;width:38px;line-height:36px;text-align:center;background:#111b21;border:1px solid #efbf78;border-radius:50%;font:24px/36px system-ui;color:#efbf78}
+footer{font-size:14px;color:#afc1c3;padding:14px 0}
+p{color:#adbec2;margin:5px 0}
+@media(max-width:640px){footer span{order:-1;text-align:center;width:100%}footer a{padding:10px 0}body,button{font-size:14px}button{padding:5px 10px}header a{padding:11px 13px}}
+</style>
+<header><div><small>余烬封锁区　/　美术升级 1.0</small><h1>北港保税仓 B03</h1></div>
+<a href="https://zhanghaoyu49.github.io/ember-quarantine/art-port/">进入游戏</a></header>
+<nav aria-label="切换对照机位"></nav>
+<figure>
+<img id="fresh" alt="升级后"><img id="old" alt="升级前"><i></i>
+<input aria-label="原版画面所占百分比" type="range" min="0" max="100" value="45">
+</figure>
+<footer><a id="left">左侧 · 查看原版大图</a><span>左右拖动分界线比较同一机位</span><a id="right">右侧 · 查看升级大图</a></footer>
+<p id="detail"></p>
+<script>
+const views=[
+ ['approach','铁路南门','观察门楣、排水、通风设备和屋顶喷码。沿铁路找到黄黑标记处可进入保税仓。'],
+ ['inside','仓内通道','原有掩体位置保持不变。货物分批堆放，地坪标线为中央通道留白。'],
+ ['gate','门槛','屋面和高墙切除后仍能辨认两侧门柱，车辙从门口延伸到搬运区。'],
+ ['east','东侧入口','第二处门洞朝向港区道路，暖光落在出口附近。'],
+ ['landscape','手机横屏','Chromium 触控模拟，844 × 390，性能画质。'],
+ ['portrait','手机竖屏','Chromium 触控模拟，390 × 844，性能画质。'],
+ ['checkpoint','检查站对照','标杆以外的控制机位，原有地图、战斗界面和方向性视野均保留。']
+];
+const el=id=>document.getElementById(id),fig=document.querySelector('figure');
+document.querySelector('input').oninput=e=>fig.style.setProperty('--cut',e.target.value+'%');
+for(const [id,title,detail] of views){
+ const btn=document.createElement('button');
+ btn.textContent=title;
+ btn.onclick=()=>{
+  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn));
+  el('fresh').src=el('right').href='after/'+id+'.jpg';
+  el('old').src=el('left').href='before/'+id+'.jpg';
+  fig.style.width=id==='portrait'?'min(390px, 38vh)':'100%';
+  el('detail').textContent=detail;
+ };
+ document.querySelector('nav').append(btn);
+}
+document.querySelector('button').click();
+</script>
+</html>

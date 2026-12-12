@@ -1,0 +1,10 @@
+{
+  "url": "https://zhanghaoyu49.github.io/ember-quarantine/art-port/",
+  "source": "968ffecc8a1b36219d9e7b11f4a81e04e287a5ca",
+  "initial": 30,
+  "camera": "PerspectiveCamera",
+  "renderer": "webgl",
+  "mode": "playing",
+  "ammo": 29,
+  "errors": []
+}

@@ -1,6 +1,8 @@
-# 余烬封锁区 · Ember Quarantine V1.1A-3
+# 余烬封锁区 · Ember Quarantine · Art Upgrade 1.0
 
-[进入 V1.1A-3 试玩](https://zhanghaoyu49.github.io/ember-quarantine/combat/)
+[立即试玩](https://zhanghaoyu49.github.io/ember-quarantine/art-port/) · [七个机位滑动对比](https://zhanghaoyu49.github.io/ember-quarantine/art-port/review/) · [美术规范](docs/art-direction.md) · [实机验收](docs/art-upgrade/REPORT.md)
+
+本分支基于 V1.1B。首个美术标杆是北港保税仓，沿地图东北部货运铁路寻找屋面上的 B03 编号。出击仍从南侧检查站开始。
 
 雨夜废城中的单人 PvE 搜打撤。沿南侧检查站出发，在同一张地图搜索物资、对付巡逻队，或挑战货运区的重装守卫。每局最多 20 分钟。带上至少一件物资，在绿色撤离点交互并停留三秒。成功撤离会将普通物品收入仓库，出售后才增加现金。阵亡或超时保留安全箱内的物品。
 
