@@ -55,3 +55,11 @@ GLB 使用米和 Y 向上，模型原点设在安装点。模型文件自包含�
 - `src/world/cityScenery.js` 按 `freight-bonded` 选用 `bondedWarehouse.js`，`portKit.js` 提供货架、门棚与机械部件。墙体与货架读取现有 `access.js` 和 `fixtures.js`。
 - `src/game/buildingFade.js` 只剔除标记为 `shelteredStock` 的静态货物。其他建筑不必添加该标记。保税仓切顶时恢复显示。
 - `art/bake-port.py` 生成三张离线贴图。修改布局前读 [美术规范](docs/art-direction.md)，修改后运行 `node --test tests/port.test.mjs` 和 [固定机位测试](docs/art-upgrade/REPORT.md)。
+
+## Art Upgrade 2.0
+
+| 修改内容 | 入口与依赖 | 验证 |
+| --- | --- | --- |
+| 共享贴图和物理参数 | `src/world/materials.json` → `art/bake-pbr.py` → `public/art/pbr/`。运行时用 `finish(key)` 取共享材质，画质切换用 `materialQuality` 和 `pavement` | `node --test tests/art2.test.mjs` |
+| 地块、路缘和湿痕 | `art/paving.js` 读取地图和共享材质，`node art/bake-paving.mjs` 重烘焙。积水几何由 `src/game/wetStreet.js` 读取同一排水口配置 | 道路或建筑移位须重烘焙并复跑占地和地图走查 |
+| 光、雾色和阴影 | `src/game/cityLighting.js` 的 `CityLighting.update` 与 `lampColour`，渲染器管理灯池和方向光，`src/world/fixtureShadows.js` 负责室内接触影。玩家视野另由原有系统处理 | [同机位流程和报告](docs/art2/REPORT.md)，截图脚本 `tests/art2.mjs` |

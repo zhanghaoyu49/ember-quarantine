@@ -1,3 +1,4 @@
+import {interiorWalls,sideWalls} from './access.js';
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -19,6 +20,12 @@ export function fixtureShadows(b,fixtures){
   if(f.role==='decor')continue;
   const plane=new THREE.PlaneGeometry(f.w+.82,f.d+.82);
   plane.rotateX(-Math.PI/2);plane.translate(f.x-b.x+f.w/2,.118,f.y-b.y+f.d/2);planes.push(plane);
+ }
+ for(const wall of b.interior?interiorWalls(b):b.recess?sideWalls(b):[]){
+  const shadow=new THREE.PlaneGeometry(wall.w+1.25,wall.d+1.25);
+  shadow.rotateX(-Math.PI/2);
+  shadow.translate(wall.x-b.x+wall.w/2,.112,wall.y-b.y+wall.d/2);
+  planes.push(shadow);
  }
  if(!planes.length)return null;
  const mesh=new THREE.Mesh(mergeGeometries(planes),shadowMaterial());planes.forEach(p=>p.dispose());

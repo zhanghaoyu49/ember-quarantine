@@ -16,12 +16,14 @@ function ink(g,text,x,y,size,color){g.fillStyle=color;g.font='bold '+size+'px sa
 function spill(g,x,y,r,color){const grad=g.createRadialGradient(x,y,.12,x,y,r);grad.addColorStop(0,color);grad.addColorStop(1,'transparent');g.fillStyle=grad;g.fillRect(x-r,y-r,r*2,r*2);}
 export function districtDecals(city,tunnel){
  const market=sheet(34,17,g=>{
-  for(const key of ['lantern','tea','news']){
-   const [x,z]=stalls[key];spill(g,x-90,z-163+.72,1.84,'#ddaa644a');
+  for(const [key,[x,z]] of Object.entries(stalls)){
+   const warm=['cloth','lantern','news'].includes(key);
+   spill(g,x-90,z-163+.86,2.14,warm?'#ffaf5a90':'#69c5b15f');
   }
  });
  market.position.set(107,.075,171.5);city.add(market);
  const ward=sheet(21,15,g=>{
+  for(const x of [4,10.5,17])spill(g,x,7.4,3.4,'#98d6cc42');
   for(const x of [2.4,9.3,17])for(const z of [1.7,11.5]){
    spill(g,x,z,1.55,'#162e35ae');stripe(g,x-.85,z-1.4,1.72,.07,'#5ba29b');}
   for(const x of [6.2,14.1])stripe(g,x,.4,.16,13.8,'#498c7eaa');
@@ -29,6 +31,12 @@ export function districtDecals(city,tunnel){
  });
  ward.position.set(33.6,.125,84.6);city.add(ward);
  const metro=sheet(12.3,11.5,g=>{
+  for(const z of [1.6,5.2,9.1]){
+   spill(g,.5,z,2.35,'#70adc277');
+   spill(g,11.6,z,1.88,'#e9994e8a');
+  }
+  for(const x of [5.15,7.15])stripe(g,x-.17,0,.34,11.5,'#1b27295f');
+  for(let z=.4;z<11.4;z+=1.25)stripe(g,4.7,z,2.9,.085,'#22333772');
   stripe(g,.3,0,.27,11.5,'#dcaa5ce8');stripe(g,11.5,0,.14,11.5,'#ddae69');
   for(let z=0;z<11.5;z+=.82){stripe(g,10.65,z,.65,.34,'#e7b65c');stripe(g,1,z,.26,.12,'#e5d1a3');}
   spill(g,10.6,8.8,3,'#efa95277');ink(g,'B2',2.4,4.1,2.55,'#d3c399bb');ink(g,'维修线',2.6,5.3,.76,'#c3c6a9');

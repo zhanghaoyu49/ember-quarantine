@@ -1,34 +1,44 @@
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { rng } from './config.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {rng} from './config.js';
+import {gutterSites} from '../world/streetscape.js';
 
-// Six offline faces captured in the checkpoint using art/bake-reflections.mjs.
-export function wetStreet(){
-  const map=new THREE.CubeTextureLoader().load(Array.from({length:6},(_,i)=>import.meta.env.BASE_URL+'art/reflections/'+i+'.jpg'));
-  map.colorSpace=THREE.SRGBColorSpace;
-  const random=rng(510),shapes=[];
-  for(const [x,z,w,d] of [[6.5,74.4,1.25,2.8],[9.2,69,1.35,2],[13.5,72,.7,2.2],[4,80,1.1,1.8],[11,65,.7,1.4]]){
-    const shape=new THREE.Shape();
-    for(let i=0;i<32;i++){
-      const angle=i*Math.PI/16,r=.81+random()*.19;
-      const px=x+Math.cos(angle)*w*r,pz=168+z+Math.sin(angle)*d*r;
-      if(i===0)shape.moveTo(px,-pz);else shape.lineTo(px,-pz);
-    }
-    const g=new THREE.ShapeGeometry(shape);g.rotateX(-Math.PI/2);shapes.push(g);
+// One draw for shallow pools. No scene capture or full-screen reflection pass.
+export function wetStreet(buildings){
+ const random=rng(510),shapes=[];
+ function pool(x,z,w,d,yaw=0){
+  const shape=new THREE.Shape();
+  for(let i=0;i<16;i++){
+   const a=i*Math.PI/8,r=.76+random()*.24;
+   const u=w*r*Math.cos(a),v=d*r*Math.sin(a);
+   const px=x+u*Math.cos(yaw)-v*Math.sin(yaw),pz=z+u*Math.sin(yaw)+v*Math.cos(yaw);
+   if(i)shape.lineTo(px,-pz);else shape.moveTo(px,-pz);
   }
-  const geo=mergeGeometries(shapes);shapes.forEach(g=>g.dispose());
-  const material=new THREE.MeshStandardMaterial({color:0x34474c,metalness:0,roughness:.15,envMap:map,envMapIntensity:.95});
-  const n=64,data=new Uint8Array(n*n*4);
-  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-    const off=4*(y*n+x);
-    data[off]=data[off+1]=data[off+2]=110+Math.round(43*Math.sin(y*.8+Math.sin(x*.41))+random()*65);
-    data[off+3]=255;
+  const g=new THREE.ShapeGeometry(shape);g.rotateX(-Math.PI/2);shapes.push(g);
+ }
+ for(const [x,z,w,d] of [[6.5,242.4,1.25,2.8],[9.2,237,1.35,2],[13.5,240,.7,2.2],[4,248,1.1,1.8],[11,233,.7,1.4]])pool(x,z,w,d);
+ for(const [i,o] of gutterSites(buildings).entries()){
+  if(i%3!==1)continue;
+  pool(o.x-.96*Math.cos(o.angle),o.y-.96*Math.sin(o.angle),1.2,.31,o.angle);
+ }
+ const geometry=mergeGeometries(shapes);shapes.forEach(g=>g.dispose());
+ const film={transparent:true,depthWrite:false,opacity:.44};
+ const cheap=new THREE.MeshBasicMaterial({...film,color:0x5a7582,opacity:.28});
+ const mesh=new THREE.Mesh(geometry,cheap);mesh.position.y=.023;mesh.receiveShadow=true;
+ let map,ripple,wet;
+ function quality(name){
+  if(name==='low'){mesh.material=cheap;return;}
+  if(!wet){
+   map=new THREE.CubeTextureLoader().load(Array.from({length:6},(_,i)=>import.meta.env.BASE_URL+'art/reflections/'+i+'.jpg'));
+   map.colorSpace=THREE.SRGBColorSpace;
+   const n=64,data=new Uint8Array(n*n);
+   for(let i=0;i<data.length;i++)data[i]=110+Math.round(43*Math.sin(Math.floor(i/n)*.8+Math.sin(i%n*.41))+random()*65);
+   ripple=new THREE.DataTexture(data,n,n,THREE.RedFormat);
+   ripple.wrapS=ripple.wrapT=THREE.RepeatWrapping;ripple.repeat.set(.35,.8);
+   ripple.magFilter=ripple.minFilter=THREE.LinearFilter;ripple.needsUpdate=true;
+   wet=new THREE.MeshStandardMaterial({...film,color:0x42575c,metalness:0,roughness:.21,envMap:map,envMapIntensity:1.15,bumpMap:ripple,bumpScale:.018});
   }
-  const ripple=new THREE.DataTexture(data,n,n);
-  ripple.wrapS=ripple.wrapT=THREE.RepeatWrapping;ripple.repeat.set(.35,.8);
-  ripple.magFilter=THREE.LinearFilter;ripple.needsUpdate=true;
-  material.bumpMap=ripple;material.bumpScale=.018;
-  material.transparent=true;material.opacity=.64;material.depthWrite=false;
-  const mesh=new THREE.Mesh(geo,material);mesh.position.y=.072;mesh.receiveShadow=true;
-  return {mesh,dispose(){map.dispose();ripple.dispose();material.dispose();}};
+  mesh.material=wet;
+ }
+ return {mesh,quality,dispose(){geometry.dispose();map?.dispose();ripple?.dispose();wet?.dispose();cheap.dispose();}};
 }

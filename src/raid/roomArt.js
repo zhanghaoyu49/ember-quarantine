@@ -1,8 +1,9 @@
+import {finish} from '../world/finishes.js';
 import {sideWalls} from '../world/access.js';
 import {Batch,mat} from '../game/art.js';
 // A recessed shopfront shares its wall dimensions with the collision model.
 export function fitRoom(group,b){
- const a=new Batch(),back=b.d-b.recess,wall=mat(0x455b60),trim=mat(0x85a290),tile=mat(0x718982,.44);
+ const a=new Batch(),back=b.d-b.recess,wall=mat(0x455b60),trim=mat(0x85a290),tile=finish(b.region==='medical'?'tile':'floor');
  a.box(b.w/2,.015,back+b.recess/2,b.w,.07,b.recess,tile);
  for(const w of sideWalls(b))a.box(w.x-b.x+w.w/2,.08,w.y-b.y+w.d/2,w.w,2.55,w.d,wall);
  a.box(b.w/2,2.63,back+.34,b.w,.16,.75,trim);

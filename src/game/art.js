@@ -1,5 +1,5 @@
 import {finish} from '../world/finishes.js';
-import {pitchedSection} from '../world/roofSections.js';
+import {pitchedSection,northlightSection} from '../world/roofSections.js';
 import {regionAt} from '../world/districts.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -19,13 +19,6 @@ export function mat(color,roughness=.82,metalness=0,emission=0){
   if(!mats.has(key))mats.set(key,new THREE.MeshStandardMaterial({color,roughness,metalness,emissive:emission?color:0x000000,emissiveIntensity:emission}));
   return mats.get(key);
 }
-export function texture(seed=12,kind='asphalt'){
-  const c=document.createElement('canvas');c.width=c.height=256;const ctx=c.getContext('2d'),r=rng(seed);
-  ctx.fillStyle=kind==='asphalt'?'#777d7c':'#a1a4a0';ctx.fillRect(0,0,256,256);
-  for(let i=0;i<11500;i++){const g=80+Math.floor(r()*100);ctx.fillStyle='rgba('+g+','+g+','+g+','+(.12+r()*.3)+')';ctx.fillRect(r()*256,r()*256,1+r()*2,1+r()*2);}
-  if(kind==='asphalt')for(let i=0;i<18;i++){let x=r()*256,y=r()*256;ctx.strokeStyle='#333a3b42';ctx.lineWidth=.5+r();ctx.beginPath();ctx.moveTo(x,y);for(let j=0;j<5;j++){x+=(r()-.5)*23;y+=r()*16;ctx.lineTo(x,y);}ctx.stroke();}
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
-}
 const unitBox=new THREE.BoxGeometry(1,1,1),unitCylinder=new THREE.CylinderGeometry(1,1,1,10),unitSphere=new THREE.IcosahedronGeometry(1,1);
 const plainBox=unitBox.toNonIndexed(),plainCylinder=unitCylinder.toNonIndexed();
 const matrix=new THREE.Matrix4(),quat=new THREE.Quaternion(),pos=new THREE.Vector3(),scale=new THREE.Vector3(),axis=new THREE.Vector3(0,1,0);
@@ -34,7 +27,15 @@ export class Batch {
   part(geometry,x,y,z,w,h,d,material,rotation=0){
     pos.set(x,y+h/2,z);scale.set(w,h,d);quat.setFromAxisAngle(axis,rotation);matrix.compose(pos,quat,scale);
     // Normalize indexed/non-indexed geometry before merging mixed shapes.
-    const g=(geometry===unitBox?plainBox:geometry===unitCylinder?plainCylinder:geometry).clone();if(geometry===unitBox&&material.userData.metres){
+    const g=(geometry===unitBox?plainBox:geometry===unitCylinder?plainCylinder:geometry).clone();if((geometry===pitchedSection||geometry===northlightSection)&&material.userData.metres){
+      const {position,uv,normal}=g.attributes,m=material.userData.metres;
+      for(let i=0;i<uv.count;i++){
+        const end=Math.abs(normal.getX(i))>.5;
+        const u=end?position.getZ(i)*d:position.getX(i)*w;
+        const v=Math.abs(normal.getY(i))>.5?position.getZ(i)*d:position.getY(i)*h;
+        uv.setXY(i,u/m,v/m);
+      }
+    }else if(geometry===unitBox&&material.userData.metres){
       // Keep a tile the same size on a cabinet and a forty-metre concourse.
       const uv=g.attributes.uv,norm=g.attributes.normal,m=material.userData.metres;
       for(let i=0;i<uv.count;i++){
@@ -80,7 +81,7 @@ export function label(text,color='#c9e5df',width=256){
 }
 export function buildingAsset(b){
   const d=DISTRICTS[districtAt(b.x,b.y)],r=rng(91+b.id*87),a=new Batch();
-  const wall=mat(d.wall),trim=mat(d.trim),roof=mat(d.roof),glass=mat(d.glass,.25,0),lit=mat(d.glow,.7,0,1.2),w=b.w,h=b.h,z=b.d;
+  const wall=finish(b.region==='homes'?'brick':'cement'),trim=mat(d.trim),roof=finish('roof'),glass=finish('glass'),lit=mat(d.glow,.7,0,1.2),w=b.w,h=b.h,z=b.d;
   a.box(w/2,0,z/2,w,h,z,wall);a.box(w/2,0,z/2,w+.22,.28,z+.22,b.region==='market'||b.region==='homes'?finish('brick'):trim);a.box(w/2,h-.14,z/2,w+.25,.28,z+.25,b.style==='shop'?finish('roof'):roof);
   const bay=b.style==='residential'?2.15:1.62;
   for(let k=1.15;k<h-.35;k+=1.8){a.box(w/2,k-.15,z+.035,w,.12,.14,trim);a.box(w+.035,k-.15,z/2,.14,.12,z,trim);
@@ -89,7 +90,7 @@ export function buildingAsset(b){
   for(let x=0;x<=w+.01;x+=Math.max(2,w/4))a.box(x,0,z+.09,.16,h,.22,trim);
   for(let y=0;y<=z+.01;y+=Math.max(2,z/4))a.box(w+.09,0,y,.22,h,.16,trim);
   if(b.style==='residential'&&h<5.5){
-    const rise=Math.min(1.48,z*.18),tiles=mat(b.id%3===0?0x825e50:0x655b52);
+    const rise=Math.min(1.48,z*.18),tiles=finish('roof');
     a.part(pitchedSection,w/2,h,z/2,w+.26,rise,z+.24,tiles);
     a.box(w/2,h+rise-.04,z/2,w+.3,.1,.15,roof);
     for(const edge of [0,z])a.box(w/2,h-.03,edge,w+.28,.13,.15,trim);

@@ -1,3 +1,4 @@
+import {finish} from './finishes.js';
 // Architecture and furnishings share the same shell coordinates as collision.
 import {Batch,mat,label} from '../game/art.js';
 import {regions} from './districts.js';
@@ -6,7 +7,7 @@ const pine=mat(0x567060),canvas=mat(0xa68e6d),tile=mat(0x9caea8),rust=mat(0x865e
 const neon=mat(0x96e0bd,.5,.05,1.5);
 function medicalShell(b){
  const a=new Batch(),{w,d,h}=b,clinic=b.style==='clinic';
- a.box(w/2,0,d/2,w,h,d,clinic?tile:cream);
+ a.box(w/2,0,d/2,w,h,d,finish(clinic?'tile':'cement'));
  for(let floor=.95;floor<h-.1;floor+=1.65){
   a.box(w/2,floor,d+.05,w-.8,.85,.12,glass);
   for(let x=1;x<w;x+=1.45)a.box(x,floor,d+.15,.11,.87,.1,cream);

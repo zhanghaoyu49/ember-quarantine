@@ -1,5 +1,5 @@
 import {curbRuns} from '../world/frontages.js';
-import {materialQuality} from '../world/finishes.js';
+import {materialQuality,finish,pavement} from '../world/finishes.js';
 import {districtDecals} from '../world/districtDecals.js';
 import {detailDisplay} from '../world/detailAssets.js';
 import {playerSees} from './playerVision.js';
@@ -14,7 +14,7 @@ import {eventMarker} from '../operations/eventArt.js';
 import {cityScenery,releaseNode} from '../world/cityScenery.js';
 import {stairs,layerOf} from '../world/transit.js';
 import {stairArt,passageArt} from '../world/transitArt.js';
-import {regionAt} from '../world/districts.js';
+import {CityLighting,lampColour} from './cityLighting.js';
 import {impactPool} from './impacts.js';
 import * as THREE from 'three';
 import { Renderer as LegacyRenderer } from './render.js';
@@ -22,20 +22,14 @@ import {containerAsset} from '../raid/containerArt.js';
 import {tables} from '../raid/containers.js';
 
 import { buildBackdrop } from './cityBackdrop.js';
-import { streetSurface,towerBeam } from './checkpoint.js';
+import { towerBeam } from './checkpoint.js';
 import { wetStreet } from './wetStreet.js';
 import { PostProcess,presets } from './postProcess.js';
 import { SIZE,SPAWN,dist,rng } from './config.js';
-import { Batch,mat,texture,label } from './art.js';
+import { Batch,mat,label } from './art.js';
 import { makeActor,updateActor } from './actors3d.js';
 function ring(radius,color){const m=new THREE.Mesh(new THREE.RingGeometry(radius-.06,radius,64),new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,transparent:true,opacity:.85,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.065;return m;}
 function glowTexture(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.16,'rgba(255,255,255,.5)');g.addColorStop(.5,'rgba(255,255,255,.1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);}
-const lightZones={
-  // Shared overcast sky; practical lamps carry the district colour.
-  south:[0xc9d4dc,1.61,0x48535a,0xffc38b],market:[0xc7d0de,1.58,0x454c57,0xffbd8a],
-  metro:[0xc6d4df,1.6,0x424f59,0xd8e7df],medical:[0xd1dcda,1.57,0x485554,0xd4e5d9],
-  homes:[0xd1d5d7,1.56,0x4e504d,0xf2ce9c],freight:[0xcbd4da,1.62,0x4a5054,0xffba7d]
-};
 export class Renderer3D {
   constructor(canvas,map){
     this.canvas=canvas;this.map=map;this.mc=map.getContext('2d');this.cam={...SPAWN};this.t=0;
@@ -49,7 +43,8 @@ export class Renderer3D {
       if(profile==='ortho')this.view.camera=new THREE.OrthographicCamera(-20,20,15,-15,.1,170);
       else if(Object.hasOwn(lenses,profile))this.view.profile=profile;
     }
-    this.camera=this.view.camera;this.scene.add(new THREE.HemisphereLight(0xc0cdd9,0x736c62,1.37));this.sun=new THREE.DirectionalLight(0xbcd3f5,1.55);this.sun.castShadow=true;Object.assign(this.sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:95});this.sun.shadow.bias=-.00045;this.sun.shadow.normalBias=.025;this.sun.shadow.radius=3;this.sun.shadow.mapSize.set(1024,1024);this.scene.add(this.sun,this.sun.target);
+    this.camera=this.view.camera;const sky=new THREE.HemisphereLight(0xc0d8f0,0x817366,1.08);this.scene.add(sky);this.sun=new THREE.DirectionalLight(0xbcd3f5,1.55);this.sun.castShadow=true;Object.assign(this.sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:95});this.sun.shadow.bias=-.00045;this.sun.shadow.normalBias=.025;this.sun.shadow.radius=3;this.sun.shadow.mapSize.set(1024,1024);this.scene.add(this.sun,this.sun.target);
+    this.lighting=new CityLighting(sky,this.sun,this.scene.fog);
     this.cityRoot=new THREE.Group();this.scene.add(this.cityRoot);this.dynamic=new THREE.Group();this.scene.add(this.dynamic);this.fxRoot=new THREE.Group();this.scene.add(this.fxRoot);this.updateImpacts=impactPool(this.fxRoot);this.glow=glowTexture();this.city=null;
     const gl=this.renderer.getContext();
     const debug=gl.getExtension('WEBGL_debug_renderer_info');
@@ -66,7 +61,10 @@ export class Renderer3D {
   resize(){const w=this.canvas.clientWidth||innerWidth,h=this.canvas.clientHeight||innerHeight;this.w=w;this.h=h;this.mobile=w<700||matchMedia('(pointer:coarse)').matches;this.autoTier??=this.mobile||this.softwareGPU?'low':'medium';
     this.quality=this.preference==='auto'?this.autoTier:this.preference;
     const tier=presets[this.quality];materialQuality(this.quality);
-    if(this.groundMaterial){const bump=this.quality==='low'?null:this.groundMaterial.roughnessMap;if(bump!==this.groundMaterial.bumpMap){this.groundMaterial.bumpMap=bump;this.groundMaterial.needsUpdate=true;}}
+    if(this.street)this.street.material=pavement(this.quality);
+    this.pools?.quality(this.quality);
+    if(this.localLights)this.localLights[2].visible=this.quality!=='low';
+    if(this.tower)this.tower.userData.spot.visible=this.quality!=='low';
     document.documentElement.dataset.quality=this.quality;
     this.renderer.shadowMap.enabled=tier.shadow;
     this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,tier.ratio));
@@ -101,17 +99,18 @@ export class Renderer3D {
       return;
     }
     this.city=g.city;this.crates=new Map();this.actors=[];this.markers=[];this.lamps=[];this.exits=[];
-    const grain=texture(28);grain.colorSpace=THREE.NoColorSpace;grain.repeat.set(56,56);
-    const surface=streetSurface(g.city,grain);this.groundMaterial=surface.material;
-    this.groundMaterial.bumpMap=this.quality==='low'?null:grain;
-    const a=new Batch(),pave=mat(0x626f6e),curb=mat(0x78817c);
+    const surface=this.street=new THREE.Mesh(new THREE.PlaneGeometry(SIZE,SIZE),pavement(this.quality));
+    surface.rotation.x=-Math.PI/2;surface.position.set(SIZE/2,-.015,SIZE/2);
+    surface.receiveShadow=true;surface.renderOrder=3;
+    const a=new Batch(),pave=finish('concrete'),curb=finish('cement');
     for(const b of g.city.buildings){
       const {x,y,w,d}=b,{front,side}=curbRuns(b);
       a.box(x+w/2,-.012,y+d/2,w+.8,.08,d+.8,pave);
       for(const [u,v] of front)if(v>u)a.box(x+(u+v)/2,.064,y+d+.4,v-u,.065,.12,curb);
       for(const [u,v] of side)if(v>u)a.box(x+w+.4,.064,y+(u+v)/2,.12,.065,v-u,curb);
     }
-    this.cityRoot.add(freightHall(),buildBackdrop(),surface,towerBeam());this.water=riverWater();this.cityRoot.add(civicWorks(),streetKits(),this.water);this.cityRoot.add(a.finish(false));
+    this.tower=towerBeam();this.tower.userData.spot.visible=this.quality!=='low';
+    this.cityRoot.add(freightHall(),buildBackdrop(),surface,this.tower);this.water=riverWater();this.cityRoot.add(civicWorks(),streetKits(),this.water);this.cityRoot.add(a.finish(false));
     this.gateArt=g.city.gates.map(gate=>{
       const frame=new Batch(),steel=mat(0x677676,.45,.5),amber=mat(0xf1ac5b,.5,0,1);
       for(let x=.3;x<gate.w;x+=.5)frame.box(x,.08,.12,.075,2.55,.1,steel);
@@ -129,7 +128,9 @@ export class Renderer3D {
     this.localLights.forEach((l,i)=>{
       const o=this.lamps[i];if(o){l.position.set(o.x+.55,3.15,o.y);l.intensity=51;}
     });
-    this.cityRoot.add(wetStreet().mesh);
+    this.localLights[2].visible=this.quality!=='low';
+    this.pools=wetStreet(g.city.buildings);this.pools.quality(this.quality);
+    this.cityRoot.add(this.pools.mesh);
     this.bindActors(g);
     this.player=makeActor(g.player,true);this.dynamic.add(this.player.model);this.bossMarker=label('重装守卫 / WARDEN','#ffaf69');this.dynamic.add(this.bossMarker);this.telegraph=ring(1,0xff633f);this.telegraph.visible=false;this.dynamic.add(this.telegraph);
   }
@@ -158,16 +159,15 @@ export class Renderer3D {
   }
   addBox(b){const o=containerAsset(b.kind,b);o.group.position.set(b.x,.13,b.y);const root=layerOf(b)==='platform'?this.underground:this.cityRoot;root.add(o.group);const s=label(b.boss?'重装守卫遗物':tables[b.kind][0],'#f8cb79',160);s.position.set(b.x,1.35,b.y);s.scale.set(1.6,.55,1);root.add(s);this.crates.set(b,{b,...o,s});}
   draw(g,dt){
-    if(this.city!==g.city)this.resetScene(g);this.t+=dt;const p=g.player;this.view.update(this.cam,p,dt,this.t,this.shake);this.showDetails(p);this.sun.target.position.set(p.x,0,p.y);this.sun.position.set(p.x-21,29,p.y+15);this.sun.target.updateMatrixWorld();
+    if(this.city!==g.city)this.resetScene(g);this.t+=dt;const p=g.player;this.view.update(this.cam,p,dt,this.t,this.shake);this.showDetails(p);const unit=60/this.sun.shadow.mapSize.x;
+    const sx=Math.round(p.x/unit)*unit,sz=Math.round(p.y/unit)*unit;
+    this.sun.target.position.set(sx,0,sz);this.sun.position.set(sx-25,26,sz+13);this.sun.target.updateMatrixWorld();
     const below=layerOf(p)==='platform';
     if(below&&!this.tunnelBuilt){this.underground.add(passageArt());this.tunnelBuilt=true;}
     this.underground.visible=below;this.cityRoot.visible=!below;const room=roomAt(g.city,p);this.rain.visible=!below&&!room;
     this.water.material.uniforms.time.value=this.t;
-    const district=regionAt(p.x,p.y);
-    const palette=lightZones[district];
-    this.sun.color.set(below?0xbbc8bf:palette[0]);this.sun.intensity=below?1.03:room?palette[1]*.9:palette[1];
-    this.scene.fog.color.set(below?0x293335:palette[2]);this.scene.background.set(below?0x19252a:0x142a36);
-
+    this.lighting.update(p,!!room,dt);
+    this.scene.background.set(below?0x19252a:0x142a36);
     this.eventNodes.forEach((obj,i)=>{
       const site=g.city.operations[i],point=site.parking||site;
       obj.visible=!below&&dist(p,point)<32;
@@ -185,7 +185,13 @@ export class Renderer3D {
     }
     if(!this.lastLamp||Math.hypot(p.x-this.lastLamp.x,p.y-this.lastLamp.y)>2){
       this.lastLamp={x:p.x,y:p.y};this.nearLamps=this.lamps.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);
-    }const closest=this.nearLamps;this.localLights.forEach((l,i)=>{const o=closest[i];l.intensity=!below&&o&&dist(o,p)<17?51:0;if(o){l.position.set(o.x+.55,3.15,o.y);l.color.set(lightZones[regionAt(o.x,o.y)][3]);}});
+    }
+    this.localLights.forEach((l,i)=>{
+      const o=this.nearLamps[i];
+      const weight=below||!o?0:1-THREE.MathUtils.smoothstep(dist(o,p),10,17);
+      l.intensity=weight*(room?26:62);
+      if(o){l.position.set(o.x+.55,3.15,o.y);l.color.copy(lampColour(o));}
+    });
     for(const b of g.city.boxes){
       const distance=layerOf(b)===layerOf(p)?dist(b,p):Infinity;
       if(distance<33&&!this.crates.has(b))this.addBox(b);
