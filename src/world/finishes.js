@@ -22,7 +22,7 @@ function configure(key,m){
  // Three reads R for displacement slope, G for roughness and B for metallic coverage.
  m.roughnessMap=channels;m.roughness=channels?1:rough;
  m.metalnessMap=variableMetal?channels:null;
- m.metalness=m.metalnessMap?1:metal*(key==='rust'?.52:1);
+ m.metalness=m.metalnessMap?1:metal*(key==='rust' ? .52 : 1);
  m.bumpMap=relief&&tier==='high'?channels:null;m.bumpScale=relief;
  m.needsUpdate=true;
 }

@@ -35,3 +35,21 @@ test('Art 2 swatches use cached, separate colour and linear HRM data across tier
  materialQuality('low');materialQuality('high');
  assert.equal(loads.mock.callCount(),count);
 });
+
+import {CityLighting,lampColour} from '../src/game/cityLighting.js';
+import {HemisphereLight,DirectionalLight,Fog} from 'three';
+test('district transitions interpolate by elapsed time and leave fixture colours anchored',()=>{
+ const sky=new HemisphereLight(),sun=new DirectionalLight(),fog=new Fog(0,10,100);
+ const rig=new CityLighting(sky,sun,fog);
+ const start={x:60,y:221},end={x:70,y:221};
+ rig.update(start,false,0);
+ const old=sun.intensity,light=lampColour(start).getHex();
+ rig.update(end,false,1/60);
+ assert.ok(sun.intensity<old&&sun.intensity>1.91);
+ for(let n=0;n<120;n++)rig.update(end,false,1/60);
+ assert.ok(Math.abs(sun.intensity-1.91)<.001);
+ assert.equal(lampColour(start).getHex(),light);
+ assert.notEqual(lampColour(end).getHex(),light);
+ rig.update({...end,layer:'platform'},false,1/60);
+ assert.ok(sun.intensity>1.12&&sun.intensity<1.91);
+});

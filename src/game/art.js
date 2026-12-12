@@ -1,5 +1,5 @@
 import {finish} from '../world/finishes.js';
-import {pitchedSection} from '../world/roofSections.js';
+import {pitchedSection,northlightSection} from '../world/roofSections.js';
 import {regionAt} from '../world/districts.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -27,9 +27,14 @@ export class Batch {
   part(geometry,x,y,z,w,h,d,material,rotation=0){
     pos.set(x,y+h/2,z);scale.set(w,h,d);quat.setFromAxisAngle(axis,rotation);matrix.compose(pos,quat,scale);
     // Normalize indexed/non-indexed geometry before merging mixed shapes.
-    const g=(geometry===unitBox?plainBox:geometry===unitCylinder?plainCylinder:geometry).clone();if(geometry===pitchedSection&&material.userData.metres){
-      const {position,uv}=g.attributes,m=material.userData.metres;
-      for(let i=0;i<uv.count;i++)uv.setXY(i,position.getX(i)*w/m,position.getZ(i)*d/m);
+    const g=(geometry===unitBox?plainBox:geometry===unitCylinder?plainCylinder:geometry).clone();if((geometry===pitchedSection||geometry===northlightSection)&&material.userData.metres){
+      const {position,uv,normal}=g.attributes,m=material.userData.metres;
+      for(let i=0;i<uv.count;i++){
+        const end=Math.abs(normal.getX(i))>.5;
+        const u=end?position.getZ(i)*d:position.getX(i)*w;
+        const v=Math.abs(normal.getY(i))>.5?position.getZ(i)*d:position.getY(i)*h;
+        uv.setXY(i,u/m,v/m);
+      }
     }else if(geometry===unitBox&&material.userData.metres){
       // Keep a tile the same size on a cabinet and a forty-metre concourse.
       const uv=g.attributes.uv,norm=g.attributes.normal,m=material.userData.metres;

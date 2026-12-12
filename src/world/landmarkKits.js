@@ -12,6 +12,9 @@ export function marketStand(o){
  a.box(0,.08,0,w*.91,.72,d*.74,finish('brick'));a.box(0,.8,0,w,.12,d,finish('steel'));
  for(const x of [-.77,.77])a.cylinder(x,.1,-.42,.055,2.13,dark);
  for(let k=0;k<7;k++){const x=(k-3)*.29;a.box(x,2.15,0,.3,.13,d+.35,k%3?tint:finish('canvas'));a.box(x,1.95,.81,.3,.23,.08,k%3?tint:finish('canvas'));}
+ // Match the fixture to its pool of light on the baked market paving.
+ const warm=['cloth','lantern','news'].some(k=>stalls[k][0]===o.x&&stalls[k][1]===o.y);
+ a.box(0,1.88,.8,1.16,.085,.096,warm?lit:cool);
  for(let n=0;n<10;n++){
   const x=n%5*.29-.59,z=Math.floor(n/5)*.4-.2;
   if(variant===0)a.sphere(x,.92,z,.26,.23,.23,n%2?amber:red);

@@ -83,5 +83,5 @@ export function towerBeam(){
     fragmentShader:'varying vec2 q;void main(){gl_FragColor=vec4(.98,.60,.25,.06*pow(q.y,.7)*(1.-smoothstep(.88,1.,q.y)));}'});
   const beam=new THREE.Mesh(geo,material);beam.position.copy(start).addScaledVector(delta,.5);
   beam.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),delta.normalize());
-  const group=new THREE.Group();group.position.z=168;group.add(spot,spot.target,beam);return group;
+  const group=new THREE.Group();group.position.z=168;group.userData.spot=spot;group.add(spot,spot.target,beam);return group;
 }

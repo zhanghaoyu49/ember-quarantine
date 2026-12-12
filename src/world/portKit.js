@@ -13,7 +13,7 @@ const plates=new Map();
 export function plate(name,w,d,x,y,z){
  if(!plates.has(name)){
   const map=new THREE.TextureLoader().load((import.meta.env?.BASE_URL??'/')+'art/port/'+name+'.webp');
-  map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=4;
+  map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=2;
   plates.set(name,new THREE.MeshStandardMaterial({map,roughness:{floor:.72,apron:.59,roof:.65}[name]}));
  }
  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,d).rotateX(-Math.PI/2),plates.get(name));

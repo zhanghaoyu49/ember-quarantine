@@ -106,7 +106,7 @@ export function bondedWarehouse(b){
  // Opaque panels can reject concealed fragments early on tile-based GPUs.
  roof.renderOrder=-1;
  const panel=plate('roof',w,d,mid,h,d/2);
- panel.material.side=DoubleSide;panel.castShadow=true;roof.add(panel);
+ panel.renderOrder=-2;panel.material.side=DoubleSide;panel.castShadow=true;roof.add(panel);
  shell.add(roof);shell.position.set(b.x,0,b.y);
  return shell;
 }
