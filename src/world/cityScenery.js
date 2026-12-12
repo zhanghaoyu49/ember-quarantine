@@ -1,3 +1,4 @@
+import {bondedWarehouse} from './bondedWarehouse.js';
 import {buildingTrim,marketStand} from './landmarkKits.js';
 import {fixtureArt} from './fixtureArt.js';
 import {openHall,tentShell} from './riverArt.js';
@@ -30,6 +31,7 @@ export function releaseNode(root){
  });
 }
 function shell(b){
+ if(b.uid==='freight-bonded')return {...prepareBuilding(bondedWarehouse(b)),b};
  if(b.interior){const obj=openHall(b);obj.add(fixtureArt(b),buildingTrim(b));return {...prepareBuilding(obj),b};}
  const footprint=b.recess?{...b,d:b.d-b.recess}:b;
  const obj=b.style==='tent'?tentShell(footprint):regionalShell(footprint)||landmarkBuilding(footprint)||buildingAsset(footprint);
