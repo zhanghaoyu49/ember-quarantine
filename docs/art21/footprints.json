@@ -1,0 +1,42 @@
+{
+  "before": {
+    "counts": {
+      "lamp": 60,
+      "gate": 2,
+      "truck": 5,
+      "watchtower": 3,
+      "car": 11,
+      "sandbags": 6,
+      "marketstall": 7,
+      "container": 8,
+      "tree": 15,
+      "crane": 2,
+      "barrier": 3,
+      "bus": 2
+    },
+    "covers": 47,
+    "fixtures": 97,
+    "buildings": 91,
+    "roadsideIntrusions": []
+  },
+  "after": {
+    "counts": {
+      "lamp": 60,
+      "gate": 2,
+      "truck": 5,
+      "watchtower": 3,
+      "car": 11,
+      "sandbags": 6,
+      "marketstall": 7,
+      "container": 8,
+      "tree": 15,
+      "crane": 2,
+      "barrier": 3,
+      "bus": 2
+    },
+    "covers": 47,
+    "fixtures": 97,
+    "buildings": 91,
+    "roadsideIntrusions": []
+  }
+}

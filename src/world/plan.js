@@ -9,9 +9,9 @@ function supply(id,region,x,y,kind,extra={}){
 }
 for(const [region,sites] of Object.entries(parcels)){
  const district=regions[region];
- for(const [index,[name,sign,x,y,w,d,h,style,form='block',room]] of sites.entries()){
+ for(const [index,[name,sign,x,y,w,d,h,style,form='block',room,frontage]] of sites.entries()){
   const uid=region+'-'+name;
-  for(const [wing,[dx,dy,bw,bd]] of forms[form](w,d).entries()){
+  for(const [wing,[dx,dy,bw,bd]] of forms[form](w,d,frontage).entries()){
    buildings.push({uid:wing?uid+'-'+wing:uid,id:buildings.length,region,site:uid,x:x+dx,y:y+dy,w:bw,d:bd,h:h*(wing?.82:1),
     scale:scaleOf(w,d),grade:landmarkSites.has(uid)?'S':room?'A':'B',form,style,interior:name==='inn'&&region==='market'&&!wing?'lobby':['hall','ward','shed'].includes(room)?room:null,
     recess:room==='room'||room==='vault'?Math.min(6.5,bd-3):0,
@@ -88,13 +88,13 @@ for(const [region,points] of Object.entries(patrols)){
 encounters.push({id:'warden',region:'freight',type:'boss',x:225,y:23});
 props.push([8,233,'gate'],[3.2,246,'truck'],[12.7,247,'watchtower'],[5.5,239,'lamp'],[13.5,243,'car'],[239,5,'gate']);
 for(const [kind,points] of Object.entries({
- sandbags:[[15,232],[26,225],[31,213],[46,194],[22,178],[225,32]],
- truck:[[38.5,221.5],[27,162],[172,92],[234.5,31]],watchtower:[[44,220],[55,185]],
+ sandbags:[[15,232],[26,225],[31,212.5],[51.5,194],[22,178],[225,32]],
+ truck:[[38,224],[27,162],[172,92],[234.5,31]],watchtower:[[44,220],[55,185]],
  marketstall:Object.values(stalls),
  container:[[200,12],[204,12],[200,18],[205,19],[213.5,20.5],[235,25],[232,81],[235,81],[238,81],[168,58],[172,58]],
  tree:[[16,147],[23,146],[39,145],[54,140],[61,137],[122,140],[130,141],[136.5,142.5],[145,145],[218,121],[228,120],[237,119],[186,192],[215,227],[36,35]],
  car:[[21,160],[25,160],[29,160],[52,75],[58,75],[64,75],[214.5,182.5],[231,230.5],[126,244],[132,244]],
- crane:[[205.5,7],[247,61.8]],barrier:[[17,222],[32,190],[185,99]],bus:[[97,83],[100,96.5]]
+ crane:[[205.5,7],[247,61.8]],barrier:[[16,222.2],[32,190],[185,99]],bus:[[97.3,82],[100,96.5]]
 }))for(const [x,y] of points)props.push([x,y,kind]);
 
 

@@ -53,7 +53,7 @@ export function paintStreetDetails(c,buildings){
   c.restore();
  }
  // Pedestrian crossings serve the inspection gate, market and station forecourt.
- for(const [x,y] of [[10,238],[98,168],[135,84]]){
+ for(const [x,y] of [[8,238],[31,145.4],[99,158],[122,181],[122,88.4],[194,78],[194,108]]){
   const crossing=spans.filter(s=>s.width>=6).reduce((best,s)=>{
    const p=nearest(x,y,s),distance=Math.hypot(x-p.x,y-p.y);
    return !best||distance<best.distance?{s,p,distance}:best;

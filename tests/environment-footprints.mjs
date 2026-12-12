@@ -27,4 +27,4 @@ if(!process.env.BASELINE_ROOT)throw Error('Set BASELINE_ROOT to the unmodified w
 const before=await survey(process.env.BASELINE_ROOT),after=await survey(process.cwd());
 assert.equal(after.covers,before.covers);assert.equal(after.fixtures,before.fixtures);
 assert.equal(after.roadsideIntrusions.length,0);
-writeFileSync('docs/environment/footprints.json',JSON.stringify({before,after},null,2)+'\n');
+writeFileSync(process.env.FOOTPRINT_REPORT||'docs/environment/footprints.json',JSON.stringify({before,after},null,2)+'\n');

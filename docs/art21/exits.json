@@ -1,0 +1,308 @@
+[
+  {
+    "seed": 806,
+    "route": 0,
+    "targets": [
+      "triage-counter",
+      "mechanics-locker",
+      "south-aid-supply",
+      "exit0"
+    ],
+    "result": "win",
+    "exit": "ambulance",
+    "seconds": 30.3,
+    "distance": 120,
+    "stairs": [],
+    "searches": [
+      "triage-counter",
+      "mechanics-locker",
+      "south-aid-supply"
+    ],
+    "kills": 0,
+    "estimate": 229,
+    "net": 229,
+    "maxStep": 0.267
+  },
+  {
+    "seed": 807,
+    "route": 0,
+    "targets": [
+      "triage-counter",
+      "mechanics-locker",
+      "south-aid-supply",
+      "exit0"
+    ],
+    "result": "win",
+    "exit": "ambulance",
+    "seconds": 30.3,
+    "distance": 120,
+    "stairs": [],
+    "searches": [
+      "triage-counter",
+      "mechanics-locker",
+      "south-aid-supply"
+    ],
+    "kills": 1,
+    "estimate": 240,
+    "net": 240,
+    "maxStep": 0.267
+  },
+  {
+    "seed": 808,
+    "route": 0,
+    "targets": [
+      "triage-counter",
+      "mechanics-locker",
+      "south-aid-supply",
+      "exit0"
+    ],
+    "result": "win",
+    "exit": "ambulance",
+    "seconds": 30.3,
+    "distance": 120,
+    "stairs": [],
+    "searches": [
+      "triage-counter",
+      "mechanics-locker",
+      "south-aid-supply"
+    ],
+    "kills": 1,
+    "estimate": 590,
+    "net": 590,
+    "maxStep": 0.267
+  },
+  {
+    "seed": 806,
+    "route": 1,
+    "targets": [
+      "mechanics-locker",
+      "market-grocer-supply",
+      "homes-bakery-supply",
+      "exit1"
+    ],
+    "result": "win",
+    "exit": "courtyard",
+    "seconds": 75.5,
+    "distance": 310.7,
+    "stairs": [],
+    "searches": [
+      "mechanics-locker",
+      "market-grocer-supply",
+      "homes-bakery-supply"
+    ],
+    "kills": 7,
+    "estimate": 1165,
+    "net": 627,
+    "maxStep": 0.243
+  },
+  {
+    "seed": 807,
+    "route": 1,
+    "targets": [
+      "mechanics-locker",
+      "market-grocer-supply",
+      "homes-bakery-supply",
+      "exit1"
+    ],
+    "result": "win",
+    "exit": "courtyard",
+    "seconds": 74.8,
+    "distance": 310.9,
+    "stairs": [],
+    "searches": [
+      "mechanics-locker",
+      "market-grocer-supply",
+      "homes-bakery-supply"
+    ],
+    "kills": 9,
+    "estimate": 1185,
+    "net": 646,
+    "maxStep": 0.242
+  },
+  {
+    "seed": 808,
+    "route": 1,
+    "targets": [
+      "mechanics-locker",
+      "market-grocer-supply",
+      "homes-bakery-supply",
+      "exit1"
+    ],
+    "result": "win",
+    "exit": "courtyard",
+    "seconds": 76.9,
+    "distance": 310.9,
+    "stairs": [],
+    "searches": [
+      "mechanics-locker",
+      "market-grocer-supply",
+      "homes-bakery-supply"
+    ],
+    "kills": 8,
+    "estimate": 740,
+    "net": 189,
+    "maxStep": 0.243
+  },
+  {
+    "seed": 806,
+    "route": 2,
+    "targets": [
+      "mechanics-locker",
+      "stairs0",
+      "platform-locker",
+      "stairs2",
+      "exit2"
+    ],
+    "result": "win",
+    "exit": "rail",
+    "seconds": 105.5,
+    "distance": 468.9,
+    "stairs": [
+      "market-steps",
+      "depot-steps"
+    ],
+    "searches": [
+      "mechanics-locker",
+      "platform-locker"
+    ],
+    "kills": 5,
+    "estimate": 1040,
+    "net": 741,
+    "maxStep": 0.241
+  },
+  {
+    "seed": 807,
+    "route": 2,
+    "targets": [
+      "mechanics-locker",
+      "stairs0",
+      "platform-locker",
+      "stairs2",
+      "exit2"
+    ],
+    "result": "win",
+    "exit": "rail",
+    "seconds": 105.1,
+    "distance": 468.9,
+    "stairs": [
+      "market-steps",
+      "depot-steps"
+    ],
+    "searches": [
+      "mechanics-locker",
+      "platform-locker"
+    ],
+    "kills": 5,
+    "estimate": 515,
+    "net": 224,
+    "maxStep": 0.24
+  },
+  {
+    "seed": 808,
+    "route": 2,
+    "targets": [
+      "mechanics-locker",
+      "stairs0",
+      "platform-locker",
+      "stairs2",
+      "exit2"
+    ],
+    "result": "win",
+    "exit": "rail",
+    "seconds": 106,
+    "distance": 469,
+    "stairs": [
+      "market-steps",
+      "depot-steps"
+    ],
+    "searches": [
+      "mechanics-locker",
+      "platform-locker"
+    ],
+    "kills": 4,
+    "estimate": 975,
+    "net": 443,
+    "maxStep": 0.242
+  },
+  {
+    "seed": 806,
+    "route": 3,
+    "targets": [
+      "triage-counter",
+      "stairs0",
+      "platform-signal",
+      "stairs1",
+      "exit0"
+    ],
+    "result": "win",
+    "exit": "ambulance",
+    "seconds": 103.2,
+    "distance": 448.7,
+    "stairs": [
+      "market-steps",
+      "signal-steps"
+    ],
+    "searches": [
+      "triage-counter",
+      "platform-signal"
+    ],
+    "kills": 5,
+    "estimate": 1385,
+    "net": 1094,
+    "maxStep": 0.241
+  },
+  {
+    "seed": 807,
+    "route": 3,
+    "targets": [
+      "triage-counter",
+      "stairs0",
+      "platform-signal",
+      "stairs1",
+      "exit0"
+    ],
+    "result": "win",
+    "exit": "ambulance",
+    "seconds": 101.9,
+    "distance": 449,
+    "stairs": [
+      "market-steps",
+      "signal-steps"
+    ],
+    "searches": [
+      "triage-counter",
+      "platform-signal"
+    ],
+    "kills": 5,
+    "estimate": 350,
+    "net": 69,
+    "maxStep": 0.24
+  },
+  {
+    "seed": 808,
+    "route": 3,
+    "targets": [
+      "triage-counter",
+      "stairs0",
+      "platform-signal",
+      "stairs1",
+      "exit0"
+    ],
+    "result": "win",
+    "exit": "ambulance",
+    "seconds": 102.1,
+    "distance": 448.6,
+    "stairs": [
+      "market-steps",
+      "signal-steps"
+    ],
+    "searches": [
+      "triage-counter",
+      "platform-signal"
+    ],
+    "kills": 5,
+    "estimate": 940,
+    "net": 418,
+    "maxStep": 0.242
+  }
+]

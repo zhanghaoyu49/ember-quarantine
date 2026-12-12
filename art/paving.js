@@ -1,3 +1,4 @@
+import {realm} from '../src/world/publicRealm.js';
 import {parcelGround} from '../src/world/parcelGround.js';
 import {gutterSites} from '../src/world/streetscape.js';
 import {paintGround} from '../src/world/cartography.js';
@@ -70,6 +71,7 @@ function mask(city){
  for(const [k,x,y,w,d] of places){
   g.fillStyle=index(type[k]||'concrete');g.fillRect(x,y,w,d);
  }
+ realm(g,false,index);
  for(const [w,p] of roads)path(g,p,w+2*streetSection(w).walk,index('concrete'));
  for(const [w,p] of roads)path(g,p,w,index('asphalt'));
  for(const {x,width} of bridges){
