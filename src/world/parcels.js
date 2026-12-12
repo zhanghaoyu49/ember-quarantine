@@ -5,12 +5,12 @@ export const forms={
  L:(w,d)=>[[0,0,w,d*.38],[0,d*.38,w*.34,d*.62]],
  U:(w,d)=>[[0,0,w,d*.3],[0,d*.3,w*.23,d*.7],[w*.77,d*.3,w*.23,d*.7]],
  H:(w,d)=>[[0,0,w*.24,d],[w*.76,0,w*.24,d],[w*.24,d*.42,w*.52,d*.2]],
- court:(w,d)=>[[0,0,w,d*.23],[0,d*.23,w*.23,d*.77],[w*.77,d*.23,w*.23,d*.77],[w*.23,d*.76,w*.26,d*.24]],
+ court:(w,d,frontage)=>[[0,0,w,d*.23],[0,d*.23,w*.23,d*.77],[w*.77,d*.23,w*.23,d*.77],[w*.23,d*.76,w*(frontage==='garden' ? .20 : .26),d*.24]],
  stagger:(w,d)=>[[0,0,w*.46,d*.7],[w*.47,d*.28,w*.53,d*.72]],
- terrace:(w,d)=>[[0,0,w*.33,d*.62],[w*.33,d*.09,w*.34,d*.73],[w*.67,d*.19,w*.33,d*.81]]
+ terrace:(w,d,frontage)=>frontage==='arcade'?[[0,0,w*.33,d*.78],[w*.33,0,w*.34,d*.84],[w*.67,0,w*.33,d]]:[[0,0,w*.33,d*.62],[w*.33,d*.09,w*.34,d*.73],[w*.67,d*.19,w*.33,d*.81]]
 };
 export const scaleOf=(w,d)=>{const n=Math.max(w,d);return n<=5?'XS':n<=10?'S':n<=20?'M':n<=35?'L':'XL';};
-// id, sign, origin, footprint, eave height, architecture, compound plan, enterable wing
+// id, sign, origin, footprint, eave height, architecture, compound plan, enterable wing, frontage variant
 export const parcels={
  south:[
  ['sentry','南岸岗哨',14,236,4,4,2.3,'barracks'],['triage','检疫帐篷',24,234,13,7,2.6,'tent','block','room'],
@@ -20,7 +20,7 @@ export const parcels={
  ['check-in','封控登记所',3,196,3.4,4.2,2.2,'barracks'],['depot','军需库',43,243,18,6,3.3,'warehouse']
  ],
  market:[
- ['arcade','沿街骑楼',77,209,28,11,4,'shop','terrace'],['inn','夜航旅店',110,203,22,18,9,'hotel','L'],
+ ['arcade','沿街骑楼',77,209,28,11,4,'shop','terrace',null,'arcade'],['inn','夜航旅店',110,203,22,18,9,'hotel','L'],
  ['silk','绸布行',74,178,24,15,4,'shop','stagger'],['tea','茶市',115,153,25,10,3.4,'market','terrace'],
  ['cinema','旧城戏院',133,165,23,14,6,'market','block','room'],['grocer','春禾便利店',98.8,185,12,10,3.6,'shop','block','room'],
  ['hotel','河景饭店',150,147,15,16,10,'hotel','L'],['repair-row','修配街',113,231,30,10,4,'shop','terrace'],
@@ -41,7 +41,7 @@ export const parcels={
  ['dispensary','中心药房',70,8,10,8,4,'clinic']
  ],
  homes:[
- ['mulberry','桑树里',181,151,25,23,4.3,'residential','court'],['lane','东巷',212,155,19,13,3,'residential','stagger'],
+ ['mulberry','桑树里',181,151,25,23,4.3,'residential','court',null,'garden'],['lane','东巷',212,155,19,13,3,'residential','stagger'],
  ['orchard','果园大院',225,182,19,19,5.2,'residential','U'],['garage','地下车库',191,180,15,9,3.3,'warehouse','block','room'],
  ['school','街坊学校',218,235,25,12,6,'residential','L'],['workshop','修鞋铺',158,221,12,8,3.5,'shop','block','room'],
  ['court-west','西厢里',176,214,12,13,3.7,'residential','L'],['hearth','炉灶巷',196,212,15,15,3.1,'residential','stagger'],

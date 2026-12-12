@@ -1,3 +1,4 @@
+import {entryWedge} from '../world/entryWedge.js';
 import {curbRuns} from '../world/frontages.js';
 import {materialQuality,finish,pavement} from '../world/finishes.js';
 import {districtDecals} from '../world/districtDecals.js';
@@ -105,6 +106,15 @@ export class Renderer3D {
     const a=new Batch(),pave=finish('concrete'),curb=finish('cement');
     for(const b of g.city.buildings){
       const {x,y,w,d}=b,{front,side}=curbRuns(b);
+      // Drop the foundation lip to the street at actual doors. The warehouse
+      // uses its existing dedicated dock threshold.
+      if((b.interior||b.recess)&&b.interior!=='shed'){
+        a.part(entryWedge,x+w/2,-.015,y+d+1,3.72,.052,1.24,curb);
+        if(side.length===2){
+          const offset=(side[0][1]+side[1][0])/2;
+          a.part(entryWedge,x+1,-.015,y+offset,2.48,.052,1.24,curb,Math.PI/2);
+        }
+      }
       a.box(x+w/2,-.012,y+d/2,w+.8,.08,d+.8,pave);
       for(const [u,v] of front)if(v>u)a.box(x+(u+v)/2,.064,y+d+.4,v-u,.065,.12,curb);
       for(const [u,v] of side)if(v>u)a.box(x+w+.4,.064,y+(u+v)/2,.12,.065,v-u,curb);

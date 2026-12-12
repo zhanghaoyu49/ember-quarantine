@@ -1,3 +1,5 @@
+import {sidings} from './quay.js';
+import {realm,markings} from './publicRealm.js';
 import {paintApproaches} from './frontages.js';
 import {streetSection,paintStreetDetails} from './streetscape.js';
 import {channel,bridges,riverY,roads,places,districts,viaduct,cordon} from './geography.js';
@@ -21,7 +23,7 @@ function laneMarks(c){
    if(!len)continue;
    while(next+1.5<=distance+len){
     const t=(next-distance)/len,s=t+1.5/len,m=(t+s)/2,mx=x+(u-x)*m,my=y+(v-y)*m;
-    if(t>=0&&!roadSegments.some(q=>q.road!==road&&distanceToSegment(mx,my,q)<q.width/2+1.2)){
+    if(t>=0&&Math.abs(my-riverY(mx))>10.8&&!roadSegments.some(q=>q.road!==road&&distanceToSegment(mx,my,q)<q.width/2+1.2)){
      stroke(c,[[x+(u-x)*t,y+(v-y)*t],[x+(u-x)*s,y+(v-y)*s]],.115,'#a6a58b');
     }
     next+=4;
@@ -49,6 +51,7 @@ export function paintGround(c,detail=false,city){
    stroke(c,[[x,y+d*.75],[x+w*.45,y+d*.45],[x+w,y+d*.55]],1.4,'#868477');
   }
  }
+ realm(c,detail);
  if(detail&&city){
   // Actual parked cars define the orientation and footprint of their bays.
   c.strokeStyle='#979b8a';c.lineWidth=.09;
@@ -86,7 +89,7 @@ export function paintGround(c,detail=false,city){
  }
  for(const [width,p] of ordered)stroke(c,p,width+.13,'#91958a');
  for(const [width,p] of ordered)stroke(c,p,width,streetSection(width).surface);
- if(detail){laneMarks(c);paintStreetDetails(c,buildings);}
+ if(detail){laneMarks(c);paintStreetDetails(c,buildings);markings(c);}
  c.restore();
  const bank=offset=>channel.map(([x,y])=>[x,y+offset]);
  const strip=(a,b,color)=>{trace(c,[...bank(a),...bank(b).reverse()]);c.closePath();c.fillStyle=color;c.fill();};
@@ -112,7 +115,12 @@ export function paintGround(c,detail=false,city){
    for(const side of [-1,1]){const u=b.x+side*(b.width/2-.55);stroke(c,[[u,y-10],[u,y+10]],.18,'#b5a385');}
   }
  }
- if(!detail){stroke(c,viaduct,2,'#a49b78');c.fillStyle='#c39467';for(const r of cordon)c.fillRect(r.x,r.y,r.w,r.d);}
+ if(!detail){
+  for(const [from,to,z] of sidings){
+   stroke(c,[[from,z],[to,z]],1.8,'#3d4647');
+   stroke(c,[[from,z],[to,z]],.6,'#ac9e82');
+  }
+  stroke(c,viaduct,2,'#a49b78');c.fillStyle='#c39467';for(const r of cordon)c.fillRect(r.x,r.y,r.w,r.d);}
  c.restore();
 }
 export function districtBase(c,color){
