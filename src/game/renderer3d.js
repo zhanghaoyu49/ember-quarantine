@@ -1,5 +1,5 @@
 import {curbRuns} from '../world/frontages.js';
-import {materialQuality} from '../world/finishes.js';
+import {materialQuality,finish,pavement} from '../world/finishes.js';
 import {districtDecals} from '../world/districtDecals.js';
 import {detailDisplay} from '../world/detailAssets.js';
 import {playerSees} from './playerVision.js';
@@ -22,11 +22,11 @@ import {containerAsset} from '../raid/containerArt.js';
 import {tables} from '../raid/containers.js';
 
 import { buildBackdrop } from './cityBackdrop.js';
-import { streetSurface,towerBeam } from './checkpoint.js';
+import { towerBeam } from './checkpoint.js';
 import { wetStreet } from './wetStreet.js';
 import { PostProcess,presets } from './postProcess.js';
 import { SIZE,SPAWN,dist,rng } from './config.js';
-import { Batch,mat,texture,label } from './art.js';
+import { Batch,mat,label } from './art.js';
 import { makeActor,updateActor } from './actors3d.js';
 function ring(radius,color){const m=new THREE.Mesh(new THREE.RingGeometry(radius-.06,radius,64),new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,transparent:true,opacity:.85,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=.065;return m;}
 function glowTexture(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.16,'rgba(255,255,255,.5)');g.addColorStop(.5,'rgba(255,255,255,.1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);}
@@ -66,7 +66,7 @@ export class Renderer3D {
   resize(){const w=this.canvas.clientWidth||innerWidth,h=this.canvas.clientHeight||innerHeight;this.w=w;this.h=h;this.mobile=w<700||matchMedia('(pointer:coarse)').matches;this.autoTier??=this.mobile||this.softwareGPU?'low':'medium';
     this.quality=this.preference==='auto'?this.autoTier:this.preference;
     const tier=presets[this.quality];materialQuality(this.quality);
-    if(this.groundMaterial){const bump=this.quality==='low'?null:this.groundMaterial.roughnessMap;if(bump!==this.groundMaterial.bumpMap){this.groundMaterial.bumpMap=bump;this.groundMaterial.needsUpdate=true;}}
+    if(this.street)this.street.material=pavement(this.quality);
     document.documentElement.dataset.quality=this.quality;
     this.renderer.shadowMap.enabled=tier.shadow;
     this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,tier.ratio));
@@ -101,10 +101,10 @@ export class Renderer3D {
       return;
     }
     this.city=g.city;this.crates=new Map();this.actors=[];this.markers=[];this.lamps=[];this.exits=[];
-    const grain=texture(28);grain.colorSpace=THREE.NoColorSpace;grain.repeat.set(56,56);
-    const surface=streetSurface(g.city,grain);this.groundMaterial=surface.material;
-    this.groundMaterial.bumpMap=this.quality==='low'?null:grain;
-    const a=new Batch(),pave=mat(0x626f6e),curb=mat(0x78817c);
+    const surface=this.street=new THREE.Mesh(new THREE.PlaneGeometry(SIZE,SIZE),pavement(this.quality));
+    surface.rotation.x=-Math.PI/2;surface.position.set(SIZE/2,-.015,SIZE/2);
+    surface.receiveShadow=true;surface.renderOrder=3;
+    const a=new Batch(),pave=finish('concrete'),curb=finish('cement');
     for(const b of g.city.buildings){
       const {x,y,w,d}=b,{front,side}=curbRuns(b);
       a.box(x+w/2,-.012,y+d/2,w+.8,.08,d+.8,pave);

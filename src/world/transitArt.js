@@ -2,9 +2,9 @@ import {finish} from './finishes.js';
 import {lineEquipment} from './setpieces.js';
 import {Batch,mat,label} from '../game/art.js';
 import {stairs,track,platforms,inTransit} from './transit.js';
-const concrete=mat(0x677177),rail=mat(0x49565c,.45,.55),tile=mat(0x788382),light=mat(0xffc174,.5,.1,1.6);
+const concrete=mat(0x677177),light=mat(0xffc174,.5,.1,1.6);
 export function passageArt(){
- const a=new Batch();a.box(126,-.64,98,200,.34,200,finish('concrete'));
+ const a=new Batch(),rail=finish('rust'),tile=finish('floor');a.box(126,-.64,98,200,.34,200,finish('concrete'));
  // Service galleries sit outside the traversable tunnel, with alternating
  // retaining bays, cable trays and warm marker lights along the far wall.
  for(let z=38;z<=152;z+=3)for(let x=77;x<=181;x+=3){
@@ -28,12 +28,13 @@ export function passageArt(){
   }
  }
  for(const p of platforms){
-  a.box(p.x+p.w/2,-.04,p.y+p.d/2,p.w,.1,p.d,tile);
+  a.box(p.x+p.w/2,-.04,p.y+p.d/2,p.w,.1,p.d,finish('concrete'));
   for(let n=1;n<p.w;n+=3)a.box(p.x+n,.06,p.y+.4,.9,.04,.35,light);
  }
  lineEquipment(a);const group=a.finish();for(const s of stairs){const sign=label(s.name+' ↑','#c7dccd');sign.position.set(s.x,2.6,s.y);sign.scale.set(3.4,.64,1);group.add(sign);}return group;
 }
 export function stairArt(s){
+ const rail=finish('rust');
  const a=new Batch();for(let n=0;n<6;n++)a.box(0,.04,n*.35-1,2.3,.12+n*.055,.36,concrete);
  for(const x of [-1.38,1.38]){a.box(x,.1,0,.12,.88,2.6,rail);a.box(x,.99,0,.13,.09,2.8,light);}
  const g=a.finish();g.position.set(s.x,0,s.y);const l=label('地铁入口 ↓','#9fd2c5');l.position.set(0,2.1,0);l.scale.set(2.6,.55,1);g.add(l);return g;
