@@ -1,0 +1,42 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "seed": 806,
+  "renderer": "Chromium SwiftShader",
+  "metrics": null,
+  "errors": [],
+  "views": [
+    [
+      "approach",
+      203,
+      69,
+      -1.57
+    ],
+    [
+      "inside",
+      199,
+      54,
+      0.32
+    ],
+    [
+      "gate",
+      202,
+      61,
+      -1.57
+    ],
+    [
+      "east",
+      229,
+      55,
+      3.141592653589793
+    ],
+    [
+      "checkpoint",
+      26,
+      207,
+      -0.55
+    ]
+  ]
+}
