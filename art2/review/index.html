@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全城材质与光照 · 余烬封锁区</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10171a;color:#e9ece6;margin:0 auto;padding:clamp(14px,3vw,42px);max-width:1240px;font:16px/1.6 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(22px,4vw,36px);margin:2px 0;letter-spacing:.03em}
+small{font:600 14px/1.5 system-ui;letter-spacing:.12em;color:#e6ba77}
+a{color:#edc384;text-underline-offset:4px}
+header a{background:#efbf78;color:#16222a;font-weight:bold;text-decoration:none;padding:10px 18px}
+#devices{margin-top:14px}nav{justify-content:start;gap:6px;margin:10px 0 12px}
+button{cursor:pointer;background:#202e33;border:1px solid #3c4c52;color:#c7d3d4;min-height:44px;padding:6px 14px;font:inherit}
+button[aria-pressed=true]{color:#ffcf89;border-color:#ca9e62;background:#383229}
+figure{position:relative;margin:0 auto;background:#080f12;max-width:100%;--cut:45%}
+img{display:block;width:100%;height:auto}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+input{width:100%;height:100%;position:absolute;inset:0;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+figure:focus-within{outline:2px solid #e6ba77}
+i{position:absolute;height:100%;left:var(--cut);top:0;border-left:2px solid #efbf78;pointer-events:none}
+i::before{content:"‹  ›";position:absolute;top:49%;left:-20px;width:38px;line-height:36px;text-align:center;background:#111b21;border:1px solid #efbf78;border-radius:50%;font:24px/36px system-ui;color:#efbf78}
+footer{font-size:14px;color:#afc1c3;padding:14px 0}
+p{color:#adbec2;margin:5px 0}
+@media(max-width:640px){footer span{order:-1;text-align:center;width:100%}footer a{padding:10px 0}body,button{font-size:14px}button{padding:5px 10px}header a{padding:11px 13px}}
+</style>
+<header><div><small>余烬封锁区　/　美术升级 2.0</small><h1>全城材质与光照</h1></div>
+<a href="https://zhanghaoyu49.github.io/ember-quarantine/art2/">进入游戏</a></header>
+<div id="devices" role="group" aria-label="切换设备"><button>电脑</button> <button>手机</button></div>
+<nav aria-label="切换对照机位"></nav>
+<figure>
+<img id="fresh" alt="升级后"><img id="old" alt="升级前"><i></i>
+<input aria-label="原版画面所占百分比" type="range" min="0" max="100" value="45">
+</figure>
+<footer><a id="left">左侧 · 1.0 原图</a><span>左右拖动分界线比较同一机位</span><a id="right">右侧 · 2.0 原图</a></footer>
+<p id="detail"></p>
+<script>
+const sites=[
+ ['south','南岸检查站','观察斑马线的磨损、路肩碎石和检查通道的明暗层次。'],
+ ['market','商业街','对比转角的旧路面、人行道分缝与棚灯倒影。'],
+ ['homes','居民区','留意院落土色、屋面起伏和路口车辙。'],
+ ['medical','医疗区','检查瓷砖、走廊墙脚和病床底部的接触阴影。'],
+ ['metro','中央车站','对比广场大板、水泥缝和车行道的交接处。'],
+ ['platform','地下站台','观察轨道边线、维修区地坪与应急照明。'],
+ ['freight','北港 B03','对比保税仓屋面、装卸口和轨道旁的湿路。']
+];
+const extra=[['high','中央站桥','高画质附加机位，观察桥面与护栏投影。'],
+ ['portrait','仓内竖屏','竖屏附加机位，观察 B03 地坪与货物。']];
+const el=id=>document.getElementById(id),fig=document.querySelector('figure');
+const devices=Array.from(document.querySelectorAll('#devices button'));
+const nav=document.querySelector('nav');
+let device=Number(matchMedia('(max-width: 720px)').matches),site=0;
+document.querySelector('input').oninput=e=>fig.style.setProperty('--cut',e.target.value+'%');
+function show(){
+ const [key,label,detail]=site===7?extra[device]:sites[site];
+ const id=(device?'phone-':'pc-')+key;
+ devices.forEach((b,i)=>b.setAttribute('aria-pressed',i===device));
+ nav.lastElementChild.textContent=extra[device][1];
+ Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-pressed',site===i));
+ el('fresh').src=el('right').href='after/'+id+'.jpg';
+ el('old').src=el('left').href='before/'+id+'.jpg';
+ fig.style.width=key==='portrait'?'min(390px, 42vh)':'100%';
+ const size=device?(key==='portrait'?'390 × 844':'844 × 390')+' 触控模拟 · 性能档':'1280 × 800 · '+(key==='high'?'品质档':'均衡档');
+ el('detail').textContent=size+'　/　'+detail;
+}
+[...sites,extra[0]].forEach(([,label],i)=>{
+ const b=document.createElement('button');
+ b.textContent=label;
+ b.onclick=()=>{site=i;show()};
+ nav.append(b);
+});
+devices.forEach((b,i)=>b.onclick=()=>{device=i;show()});
+show();
+</script>
+</html>
