@@ -63,3 +63,9 @@ GLB 使用米和 Y 向上，模型原点设在安装点。模型文件自包含�
 | 共享贴图和物理参数 | `src/world/materials.json` → `art/bake-pbr.py` → `public/art/pbr/`。运行时用 `finish(key)` 取共享材质，画质切换用 `materialQuality` 和 `pavement` | `node --test tests/art2.test.mjs` |
 | 地块、路缘和湿痕 | `art/paving.js` 读取地图和共享材质，`node art/bake-paving.mjs` 重烘焙。积水几何由 `src/game/wetStreet.js` 读取同一排水口配置 | 道路或建筑移位须重烘焙并复跑占地和地图走查 |
 | 光、雾色和阴影 | `src/game/cityLighting.js` 的 `CityLighting.update` 与 `lampColour`，渲染器管理灯池和方向光，`src/world/fixtureShadows.js` 负责室内接触影。玩家视野另由原有系统处理 | [同机位流程和报告](docs/art2/REPORT.md)，截图脚本 `tests/art2.mjs` |
+
+## Art Upgrade 2.1
+
+- 地图控制点和转弯采样在 `src/world/geography.js`，步道、前场、绿带和路面标记在 `publicRealm.js`。两者供 `cartography.js` 与 `art/paving.js` 共用。静态入口坡面在 `entryWedge.js`。铁路和嵌板道口坐标在 `quay.js`。
+- `parcels.js` 生成分翼。修改有体积的物件时同步检查 `plan.js`、`game/city.js`、`fixtures.js` 和 `access.js`。改动道路、灯位或地块后执行 `node art/bake-paving.mjs` 更新两张城市贴图。
+- 运行 `node --test tests/art21.test.mjs` 检查道路净空及门洞，`node tests/art21-exits.mjs` 复测三个出口。增量对照与多种子复测见 [2.1 报告](docs/art21/REPORT.md)。

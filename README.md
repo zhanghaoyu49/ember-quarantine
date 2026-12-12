@@ -1,8 +1,8 @@
-# 余烬封锁区 · Ember Quarantine · Art Upgrade 2.0
+# 余烬封锁区 · Ember Quarantine · Art Upgrade 2.1
 
-[试玩 2.0](https://zhanghaoyu49.github.io/ember-quarantine/art2/) · [16 组同机位对比](https://zhanghaoyu49.github.io/ember-quarantine/art2/review/) · [美术规范](docs/art-direction.md) · [渲染与验收](docs/art2/REPORT.md) · [1.0 北港样板](docs/art-upgrade/REPORT.md)
+[试玩 2.1](https://zhanghaoyu49.github.io/ember-quarantine/art21/) · [全图和街区对比](https://zhanghaoyu49.github.io/ember-quarantine/art21/review/) · [路线与点位验收](docs/art21/REPORT.md) · [2.0 材质报告](docs/art2/REPORT.md) · [美术规范](docs/art-direction.md)
 
-从南岸检查站出发，沿街对比湿沥青与路肩，进入医院查看墙脚和地砖，前往北港可沿货运铁路找到 B03 保税仓。六区和地下站台使用共享材质，区域灯光随移动渐变。地图碰撞、方向性视野、敌人及存档规则保持不变。
+从南岸检查站出发，沿维修站前的车道往西北可短途撤离。向东穿过连续商铺和院落可抵达东堤。夜市地下通道通往中央车站和北港维修梯。北港仓库前的双轨与车辆作业区已分开。
 
 雨夜废城中的单人 PvE 搜打撤。沿南侧检查站出发，在同一张地图搜索物资、对付巡逻队，或挑战货运区的重装守卫。每局最多 20 分钟。带上至少一件物资，在绿色撤离点交互并停留三秒。成功撤离会将普通物品收入仓库，出售后才增加现金。阵亡或超时保留安全箱内的物品。
 

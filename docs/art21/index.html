@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>城市道路与街区 · 余烬封锁区</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10171a;color:#e9ece6;margin:0 auto;padding:clamp(14px,3vw,42px);max-width:1240px;font:16px/1.6 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(22px,4vw,36px);margin:2px 0;letter-spacing:.03em}
+small{font:600 14px/1.5 system-ui;letter-spacing:.12em;color:#e6ba77}
+a{color:#edc384;text-underline-offset:4px}
+header a{background:#efbf78;color:#16222a;font-weight:bold;text-decoration:none;padding:10px 18px}
+nav{justify-content:start;gap:6px;margin:10px 0 12px}
+button{cursor:pointer;background:#202e33;border:1px solid #3c4c52;color:#c7d3d4;min-height:44px;padding:6px 14px;font:inherit}
+button[aria-pressed=true]{color:#ffcf89;border-color:#ca9e62;background:#383229}
+figure{position:relative;margin:12px auto 0;background:#080f12;max-width:100%;--cut:45%}
+img{display:block;width:100%;height:auto}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+input{width:100%;height:100%;position:absolute;inset:0;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+figure:focus-within{outline:2px solid #e6ba77}
+i{position:absolute;height:100%;left:var(--cut);top:0;border-left:2px solid #efbf78;pointer-events:none}
+i::before{content:"‹  ›";position:absolute;top:49%;left:-20px;width:38px;line-height:36px;text-align:center;background:#111b21;border:1px solid #efbf78;border-radius:50%;font:24px/36px system-ui;color:#efbf78}
+footer{font-size:14px;color:#afc1c3;padding:14px 0}
+p{color:#adbec2;margin:5px 0}
+@media(max-width:640px){footer span{order:-1;text-align:center;width:100%}footer a{padding:10px 0}body,button{font-size:14px}button{padding:5px 10px}header a{padding:11px 13px}}
+</style>
+<header><div><small>余烬封锁区　/　美术升级 2.1</small><h1>城市道路与街区</h1></div>
+<a href="https://zhanghaoyu49.github.io/ember-quarantine/art21/">进入游戏</a></header>
+<nav aria-label="切换对照机位"></nav>
+<p id="detail" aria-live="polite"></p>
+<figure>
+<img id="fresh" alt="升级后"><img id="old" alt="升级前"><i></i>
+<input aria-label="原版画面所占百分比" type="range" min="0" max="100" value="45">
+</figure>
+<footer><a id="left">左侧 · 2.0 原图</a><span>左右拖动分界线比较同一机位</span><a id="right">右侧 · 2.1 原图</a></footer>
+
+<p>同一城市 · 种子 806 · 桌面 1280 × 800 均衡档 · 触屏模拟 844 × 390 性能档</p>
+<script>
+const views=[
+ ['city.png','全城','北向上。沿河对比三个桥头，再看北港平行双轨与南岸检查站的分车道。'],
+ ['pc-south.jpg','检查站','检查站车辆改从维修站门前通过。检疫区从南侧支路分流。'],
+ ['pc-market.jpg','商业街','骑楼临街面向北对齐，便利店与旅店之间增加连续横街。'],
+ ['pc-homes.jpg','居民区','桑树里南口接上车库北巷，院内铺装绕开座椅和花池。'],
+ ['pc-medical.jpg','医疗区','急诊门前增加两处停车标线，沿绿色边线可辨认单向落客道。'],
+ ['pc-metro.jpg','中央车站','接驳车道让出地下入口，站厅至地下梯口铺设连续导向带。'],
+ ['pc-freight.jpg','北港','原本沿双轨行驶的车辆改走南侧作业道，B03 与道口之间预留装卸空间。'],
+ ['pc-west.jpg','西湾石桥','南岸道路在桥头展开，横道指向河岸步行区。'],
+ ['pc-central.jpg','中央站桥','北引道接入站前路，南引道向西避开高架桥墩。'],
+ ['pc-port.jpg','旧港吊桥','桥南路口直接接入沿岸道路，向北可达港内作业道。'],
+ ['phone-medical.jpg','手机 · 急诊','横屏触控模拟，核对导向标记与行走区域。'],
+ ['phone-freight.jpg','手机 · 北港','横屏触控模拟，核对铁路和装卸区的通路。']
+];
+const get=id=>document.getElementById(id),figure=document.querySelector('figure');
+document.querySelector('input').oninput=e=>figure.style.setProperty('--cut',e.target.value+'%');
+for(const [file,label,detail] of views){
+ const button=document.createElement('button');
+ button.textContent=label;
+ button.onclick=()=>{
+  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b===button);
+  get('old').src=get('left').href='before/'+file;
+  get('fresh').src=get('right').href='after/'+file;
+  get('old').alt='2.0 '+label;
+  get('fresh').alt='2.1 '+label;
+  get('detail').textContent=detail;
+  figure.style.width=file==='city.png'?'min(100%, 72vh)':'100%';
+ };
+ document.querySelector('nav').append(button);
+}
+document.querySelector('nav button').click();
+</script>
+</html>

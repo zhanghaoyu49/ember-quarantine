@@ -1,0 +1,1115 @@
+{
+  "unchanged": [
+    "SPAWN",
+    "EXITS",
+    "stairs",
+    "track",
+    "bridges",
+    "channel",
+    "piers",
+    "searchPoints",
+    "encounters",
+    "handles"
+  ],
+  "roads": {
+    "before": {
+      "paths": 16,
+      "metres": 2503.4,
+      "blockedMetres": 14.5
+    },
+    "after": {
+      "paths": 41,
+      "metres": 3266,
+      "blockedMetres": 0
+    }
+  },
+  "layout": {
+    "cordon": {
+      "removed": [
+        {
+          "x": 41,
+          "y": 218,
+          "w": 0.6,
+          "d": 11
+        },
+        {
+          "x": 41,
+          "y": 202,
+          "w": 0.6,
+          "d": 10
+        },
+        {
+          "x": 47,
+          "y": 183,
+          "w": 11,
+          "d": 0.6
+        },
+        {
+          "x": 63,
+          "y": 183,
+          "w": 8,
+          "d": 0.6
+        }
+      ],
+      "added": [
+        {
+          "x": 41,
+          "y": 219,
+          "w": 0.6,
+          "d": 10
+        },
+        {
+          "x": 35,
+          "y": 196,
+          "w": 0.6,
+          "d": 4
+        },
+        {
+          "x": 54,
+          "y": 183,
+          "w": 4,
+          "d": 0.6
+        },
+        {
+          "x": 63,
+          "y": 183,
+          "w": 5,
+          "d": 0.6
+        }
+      ]
+    },
+    "buildings": {
+      "removed": [
+        {
+          "uid": "market-arcade",
+          "id": 11,
+          "region": "market",
+          "site": "market-arcade",
+          "x": 77,
+          "y": 209,
+          "w": 9.24,
+          "d": 6.82,
+          "h": 4,
+          "scale": "L",
+          "grade": "B",
+          "form": "terrace",
+          "style": "shop",
+          "interior": null,
+          "recess": 0,
+          "sign": "沿街骑楼",
+          "c": "#c27fa3",
+          "kind": 0
+        },
+        {
+          "uid": "market-arcade-1",
+          "id": 12,
+          "region": "market",
+          "site": "market-arcade",
+          "x": 86.24,
+          "y": 209.99,
+          "w": 9.520000000000001,
+          "d": 8.03,
+          "h": 3.28,
+          "scale": "L",
+          "grade": "B",
+          "form": "terrace",
+          "style": "shop",
+          "interior": null,
+          "recess": 0,
+          "sign": "沿街骑楼",
+          "c": "#c27fa3",
+          "kind": 0
+        },
+        {
+          "uid": "market-arcade-2",
+          "id": 13,
+          "region": "market",
+          "site": "market-arcade",
+          "x": 95.76,
+          "y": 211.09,
+          "w": 9.24,
+          "d": 8.91,
+          "h": 3.28,
+          "scale": "L",
+          "grade": "B",
+          "form": "terrace",
+          "style": "shop",
+          "interior": null,
+          "recess": 0,
+          "sign": "沿街骑楼",
+          "c": "#c27fa3",
+          "kind": 0
+        },
+        {
+          "uid": "homes-mulberry-3",
+          "id": 58,
+          "region": "homes",
+          "site": "homes-mulberry",
+          "x": 186.75,
+          "y": 168.48,
+          "w": 6.5,
+          "d": 5.52,
+          "h": 3.526,
+          "scale": "L",
+          "grade": "S",
+          "form": "court",
+          "style": "residential",
+          "interior": null,
+          "recess": 0,
+          "sign": "桑树里",
+          "c": "#c79d72",
+          "kind": 0
+        }
+      ],
+      "added": [
+        {
+          "uid": "market-arcade",
+          "id": 11,
+          "region": "market",
+          "site": "market-arcade",
+          "x": 77,
+          "y": 209,
+          "w": 9.24,
+          "d": 8.58,
+          "h": 4,
+          "scale": "L",
+          "grade": "B",
+          "form": "terrace",
+          "style": "shop",
+          "interior": null,
+          "recess": 0,
+          "sign": "沿街骑楼",
+          "c": "#c27fa3",
+          "kind": 0
+        },
+        {
+          "uid": "market-arcade-1",
+          "id": 12,
+          "region": "market",
+          "site": "market-arcade",
+          "x": 86.24,
+          "y": 209,
+          "w": 9.520000000000001,
+          "d": 9.24,
+          "h": 3.28,
+          "scale": "L",
+          "grade": "B",
+          "form": "terrace",
+          "style": "shop",
+          "interior": null,
+          "recess": 0,
+          "sign": "沿街骑楼",
+          "c": "#c27fa3",
+          "kind": 0
+        },
+        {
+          "uid": "market-arcade-2",
+          "id": 13,
+          "region": "market",
+          "site": "market-arcade",
+          "x": 95.76,
+          "y": 209,
+          "w": 9.24,
+          "d": 11,
+          "h": 3.28,
+          "scale": "L",
+          "grade": "B",
+          "form": "terrace",
+          "style": "shop",
+          "interior": null,
+          "recess": 0,
+          "sign": "沿街骑楼",
+          "c": "#c27fa3",
+          "kind": 0
+        },
+        {
+          "uid": "homes-mulberry-3",
+          "id": 58,
+          "region": "homes",
+          "site": "homes-mulberry",
+          "x": 186.75,
+          "y": 168.48,
+          "w": 5,
+          "d": 5.52,
+          "h": 3.526,
+          "scale": "L",
+          "grade": "S",
+          "form": "court",
+          "style": "residential",
+          "interior": null,
+          "recess": 0,
+          "sign": "桑树里",
+          "c": "#c79d72",
+          "kind": 0
+        }
+      ]
+    },
+    "props": {
+      "removed": [
+        {
+          "x": 36.8,
+          "y": 210.5,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 63.87612046748871,
+          "y": 173.1173165676349,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 6.738060233744357,
+          "y": 201.89134171618252,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 105.8,
+          "y": 221.5,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 154.95224093497743,
+          "y": 179.73463313526983,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 111.24644660940672,
+          "y": 196.85355339059328,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 143.33806023374436,
+          "y": 242.69134171618254,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 138.8,
+          "y": 35,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 156.8,
+          "y": 84.5,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 104.8,
+          "y": 83.5,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 65.8,
+          "y": 70.5,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 45.8,
+          "y": 94.5,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 65.02836140246613,
+          "y": 100.35194970290473,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 18.8,
+          "y": 105.5,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 206.8,
+          "y": 175.5,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 244.33806023374436,
+          "y": 202.69134171618254,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 170.44644660940673,
+          "y": 230.14644660940672,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 235.1910362600903,
+          "y": 61.438532541079276,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 247.8,
+          "y": 88.5,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 4.792893218813452,
+          "y": 239.70710678118655,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 31,
+          "y": 213,
+          "kind": "sandbags",
+          "rot": 0
+        },
+        {
+          "x": 46,
+          "y": 194,
+          "kind": "sandbags",
+          "rot": 0
+        },
+        {
+          "x": 38.5,
+          "y": 221.5,
+          "kind": "truck",
+          "rot": 0
+        },
+        {
+          "x": 17,
+          "y": 222,
+          "kind": "barrier",
+          "rot": 0
+        },
+        {
+          "x": 97,
+          "y": 83,
+          "kind": "bus",
+          "rot": 0
+        }
+      ],
+      "added": [
+        {
+          "x": 37.09289321881345,
+          "y": 211.20710678118655,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 63.739339828220174,
+          "y": 172.43933982822017,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 6.492893218813453,
+          "y": 202.40710678118654,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 105.09289321881344,
+          "y": 222.20710678118655,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 156.60865828381748,
+          "y": 180.96193976625565,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 111.6,
+          "y": 196.5,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 143.8,
+          "y": 242.5,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 137.73933982822018,
+          "y": 32.43933982822018,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 156.8,
+          "y": 78.5,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 104.60865828381745,
+          "y": 83.96193976625564,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 65.8,
+          "y": 68.5,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 44.87612046748871,
+          "y": 94.88268343236508,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 67.44644660940672,
+          "y": 101.14644660940672,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 17.41418070123307,
+          "y": 104.92597485145237,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 206.33806023374436,
+          "y": 175.30865828381746,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 244.60865828381748,
+          "y": 202.96193976625565,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 168.95224093497743,
+          "y": 229.73463313526983,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 227.8,
+          "y": 64.5,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 248.3,
+          "y": 88.5,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 4.11418070123307,
+          "y": 239.57402514854763,
+          "kind": "lamp",
+          "rot": 0
+        },
+        {
+          "x": 31,
+          "y": 212.5,
+          "kind": "sandbags",
+          "rot": 0
+        },
+        {
+          "x": 51.5,
+          "y": 194,
+          "kind": "sandbags",
+          "rot": 0
+        },
+        {
+          "x": 38,
+          "y": 224,
+          "kind": "truck",
+          "rot": 0
+        },
+        {
+          "x": 16,
+          "y": 222.2,
+          "kind": "barrier",
+          "rot": 0
+        },
+        {
+          "x": 97.3,
+          "y": 82,
+          "kind": "bus",
+          "rot": 0
+        }
+      ]
+    }
+  },
+  "placements": [
+    {
+      "seed": 11,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        29.7586,
+        212.1303
+      ],
+      "to": [
+        29.3755,
+        212.7597
+      ]
+    },
+    {
+      "seed": 13,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        31.184,
+        212.0955
+      ],
+      "to": [
+        30.934,
+        211.6625
+      ]
+    },
+    {
+      "seed": 17,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.0689,
+        211.767
+      ],
+      "to": [
+        29.586,
+        211.6376
+      ]
+    },
+    {
+      "seed": 28,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.3195,
+        212.1137
+      ],
+      "to": [
+        31.0114,
+        213.3297
+      ]
+    },
+    {
+      "seed": 31,
+      "group": "enemies",
+      "id": "metro-patrol-0",
+      "from": [
+        95.3593,
+        83.4453
+      ],
+      "to": [
+        95.4887,
+        82.9623
+      ]
+    },
+    {
+      "seed": 32,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        29.6375,
+        212.0353
+      ],
+      "to": [
+        29.3875,
+        212.4683
+      ]
+    },
+    {
+      "seed": 34,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.5799,
+        211.871
+      ],
+      "to": [
+        30.1469,
+        211.621
+      ]
+    },
+    {
+      "seed": 45,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.91,
+        212.1142
+      ],
+      "to": [
+        31.7635,
+        213.3337
+      ]
+    },
+    {
+      "seed": 49,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.1485,
+        212.1392
+      ],
+      "to": [
+        30.0191,
+        211.6563
+      ]
+    },
+    {
+      "seed": 51,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        31.0909,
+        211.975
+      ],
+      "to": [
+        30.7374,
+        211.6215
+      ]
+    },
+    {
+      "seed": 66,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.1765,
+        212.1138
+      ],
+      "to": [
+        29.9524,
+        211.5361
+      ]
+    },
+    {
+      "seed": 70,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        29.5444,
+        211.9148
+      ],
+      "to": [
+        29.415,
+        212.3977
+      ]
+    },
+    {
+      "seed": 72,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.4869,
+        211.7505
+      ],
+      "to": [
+        30.0039,
+        211.6211
+      ]
+    },
+    {
+      "seed": 83,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.7375,
+        212.0972
+      ],
+      "to": [
+        31.1705,
+        213.3472
+      ]
+    },
+    {
+      "seed": 87,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.0554,
+        212.0188
+      ],
+      "to": [
+        29.7019,
+        211.6652
+      ]
+    },
+    {
+      "seed": 89,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.9979,
+        211.8545
+      ],
+      "to": [
+        30.5649,
+        211.6045
+      ]
+    },
+    {
+      "seed": 104,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.5664,
+        212.1227
+      ],
+      "to": [
+        30.437,
+        211.6398
+      ]
+    },
+    {
+      "seed": 119,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        29.7019,
+        212.141
+      ],
+      "to": [
+        30.3938,
+        213.3569
+      ]
+    },
+    {
+      "seed": 121,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.5945,
+        212.0973
+      ],
+      "to": [
+        30.3703,
+        211.5196
+      ]
+    },
+    {
+      "seed": 125,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        29.9624,
+        211.8983
+      ],
+      "to": [
+        29.4794,
+        212.0277
+      ]
+    },
+    {
+      "seed": 127,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.9048,
+        211.734
+      ],
+      "to": [
+        30.4219,
+        211.6046
+      ]
+    },
+    {
+      "seed": 136,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.2924,
+        212.1414
+      ],
+      "to": [
+        31.1459,
+        213.361
+      ]
+    },
+    {
+      "seed": 140,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        29.5309,
+        212.1665
+      ],
+      "to": [
+        29.4015,
+        212.6495
+      ]
+    },
+    {
+      "seed": 142,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.4734,
+        212.0023
+      ],
+      "to": [
+        30.1198,
+        211.6487
+      ]
+    },
+    {
+      "seed": 144,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        31.4158,
+        211.838
+      ],
+      "to": [
+        30.9828,
+        211.588
+      ]
+    },
+    {
+      "seed": 157,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        29.5589,
+        212.1411
+      ],
+      "to": [
+        29.3348,
+        212.9776
+      ]
+    },
+    {
+      "seed": 159,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.9844,
+        212.1062
+      ],
+      "to": [
+        30.7344,
+        211.6732
+      ]
+    },
+    {
+      "seed": 163,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        29.8693,
+        211.7778
+      ],
+      "to": [
+        29.4363,
+        212.0278
+      ]
+    },
+    {
+      "seed": 174,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.1199,
+        212.1245
+      ],
+      "to": [
+        30.8117,
+        213.3404
+      ]
+    },
+    {
+      "seed": 176,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        31.0124,
+        212.0808
+      ],
+      "to": [
+        30.7882,
+        211.5031
+      ]
+    },
+    {
+      "seed": 180,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.3803,
+        211.8818
+      ],
+      "to": [
+        29.9473,
+        211.6318
+      ]
+    },
+    {
+      "seed": 182,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        31.3228,
+        211.7175
+      ],
+      "to": [
+        30.8398,
+        211.5881
+      ]
+    },
+    {
+      "seed": 191,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.7103,
+        212.1249
+      ],
+      "to": [
+        31.5639,
+        213.3445
+      ]
+    },
+    {
+      "seed": 195,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        29.9488,
+        212.15
+      ],
+      "to": [
+        29.4659,
+        212.2794
+      ]
+    },
+    {
+      "seed": 197,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.8913,
+        211.9857
+      ],
+      "to": [
+        30.5377,
+        211.6322
+      ]
+    },
+    {
+      "seed": 212,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        29.9769,
+        212.1246
+      ],
+      "to": [
+        29.4939,
+        212.5128
+      ]
+    },
+    {
+      "seed": 214,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        31.4023,
+        212.0897
+      ],
+      "to": [
+        31.1523,
+        211.6567
+      ]
+    },
+    {
+      "seed": 218,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.2872,
+        211.7613
+      ],
+      "to": [
+        29.8043,
+        211.6319
+      ]
+    },
+    {
+      "seed": 224,
+      "group": "enemies",
+      "id": "metro-patrol-0",
+      "from": [
+        95.3536,
+        83.1896
+      ],
+      "to": [
+        95.483,
+        82.7066
+      ]
+    },
+    {
+      "seed": 229,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.5378,
+        212.108
+      ],
+      "to": [
+        30.9708,
+        213.358
+      ]
+    },
+    {
+      "seed": 233,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        29.8558,
+        212.0295
+      ],
+      "to": [
+        29.4228,
+        212.2795
+      ]
+    },
+    {
+      "seed": 235,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        30.7982,
+        211.8653
+      ],
+      "to": [
+        30.3652,
+        211.6153
+      ]
+    },
+    {
+      "seed": 246,
+      "group": "enemies",
+      "id": "south-patrol-0",
+      "from": [
+        31.1283,
+        212.1084
+      ],
+      "to": [
+        31.9818,
+        213.328
+      ]
+    }
+  ]
+}

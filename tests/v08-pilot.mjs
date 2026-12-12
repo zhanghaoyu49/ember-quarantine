@@ -50,7 +50,7 @@ export function* playRoute(g,index,perTick=false,observer=null,fitFromBody=false
   if(perTick)yield;
   if(g.mode==='lose'||g.elapsed>1199)throw Error('Route failed '+JSON.stringify({index,last:log.stops.at(-1),x:p.x,y:p.y,hp:p.hp,ammo:p.ammo,reserve:p.reserve}));
  }
- const itinerary=[...stops[index]];
+ const itinerary=[...(Array.isArray(index)?index:stops[index])];
  for(const id of itinerary){
   log.stops.push(id);
   let box=g.city.boxes.find(b=>b.id===id),place=box;
