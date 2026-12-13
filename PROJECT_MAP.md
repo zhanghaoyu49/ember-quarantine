@@ -1,5 +1,11 @@
 # 余烬封锁区工程导航
 
+## Art Upgrade 2.3
+
+- 静态环境从 `art/paving.js` 经 `art/bake-paving.mjs` 烘焙两张城市纹理。地砖与维修线地坪见 `art/transit-textures.py`。不要为改灯色重烘全城。
+- `src/game/cityLighting.js` 控制全局过渡，`practicalLights.js` 提供灯具清单和固定光源池，`wetStreet.js` 消费地表灯位，`src/world/fixtureShadows.js` 使用设施碰撞轮廓。最终输出在 `postProcess.js` 和 `visionPass.js`。逻辑可见性仍在 `playerVision.js`。
+- 先运行 `node --test tests/lighting23.test.mjs`，再按 [报告](docs/art23/REPORT.md) 跑受影响机位与配对。
+
 入口为 `index.html` 和 `src/game/main.js`。Vite 使用相对路径，正式版挂在仓库子目录。局外先读 `src/ui/shelter.js`，局内先读 `src/game/engine.js`。本轮证据见 [V1.0D 报告](docs/v10d/REPORT.md)。
 
 | 修改范围 | 入口与依赖 | 最小验证 |

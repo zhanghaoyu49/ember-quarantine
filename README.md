@@ -1,4 +1,10 @@
-# 余烬封锁区 · Ember Quarantine · Art Upgrade 2.2-D R2
+# 余烬封锁区 · Ember Quarantine · Art Upgrade 2.3
+
+[全城光影试玩](https://zhanghaoyu49.github.io/ember-quarantine/art23/) · [105 组滑动对比](https://zhanghaoyu49.github.io/ember-quarantine/art23/review/) · [Art Upgrade 2.3 实测报告](docs/art23/REPORT.md)
+
+全城统一天光和接触阴影，灯具按所在建筑和楼层照亮附近物件。视野外降低对比度，墙后敌人继续隐藏。评审版与原站同源，浏览器本地存档共享。
+
+## 既有北港评审
 
 [北港 R2 独立试玩](https://zhanghaoyu49.github.io/ember-quarantine/art22dr2/) · [45 组画面与布局对比](https://zhanghaoyu49.github.io/ember-quarantine/art22dr2/review/) · [资产规范](docs/art22dr2/ASSETS.md) · [测试和性能](docs/art22dr2/REPORT.md)
 

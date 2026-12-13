@@ -1,0 +1,14 @@
+{
+  "url": "https://zhanghaoyu49.github.io/ember-quarantine/art23/",
+  "source": "f7e85ec27243498276babf26f961c54a147aa350",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "initial": 30,
+  "camera": "PerspectiveCamera",
+  "renderer": "webgl",
+  "mode": "playing",
+  "ammo": 29,
+  "errors": []
+}
