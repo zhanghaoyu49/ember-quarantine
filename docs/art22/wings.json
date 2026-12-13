@@ -1,0 +1,512 @@
+[
+  {
+    "uid": "south-sentry",
+    "sign": "南岸岗哨",
+    "origin": [
+      14,
+      0,
+      236
+    ],
+    "w": 4,
+    "d": 4,
+    "h": 2.3,
+    "style": "barracks",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "south-triage",
+    "sign": "检疫帐篷",
+    "origin": [
+      24,
+      0,
+      234
+    ],
+    "w": 13,
+    "d": 7,
+    "h": 2.6,
+    "style": "tent",
+    "recess": 4,
+    "interior": null
+  },
+  {
+    "uid": "south-decon",
+    "sign": "消杀棚",
+    "origin": [
+      44,
+      0,
+      227
+    ],
+    "w": 11,
+    "d": 7,
+    "h": 2.8,
+    "style": "tent",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "south-repair",
+    "sign": "车辆维修站",
+    "origin": [
+      20,
+      0,
+      200
+    ],
+    "w": 17,
+    "d": 9,
+    "h": 4,
+    "style": "warehouse",
+    "recess": 6,
+    "interior": null
+  },
+  {
+    "uid": "south-mess",
+    "sign": "野战炊事班",
+    "origin": [
+      15,
+      0,
+      185
+    ],
+    "w": 12,
+    "d": 7,
+    "h": 2.6,
+    "style": "tent",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "south-radio",
+    "sign": "电台",
+    "origin": [
+      50,
+      0,
+      204
+    ],
+    "w": 5,
+    "d": 5,
+    "h": 3,
+    "style": "barracks",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "south-camp-east",
+    "sign": "东侧营地",
+    "origin": [
+      46,
+      0,
+      157
+    ],
+    "w": 8.280000000000001,
+    "d": 10.5,
+    "h": 2.8,
+    "style": "tent",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "south-camp-east-1",
+    "sign": "东侧营地",
+    "origin": [
+      54.46,
+      0,
+      161.2
+    ],
+    "w": 9.540000000000001,
+    "d": 10.799999999999999,
+    "h": 2.296,
+    "style": "tent",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "south-aid",
+    "sign": "急救营房",
+    "origin": [
+      16,
+      0,
+      166
+    ],
+    "w": 11,
+    "d": 8,
+    "h": 3,
+    "style": "barracks",
+    "recess": 5,
+    "interior": null
+  },
+  {
+    "uid": "south-check-in",
+    "sign": "封控登记所",
+    "origin": [
+      3,
+      0,
+      196
+    ],
+    "w": 3.4,
+    "d": 4.2,
+    "h": 2.2,
+    "style": "barracks",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "south-depot",
+    "sign": "军需库",
+    "origin": [
+      43,
+      0,
+      243
+    ],
+    "w": 18,
+    "d": 6,
+    "h": 3.3,
+    "style": "warehouse",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-arcade",
+    "sign": "沿街骑楼",
+    "origin": [
+      77,
+      0,
+      209
+    ],
+    "w": 9.24,
+    "d": 8.58,
+    "h": 4,
+    "style": "shop",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-arcade-1",
+    "sign": "沿街骑楼",
+    "origin": [
+      86.24,
+      0,
+      209
+    ],
+    "w": 9.520000000000001,
+    "d": 9.24,
+    "h": 3.28,
+    "style": "shop",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-arcade-2",
+    "sign": "沿街骑楼",
+    "origin": [
+      95.76,
+      0,
+      209
+    ],
+    "w": 9.24,
+    "d": 11,
+    "h": 3.28,
+    "style": "shop",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-inn",
+    "sign": "夜航旅店",
+    "origin": [
+      110,
+      0,
+      203
+    ],
+    "w": 22,
+    "d": 6.84,
+    "h": 9,
+    "style": "hotel",
+    "recess": 0,
+    "interior": "lobby"
+  },
+  {
+    "uid": "market-inn-1",
+    "sign": "夜航旅店",
+    "origin": [
+      110,
+      0,
+      209.84
+    ],
+    "w": 7.48,
+    "d": 11.16,
+    "h": 7.38,
+    "style": "hotel",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-silk",
+    "sign": "绸布行",
+    "origin": [
+      74,
+      0,
+      178
+    ],
+    "w": 11.040000000000001,
+    "d": 10.5,
+    "h": 4,
+    "style": "shop",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-silk-1",
+    "sign": "绸布行",
+    "origin": [
+      85.28,
+      0,
+      182.2
+    ],
+    "w": 12.72,
+    "d": 10.799999999999999,
+    "h": 3.28,
+    "style": "shop",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-tea",
+    "sign": "茶市",
+    "origin": [
+      115,
+      0,
+      153
+    ],
+    "w": 8.25,
+    "d": 6.2,
+    "h": 3.4,
+    "style": "market",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-tea-1",
+    "sign": "茶市",
+    "origin": [
+      123.25,
+      0,
+      153.9
+    ],
+    "w": 8.5,
+    "d": 7.3,
+    "h": 2.788,
+    "style": "market",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-tea-2",
+    "sign": "茶市",
+    "origin": [
+      131.75,
+      0,
+      154.9
+    ],
+    "w": 8.25,
+    "d": 8.100000000000001,
+    "h": 2.788,
+    "style": "market",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-cinema",
+    "sign": "旧城戏院",
+    "origin": [
+      133,
+      0,
+      165
+    ],
+    "w": 23,
+    "d": 14,
+    "h": 6,
+    "style": "market",
+    "recess": 6.5,
+    "interior": null
+  },
+  {
+    "uid": "market-grocer",
+    "sign": "春禾便利店",
+    "origin": [
+      98.8,
+      0,
+      185
+    ],
+    "w": 12,
+    "d": 10,
+    "h": 3.6,
+    "style": "shop",
+    "recess": 6.5,
+    "interior": null
+  },
+  {
+    "uid": "market-hotel",
+    "sign": "河景饭店",
+    "origin": [
+      150,
+      0,
+      147
+    ],
+    "w": 15,
+    "d": 6.08,
+    "h": 10,
+    "style": "hotel",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-hotel-1",
+    "sign": "河景饭店",
+    "origin": [
+      150,
+      0,
+      153.08
+    ],
+    "w": 5.1000000000000005,
+    "d": 9.92,
+    "h": 8.2,
+    "style": "hotel",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-repair-row",
+    "sign": "修配街",
+    "origin": [
+      113,
+      0,
+      231
+    ],
+    "w": 9.9,
+    "d": 6.2,
+    "h": 4,
+    "style": "shop",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-repair-row-1",
+    "sign": "修配街",
+    "origin": [
+      122.9,
+      0,
+      231.9
+    ],
+    "w": 10.200000000000001,
+    "d": 7.3,
+    "h": 3.28,
+    "style": "shop",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-repair-row-2",
+    "sign": "修配街",
+    "origin": [
+      133.1,
+      0,
+      232.9
+    ],
+    "w": 9.9,
+    "d": 8.100000000000001,
+    "h": 3.28,
+    "style": "shop",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-night-market",
+    "sign": "七街夜市",
+    "origin": [
+      76,
+      0,
+      233
+    ],
+    "w": 20,
+    "d": 3.5999999999999996,
+    "h": 3.6,
+    "style": "market",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-night-market-1",
+    "sign": "七街夜市",
+    "origin": [
+      76,
+      0,
+      236.6
+    ],
+    "w": 4.6000000000000005,
+    "d": 8.399999999999999,
+    "h": 2.952,
+    "style": "market",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-night-market-2",
+    "sign": "七街夜市",
+    "origin": [
+      91.4,
+      0,
+      236.6
+    ],
+    "w": 4.6000000000000005,
+    "d": 8.399999999999999,
+    "h": 2.952,
+    "style": "market",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-cafe",
+    "sign": "渡口咖啡",
+    "origin": [
+      141,
+      0,
+      187
+    ],
+    "w": 10,
+    "d": 8,
+    "h": 4,
+    "style": "shop",
+    "recess": 5,
+    "interior": null
+  },
+  {
+    "uid": "market-bookshop",
+    "sign": "旧书局",
+    "origin": [
+      76,
+      0,
+      144
+    ],
+    "w": 9,
+    "d": 7,
+    "h": 4,
+    "style": "shop",
+    "recess": 0,
+    "interior": null
+  },
+  {
+    "uid": "market-kitchen",
+    "sign": "食坊",
+    "origin": [
+      124,
+      0,
+      188
+    ],
+    "w": 8,
+    "d": 6,
+    "h": 3,
+    "style": "shop",
+    "recess": 0,
+    "interior": null
+  }
+]

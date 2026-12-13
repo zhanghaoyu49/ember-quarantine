@@ -15,13 +15,14 @@ try{
 
   await page.click('#start');await page.waitForFunction(()=>raidQA.render?.player&&gameSnapshot().renderer==='webgl');
   const device=phone?'phone':'pc';
-  const views=[['entry',8,243,-1.48],['tent',30,244,-1.57],['inside',30,239,-2.3],
+  const views=process.env.EXTERIORS?[['flyloft',135,182,-2.45],['balcony',128,213,-.36]]:[['entry',8,243,-1.48],['tent',30,244,-1.57],['inside',30,239,-2.3],
    ['depot',27,213,-1.57],['arcade',91,222,-1.55],['shops',106,198,-1.38],
    ['aisle',104,193,-2.5],['market',104,175,-.65],['cinema',145,182,-1.6],['hotel',122,212,-1.8]];
   const report={viewport,renderer:'Chromium SwiftShader',seed:806,views,frames:{}};
   await page.evaluate(()=>{const g=raidQA.game;g.start(806);g.mode='paused';});
   for(const [id,x,y,angle] of views){
-   if(phone&&!selected&&!['entry','tent','inside','arcade','shops','aisle','market'].includes(id))continue;
+   if(process.env.BENCH&&!['entry','shops'].includes(id))continue;
+   if(phone&&!process.env.EXTERIORS&&!selected&&!['entry','tent','inside','arcade','shops','aisle','market'].includes(id))continue;
    if(selected&&!selected.includes(id))continue;
    await page.evaluate(({id,x,y,angle})=>{
     const {game:g,render:r}=raidQA;
@@ -60,7 +61,7 @@ try{
    }
   }
   // Staged visibility check after the timing samples, independent of patrol RNG.
-  if(!selected){
+  if(!selected&&!process.env.BASELINE&&!process.env.BENCH&&!process.env.EXTERIORS){
    report.cutaway=await page.evaluate(async()=>{
     const {game:g,render:r}=raidQA;
     const e=g.enemies.find(o=>o.type==='scout'&&o.layer!=='platform');

@@ -4,6 +4,7 @@
 
 | 修改范围 | 入口与依赖 | 最小验证 |
 | --- | --- | --- |
+| 南岸和霓虹街市 | `cityScenery.js` 按分区装配 `frontageKit.js`，共用件在 `frontageParts.js`。门洞读取 `access.js`，柜台读取 `fixtures.js`，设备挂接见 `detailAssets.js`。可见敌人切顶由 `renderer3d.js` 处理。 | `tests/frontages.test.mjs`、`tests/art22.mjs`，[资产及挂点](docs/art22/ASSETS.md) |
 | 镜头、摇杆、瞄准 | `cameraController.js` 管理镜头、地面射线、遮挡。输入由 `input.js` 采集，`viewBasis.js` 定义相机和引擎共用的地面基向量。三者位于 `src/game/`。 | `node --test tests/camera.test.mjs`，浏览器复测鼠标和双拇指 |
 | 战局时钟、枪械、医疗 | `game/main.js → frameClock.js → engine.js`。射线首次接触在 `shotContact.js`，武器属性由 `raid/fieldEquipment.js` 刷新，治疗在 `game/treatment.js` 完成时扣物。 | `tests/runtime.test.mjs`、`tests/field-equipment.test.mjs` |
 | AI、视野、声音 | `game/enemyCombat.js` 处理追击、搜索与返回，`engagement.js` 处理 Boss，`perception.js` 统一自动瞄准、地图和人物显隐，`audio/events.js` 计算声音距离与遮挡，`audio/manager.js` 管理音频总线、声部与缓存。 | `tests/perception.test.mjs`、固定病房转角的 `tests/v10c-sight.mjs` |

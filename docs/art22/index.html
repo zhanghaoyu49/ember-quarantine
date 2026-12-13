@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>南岸检疫线与霓虹街市 · 余烬封锁区</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10171a;color:#e9ece6;margin:0 auto;padding:clamp(14px,3vw,42px);max-width:1240px;font:16px/1.6 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(22px,4vw,36px);margin:2px 0;letter-spacing:.03em}
+small{font:600 14px/1.5 system-ui;letter-spacing:.12em;color:#e6ba77}
+a{color:#edc384;text-underline-offset:4px}
+header a{background:#efbf78;color:#16222a;font-weight:bold;text-decoration:none;padding:10px 18px}
+nav{justify-content:start;gap:6px;margin:10px 0 12px}
+button{cursor:pointer;background:#202e33;border:1px solid #3c4c52;color:#c7d3d4;min-height:44px;padding:6px 14px;font:inherit}
+button[aria-pressed=true]{color:#ffcf89;border-color:#ca9e62;background:#383229}
+figure{position:relative;margin:12px auto 0;background:#080f12;max-width:100%;--cut:45%}
+img{display:block;width:100%;height:auto}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+input{width:100%;height:100%;position:absolute;inset:0;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+figure:focus-within{outline:2px solid #e6ba77}
+i{position:absolute;height:100%;left:var(--cut);top:0;border-left:2px solid #efbf78;pointer-events:none}
+i::before{content:"‹  ›";position:absolute;top:49%;left:-20px;width:38px;line-height:36px;text-align:center;background:#111b21;border:1px solid #efbf78;border-radius:50%;font:24px/36px system-ui;color:#efbf78}
+footer{font-size:14px;color:#afc1c3;padding:14px 0}
+p{color:#adbec2;margin:5px 0}
+@media(max-width:640px){footer span{order:-1;text-align:center;width:100%}footer a{padding:10px 0}body,button{font-size:14px}button{padding:5px 10px}header a{padding:11px 13px}}
+</style>
+<header><div><small>余烬封锁区　/　美术升级 2.2</small><h1>南岸检疫线与霓虹街市</h1></div>
+<a href="https://zhanghaoyu49.github.io/ember-quarantine/art22/">进入游戏</a></header>
+<nav aria-label="切换对照机位"></nav>
+<p id="detail" aria-live="polite"></p>
+<figure>
+<img id="fresh" alt="升级后"><img id="old" alt="升级前"><i></i>
+<input aria-label="原版画面所占百分比" type="range" min="0" max="100" value="45">
+</figure>
+<footer><a id="left">左侧 · 2.1 原图</a><span>左右拖动分界线比较同一机位</span><a id="right">右侧 · 2.2 原图</a></footer><p>沿街外观　<a href="after/phone-flyloft.jpg">戏院屋顶</a>　<a href="after/phone-balcony.jpg">旅店阳台</a></p>
+<p>门口显隐专项　<a href="after/pc-contact.jpg">桌面视角</a>　<a href="after/phone-contact.jpg">横屏视角</a>　使用固定敌人站位验证切顶。</p>
+
+<p>同一城市 · 种子 806 · 桌面 1280 × 800 均衡档 · 触屏模拟 844 × 390 性能档</p>
+<script>
+const views=[
+ [
+  "pc-entry.jpg",
+  "南岸入口",
+  "从出生点看检疫门架、车道停止线、岗亭和外侧勤务道路。"
+ ],
+ [
+  "pc-tent.jpg",
+  "检疫棚",
+  "从门外看张拉棚顶、医疗标记、分流通道和等候位置。"
+ ],
+ [
+  "pc-inside.jpg",
+  "棚内",
+  "进入后移除棚顶，保留两侧帆布壁、冷藏箱、医疗柜与地面导向线。"
+ ],
+ [
+  "pc-depot.jpg",
+  "维修站",
+  "锯齿形采光顶跨越维修工位，入口沿用原有净宽。"
+ ],
+ [
+  "pc-arcade.jpg",
+  "沿街骑楼",
+  "三间连续店铺以檐口、屋脊和雨棚颜色区分。"
+ ],
+ [
+  "pc-shops.jpg",
+  "春禾便利",
+  "屋顶水箱与风机标示街角，临街入口保留与侧巷连通的通道。"
+ ],
+ [
+  "pc-aisle.jpg",
+  "便利店内",
+  "站在隔墙左侧观察柜台、货架和侧门。"
+ ],
+ [
+  "pc-market.jpg",
+  "街市摊群",
+  "茶摊使用布顶，报摊使用金属顶。摊位线避开中间通路。"
+ ],
+ [
+  "pc-cinema.jpg",
+  "旧城戏院",
+  "门内巡逻员进入视野，切顶后可以看到墙内侧的旧灯箱与检票柜。"
+ ],
+ [
+  "pc-hotel.jpg",
+  "夜航旅店",
+  "门内存在视野可见的巡逻员时自动切除上层。"
+ ],
+ [
+  "phone-entry.jpg",
+  "手机 · 南岸入口",
+  "从出生点看检疫门架、车道停止线、岗亭和外侧勤务道路。"
+ ],
+ [
+  "phone-tent.jpg",
+  "手机 · 检疫棚",
+  "从门外看张拉棚顶、医疗标记、分流通道和等候位置。"
+ ],
+ [
+  "phone-inside.jpg",
+  "手机 · 棚内",
+  "进入后移除棚顶，保留两侧帆布壁、冷藏箱、医疗柜与地面导向线。"
+ ],
+ [
+  "phone-arcade.jpg",
+  "手机 · 沿街骑楼",
+  "三间连续店铺以檐口、屋脊和雨棚颜色区分。"
+ ],
+ [
+  "phone-shops.jpg",
+  "手机 · 春禾便利",
+  "屋顶水箱与风机标示街角，临街入口保留与侧巷连通的通道。"
+ ],
+ [
+  "phone-aisle.jpg",
+  "手机 · 便利店内",
+  "站在隔墙左侧观察柜台、货架和侧门。"
+ ],
+ [
+  "phone-market.jpg",
+  "手机 · 街市摊群",
+  "茶摊使用布顶，报摊使用金属顶。摊位线避开中间通路。"
+ ]
+];
+const get=id=>document.getElementById(id),figure=document.querySelector('figure');
+document.querySelector('input').oninput=e=>figure.style.setProperty('--cut',e.target.value+'%');
+for(const [file,label,detail] of views){
+ const button=document.createElement('button');
+ button.textContent=label;
+ button.onclick=()=>{
+  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b===button);
+  get('old').src=get('left').href='before/'+file;
+  get('fresh').src=get('right').href='after/'+file;
+  get('old').alt='2.1 '+label;
+  get('fresh').alt='2.2 '+label;
+  get('detail').textContent=detail;
+
+ };
+ document.querySelector('nav').append(button);
+}
+document.querySelector('nav button').click();
+</script>
+</html>
