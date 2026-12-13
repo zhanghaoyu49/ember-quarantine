@@ -18,13 +18,16 @@ test('B03 shell leaves both simulation passages open, with cutaway and solid rac
  const player={x:203,y:69};
  updateBuildingFade(prepared,player,camera,.2);
  assert.equal(stock.visible,false);
+ assert.equal(prepared.sills.visible,true);
  roof.visible=false;
  updateBuildingFade(prepared,player,camera,.2);
  assert.equal(stock.visible,true);
+ assert.equal(prepared.sills.visible,false);
  roof.visible=true;
  camera.position.set(200,32,53);
  updateBuildingFade(prepared,{x:200,y:53},camera,.2);
  assert.equal(stock.visible,true);
+ assert.equal(prepared.sills.visible,false);
  assert.equal(parts.length,2);
  const hit=(u,y,v,dx,dz,range)=>new Raycaster(
   new Vector3(b.x+u,y,b.y+v),new Vector3(dx,0,dz),0,range

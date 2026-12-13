@@ -14,17 +14,17 @@ export function prepareBuilding(obj){
     if(node.isMesh)meshes.push(node);
     if(node.isMesh||node.isSprite)surfaces.push({node,original:node.material});
   });
-  return {obj,roof,stock:roof&&obj.getObjectByName("shelteredStock"),parts,bounds,meshes,withoutRoof:meshes.filter(n=>n.parent!==roof),surfaces,opacity:1,variants:null};
+  return {obj,roof,sills:roof&&obj.getObjectByName('closedThresholds'),stock:roof&&obj.getObjectByName("shelteredStock"),parts,bounds,meshes,withoutRoof:meshes.filter(n=>n.parent!==roof),surfaces,opacity:1,variants:null};
 }
 
-export function updateBuildingFade(building,player,camera,dt){
+export function updateBuildingFade(building,player,camera,dt,secondary=null){
   const {bounds,meshes,surfaces,obj}=building;
   for(const part of building.parts)updateBuildingFade(part,player,camera,dt);
   let blocked=false;
-  if(obj.visible){
-
+  for(let i=0;obj.visible&&!blocked&&i<(secondary?2:1);i++){
+    const point=i?secondary:player;
     for(const y of bodySamples){
-      probe.ray.origin.set(player.x,y,player.y);
+      probe.ray.origin.set(point.x,y,point.y);
       if(camera.isPerspectiveCamera){probe.ray.direction.subVectors(camera.position,probe.ray.origin);probe.far=probe.ray.direction.length();probe.ray.direction.normalize();}
       else if(camera.isCamera){camera.getWorldDirection(probe.ray.direction).negate();probe.far=Infinity;}
       else{probe.ray.direction.copy(camera);probe.far=Infinity;}
@@ -39,6 +39,7 @@ export function updateBuildingFade(building,player,camera,dt){
   // Opt-in only for static racks recessed behind a sealed roof. Restore them
   // before the first translucent frame. This never touches loot or enemies.
   if(building.stock)building.stock.visible=!building.roof.visible||blocked||building.opacity<1;
+  if(building.sills)building.sills.visible=!building.stock.visible;
   if(building.opacity===target)return;
   const step=dt*5;
   building.opacity+=THREE.MathUtils.clamp(target-building.opacity,-step,step);

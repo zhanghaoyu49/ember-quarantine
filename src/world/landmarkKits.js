@@ -1,5 +1,5 @@
+import {portSites} from './portPlan.js';
 import {fabric} from './frontageParts.js';
-import {liftTruck} from './portKit.js';
 import {stalls} from './marketFrontage.js';
 import {yardKits,districtSites} from './yardFixtures.js';
 import {Batch,mat,label} from '../game/art.js';
@@ -74,7 +74,7 @@ export function buildingTrim(b){
 export function streetKits(){
  const a=new Batch();
  for(const item of yardKits){
-  if(districtSites.includes(item))continue;
+  if(districtSites.includes(item)||portSites.includes(item)||item[0]==='forklift')continue;
   const [kind,x,z,w,d]=item;
   if(kind==='garden'){
    a.box(x,0,z,w,.36,d,finish('brick'));a.box(x,.36,z,w-.23,.08,d-.2,dark);
@@ -83,8 +83,6 @@ export function streetKits(){
    a.box(x,.08,z,w,1.03,d,finish('steel'));a.box(x,1.11,z,w+.05,.1,d+.04,amber);
    for(let n=0;n<8;n++)a.box(x+(n-3.5)*.18,.35,z+d/2,.09,.45,.07,dark);
    a.cylinder(x-w*.34,1.21,z,.1,.54,dark);
-  }else if(kind==='forklift'){
-   liftTruck(a,x,z,w,d);
   }else if(kind==='wash'){
    for(const k of [-.31,.31])a.cylinder(x+k,0,z,.32,1.52,finish('plastic'));
    a.box(x,1.54,z,w,.13,.3,cool);
@@ -106,7 +104,7 @@ export function streetKits(){
   for(const side of [-1,1])for(const dz of [-8,8]){
    const x=b.x+side*b.width/2,z=y+dz,h=[1.9,3.8,5][i];
    a.box(x,.06,z,.37,h,.35,i===0?finish('brick'):finish('steel'));a.box(x,h,z,.5,.25,.51,i===2?red:lit);
-   if(i===2){a.box(b.x,h-.35,z,b.width,.35,.32,amber);for(let n=0;n<4;n++)a.box(x,1+n*.7,z,.4,.15,.39,amber);}
+   if(i===2){if(side===1&&dz>0)a.box(b.x,h-.35,z,b.width,.35,.32,amber);for(let n=0;n<4;n++)a.box(x,1+n*.7,z,.4,.15,.39,amber);}
   }
  }
  const g=a.finish();plate(g,'西湾  /  救护渡口',31,2.25,144);plate(g,'中央站  ↑',105,3.2,127);plate(g,'北港起重线  03',194,4.65,riverY(194)+8);return g;

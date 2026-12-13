@@ -148,3 +148,26 @@ export function canopySpill(x,z){
  const mesh=new THREE.Mesh(geo,spill);mesh.position.set(x+1.73,.076,z);
  return mesh;
 }
+
+// Keep a separate lower curb at the cut plane so a hidden roof never erases a door jamb.
+export function dado(a,x,z,w,d,finish=port.cement,band=port.teal){
+ a.box(x,.08,z,w,2.35,d,finish);
+ a.box(x,.1,z,w+.026,.59,d+.026,band);
+ a.box(x,2.4,z,w+.05,.13,d+.05,port.frame);
+}
+export function weatherStrip(a,x,z,w,d,y){
+ for(const v of [z-d/2,z+d/2])a.box(x,y,v,w+.22,.23,.25,port.zinc);
+ for(const u of [x-w/2,x+w/2])a.box(u,y,z,.21,.23,d,port.zinc);
+}
+export function windowLight(a,x,z,w,d,y){
+ a.box(x,y,z,w,.38,d,port.frame);
+ const rows=Math.max(1,Math.round(d/2)),pitch=d/rows;
+ for(let i=0;i<rows;i++)for(const s of [-1,1])
+  a.box(x+s*w*.24,y+.38,z-d/2+pitch*(i+.5),w*.455,.08,pitch*.9,i%3===2?port.litGlass:port.glass);
+ a.box(x,y+.38,z,.18,.18,d+.15,port.zinc);
+}
+export function serviceDoor(a,x,z,width,h,skin=port.trim){
+ a.box(x,.14,z,width,2.92,.095,skin);
+ for(let i=1;i<9;i++)a.box(x,.17+i*.3,z+.057,width,.047,.034,port.frame);
+ loadingPortal(a,a,x,z,width,h);
+}
