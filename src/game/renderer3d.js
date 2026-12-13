@@ -9,6 +9,7 @@ import {playerSees} from './playerVision.js';
 import {FrameMonitor} from './frameMonitor.js';
 import {CameraController,lenses} from './cameraController.js';
 import {riverWater} from '../world/riverWater.js';
+import {streetGrid,syncApron} from '../world/portPaving.js';
 import {streetKits} from '../world/landmarkKits.js';
 import {civicWorks} from '../world/riverArt.js';
 import {roomAt} from '../world/fixtures.js';
@@ -101,7 +102,7 @@ export class Renderer3D {
       return;
     }
     this.exposedRooms=new Set();this.city=g.city;this.crates=new Map();this.actors=[];this.markers=[];this.lamps=[];this.exits=[];
-    const surface=this.street=new THREE.Mesh(new THREE.PlaneGeometry(SIZE,SIZE),pavement(this.quality));
+    const surface=this.street=new THREE.Mesh(streetGrid(SIZE),pavement(this.quality));
     surface.rotation.x=-Math.PI/2;surface.position.set(SIZE/2,-.015,SIZE/2);
     surface.receiveShadow=true;surface.renderOrder=3;
     const foundations=new Map(),pave=finish('concrete'),curb=finish('cement');
@@ -235,6 +236,7 @@ export class Renderer3D {
         if(building.obj.visible)updateBuildingFade(building,p,this.camera,dt,b.id==='lift'?boss:null);
       }else this.view.occlusion(building,p,this.exposedRooms.has(b.uid)?b:room,dt);
     }
+    if(!below)syncApron(this.street,this.scenery.active.get('port:lift'),this.quality);
     this.bossMarker.visible=!!boss&&dist(boss,p)<19;if(boss&&this.bossMarker.userData.stage!==(boss.vent>0?4:boss.stage)){
       this.bossMarker.userData.stage=boss.vent>0?4:boss.stage;
       const sign=label(['守卫','装甲压制','装甲破损','强攻','散热 · 反击'][this.bossMarker.userData.stage]||'守卫','#ffca83');

@@ -66,10 +66,15 @@ export function cityScenery(root,city){
  const local=districtSites.map(([kind,x,y,w,d])=>({kind,x,y,w,d,local:true}));
  return new CityStream([...city.buildings,...city.props,...local,...areas],records=>{
   const group=new THREE.Group(),buildings=[],lamps=[];
+  let apron;
   for(const r of records){
    if(r.uid){const b=shell(r);group.add(b.obj);buildings.push(b);}
    else if(r.portArea){
     const obj=portArea(r);group.add(obj);
+    if(r.id==='lift'){
+     apron=obj.children.find(m=>m.material?.isMeshLambertMaterial);
+     apron.userData.lit=apron.material;
+    }
     if(obj.getObjectByName('cutawayRoof'))buildings.push({...prepareBuilding(obj),b:r});
    }else if(r.kind==='container'){
     const obj=yardContainer(r);group.add(obj);
@@ -89,7 +94,7 @@ export function cityScenery(root,city){
    lamps.forEach((p,i)=>cluster.setMatrixAt(i,matrix.makeTranslation(p.x,0,p.y)));
    cluster.computeBoundingSphere();group.add(cluster);
   });
-  root.add(group);return {group,buildings};
+  root.add(group);return {group,buildings,apron};
  },({group,buildings})=>{
   for(const parent of buildings)for(const b of [parent,...parent.parts]){
    for(const {node,original} of b.surfaces)node.material=original;

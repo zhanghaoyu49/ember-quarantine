@@ -6,7 +6,7 @@ const dir=process.env.EVIDENCE_DIR,selected=process.env.VIEWS ? process.env.VIEW
 await mkdir(dir,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROME,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try{
- for(const phone of process.env.PHONE?[true]:[true,false]){
+ for(const phone of process.env.PHONE?[true]:process.env.PC?[false]:[true,false]){
   const viewport=process.env.PORTRAIT?{width:390,height:844}:phone?{width:844,height:390}:{width:1280,height:800};
   const page=await browser.newPage({viewport,hasTouch:phone,isMobile:phone});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});

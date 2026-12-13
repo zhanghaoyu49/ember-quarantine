@@ -65,3 +65,26 @@ test('Freight batches share their atlas and lift only fades on a real character 
  build().forEach(releaseNode);
  assert.equal(load.mock.callCount(),count);
 });
+
+test('Pier apron swaps only its own pavement and restores it on stream-out',async t=>{
+ const {streetGrid,syncApron}=await import('../src/world/portPaving.js');
+ t.mock.method(TextureLoader.prototype,'load',()=>new Texture({width:64,height:64}));
+ const street={geometry:streetGrid(252)},g=street.geometry;
+ const root=portArea({id:'lift'}),apron=root.children.find(c=>c.material?.isMeshLambertMaterial);
+ const lit=apron.userData.lit=apron.material;
+ lit.map.image={width:64,height:64};
+ syncApron(street,{apron},'low');
+ assert.ok(apron.material.isMeshBasicMaterial);
+ assert.equal(g.drawRange.count,48);
+ for(const i of g.index.array.slice(-6)){
+  const {position,uv}=g.attributes,x=position.getX(i)+126,z=126-position.getY(i);
+  assert.ok([197,245].includes(x)&&[8,36].includes(z));
+  assert.ok(Math.abs(uv.getX(i)*252-x)<.001&&Math.abs((1-uv.getY(i))*252-z)<.001);
+ }
+ syncApron(street,{apron},'high');
+ assert.equal(apron.material,lit);
+ root.visible=false;syncApron(street,{apron},'low');
+ assert.equal(g.drawRange.count,54);
+ syncApron(street,null,'medium');assert.equal(g.drawRange.count,54);
+ releaseNode(root);g.dispose();
+});
