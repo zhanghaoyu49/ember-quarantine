@@ -26,7 +26,7 @@ uniform sampler2D depthMap,rays;
 uniform mat4 worldFromClip;
 uniform vec2 eye,rayOrigin,forward;
 uniform int fogStyle;
-float illumination(vec2 uv){
+float sightMask(vec2 uv){
  float z=texture2D(depthMap,uv).r;
  vec4 h=worldFromClip*vec4(uv*2.-1.,z*2.-1.,1.);
  vec2 world=h.xz/h.w,d=world-eye,b=world-rayOrigin;
@@ -40,11 +40,19 @@ float illumination(vec2 uv){
  return wall*edge*(fogStyle==3?1.:max(cone,nearSight));
 }
 `;
+// Apply a perceptual grade after output conversion. The mask never emits light.
 export const visionGrade=`
- float outside=1.-light;
  vec3 rgb=gl_FragColor.rgb;
  float grey=dot(rgb,vec3(.2126,.7152,.0722));
- vec3 shade=mix(vec3(grey),rgb,.49)*vec3(.54,.59,.65)+vec3(.014,.016,.019);
- gl_FragColor.rgb=mix(rgb,shade,outside);
- if(fogStyle==2)gl_FragColor.rgb+=vec3(.035,.032,.023)*4.*light*outside;
+ vec3 shade;
+ if(fogStyle==0){
+   shade=mix(vec3(grey),rgb,.26)*vec3(.78,.84,.90);
+ }else if(fogStyle==2){
+   shade=mix(vec3(grey),rgb,.60)*vec3(.79,.82,.85)+vec3(.011,.013,.016);
+ }else{
+   // Compress only the unseen range. No white rim, additional exposure or
+   // light-shaped blur on the visible side of the boundary.
+   shade=mix(vec3(grey),rgb,.53)*vec3(.69,.73,.77)+vec3(.016,.019,.023);
+ }
+ gl_FragColor.rgb=mix(shade,rgb,visibility);
 `;

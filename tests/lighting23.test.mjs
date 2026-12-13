@@ -50,3 +50,20 @@ test('practicals stay on the active floor, fixed to lamps through quality and di
  rig.update({layer:'platform',x:117,y:83},false,.2);
  assert.equal(rig.sun.intensity,0);assert.ok(rig.sky.intensity>1);
 });
+
+import {VisionPass} from '../src/game/visionPass.js';
+import {presets} from '../src/game/postProcess.js';
+import {PerspectiveCamera} from 'three';
+test('all visual comparisons use the same world-space occlusion data, projection and exposure',()=>{
+ const city=createCity(),p={x:32,y:86,angle:-1.44,layer:'street'},camera=new PerspectiveCamera();
+ const v=new VisionPass(),u=v.uniforms;
+ v.update(city,p,1,camera,'A');
+ const depth=v.field.depth.slice(),projection=u.worldFromClip.value.clone();
+ for(const [i,s] of ['A','B','C'].entries()){
+  v.update(city,p,2+i,camera,s);
+  assert.equal(u.fogStyle.value,i);
+  assert.deepEqual(v.field.depth,depth);
+  assert.ok(u.worldFromClip.value.equals(projection));
+ }
+ assert.equal(new Set(Object.values(presets).map(t=>t.exposure)).size,1);
+});
