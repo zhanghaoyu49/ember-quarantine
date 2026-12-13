@@ -1,0 +1,264 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "renderer": "Chromium SwiftShader",
+  "seed": 806,
+  "views": [
+    [
+      "bridge",
+      105,
+      117,
+      -1.5
+    ],
+    [
+      "square",
+      112,
+      82,
+      -1.4
+    ],
+    [
+      "entry",
+      120,
+      73,
+      -1.66
+    ],
+    [
+      "roof",
+      132,
+      71,
+      -2.18
+    ],
+    [
+      "hall",
+      118,
+      56,
+      -1.77
+    ],
+    [
+      "ticket",
+      105,
+      58,
+      -1.03
+    ],
+    [
+      "access",
+      117,
+      85,
+      -1.43
+    ],
+    [
+      "platform",
+      117,
+      89,
+      -0.44,
+      1
+    ],
+    [
+      "service",
+      117,
+      64,
+      -1.5,
+      1
+    ],
+    [
+      "control",
+      101,
+      76,
+      -1.86,
+      1
+    ],
+    [
+      "vent",
+      148,
+      45,
+      3,
+      1
+    ],
+    [
+      "market",
+      90,
+      144,
+      -1.6,
+      1
+    ],
+    [
+      "depot",
+      166,
+      45,
+      -0.1,
+      1
+    ]
+  ],
+  "frames": {
+    "hall": {
+      "quality": "medium",
+      "samples": [
+        1453.6,
+        1293.6,
+        1376.6,
+        1337.8,
+        1379.9,
+        1369.7,
+        1324,
+        1310.6,
+        1310.4,
+        1307.6,
+        1348.3,
+        1364.6
+      ],
+      "mean": 1348.06,
+      "p95": 1453.6,
+      "draws": 66,
+      "triangles": 25869,
+      "geometries": 177,
+      "textures": 45,
+      "enemies": 78
+    },
+    "platform": {
+      "quality": "medium",
+      "samples": [
+        872.5,
+        819.3,
+        898.7,
+        1068.7,
+        1030.9,
+        1381.2,
+        1378.3,
+        920.7,
+        877.8,
+        832,
+        910.5,
+        861.1
+      ],
+      "mean": 987.64,
+      "p95": 1381.2,
+      "draws": 92,
+      "triangles": 12125,
+      "geometries": 233,
+      "textures": 41,
+      "enemies": 78
+    }
+  },
+  "stream": {
+    "bridge": {
+      "cells": 12,
+      "ms": 75.8,
+      "active": 12
+    },
+    "square": {
+      "cells": 4,
+      "ms": 49.9,
+      "active": 11
+    },
+    "entry": {
+      "cells": 1,
+      "ms": 0.4,
+      "active": 11
+    },
+    "roof": {
+      "cells": 4,
+      "ms": 6.6,
+      "active": 15
+    },
+    "hall": {
+      "cells": 5,
+      "ms": 13.4,
+      "active": 19
+    },
+    "ticket": {
+      "cells": 3,
+      "ms": 13.8,
+      "active": 20
+    },
+    "access": {
+      "cells": 1,
+      "ms": 0.8,
+      "active": 13
+    },
+    "platform": {
+      "cells": 0,
+      "ms": 0,
+      "active": 13
+    },
+    "service": {
+      "cells": 0,
+      "ms": 0,
+      "active": 13
+    },
+    "control": {
+      "cells": 0,
+      "ms": 0,
+      "active": 13
+    },
+    "vent": {
+      "cells": 0,
+      "ms": 0,
+      "active": 13
+    },
+    "market": {
+      "cells": 0,
+      "ms": 0,
+      "active": 13
+    },
+    "depot": {
+      "cells": 0,
+      "ms": 0,
+      "active": 13
+    }
+  },
+  "switches": [
+    {
+      "geometries": 239,
+      "textures": 47,
+      "children": 7
+    },
+    {
+      "geometries": 239,
+      "textures": 47,
+      "children": 7
+    },
+    {
+      "geometries": 239,
+      "textures": 47,
+      "children": 7
+    },
+    {
+      "geometries": 239,
+      "textures": 47,
+      "children": 7
+    },
+    {
+      "geometries": 239,
+      "textures": 47,
+      "children": 7
+    },
+    {
+      "geometries": 239,
+      "textures": 47,
+      "children": 7
+    },
+    {
+      "geometries": 239,
+      "textures": 47,
+      "children": 7
+    },
+    {
+      "geometries": 239,
+      "textures": 47,
+      "children": 7
+    },
+    {
+      "geometries": 239,
+      "textures": 47,
+      "children": 7
+    },
+    {
+      "geometries": 239,
+      "textures": 47,
+      "children": 7
+    }
+  ],
+  "errors": []
+}

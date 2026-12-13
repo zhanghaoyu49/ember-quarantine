@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中央站与地下维修线 · 余烬封锁区</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10171a;color:#e9ece6;margin:0 auto;padding:clamp(14px,3vw,42px);max-width:1240px;font:16px/1.6 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(22px,4vw,36px);margin:2px 0;letter-spacing:.03em}
+small{font:600 14px/1.5 system-ui;letter-spacing:.12em;color:#e6ba77}
+a{color:#edc384;text-underline-offset:4px}
+header a{background:#efbf78;color:#16222a;font-weight:bold;text-decoration:none;padding:10px 18px}
+nav{justify-content:start;gap:6px;margin:10px 0 12px}
+button{cursor:pointer;background:#202e33;border:1px solid #3c4c52;color:#c7d3d4;min-height:44px;padding:6px 14px;font:inherit}
+button[aria-pressed=true]{color:#ffcf89;border-color:#ca9e62;background:#383229}
+figure{position:relative;margin:12px auto 0;background:#080f12;max-width:100%;--cut:45%}
+img{display:block;width:100%;height:auto}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+input{width:100%;height:100%;position:absolute;inset:0;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+figure:focus-within{outline:2px solid #e6ba77}
+i{position:absolute;height:100%;left:var(--cut);top:0;border-left:2px solid #efbf78;pointer-events:none}
+i::before{content:"‹  ›";position:absolute;top:49%;left:-20px;width:38px;line-height:36px;text-align:center;background:#111b21;border:1px solid #efbf78;border-radius:50%;font:24px/36px system-ui;color:#efbf78}
+footer{font-size:14px;color:#afc1c3;padding:14px 0}
+p{color:#adbec2;margin:5px 0}
+@media(max-width:640px){footer span{order:-1;text-align:center;width:100%}footer a{padding:10px 0}body,button{font-size:14px}button{padding:5px 10px}header a{padding:11px 13px}}
+.group{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0} .group button{border:0;border-bottom:2px solid #738484} .group button[aria-pressed=true]{border-color:#efbf78;color:#ffcf89}
+button[hidden]{display:none}
+</style>
+<header><div><small>余烬封锁区　/　美术升级 2.2-C</small><h1>中央站与地下维修线</h1></div>
+<a href="https://zhanghaoyu49.github.io/ember-quarantine/art22c/">进入游戏</a></header>
+<div class="group" role="group" aria-label="设备与图纸"></div><nav aria-label="切换对照机位"></nav>
+<p id="detail" aria-live="polite"></p>
+<figure>
+<img id="fresh" alt="升级后"><img id="old" alt="升级前"><i></i>
+<input aria-label="原版画面所占百分比" type="range" min="0" max="100" value="45">
+</figure>
+<footer><a id="left">左侧 · 2.2-B 原图</a><span>左右拖动分界线比较同一机位</span><a id="right">右侧 · 2.2-C 原图</a></footer>
+<p>种子 806　·　桌面 1280 × 800 均衡档　·　触屏模拟 844 × 390 性能档　·　<a href="link.svg">地上地下换乘示意图</a></p>
+<script>
+const views=[
+ ['entry','主入口','中央站南门。大跨度中庭与两翼设备平台之间，蓝色雨棚指向四米宽的主入口。'],
+ ['bridge','中央站桥','从南岸向北。桥头导向牌接续两岸车行线，候车大厅在更北侧。'],
+ ['square','站前广场','西侧公交、东侧出租车，中央信号站入口沿黄色引导线接入南门。'],
+ ['roof','东翼屋面','沿东侧广场看检修设备、通风机组与屋面排水边界。'],
+ ['hall','候车大厅','两组检票机之间留出救援通道。分组座席避开东西方向的横向客流。'],
+ ['ticket','西侧售票','排队区靠西墙布置，穿过闸机到候车座席。'],
+ ['access','信号站入口','顺着台阶接近楼梯时，头顶导向牌让开视线。使用交互键换层。'],
+ ['platform','地下站台','从 B 口进入。站台西侧是信号柜，东侧侧线停放两节停运列车。'],
+ ['service','维修通道','管线沿挡墙走，检修设备靠边布置。沿轨道向北可转往货场。'],
+ ['control','信号控制室','西侧支线进入控制室，工具柜和护栏绕开控制台前的搜索空间。'],
+ ['vent','通风机房段','北侧横向通道的双风机组与配电柜，检修区地面留出排水格栅。'],
+ ['market','夜市地下通道','A 口从夜市接入维修线西段，转角柱网界定南端的储物区。'],
+ ['depot','货场维修梯','C 口的地下梯段转向九十度，给东西向运维路线留出净宽。']
+];
+const camera=prefix=>views.map(([id,...data])=>[prefix+'-'+id+'.jpg',...data]);
+const groups={'桌面':camera('pc'),'手机横屏':camera('phone'),'布局图':[
+ ['metro.svg','站前与站桥','按实际地图数据绘制。绿色为接驳设施，红色为换层点。'],
+ ['room.svg','候车大厅','橙色标出实体设施。主入口位于南侧，东门通向后勤区。'],
+ ['platform.svg','地下维修线','A 夜市、B 中央信号站、C 货场。地图以北为上，轨道与楼梯位置保持不变。']
+]};
+const get=id=>document.getElementById(id),fig=document.querySelector('figure');
+document.querySelector('input').oninput=e=>fig.style.setProperty('--cut',e.target.value+'%');
+function control(el,label,cb){
+ const b=document.createElement('button');b.textContent=label;el.append(b);
+ b.onclick=()=>{for(const it of el.children)it.setAttribute('aria-pressed',it===b);cb();};
+ return b;
+}
+const bar=document.querySelector('.group'),nav=document.querySelector('nav');
+for(const [label,entries] of Object.entries(groups)){
+ const items=[];
+ control(bar,label,()=>{
+  for(const it of nav.children)it.hidden=!items.includes(it);
+  items[0].click();
+ });
+ for(const [name,title,desc] of entries)items.push(control(nav,title,()=>{
+  get('old').src=get('left').href='before/'+name;
+  get('fresh').src=get('right').href='after/'+name;
+  get('old').alt='2.2-B '+title;get('fresh').alt='2.2-C '+title;
+  get('detail').textContent=desc;
+  fig.style.width=name.startsWith('portrait')?'min(100%,390px)':name.endsWith('.svg')?'min(100%,760px)':'100%';
+ }));
+}
+bar.firstElementChild.click();
+</script>
+</html>

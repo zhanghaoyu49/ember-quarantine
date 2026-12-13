@@ -10,7 +10,7 @@ const climate={
  medical: [0xd2e6e9,1.94,0x435956,0xc4f9ee],
  homes:   [0xe0dedb,1.93,0x585b55,0xffcb84],
  freight: [0xdde6ee,2.02,0x495860,0xc2dcff],
- platform:[0xb2cfdb,1.12,0x263742,0xffac57]
+ platform:[0xc0d4df,.22,0x263742,0xffac57]
 };
 const tones=Object.fromEntries(Object.entries(climate).map(([key,[sun,strength,mist,lamp]])=>
  [key,{sun:new Color(sun),strength,mist:new Color(mist),lamp:new Color(lamp)}]));
@@ -30,7 +30,7 @@ export class CityLighting{
   this.x=p.x;this.y=p.y;
   this.sun.color.lerp(palette.sun,blend);
   this.sun.intensity=MathUtils.lerp(this.sun.intensity,palette.strength*(indoor ? .76 : 1),blend);
-  this.sky.intensity=MathUtils.lerp(this.sky.intensity,below ? .93 : indoor ? 1.32 : 1.08,blend);
+  this.sky.intensity=MathUtils.lerp(this.sky.intensity,below ? 1.29 : indoor ? 1.32 : 1.08,blend);
   this.fog.color.lerp(palette.mist,blend);
  }
 }

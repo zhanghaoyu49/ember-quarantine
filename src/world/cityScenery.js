@@ -1,3 +1,4 @@
+import {stationBuilding} from './stationKit.js';
 import {courtyardAsset} from './courtyardKit.js';
 import {districtSites} from './yardFixtures.js';
 import {medicalBuilding} from './clinicKit.js';
@@ -36,6 +37,7 @@ export function releaseNode(root){
  });
 }
 function shell(b){
+ if(b.uid==='metro-concourse')return {...prepareBuilding(stationBuilding(b)),b};
  if(b.region==='medical')return {...prepareBuilding(medicalBuilding(b)),b};
  if(b.region==='homes')return {...prepareBuilding(homeBuilding(b)),b};
  if(b.region==='market'||b.region==='south')return {...prepareBuilding(frontageBuilding(b)),b};

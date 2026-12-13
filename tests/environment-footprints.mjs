@@ -21,10 +21,14 @@ async function survey(root){
   }
   if(clearance<-.05)roadsideIntrusions.push([p.kind,p.x,p.y,+clearance.toFixed(2)]);
  }
- return {counts,covers:city.covers.length,fixtures:city.fixtures.length,buildings:city.buildings.length,roadsideIntrusions};
+ const hall=city.rooms.find(b=>b.interior==='hall');
+ const hallCount=city.fixtures.filter(f=>hall&&f.x>=hall.x&&f.y>=hall.y&&f.x<hall.x+hall.w&&f.y<hall.y+hall.d).length;
+ return {hallCount,counts,covers:city.covers.length,fixtures:city.fixtures.length,buildings:city.buildings.length,roadsideIntrusions};
 }
 if(!process.env.BASELINE_ROOT)throw Error('Set BASELINE_ROOT to the unmodified worktree');
 const before=await survey(process.env.BASELINE_ROOT),after=await survey(process.cwd());
-assert.equal(after.covers,before.covers);assert.equal(after.fixtures,before.fixtures);
+assert.equal(after.covers,before.covers);// Only the declared station refit may change the fixture count.
+assert.equal(after.fixtures-after.hallCount,before.fixtures-before.hallCount);
+if(after.hallCount!==before.hallCount)assert.deepEqual([before.hallCount,after.hallCount],[23,34]);
 assert.equal(after.roadsideIntrusions.length,0);
 writeFileSync(process.env.FOOTPRINT_REPORT||'docs/environment/footprints.json',JSON.stringify({before,after},null,2)+'\n');

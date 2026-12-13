@@ -1,3 +1,5 @@
+import {plaza} from './stationPlan.js';
+import {stairRails} from './transit.js';
 // New paired footprints also feed the atlas, navigation and yard art.
 export const districtSites=[
  ['planter',39,26,4.4,1.6],['seats',46,25,3.4,.84],['planter',51,33,3.8,1.45],
@@ -9,7 +11,7 @@ export const districtSites=[
  ['steps',170,236.83,3.65,1.6],['gardenWall',202,249.74,4.78,.36]
 ];
 export const yardKits=[
- ...districtSites,
+ ...districtSites,...plaza,...stairRails,
  ['generator',21,232,2.35,1.25],['wash',31,231,1.35,1.5],
  ['garden',189,169,3.1,1.55],['garden',198,168,2.6,1.35],['bench',194,166,2.5,.77],
  ['forklift',205,57,1.48,2.7],['workbench',215,31,2.15,1.05],

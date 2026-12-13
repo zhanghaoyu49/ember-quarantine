@@ -1,6 +1,10 @@
-# 余烬封锁区 · Ember Quarantine · Art Upgrade 2.2-B
+# 余烬封锁区 · Ember Quarantine · Art Upgrade 2.2-C
 
-[独立试玩](https://zhanghaoyu49.github.io/ember-quarantine/art22b/) · [医疗园区与旧城 40 组对照](https://zhanghaoyu49.github.io/ember-quarantine/art22b/review/) · [资产目录](docs/art22b/ASSETS.md) · [路线与性能](docs/art22b/REPORT.md)
+[独立试玩](https://zhanghaoyu49.github.io/ember-quarantine/art22c/) · [中央站与维修线 29 组对照](https://zhanghaoyu49.github.io/ember-quarantine/art22c/review/) · [换乘示意图](docs/art22c/link.svg) · [资产清单](docs/art22c/ASSETS.md) · [测试与性能](docs/art22c/REPORT.md)
+
+过中央站桥向北，蓝色大雨棚后是候车厅。下行楼梯位于广场南侧的中央信号站。靠近后按 E 或点“下楼”。地下向西可进信号室，向东北通货场，向西南通夜市。试玩沿用同站点的本地存档，出击有正常装备损失风险。
+
+[试玩 2.2-B](https://zhanghaoyu49.github.io/ember-quarantine/art22b/) · [医疗园区与旧城 40 组对照](https://zhanghaoyu49.github.io/ember-quarantine/art22b/review/) · [资产目录](docs/art22b/ASSETS.md) · [路线与性能](docs/art22b/REPORT.md)
 
 急诊大厅从南侧坡道进入，护士站前向东可转入侧门。旧城桑树里从南巷入院，经过晾晒区和自行车位可返回车库及面包房。存档沿用原站浏览器数据。
 
