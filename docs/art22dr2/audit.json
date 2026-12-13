@@ -1,0 +1,41 @@
+{
+  "unchanged": [
+    "SPAWN",
+    "EXITS",
+    "stairs",
+    "track",
+    "bridges",
+    "channel",
+    "piers",
+    "searchPoints",
+    "encounters",
+    "handles"
+  ],
+  "roads": {
+    "before": {
+      "paths": 41,
+      "metres": 3266,
+      "blockedMetres": 0
+    },
+    "after": {
+      "paths": 41,
+      "metres": 3266,
+      "blockedMetres": 0
+    }
+  },
+  "layout": {
+    "cordon": {
+      "removed": [],
+      "added": []
+    },
+    "buildings": {
+      "removed": [],
+      "added": []
+    },
+    "props": {
+      "removed": [],
+      "added": []
+    }
+  },
+  "placements": []
+}

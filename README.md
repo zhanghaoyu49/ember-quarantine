@@ -1,4 +1,10 @@
-# 余烬封锁区 · Ember Quarantine · Art Upgrade 2.2-D
+# 余烬封锁区 · Ember Quarantine · Art Upgrade 2.2-D R2
+
+[北港 R2 独立试玩](https://zhanghaoyu49.github.io/ember-quarantine/art22dr2/) · [45 组画面与布局对比](https://zhanghaoyu49.github.io/ember-quarantine/art22dr2/review/) · [资产规范](docs/art22dr2/ASSETS.md) · [测试和性能](docs/art22dr2/REPORT.md)
+
+从旧港吊桥进入后可依次检查低温月台、T3 转运位、B03 双入口、北排堆垛和 G07 吊柱。R2 独立托管，和正式站同源，共享该浏览器的本地存档。
+
+## 首轮北港评审
 
 [北港独立试玩](https://zhanghaoyu49.github.io/ember-quarantine/art22d/) · [37 组同机位与布局对照](https://zhanghaoyu49.github.io/ember-quarantine/art22d/review/) · [北港全图](docs/art22d/after/port.svg) · [工业资产](docs/art22d/ASSETS.md) · [实测报告](docs/art22d/REPORT.md)
 

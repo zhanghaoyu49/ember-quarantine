@@ -75,5 +75,7 @@ GLB 使用米和 Y 向上，模型原点设在安装点。模型文件自包含�
 
 ## Art Upgrade 2.2-D · 北港
 
+- R2 的箱体三面图集由 `art/freight_skin.py` 生成，经 `art/bake-yard.py` 写入 operations.webp。道口与轨枕共享 `quay.js`，支柱与灯具按 `freightYard.js` 独立批次进入 `buildingFade.js`，B03 的 `pavementTiers` 只在画质变化时更换材质。[复测步骤及结果](docs/art22dr2/REPORT.md)。
+
 - `src/world/portPlan.js` 提供设备中心与工作面，`yardFixtures.js` 接入实体，`art/bake-yard.py` 同步烘焙作业面与标牌。共享组件在 `portKit.js`、`freightParts.js`，建筑入口在 `cityScenery.js`。B03 单独由 `bondedWarehouse.js` 处理，其余由 `freightBuildings.js`、`freightYard.js` 装配。
 - 修改切顶或吊臂遮挡后运行 `node --test tests/port*.test.mjs`。修改实际占地还需执行点位对照与全图走查。截图库、短采样、手机复测及图纸复现见 [北港报告](docs/art22d/REPORT.md)。
