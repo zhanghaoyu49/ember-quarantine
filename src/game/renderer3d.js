@@ -1,3 +1,4 @@
+import {plazaArt} from '../world/stationKit.js';
 import {entryWedge} from '../world/entryWedge.js';
 import {curbRuns} from '../world/frontages.js';
 import {materialQuality,finish,pavement} from '../world/finishes.js';
@@ -120,7 +121,7 @@ export class Renderer3D {
       for(const [u,v] of side)if(v>u)a.box(x+w+.4,.064,y+(u+v)/2,.12,.065,v-u,curb);
     }
     this.tower=towerBeam();this.tower.userData.spot.visible=this.quality!=='low';
-    this.cityRoot.add(freightHall(),buildBackdrop(),surface,this.tower);this.water=riverWater();this.cityRoot.add(civicWorks(),streetKits(),this.water);this.cityRoot.add(a.finish(false));
+    this.cityRoot.add(freightHall(),buildBackdrop(),surface,this.tower);this.water=riverWater();this.cityRoot.add(civicWorks(),plazaArt(),streetKits(),this.water);this.cityRoot.add(a.finish(false));
     this.gateArt=g.city.gates.map(gate=>{
       const frame=new Batch(),steel=mat(0x677676,.45,.5),amber=mat(0xf1ac5b,.5,0,1);
       for(let x=.3;x<gate.w;x+=.5)frame.box(x,.08,.12,.075,2.55,.1,steel);
@@ -132,7 +133,7 @@ export class Renderer3D {
     this.scenery.update(g.player,29,1);
     this.lamps=g.city.props.filter(o=>o.kind==='lamp');
     this.localLights=Array.from({length:3},()=>{const l=new THREE.PointLight(0xffc17d,0,12,2);this.dynamic.add(l);return l;});
-    this.underground=new THREE.Group();this.scene.add(this.underground);districtDecals(this.cityRoot,this.underground);this.showDetails=detailDisplay(this.cityRoot,this.underground);for(const s of stairs)this.cityRoot.add(stairArt(s));
+    this.underground=new THREE.Group();this.scene.add(this.underground);districtDecals(this.cityRoot);this.showDetails=detailDisplay(this.cityRoot,this.underground);this.landings=stairs.map(s=>stairArt(s));this.cityRoot.add(...this.landings);
 
     for(const e of g.city.exits){const m=ring(2.6,0x8cf4bd);m.position.set(e.x,.08,e.y);this.cityRoot.add(m);const m2=ring(2.95,0x57a88a);m2.position.set(e.x,.07,e.y);this.cityRoot.add(m2);const s=label(e.name,'#a6f7c9');s.position.set(e.x,2.2,e.y);this.cityRoot.add(s);const beam=this.glowSprite(0x63efb3,4);beam.position.set(e.x,1.35,e.y);this.cityRoot.add(beam);this.exits.push({m,m2,beam,s,e});}
     this.localLights.forEach((l,i)=>{
@@ -173,7 +174,12 @@ export class Renderer3D {
     const sx=Math.round(p.x/unit)*unit,sz=Math.round(p.y/unit)*unit;
     this.sun.target.position.set(sx,0,sz);this.sun.position.set(sx-25,26,sz+13);this.sun.target.updateMatrixWorld();
     const below=layerOf(p)==='platform';
-    if(below&&!this.tunnelBuilt){this.underground.add(passageArt());this.tunnelBuilt=true;}
+    if(below&&!this.tunnelBuilt){this.tunnel=passageArt();this.underground.add(this.tunnel);this.tunnelBuilt=true;}
+    for(const portal of below?this.tunnel.userData.landings:this.landings){
+      const distance=Math.hypot(portal.position.x-p.x,portal.position.z-p.y);
+      portal.visible=distance<32;
+      portal.userData.header.visible=distance>2.36;
+    }
     this.underground.visible=below;this.cityRoot.visible=!below;const room=roomAt(g.city,p);this.rain.visible=!below&&!room;
     this.water.material.uniforms.time.value=this.t;
     this.lighting.update(p,!!room,dt);
@@ -213,7 +219,7 @@ export class Renderer3D {
       // A roof may never visually shield a hostile already visible through an opening.
       if(!below&&e.hp>0){
         const interior=roomAt(g.city,e);
-        if(interior&&(interior.region==='market'||interior.region==='south'||interior.region==='medical'||interior.region==='homes'))this.exposedRooms.add(interior.uid);
+        if(interior&&(interior.region==='market'||interior.region==='south'||interior.region==='medical'||interior.region==='homes'||interior.interior==='hall'))this.exposedRooms.add(interior.uid);
       }
       if(!slot.a){slot.a=makeActor(e);this.dynamic.add(slot.a.model);}
       const a=slot.a;updateActor(a,e,this.t,dt,this.camera);if(e.type==='boss'&&e.hp>0&&a.model.visible)boss=e;}

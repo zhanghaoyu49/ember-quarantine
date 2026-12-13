@@ -38,7 +38,11 @@ export function interiorWalls(b){
  wall(0,d-t,w*.5-2,t);wall(w*.5+2,d-t,w*.5-2,t);
  if(b.interior==='lobby'){wall(w*.35,0,t,d*.46);wall(w*.72,0,t,d*.34);}
  if(b.interior==='shed'){wall(w*.27,0,t,4.1);wall(0,d*.4,6,t);}
- if(b.interior==='hall'){wall(w*.21,0,t,3.8);wall(w*.73,0,t,4.2);}
+ if(b.interior==='hall'){
+  wall(9.45,0,t,5.8);wall(0,5.45,4.45,t);wall(7.6,5.45,1.85,t);
+  wall(33.62,0,t,5.35);wall(33.97,5,4.1,t);wall(41.3,5,3.7,t);
+  wall(0,19.06,7.32,t);wall(38.56,22.3,6.44,t);
+ }
  if(b.interior==='ward'){
   wall(7.13,0,t,5.8);wall(15.18,0,t,6.52);
   wall(0,7.31,4.83,t);wall(17.3,6.18,5.7,t);

@@ -1,3 +1,4 @@
+import {stationModels} from './station-models.mjs';
 import {clinicModels} from './clinic-models.mjs';
 // Offline originals. Run with Node from the repository root.
 import {interiorKits} from './interior-kits.mjs';
@@ -11,6 +12,7 @@ globalThis.FileReader=class{
 const paint=(color,metalness=.25,roughness=.55,emissive=0)=>new T.MeshStandardMaterial({color,metalness,roughness,emissive});
 const steel=paint(0x526371,.66),dark=paint(0x25363b),cream=paint(0xd9d2b7),red=paint(0xa64c35),glass=paint(0x588c84,.42,.2),amber=paint(0xe3a15e,.25,.38,0x49300c);
 const models={
+ ...stationModels({dark,steel,cream,amber,red,paint}),
  ...clinicModels({dark,steel,cream,amber,paint}),
  ...interiorKits({steel,dark,cream,red,glass,amber,paint}),
  ventilator(add){

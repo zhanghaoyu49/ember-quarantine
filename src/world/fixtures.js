@@ -1,5 +1,7 @@
+import {stationFixtures} from './stationPlan.js';
 // Local footprint, height and gameplay role of each floor-mounted asset.
 const catalog={
+ ticket:[1.06,.94,2.05,'cover'],pier:[.86,.86,2.55,'cover'],seatBank:[2.82,.84,1.1,'obstacle'],queue:[.12,2.16,.9,'obstacle'],
  cart:[1.02,.63,.98,'obstacle'],waste:[.65,.62,.94,'obstacle'],pump:[1.72,.68,1.5,'cover'],
  bed:[1.16,2.32,.83,'obstacle'],screen:[1.8,.15,1.5,'cover'],bench:[2.8,.65,1,'obstacle'],
  turnstile:[.48,2.15,1.25,'cover'],rack:[3.1,1.45,1.85,'cover'],counter:[2.4,.95,1.3,'cover'],
@@ -19,9 +21,7 @@ export function fixtures(b){
   add('bench',3.15,15.6);add('locker',1.2,10.5);
   add('bed',20.68,12.78,'turned');add('waste',21.94,15.84);
  }else if(b.interior==='hall'){
-  for(let x=3;x<w-2;x+=4)add('bench',x,d*.29);
-  for(let x=6;x<w-5;x+=5)add('turnstile',x,d*.72);
-  for(let x=5;x<w-3;x+=8)add('counter',x,2);
+  stationFixtures(add);
  }else if(b.interior==='shed'){
   for(const z of [2,6,d-3])for(let x=4;x<w-4;x+=6)if(Math.abs(x-w/2)>3)add('rack',x,z);
  }else if(b.interior==='lobby'){
