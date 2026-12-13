@@ -1,5 +1,11 @@
 # Changelog
 
+## Art Upgrade 2.2-D · 北港
+
+- 北港新增车辆检查、冷链装卸、机修吊装、港务调度和货场作业面。18 处设施与实体索引和地图共用尺寸。
+- B03 封顶时仅保留门槛，切顶或淡化时恢复仓内静态物件。G07 仅在人物视线受挡时淡化上部结构。
+- 新增 [工业资产规范](docs/art22d/ASSETS.md)、[布局、性能与通行审计](docs/art22d/REPORT.md) 和 [实机对比](https://zhanghaoyu49.github.io/ember-quarantine/art22d/review/)。
+
 ## Art Upgrade 2.2-C · 中央站与地下维修线
 
 - 站前区分公交和出租车停靠带。候车厅增加玻璃弧顶、两翼机房、双组闸机与分区候车座席，保留南口与东侧后勤门。

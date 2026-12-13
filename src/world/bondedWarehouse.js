@@ -1,8 +1,9 @@
+import {yardKits} from './yardFixtures.js';
 import {DoubleSide} from "three";
 import {Batch} from '../game/art.js';
 import {interiorWalls} from './access.js';
 import {fixtures} from './fixtures.js';
-import {plate,port,cargoRack,loadingPortal,verge,extractor,canopySpill} from './portKit.js';
+import {plate,port,cargoRack,loadingPortal,verge,extractor,canopySpill,liftTruck,dado,weatherStrip,windowLight} from './portKit.js';
 
 // The B03 clerestory and all upper wall sections leave with the roof.
 // Near returns fade independently; the ground and the stock are never ghosted.
@@ -13,9 +14,7 @@ export function bondedWarehouse(b){
   const x=wall.x-b.x+wall.w/2,z=wall.y-b.y+wall.d/2;
   const outside=x<.35||x>w-.35||z<.35||z>d-.35;
   const a=z>d-.35?south:x>w-.35?east:fixed;
-  a.box(x,.08,z,wall.w,2.35,wall.d,port.cement);
-  a.box(x,.1,z,wall.w+.026,.59,wall.d+.026,port.teal);
-  a.box(x,2.4,z,wall.w+.05,.13,wall.d+.05,port.frame);
+  dado(a,x,z,wall.w,wall.d);
   if(outside){
    cap.box(x,2.5,z,wall.w,h-2.5,wall.d,port.trim);
    cap.box(x,h-.3,z,wall.w+.1,.3,wall.d+.1,port.frame);
@@ -53,16 +52,8 @@ export function bondedWarehouse(b){
  fixtures(b).forEach((f,i)=>{if(f.kind==='rack')cargoRack(stock,b,f,i);});
  // Small flashing, continuous parapet and north-light frames.
 
- for(const z of [0,d])cap.box(mid,h,z,w+.22,.23,.25,port.zinc);
- for(const x of [0,w])cap.box(x,h,d/2,.21,.23,d,port.zinc);
- for(const x of [10.5,38.5]){
-  cap.box(x,h,d/2,7,.38,14,port.frame);
-  for(let i=0;i<7;i++){
-   for(const s of [-1,1])
-    cap.box(x+s*1.68,h+.38,5+i*2,3.18,.08,1.8,(i===2||i===5)?port.litGlass:port.glass);
-  }
-  cap.box(x,h+.38,d/2,.18,.18,14.15,port.zinc);
- }
+ weatherStrip(cap,mid,d/2,w,d,h);
+ for(const x of [10.5,38.5])windowLight(cap,x,d/2,7,14,h);
  // Twin banks exhaust to the service side, well clear of the painted roof ID.
  for(const x of [16.4,32.6]){
   cap.box(x,h+.04,11,1.16,.36,14,port.trim);
@@ -93,10 +84,23 @@ export function bondedWarehouse(b){
   fixed.box(w+2.15,.027,v-sign*.25,.1,.009,.55,port.stripe);
  }
  const shell=fixed.finish();
+ // Keep the truck, floor and racks in one switchable group. Only the
+ // threshold strips need to shade through the two open doors when sealed.
+ const [,forkX,forkY,fw,fd]=yardKits.find(r=>r[0]==='forklift');
+ liftTruck(stock,forkX-b.x,forkY-b.y,fw,fd);
  const goods=stock.finish();
+ const floor=plate('floor',w,d,mid,.104,d/2);
+ goods.add(floor);
+ const sill=new Batch();
+ for(const [x,z,width,depth] of [[mid,d-1.03,4,2.06],[w-1.03,d*.42+1.5,2.06,3]]){
+  const cut=floor.geometry.clone().toNonIndexed(),uv=cut.attributes.uv;
+  for(let i=0;i<uv.count;i++)uv.setXY(i,(x+(uv.getX(i)-.5)*width)/w,1-(z-(uv.getY(i)-.5)*depth)/d);
+  sill.part(cut,x,.104,z,width/w,1,depth/d,floor.material);cut.dispose();
+ }
+ const lips=sill.finish(false);lips.name='closedThresholds';shell.add(lips);
  goods.name='shelteredStock';
  shell.add(goods,canopySpill(w,d*.42+1.5));
- shell.add(plate('floor',w,d,mid,.104,d/2),plate('apron',w,8,mid,.022,d+4));
+ shell.add(plate('apron',w,8,mid,.022,d+4));
  shell.traverse(n=>{n.userData.keepVisible=true;});
  for(const batch of [east,south]){
   const part=batch.finish();part.userData.independentWall=true;shell.add(part);

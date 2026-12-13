@@ -1,4 +1,3 @@
-import {sidings,crossings} from './quay.js';
 import {finish} from './finishes.js';
 import * as THREE from 'three';
 import {Batch,mat,label} from '../game/art.js';
@@ -49,18 +48,6 @@ export function civicWorks(){
  a.box(213.5,2.65,223,3.2,.13,.13,brass);
  for(const x of [213.1,213.9])a.box(x,.65,223,.025,2,.025,steel);
  a.box(213.5,.58,223,1,.1,.42,timber);
- // Flush siding lets players cross the tracks between the warehouse and loading yard.
- for(const [from,to,z] of sidings){
-  const gates=crossings.filter(([x])=>x>from&&x<to);
-  for(let x=from;x<to;x+=1.4){
-   if(!gates.some(([at,w])=>Math.abs(at-x)<w/2))a.box(x,.025,z,.23,.075,2.15,timber);
-  }
-  for(const [x,w] of gates){
-   a.box(x,.014,z,w,.056,1.28,cement);
-   for(const side of [-1,1])a.box(x,.015,z+side*1.015,w,.055,.4,cement);
-  }
-  for(const offset of [-.72,.72])a.box((from+to)/2,.1,z+offset,to-from,.09,.09,steel);
- }
  const group=a.finish();
  for(const [x,z] of [[206,193],[207,194],[227,168]]){
   const cycle=new THREE.Group();

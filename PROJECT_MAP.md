@@ -72,3 +72,8 @@ GLB 使用米和 Y 向上，模型原点设在安装点。模型文件自包含�
 - 地图控制点和转弯采样在 `src/world/geography.js`，步道、前场、绿带和路面标记在 `publicRealm.js`。两者供 `cartography.js` 与 `art/paving.js` 共用。静态入口坡面在 `entryWedge.js`。铁路和嵌板道口坐标在 `quay.js`。
 - `parcels.js` 生成分翼。修改有体积的物件时同步检查 `plan.js`、`game/city.js`、`fixtures.js` 和 `access.js`。改动道路、灯位或地块后执行 `node art/bake-paving.mjs` 更新两张城市贴图。
 - 运行 `node --test tests/art21.test.mjs` 检查道路净空及门洞，`node tests/art21-exits.mjs` 复测三个出口。增量对照与多种子复测见 [2.1 报告](docs/art21/REPORT.md)。
+
+## Art Upgrade 2.2-D · 北港
+
+- `src/world/portPlan.js` 提供设备中心与工作面，`yardFixtures.js` 接入实体，`art/bake-yard.py` 同步烘焙作业面与标牌。共享组件在 `portKit.js`、`freightParts.js`，建筑入口在 `cityScenery.js`。B03 单独由 `bondedWarehouse.js` 处理，其余由 `freightBuildings.js`、`freightYard.js` 装配。
+- 修改切顶或吊臂遮挡后运行 `node --test tests/port*.test.mjs`。修改实际占地还需执行点位对照与全图走查。截图库、短采样、手机复测及图纸复现见 [北港报告](docs/art22d/REPORT.md)。

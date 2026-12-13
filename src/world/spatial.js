@@ -23,7 +23,7 @@ export class CityStream{
   for(const r of records){
    const x=Math.floor((r.x+(r.w||0)/2)/size),y=Math.floor((r.y+(r.d||0)/2)/size);
    // A detailed building is a whole frame's build job. Props can still batch by cell.
-   const key=r.uid?'building:'+r.uid:x+','+y;
+   const key=r.uid?'building:'+r.uid:r.portArea?'port:'+r.id:x+','+y;
    if(!this.cells.has(key))this.cells.set(key,{left:Infinity,top:Infinity,right:-Infinity,bottom:-Infinity,records:[]});const cell=this.cells.get(key),margin=r.uid?1.5:3;
    cell.left=Math.min(cell.left,r.x-margin);cell.top=Math.min(cell.top,r.y-margin);
    cell.right=Math.max(cell.right,r.x+(r.w||0)+margin);cell.bottom=Math.max(cell.bottom,r.y+(r.d||0)+margin);

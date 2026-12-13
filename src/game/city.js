@@ -1,3 +1,4 @@
+import {portSites} from '../world/portPlan.js';
 import {yardKits,lowSites} from '../world/yardFixtures.js';
 import {fixtures,insideRoom} from '../world/fixtures.js';
 import {regionAt} from '../world/districts.js';
@@ -37,7 +38,11 @@ export function createCity(random=()=>0){
   city.roofIndex=collisionIndex(city.rooms,12);
   city.fixtures=city.rooms.flatMap(fixtures);
   city.solids.push(...city.fixtures.filter(f=>f.role!=='decor'));
-  city.solids.push(...yardKits.map(([kind,x,y,w,d])=>({x:x-w/2,y:y-d/2,w,d,role:lowSites.has(kind)?'obstacle':'cover',material:kind==='forklift'?'metal':'wall'})));
+  for(const site of yardKits){
+    const [kind,x,y,w,d]=site;
+    const metal=kind==='forklift'||portSites.includes(site);
+    city.solids.push({x:x-w/2,y:y-d/2,w,d,role:lowSites.has(kind)?'obstacle':'cover',material:metal?'metal':'wall'});
+  }
   city.solids.push(...cordon,...piers,...bridgeRails);
   city.solids.push(...legs.map(p=>({...p,material:'metal'})));
   const safe=[SPAWN,...EXITS,...stairs];

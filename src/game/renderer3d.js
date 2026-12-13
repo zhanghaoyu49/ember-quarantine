@@ -1,3 +1,4 @@
+import {updateBuildingFade} from './buildingFade.js';
 import {plazaArt} from '../world/stationKit.js';
 import {entryWedge} from '../world/entryWedge.js';
 import {curbRuns} from '../world/frontages.js';
@@ -8,10 +9,10 @@ import {playerSees} from './playerVision.js';
 import {FrameMonitor} from './frameMonitor.js';
 import {CameraController,lenses} from './cameraController.js';
 import {riverWater} from '../world/riverWater.js';
+import {streetGrid,syncApron} from '../world/portPaving.js';
 import {streetKits} from '../world/landmarkKits.js';
 import {civicWorks} from '../world/riverArt.js';
 import {roomAt} from '../world/fixtures.js';
-import {freightHall} from '../world/setpieces.js';
 import {eventMarker} from '../operations/eventArt.js';
 import {cityScenery,releaseNode} from '../world/cityScenery.js';
 import {stairs,layerOf} from '../world/transit.js';
@@ -101,12 +102,15 @@ export class Renderer3D {
       return;
     }
     this.exposedRooms=new Set();this.city=g.city;this.crates=new Map();this.actors=[];this.markers=[];this.lamps=[];this.exits=[];
-    const surface=this.street=new THREE.Mesh(new THREE.PlaneGeometry(SIZE,SIZE),pavement(this.quality));
+    const surface=this.street=new THREE.Mesh(streetGrid(SIZE),pavement(this.quality));
     surface.rotation.x=-Math.PI/2;surface.position.set(SIZE/2,-.015,SIZE/2);
     surface.receiveShadow=true;surface.renderOrder=3;
-    const a=new Batch(),pave=finish('concrete'),curb=finish('cement');
+    const foundations=new Map(),pave=finish('concrete'),curb=finish('cement');
     for(const b of g.city.buildings){
       const {x,y,w,d}=b,{front,side}=curbRuns(b);
+      const tile=Math.floor((x+w/2)/63)*4+Math.floor((y+d/2)/63);
+      if(!foundations.has(tile))foundations.set(tile,new Batch());
+      const a=foundations.get(tile);
       // Drop the foundation lip to the street at actual doors. The warehouse
       // uses its existing dedicated dock threshold.
       if((b.interior||b.recess)&&b.interior!=='shed'){
@@ -121,7 +125,8 @@ export class Renderer3D {
       for(const [u,v] of side)if(v>u)a.box(x+w+.4,.064,y+(u+v)/2,.12,.065,v-u,curb);
     }
     this.tower=towerBeam();this.tower.userData.spot.visible=this.quality!=='low';
-    this.cityRoot.add(freightHall(),buildBackdrop(),surface,this.tower);this.water=riverWater();this.cityRoot.add(civicWorks(),plazaArt(),streetKits(),this.water);this.cityRoot.add(a.finish(false));
+    this.cityRoot.add(buildBackdrop(),surface,this.tower);this.water=riverWater();this.cityRoot.add(civicWorks(),plazaArt(),streetKits(),this.water);
+    for(const tile of foundations.values())this.cityRoot.add(tile.finish(false));
     this.gateArt=g.city.gates.map(gate=>{
       const frame=new Batch(),steel=mat(0x677676,.45,.5),amber=mat(0xf1ac5b,.5,0,1);
       for(let x=.3;x<gate.w;x+=.5)frame.box(x,.08,.12,.075,2.55,.1,steel);
@@ -219,15 +224,19 @@ export class Renderer3D {
       // A roof may never visually shield a hostile already visible through an opening.
       if(!below&&e.hp>0){
         const interior=roomAt(g.city,e);
-        if(interior&&(interior.region==='market'||interior.region==='south'||interior.region==='medical'||interior.region==='homes'||interior.interior==='hall'))this.exposedRooms.add(interior.uid);
+        if(interior&&(interior.region==='market'||interior.region==='south'||interior.region==='medical'||interior.region==='homes'||interior.interior==='hall'||interior.region==='freight'))this.exposedRooms.add(interior.uid);
       }
       if(!slot.a){slot.a=makeActor(e);this.dynamic.add(slot.a.model);}
       const a=slot.a;updateActor(a,e,this.t,dt,this.camera);if(e.type==='boss'&&e.hp>0&&a.model.visible)boss=e;}
     for(const cell of this.scenery.active.values())for(const building of cell.buildings){
       const {b}=building;
       building.obj.visible=!below&&Math.hypot(Math.max(b.x-p.x,p.x-b.x-b.w,0),Math.max(b.y-p.y,p.y-b.y-b.d,0))<(this.mobile?30:40)+(b.grade==='S'?8:b.grade==='A'?3:0);
-      this.view.occlusion(building,p,this.exposedRooms.has(b.uid)?b:room,dt);
+      // Overhead members are not rooms. Only fade spans crossing a character sightline.
+      if(b.portArea){
+        if(building.obj.visible)updateBuildingFade(building,p,this.camera,dt,b.id==='lift'?boss:null);
+      }else this.view.occlusion(building,p,this.exposedRooms.has(b.uid)?b:room,dt);
     }
+    if(!below)syncApron(this.street,this.scenery.active.get('port:lift'),this.quality);
     this.bossMarker.visible=!!boss&&dist(boss,p)<19;if(boss&&this.bossMarker.userData.stage!==(boss.vent>0?4:boss.stage)){
       this.bossMarker.userData.stage=boss.vent>0?4:boss.stage;
       const sign=label(['守卫','装甲压制','装甲破损','强攻','散热 · 反击'][this.bossMarker.userData.stage]||'守卫','#ffca83');
