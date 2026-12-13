@@ -51,3 +51,37 @@ export function railing(a,x,z,w,h=1.04){
  for(const q of [-.46,0,.46])a.box(x+w*q,.05,z,.093,h,.11,p.frame);
  for(const v of [.45,h])a.box(x,v,z,w,.082,.092,ochre);
 }
+
+// The last 384 rows of operations.webp store six weathering/number variants.
+// Model length runs along local X. +X has the paired doors, -X the closed end.
+const shells=new Map();
+let paint;
+function freightShell(index){
+ if(shells.has(index))return shells.get(index);
+ const mesh=new T.BoxGeometry(1,1,1,1,2,1).toNonIndexed();
+ const {position,normal,uv}=mesh.attributes;
+ for(let i=0;i<position.count;i++){
+  const nx=normal.getX(i),ny=normal.getY(i),end=Math.abs(nx)>0;
+  const row=end?2:ny?1:0,offset=nx<0?128:0;
+  const rise=position.getY(i);
+  // Folded cap. The rib catches the sky without introducing separate draw calls.
+  if(rise===0)position.setY(i,.463);
+  if(rise===.5){
+   position.setX(i,position.getX(i)*.974);
+   position.setZ(i,position.getZ(i)*.955);
+  }
+  const u=index*256+offset+4+uv.getX(i)*(end?120:248);
+  const v=1152+128*row+4+(1-(ny?uv.getY(i):position.getY(i)+.5))*120;
+  uv.setXY(i,u/1536,1-v/1536);
+ }
+ mesh.computeVertexNormals();
+ shells.set(index,mesh);
+ return mesh;
+}
+export function freightBox(batch,x,z,w,d,index,stack=false){
+ paint??=new T.MeshStandardMaterial({map:sheet('operations').map,metalness:0,roughness:.66});
+ const angle=w<d?-Math.PI/2:0;
+ for(let tier=0;tier<=(stack?1:0);tier++){
+  batch.part(freightShell((index+3*tier)%6),x,.033+2*tier,z,Math.max(w,d),2,Math.min(w,d),paint,angle);
+ }
+}

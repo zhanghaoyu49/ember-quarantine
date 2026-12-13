@@ -9,9 +9,10 @@ data=json.loads(subprocess.check_output(['node','--input-type=module','-e',"""
 import {portSites,pads} from './src/world/portPlan.js';
 import {roads} from './src/world/geography.js';
 import {createCity} from './src/game/city.js';
+import {crossings} from './src/world/quay.js';
 import {legs} from './src/world/yard.js';
 const city=createCity();
-console.log(JSON.stringify({roads,pads,portSites,legs,covers:city.covers}));
+console.log(JSON.stringify({roads,pads,portSites,legs,crossings,covers:city.covers}));
 """]))
 rng=np.random.default_rng(806)
 S=24
@@ -90,7 +91,7 @@ for key,(X,Z,W,D,_) in data['pads'].items():
         drain(217,83.66,8.8);drain(237.6,83.66,8.8)
         for x in [228.9,233.98]:box(x,81,.15,5.86,yellow)
     elif key in ('east','west'):
-        cross=231 if key=='east' else 175.65
+        cross,width=data['crossings'][int(key=='east')]
         for z in ([66,68.5] if key=='east' else [66]):
             box(X,z-1.12,W,2.24,'#434947')
             for i in np.arange(X,X+W,.47):
@@ -98,11 +99,21 @@ for key,(X,Z,W,D,_) in data['pads'].items():
                     v=int(rng.integers(54,92))
                     box(i+rng.random()*.47,z+rng.uniform(-1,1),.09,.073,(v,v,v-5))
             for j in [-1,1]:box(X,z+.72*j-.12,W,.24,'#20262a')
-            box(cross-2.56,z-1.2,5.12,2.4,'#717978')
-            for j in [-1,1]:box(cross+2.38*j,z-1.16,.12,2.32,yellow)
+            box(cross-width/2,z-1.2,width,2.4,'#717978')
+            for j in [-1,1]:box(cross+(width/2-.18)*j,z-1.16,.12,2.32,yellow)
         glow(cross+1,Z+2,2,2,[10,16,19])
     elif key=='stack':
-        for x in (179.5,185.5,191.5):edge(x,71.4,4.8,3.1,yellow)
+        for x in (179.5,185.5,191.5):
+            edge(x,71.4,4.8,3.1,yellow)
+            for j in (0,4.14):
+                box(x+j,74.34,.66,.16,yellow)
+        # The last slot is a live transfer pad. Keep the approach empty.
+        band(191.55,71.47,4.65)
+        for x in (192.68,194.88):
+            glow(x,73.6,.24,1.6,[-21,-20,-17])
+        word(193.93,73.03,'T3',1.24,white)
+        drain(185.65,74.62,4.5)
+        drain(179.65,74.62,4.5)
     elif key in ('check','weight'):
         box(X,Z,W,D,'#424e51')
         if key=='check':
@@ -128,6 +139,8 @@ for key,(X,Z,W,D,_) in data['pads'].items():
     atlas.paste(Image.fromarray(base.clip(0,255).astype('uint8')),(left+3,top+3))
     regions[key]=[left+3,top+3,w,h]
     left+=w+8;row=max(row,h)
+from freight_skin import bake_boxes
+bake_boxes(atlas,regions)
 atlas.save(out/'operations.webp',quality=86)
 Path('src/world/portUV.json').write_text(json.dumps(regions,indent=1)+'\n')
 im=Image.new('RGB',(1024,256));p=ImageDraw.Draw(im)

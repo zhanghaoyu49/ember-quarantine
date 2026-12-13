@@ -35,11 +35,19 @@ function refrigeration(a,b,d){
  a.box(w/2,h,d/2,w,.15,d,liner);
  weatherStrip(a,w/2,d/2,w,d,h+.12);
  for(let x=.56;x<w;x+=1.19)a.box(x,h+.15,d/2,.061,.076,d,p.trim);
+ // Wrap the two risers back to the compressor plinths. Couplings at
+ // changes of direction keep pipe runs legible from the normal game camera.
+ for(const x of [2.5,9,18.3,25.2]){
+  a.box(x,h+.15,1.67,.5,.21,1.41,p.frame);
+  for(const z of [1.4,1.93])a.box(x,h+.245,z,.27,.31,.31,blue);
+ }
  for(const z of [1.4,1.93])a.box(w/2,h+.28,z,26.3,.22,.23,p.zinc);
  for(const x of [4.12,12.6,21.08,27.36]){
   a.box(x,h+.16,4.77,3.06,.24,5.16,blue);
   for(const z of [3.56,5.96])extractor(a,x,h+.38,z);
   a.box(x,h+.45,2,.43,.35,1.55,p.trim);
+  a.box(x,h+.41,2.56,.55,.44,.24,blue);
+  for(const s of [-1,1])a.box(x+1.34*s,h+.37,4.77,.09,.11,4.83,p.zinc);
   a.box(x,h+.17,1.61,.43,.6,.44,p.zinc);
  }
  sign(a,12,15.5,3.62,d+.51,3.8);
@@ -86,6 +94,13 @@ function shop(a,b,d){
    a.cylinder(x,h,3,.54,2.51,p.frame);a.cylinder(x,h+2.11,3,.62,.16,p.oxide);
    a.cylinder(x,h+2.52,3,.67,.17,p.zinc);
   }
+  // Service platform at the exhaust bank. All deck supports stay on the roof.
+  a.box(4.4,h+1.24,3.07,5.95,.16,2.94,p.frame);
+  for(const z of [1.67,4.47]){
+   for(const x of [1.52,4.4,7.28])a.box(x,h+1.32,z,.085,.88,.08,p.zinc);
+   a.box(4.4,h+2.16,z,5.9,.09,.08,ochre);
+  }
+  for(const x of [1.58,7.23])a.box(x,h+.06,3,.21,1.21,2.83,p.trim);
   sign(a,2,10.4,4.11,d+.38,4.97);
  }else{
   // The east side faces the open repair yard.
@@ -95,6 +110,14 @@ function shop(a,b,d){
   }
   a.box(w/2,1.46,d+.09,4.3,.84,.14,p.glass);
   railing(a,w/2,d+.18,w-.42);
+  // Service disconnect and overhead trunk on the inward face of the L.
+  a.box(w+.033,.26,5.53,.135,1.57,1.92,p.frame);
+  for(const z of [5.08,5.98]){
+   a.box(w+.11,.34,z,.061,1.39,.84,liner);
+   a.box(w+.15,.57,z,.045,.14,.61,p.trim);
+  }
+  a.box(w+.1,1.5,5.1,.13,.16,.55,ochre);
+  a.box(w+.072,1.92,2.96,.16,.14,5.52,p.zinc);
  }
 }
 function office(a,b,d,id){

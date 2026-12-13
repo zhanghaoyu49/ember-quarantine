@@ -19,7 +19,7 @@ export function prepareBuilding(obj){
 
 export function updateBuildingFade(building,player,camera,dt,secondary=null){
   const {bounds,meshes,surfaces,obj}=building;
-  for(const part of building.parts)updateBuildingFade(part,player,camera,dt);
+  for(const part of building.parts)updateBuildingFade(part,player,camera,dt,secondary);
   let blocked=false;
   for(let i=0;obj.visible&&!blocked&&i<(secondary?2:1);i++){
     const point=i?secondary:player;
@@ -34,7 +34,7 @@ export function updateBuildingFade(building,player,camera,dt,secondary=null){
       if(hits.length){blocked=true;break;}
     }
   }
-  const opacity=obj.userData.independentWall ? .48 : building.b?.interior ? .42 : .18;
+  const opacity=obj.userData.fadeOpacity ?? (obj.userData.independentWall ? .48 : building.b?.interior ? .42 : .18);
   const target=blocked?opacity:1;
   // Opt-in only for static racks recessed behind a sealed roof. Restore them
   // before the first translucent frame. This never touches loot or enemies.

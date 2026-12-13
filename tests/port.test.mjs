@@ -13,6 +13,17 @@ test('B03 shell leaves both simulation passages open, with cutaway and solid rac
  const shell=bondedWarehouse(b);
  const prepared=prepareBuilding(shell);
  const {parts,roof,stock}=prepared;
+ const floor=stock.children.find(c=>c.material.map);
+ const original=floor.material;
+ shell.userData.surfaceQuality('low');
+ const mobile=floor.material;
+ assert.ok(mobile.isMeshLambertMaterial);
+ assert.equal(mobile.map,original.map);
+ assert.equal(prepared.sills.children[0].material,mobile);
+ shell.userData.surfaceQuality('high');
+ assert.equal(floor.material,original);
+ shell.userData.surfaceQuality('low');
+ assert.equal(floor.material,mobile);
  const camera=new PerspectiveCamera();
  camera.position.set(218,32,84);
  const player={x:203,y:69};

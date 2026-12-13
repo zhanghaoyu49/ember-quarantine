@@ -88,3 +88,42 @@ test('Pier apron swaps only its own pavement and restores it on stream-out',asyn
  syncApron(street,null,'medium');assert.equal(g.drawRange.count,54);
  releaseNode(root);g.dispose();
 });
+
+test('G07 support fades only in front of a seen actor, with all collision retained',t=>{
+ t.mock.method(TextureLoader.prototype,'load',()=>new Texture());
+ const lift=prepareBuilding(portArea({id:'lift'}));
+ const camera=new PerspectiveCamera(),city=createCity();
+ const point={x:217,y:11},clear={x:225,y:25};
+ camera.position.set(229.73,31.18,23.73);
+ assert.equal(lift.parts.length,4);
+ for(const [player,secondary] of [[point,null],[clear,point]]){
+  updateBuildingFade(lift,player,camera,.25,secondary);
+  assert.ok(lift.parts[0].opacity<=.15);
+  assert.ok(lift.parts.slice(1).every(p=>p.opacity===1));
+  assert.ok(blocked(city,218.43,12.43,.1,'street',true));
+  assert.ok(!blocked(city,point.x,point.y));
+  updateBuildingFade(lift,clear,camera,.25);
+  assert.ok(lift.parts.every(p=>p.opacity===1));
+ }
+ releaseNode(lift.obj);
+});
+
+test('Freight loads fit both original footprints and share the yard texture across tiers',async t=>{
+ const {yardContainer}=await import('../src/world/freightYard.js');
+ const {Box3,Vector3}=await import('three');
+ t.mock.method(TextureLoader.prototype,'load',()=>new Texture());
+ const lift=portArea({id:'lift'});
+ const map=lift.children.find(n=>n.material?.isMeshLambertMaterial).material.map;
+ for(const [y,height] of [[12,4],[18,2]]){
+  const box=yardContainer({x:200,y}),size=new Box3().setFromObject(box).getSize(new Vector3());
+  assert.ok(size.distanceTo(new Vector3(2.15,height,3.7))<.001);
+  assert.equal(box.children.length,1);
+  const mesh=box.children[0];
+  assert.equal(mesh.material.map,map);
+  const {uv,position}=mesh.geometry.attributes;
+  assert.ok(position.count/3<=40);
+  for(let i=0;i<uv.count;i++)assert.ok(uv.getY(i)>0&&uv.getY(i)<.25&&uv.getX(i)>0&&uv.getX(i)<1);
+  releaseNode(box);
+ }
+ releaseNode(lift);
+});
