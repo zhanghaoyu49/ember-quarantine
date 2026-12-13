@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雨夜光影对照 · 余烬封锁区</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10171a;color:#e9ece6;margin:0 auto;padding:clamp(14px,3vw,42px);max-width:1240px;font:16px/1.6 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(22px,4vw,36px);margin:2px 0;letter-spacing:.03em}
+small{font:600 14px/1.5 system-ui;letter-spacing:.12em;color:#e6ba77}
+a{color:#edc384;text-underline-offset:4px}
+header a{background:#efbf78;color:#16222a;font-weight:bold;text-decoration:none;padding:10px 18px}
+nav{justify-content:start;gap:6px;margin:10px 0 12px}
+button{cursor:pointer;background:#202e33;border:1px solid #3c4c52;color:#c7d3d4;min-height:44px;padding:6px 14px;font:inherit}
+button[aria-pressed=true]{color:#ffcf89;border-color:#ca9e62;background:#383229}
+figure{position:relative;margin:12px auto 0;background:#080f12;max-width:100%;--cut:45%}
+img{display:block;width:100%;height:auto}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+input{width:100%;height:100%;position:absolute;inset:0;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+figure:focus-within{outline:2px solid #e6ba77}
+i{position:absolute;height:100%;left:var(--cut);top:0;border-left:2px solid #efbf78;pointer-events:none}
+i::before{content:"‹  ›";position:absolute;top:49%;left:-20px;width:38px;line-height:36px;text-align:center;background:#111b21;border:1px solid #efbf78;border-radius:50%;font:24px/36px system-ui;color:#efbf78}
+footer{font-size:14px;color:#afc1c3;padding:14px 0}
+p{color:#adbec2;margin:5px 0}
+@media(max-width:640px){footer span{order:-1;text-align:center;width:100%}footer a{padding:10px 0}body,button{font-size:14px}button{padding:5px 10px}header a{padding:11px 13px}}
+.group{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0} .group button{border:0;border-bottom:2px solid #738484} .group button[aria-pressed=true]{border-color:#efbf78;color:#ffcf89}
+button[hidden]{display:none}
+#meta a:last-child{margin-left:auto}
+nav{scrollbar-width:thin}
+figure:has(img)::after{position:absolute;inset:auto 0 0;pointer-events:none;text-align:center;font-size:14px;color:#d3dbd8}
+figure[aria-busy=true]::after{content:"正在加载两张原图…";background:#102326d9;padding:4px}
+figure[aria-busy=true] img{visibility:hidden}
+
+body{background:linear-gradient(146deg,#19262a,#0c1318 65%);min-height:100vh;padding-block:18px}
+nav{flex-wrap:nowrap;overflow:auto;scrollbar-color:#67807e #152225;padding-bottom:6px}
+button{white-space:nowrap;border-radius:4px}
+header a{border-radius:4px}
+.group{margin:12px 0 8px}
+#detail{color:#d7e1de;letter-spacing:.02em}
+#meta{margin-top:14px;font-size:14px;display:flex;gap:12px;flex-wrap:wrap}
+figure{overflow:hidden;border-radius:5px;box-shadow:0 8px 24px #050c1066}
+@media(min-width:850px){figure{max-width:min(100%,1120px)}}
+</style>
+<header><div><small>余烬封锁区　/　ART 2.3</small><h1>雨夜光影对照</h1></div>
+<a href="https://zhanghaoyu49.github.io/ember-quarantine/art23/">进入游戏 ↗</a></header>
+<div class="group" role="group" aria-label="画质与视野"></div>
+<nav aria-label="切换机位"></nav>
+<p id="detail" aria-live="polite"></p>
+<figure>
+<img id="fresh" alt="新版"><img id="old" alt="基准"><i></i>
+<input aria-label="左侧画面所占百分比" type="range" min="0" max="100" value="45">
+</figure>
+<footer><a id="left"></a><span>左右拖动分界线，点两侧链接看原图</span><a id="right"></a></footer>
+<p id="meta"><span>固定种子 806　·　WebGL 软件渲染　·　手机采用触屏模拟</span>
+<a href="https://github.com/zhanghaoyu49/ember-quarantine/blob/art/upgrade-2-3-lighting/docs/art23/REPORT.md">查看验收记录</a><a id="link">本机位链接 ↗</a></p>
+<script>
+const sites=[
+ ['entry','南岸门架','检查车辆和灯下的路面修补'],['tent','临时检疫棚','雨棚边沿、积水与坡道'],['shops','商业街','对照亮窗和未通电的门面'],['aisle','沿街店内','切顶后货架与地面接触'],['market','夜市','观察亮摊与后巷的层次'],
+ ['hospital','急诊入口','冷白工作灯与门槛'],['triage','分诊大厅','隔墙、床脚与分诊台暖光'],['wards','病区','设备灯和转角暗部'],['lane','旧城巷道','墙脚遮蔽与亮窗'],['court','民居院落','院灯与住宅屋面'],['bakery','面包房','沿街店铺的室内外亮度'],
+ ['bridge','中央站桥','桥头灯和河面反光'],['square','站前广场','入口与交通接驳区'],['hall','候车厅','闸机、等候区与老化地砖'],['access','地下入口','楼梯及导向灯'],['platform','站台','地下无室外直射光'],['service','维修线','连续检修灯和暗段'],['control','设备间','控制台和防滑地坪'],
+ ['approach','B03 门头','保税仓门前的暖光'],['inside','保税仓内','货架与仓库地坪'],['cold','冷链月台','冷白装卸灯和排水沟'],['boss','G07 吊场','守卫轮廓与高杆灯'],['pier','吊架下方','检查近侧结构淡出']
+];
+const options=sites.filter(([id])=>['entry','shops','triage','boss'].includes(id));
+const groups=[
+ ...['均衡','高画质','手机横屏','手机竖屏'].map((label,i)=>{
+  const device=['pc','high','phone','portrait'][i];
+  return [label,i===3?sites.filter(([id])=>['entry','triage','hall','platform','boss'].includes(id)):sites,'2.2-D R2','2.3',id=>['before/'+device+'-'+id,'after/'+device+'-'+id]];
+ }),
+ ['画质对照',sites,'2.3 均衡','2.3 高画质',id=>['after/pc-'+id,'after/high-'+id]],
+ ['视野 A / B',options,'A 冷灰去色','B 降低对比度',id=>['options/pc-'+id+'-A','options/pc-'+id+'-B']],
+ ['视野 B / C',options,'B 降低对比度','C 边缘柔化',id=>['options/pc-'+id+'-B','options/pc-'+id+'-C']]
+];
+const get=id=>document.getElementById(id),fig=document.querySelector('figure');
+document.querySelector('input').oninput=e=>fig.style.setProperty('--cut',e.target.value+'%');
+function control(el,label,cb){
+ const b=document.createElement('button');b.textContent=label;el.append(b);
+ b.onclick=()=>{for(const it of el.children)it.setAttribute('aria-pressed',it===b);cb();};
+ return b;
+}
+const bar=document.querySelector('.group'),nav=document.querySelector('nav');
+const keys=['medium','high','mobile','portrait','quality','ab','bc'];
+let selected,revision=0;
+
+for(const [label,entries,left,right,paths] of groups){
+ const items=[];
+ control(bar,label,()=>{
+  for(const it of nav.children)it.hidden=!items.includes(it);
+  const match=items[entries.findIndex(e=>e[0]===selected)]||items[0];
+  match.click();
+ });
+ for(const [id,title,desc] of entries)items.push(control(nav,title,()=>{
+  selected=id;
+  const current=++revision;
+  const mode=keys[groups.findIndex(g=>g[0]===label)];
+  get('link').href='#'+mode+'/'+id;
+  fig.setAttribute('aria-busy','true');
+  fig.style.aspectRatio=mode==='portrait'?'390 / 844':mode==='mobile'?'844 / 390':'1280 / 800';
+  const [l,r]=paths(id);
+  get('old').src=get('left').href=l+'.jpg';
+  get('fresh').src=get('right').href=r+'.jpg';
+  Promise.all([get('old').decode(),get('fresh').decode()]).then(()=>{
+   if(current===revision)fig.removeAttribute('aria-busy');
+  }).catch(()=>{
+   if(current!==revision)return;
+   fig.removeAttribute('aria-busy');
+   get('detail').textContent='图片加载未完成，请点击下方原图链接查看。';
+  });
+  get('left').textContent='左 · '+left;
+  get('right').textContent='右 · '+right;
+  get('old').alt=title+' '+left;get('fresh').alt=title+' '+right;
+  get('detail').textContent=title+'　/　'+(entries===options?'视野范围相同，评审版采用 B。':desc)+'　·　'+left+' → '+right;
+  fig.style.width=label==='手机竖屏'?'min(100%,390px)':'100%';
+  const button=nav.querySelector('[aria-pressed=true]');
+  nav.scrollLeft=button.offsetLeft-nav.offsetLeft-nav.clientWidth/2+button.clientWidth/2;
+ }));
+}
+function restore(){
+ const [key,id]=location.hash.slice(1).split('/');
+ selected=id||'entry';
+ bar.children[Math.max(0,keys.indexOf(key))].click();
+}
+addEventListener('hashchange',restore);
+restore();
+</script>
+</html>
