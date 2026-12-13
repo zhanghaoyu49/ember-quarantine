@@ -1,3 +1,4 @@
+import {frontageBuilding,inspectionGate} from './frontageKit.js';
 import {bondedWarehouse} from './bondedWarehouse.js';
 import {buildingTrim,marketStand} from './landmarkKits.js';
 import {fixtureArt} from './fixtureArt.js';
@@ -31,6 +32,7 @@ export function releaseNode(root){
  });
 }
 function shell(b){
+ if(b.region==='market'||b.region==='south')return {...prepareBuilding(frontageBuilding(b)),b};
  if(b.uid==='freight-bonded')return {...prepareBuilding(bondedWarehouse(b)),b};
  if(b.interior){const obj=openHall(b);obj.add(fixtureArt(b),buildingTrim(b));return {...prepareBuilding(obj),b};}
  const footprint=b.recess?{...b,d:b.d-b.recess}:b;
@@ -54,7 +56,10 @@ export function cityScenery(root,city){
   const group=new THREE.Group(),buildings=[],lamps=[];
   for(const r of records){
    if(r.uid){const b=shell(r);group.add(b.obj);buildings.push(b);}
-   else if(r.kind==='lamp')lamps.push(r);
+   else if(r.kind==='gate'&&r.y===233){
+    const obj=inspectionGate(r);group.add(obj);
+    buildings.push({...prepareBuilding(obj),b:{x:r.x-3.2,y:r.y-1,w:6.4,d:2.4}});
+   }else if(r.kind==='lamp')lamps.push(r);
    else group.add(furniture(r));
   }
   if(lamps.length)fixture.traverse(n=>{

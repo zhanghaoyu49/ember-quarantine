@@ -1,3 +1,4 @@
+import {finish} from '../world/finishes.js';
 import { Group } from 'three';
 import { Batch, mat } from './art.js';
 import { rng, SIZE } from './config.js';
@@ -8,7 +9,23 @@ export function buildBackdrop(){
   const window=mat(0x1c3040,.36,.16), lit=mat(0xcf9c69,.55,0,.6);
   const marking=mat(0x9f9582), rail=mat(0x5e7376,.42,.3);
   a.box(SIZE/2,-.23,SIZE/2,span,.16,span,road);
-  const group=new Group(),tiles=new Map();
+  // Continue the quarantine perimeter onto two textured service strips.
+  // All additions are beyond the playable boundary, attached to the outer apron.
+  const apron=new Batch(),group=new Group(),tiles=new Map();
+  apron.box(-6,-.13,226,12,.09,52,finish('wet'));
+  apron.box(26,-.13,258,76,.09,12,finish('wet'));
+  for(const k of [0,1]){
+    for(let i=0;i<14;i++){
+      const t=i*3.5+1.8,u=k?t:-.7,v=k?252.7:252-t;
+      apron.box(u,.47,v,.08,1.07,.08,rail);
+      if(i%3===1)apron.box(u,1.49,v,.11,.15,.11,lit);
+    }
+    for(let i=0;i<5;i++){
+      const t=i*9.8+5,u=k?t:-.7,v=k?252.7:252-t;
+      apron.box(u,1.33,v,k?9.81:.045,.05,k ? .045 : 9.81,rail);
+    }
+  }
+  group.add(apron.finish(false));
   for(let i=-5;i<=Math.ceil(SIZE/14)+4;i++)for(let j=-5;j<=Math.ceil(SIZE/14)+4;j++){
     const x=i*14+7,z=j*14+7;
     if(x>0 && x<SIZE && z>0 && z<SIZE)continue;
@@ -25,6 +42,15 @@ export function buildBackdrop(){
       const bx=x+(dx?Math.sign(x-SIZE/2)*1.2:0);
       const bz=z+(dz?Math.sign(z-SIZE/2)*1.2:0);
       const bw=dx?4.9:9,bd=dz?4.9:8,h=1.8+random()*2.1;
+      if((dx&&z>=203&&x<0)||(dz&&z>SIZE&&x<=49)){
+        tile.box(bx,-.08,bz,bw+.49,.21,bd+.49,concrete);
+        for(const s of [-1,1]){
+          tile.box(bx+s*(bw/2-.14),h+.05,bz,.14,.27,bd,cornice);
+          tile.box(bx,h+.05,bz+s*(bd/2-.14),bw,.27,.14,cornice);
+        }
+        tile.box(bx,h+.061,bz,bw-.28,.04,bd-.28,finish('roof'));
+        tile.box(bx+.4,h+.1,bz+.49,1.95,.26,.51,rail);
+      }
       tile.box(bx,-.1,bz,bw,h,bd,concrete);
       tile.box(bx,h-.1,bz,bw+.22,.16,bd+.22,cornice);
       tile.box(bx-.5,h+.06,bz,bw*.38,.53,bd*.28,rail);

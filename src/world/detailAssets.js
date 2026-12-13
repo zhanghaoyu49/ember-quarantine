@@ -8,7 +8,11 @@ const fittings=[
 export const detailAssets=[
  ...fittings.map(([model,x,y,z],i)=>({id:'fitting-'+model,model,layer:i<8?'street':'platform',position:[x,y,z],scale:1,near:24})),
  {id:'market-canopy',model:'marquee',layer:'street',position:stallMount('tea',2.35,.8),scale:.83,near:23},
- {id:'cinema-board',model:'marquee',layer:'street',position:[144,3.1,179.2],scale:1.45,near:35},
+ {id:'cinema-board',model:'marquee',layer:'street',position:[144,1.77,172.78],scale:.8,near:22},
+ {id:'post-hvac',model:'condenser',layer:'street',position:[15.09,.33,240.02],scale:.56,near:19},
+ {id:'triage-kit',model:'coldchain',layer:'street',position:[26.99,1.85,238.8],scale:1,near:21},
+ {id:'aid-kit',model:'coldchain',layer:'street',position:[18.53,1.85,171],scale:1,near:21},
+ {id:'counter-stock',model:'dispensary',layer:'street',position:[100.98,1.30,190.5],scale:1,near:19},
  {id:'ward-gases',model:'oxygen',layer:'street',position:[33.5,1.78,78.12],scale:.88,near:26},
  {id:'service-exhaust',model:'ventilator',layer:'platform',position:[115.25,1.63,86.2],scale:.98,near:26},
  {id:'port-cable',model:'drum',layer:'street',position:[215,1.83,31],scale:1,near:30}

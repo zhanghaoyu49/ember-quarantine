@@ -15,9 +15,33 @@ function stripe(g,x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h);}
 function ink(g,text,x,y,size,color){g.fillStyle=color;g.font='bold '+size+'px sans-serif';g.fillText(text,x,y);}
 function spill(g,x,y,r,color){const grad=g.createRadialGradient(x,y,.12,x,y,r);grad.addColorStop(0,color);grad.addColorStop(1,'transparent');g.fillStyle=grad;g.fillRect(x-r,y-r,r*2,r*2);}
 export function districtDecals(city,tunnel){
+ // Local metre coordinates, origin (2,229). Keep the painted crossing clear.
+ const inspection=sheet(36,19,g=>{
+  const white='#f7e9c7ac',yellow='#e9a444bf';
+  for(const x of [3.4,8.6]){
+   stripe(g,x,0,.16,7.66,yellow);stripe(g,x,10.4,.16,4.4,yellow);
+   for(let k=0;k<6;k++)stripe(g,x-.29,2.55+k*.48,.73,.19,white);
+   spill(g,x,4.8,2.7,'#ffa44776');
+  }
+  stripe(g,4,6.86,4.1,.22,white);
+  for(const y of [1,11.2]){
+   g.beginPath();g.moveTo(6,y);g.lineTo(6.82,y+.94);g.lineTo(6.22,y+.94);
+   g.lineTo(6.22,y+1.83);g.lineTo(5.78,y+1.83);g.lineTo(5.78,y+.94);
+   g.lineTo(5.18,y+.94);g.closePath();g.fillStyle=white;g.fill();
+  }
+  for(const x of [23,32]){
+   stripe(g,x,12.5,2.55,.09,white);stripe(g,x,12.5,.1,2.64,white);
+   stripe(g,x,15.14,2.55,.09,white);stripe(g,x+2.45,12.5,.1,2.64,white);
+  }
+  for(let i=0;i<8;i++)stripe(g,26.04+i*.61,12.7,.32,1.32,'#d6e7d682');
+  spill(g,28.46,12,4.12,'#7bd8c348');
+  ink(g,'07',12.65,13.14,1.32,white);
+ });
+ inspection.position.set(20,.077,238.5);city.add(inspection);
  const market=sheet(34,17,g=>{
   for(const [key,[x,z]] of Object.entries(stalls)){
    const warm=['cloth','lantern','news'].includes(key);
+   for(const side of [-1,1])stripe(g,x-90+side*1.12,z-163-.87,.056,1.91,'#e5cca389');
    spill(g,x-90,z-163+.86,2.14,warm?'#ffaf5a90':'#69c5b15f');
   }
  });

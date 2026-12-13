@@ -99,7 +99,7 @@ export class Renderer3D {
       this.crates.clear();this.bindActors(g);
       return;
     }
-    this.city=g.city;this.crates=new Map();this.actors=[];this.markers=[];this.lamps=[];this.exits=[];
+    this.exposedRooms=new Set();this.city=g.city;this.crates=new Map();this.actors=[];this.markers=[];this.lamps=[];this.exits=[];
     const surface=this.street=new THREE.Mesh(new THREE.PlaneGeometry(SIZE,SIZE),pavement(this.quality));
     surface.rotation.x=-Math.PI/2;surface.position.set(SIZE/2,-.015,SIZE/2);
     surface.receiveShadow=true;surface.renderOrder=3;
@@ -188,11 +188,6 @@ export class Renderer3D {
       const start=performance.now();
       if(this.scenery.update(p,this.mobile?28:38,1))this.monitor.add('stream',performance.now()-start);
     }
-    for(const cell of this.scenery.active.values())for(const building of cell.buildings){
-      const {b}=building;
-      building.obj.visible=!below&&Math.hypot(Math.max(b.x-p.x,p.x-b.x-b.w,0),Math.max(b.y-p.y,p.y-b.y-b.d,0))<(this.mobile?30:40)+(b.grade==='S'?8:b.grade==='A'?3:0);
-      this.view.occlusion(building,p,room,dt);
-    }
     if(!this.lastLamp||Math.hypot(p.x-this.lastLamp.x,p.y-this.lastLamp.y)>2){
       this.lastLamp={x:p.x,y:p.y};this.nearLamps=this.lamps.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);
     }
@@ -210,12 +205,23 @@ export class Renderer3D {
       }
     }
     for(const o of this.crates.values()){o.group.visible=(o.b.kind!=='loose'||o.b.contents.length>0)&&playerSees(g.city,p,o.b,33);o.lid.rotation.x+=((o.b.opened?-1.2:0)-o.lid.rotation.x)*Math.min(1,dt*7);o.s.visible=o.b.discovered&&(!o.b.opened||o.b.contents.length>0)&&playerSees(g.city,p,o.b,2.7);}for(const o of this.markers)o.s.visible=dist(o.z,p)<12;for(const o of this.exits){o.m2.scale.setScalar(1+Math.sin(this.t*2.8)*.035);o.beam.material.opacity=.23+Math.sin(this.t*2)*.08;o.s.visible=dist(o.e,p)<5;}
+    this.exposedRooms.clear();
     updateActor(this.player,p,this.t,dt,this.camera,true);let boss=null,strike=null;for(const slot of this.actors){
       const e=slot.e,seen=playerSees(g.city,p,e);
       if(e.hp>0&&e.strike&&e.wind>0&&playerSees(g.city,p,e.strike))strike=e;
       if(!seen){if(slot.a)slot.a.model.visible=false;continue;}
+      // A roof may never visually shield a hostile already visible through an opening.
+      if(!below&&e.hp>0){
+        const interior=roomAt(g.city,e);
+        if(interior&&(interior.region==='market'||interior.region==='south'))this.exposedRooms.add(interior.uid);
+      }
       if(!slot.a){slot.a=makeActor(e);this.dynamic.add(slot.a.model);}
       const a=slot.a;updateActor(a,e,this.t,dt,this.camera);if(e.type==='boss'&&e.hp>0&&a.model.visible)boss=e;}
+    for(const cell of this.scenery.active.values())for(const building of cell.buildings){
+      const {b}=building;
+      building.obj.visible=!below&&Math.hypot(Math.max(b.x-p.x,p.x-b.x-b.w,0),Math.max(b.y-p.y,p.y-b.y-b.d,0))<(this.mobile?30:40)+(b.grade==='S'?8:b.grade==='A'?3:0);
+      this.view.occlusion(building,p,this.exposedRooms.has(b.uid)?b:room,dt);
+    }
     this.bossMarker.visible=!!boss&&dist(boss,p)<19;if(boss&&this.bossMarker.userData.stage!==(boss.vent>0?4:boss.stage)){
       this.bossMarker.userData.stage=boss.vent>0?4:boss.stage;
       const sign=label(['守卫','装甲压制','装甲破损','强攻','散热 · 反击'][this.bossMarker.userData.stage]||'守卫','#ffca83');

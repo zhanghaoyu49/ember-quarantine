@@ -1,3 +1,4 @@
+import {fabric} from './frontageParts.js';
 import {liftTruck} from './portKit.js';
 import {stalls} from './marketFrontage.js';
 import {yardKits} from './yardFixtures.js';
@@ -7,20 +8,34 @@ import {bridges,riverY} from './geography.js';
 const lit=mat(0xffc478,.35,.1,1.65),cool=mat(0x8bdcce,.38,.08,1.35),dark=mat(0x31434b),amber=mat(0xc59654),red=mat(0xb66354);
 function plate(g,t,x,y,z,w=3.3){const p=label(t,'#e8d3a4');p.position.set(x,y,z);p.scale.set(w,.56,1);p.material.depthTest=true;g.add(p);}
 export function marketStand(o){
- const a=new Batch(),variant=Math.abs(Math.round(o.x+o.y))%3,w=1.82,d=1.38;
- const tint=[mat(0xad7453),mat(0x578987),mat(0xad965b)][variant];
- a.box(0,.08,0,w*.91,.72,d*.74,finish('brick'));a.box(0,.8,0,w,.12,d,finish('steel'));
- for(const x of [-.77,.77])a.cylinder(x,.1,-.42,.055,2.13,dark);
- for(let k=0;k<7;k++){const x=(k-3)*.29;a.box(x,2.15,0,.3,.13,d+.35,k%3?tint:finish('canvas'));a.box(x,1.95,.81,.3,.23,.08,k%3?tint:finish('canvas'));}
- // Match the fixture to its pool of light on the baked market paving.
- const warm=['cloth','lantern','news'].some(k=>stalls[k][0]===o.x&&stalls[k][1]===o.y);
- a.box(0,1.88,.8,1.16,.085,.096,warm?lit:cool);
- for(let n=0;n<10;n++){
-  const x=n%5*.29-.59,z=Math.floor(n/5)*.4-.2;
-  if(variant===0)a.sphere(x,.92,z,.26,.23,.23,n%2?amber:red);
-  if(variant===1)a.cylinder(x,.92,z,.09,.3+(n%3)*.08,finish('glass'));
-  if(variant===2)a.box(x,.92,z,.21,.13,.29,n%2?finish('plastic'):amber);
- }const g=a.finish();g.position.set(o.x,0,o.y);return g;
+ const key=Object.keys(stalls).find(k=>stalls[k][0]===o.x&&stalls[k][1]===o.y);
+ const a=new Batch(),w=1.8,d=1.35;
+ const style={cloth:0,lantern:0,news:2,provisions:1,tea:1,scale:3,repair:3}[key]??2;
+ a.box(0,.05,0,1.65,.81,1.25,style%2?dark:mat(0x976948));
+ a.box(0,.86,0,w,.12,d,mat(0xb49b77));
+ for(const x of [-.77,.77])a.cylinder(x,.1,-.42,.046,2.18,dark);
+ if(key==='news'||key==='repair'){
+  a.box(0,2.24,0,2.04,.13,1.57,finish('roof'));
+  a.box(0,2.12,.77,2.04,.14,.08,style===2?amber:dark);
+ }else{
+  fabric(a,28+style,0,2.09,0,2.08,.38,1.67);
+  a.box(0,1.93,.81,2.08,.18,.06,style?dark:red);
+ }
+ a.box(0,1.87,.75,1.46,.065,.076,style%2?cool:lit);
+ // Leave display mounts free for the GLB stock on tea, news and scale counters.
+ for(let j=0;j<3;j++){
+  const x=(j-1)*.51;
+  if(key==='provisions'||key==='lantern'){
+   a.box(x,.92,0,.48,.16,.79,amber);
+   for(let k=0;k<3;k++)a.sphere(x,1.07,(k-1)*.23,.22,.19,.22,[red,amber,mat(0x7e9052)][j]);
+  }else if(key==='cloth'){
+   a.box(x,.92,0,.45,.17,.86,mat(0xe3ca9e));
+   a.box(x,1.09,0,.43,.16,.79,[red,amber,dark][j]);
+  }else if(key==='repair'){
+   for(let k=0;k<=j;k++)a.cylinder(x,.92+k*.125,0,.2,.119,dark);
+  }
+ }
+ const g=a.finish();g.position.set(o.x,0,o.y);return g;
 }
 export function buildingTrim(b){
  const a=new Batch(),{w,d,h}=b;let title='',tx=w*.5,ty=2.4,tz=d-.48;
