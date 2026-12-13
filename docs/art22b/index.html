@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>医疗隔离区与旧城院落 · 余烬封锁区</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10171a;color:#e9ece6;margin:0 auto;padding:clamp(14px,3vw,42px);max-width:1240px;font:16px/1.6 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(22px,4vw,36px);margin:2px 0;letter-spacing:.03em}
+small{font:600 14px/1.5 system-ui;letter-spacing:.12em;color:#e6ba77}
+a{color:#edc384;text-underline-offset:4px}
+header a{background:#efbf78;color:#16222a;font-weight:bold;text-decoration:none;padding:10px 18px}
+nav{justify-content:start;gap:6px;margin:10px 0 12px}
+button{cursor:pointer;background:#202e33;border:1px solid #3c4c52;color:#c7d3d4;min-height:44px;padding:6px 14px;font:inherit}
+button[aria-pressed=true]{color:#ffcf89;border-color:#ca9e62;background:#383229}
+figure{position:relative;margin:12px auto 0;background:#080f12;max-width:100%;--cut:45%}
+img{display:block;width:100%;height:auto}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+input{width:100%;height:100%;position:absolute;inset:0;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+figure:focus-within{outline:2px solid #e6ba77}
+i{position:absolute;height:100%;left:var(--cut);top:0;border-left:2px solid #efbf78;pointer-events:none}
+i::before{content:"‹  ›";position:absolute;top:49%;left:-20px;width:38px;line-height:36px;text-align:center;background:#111b21;border:1px solid #efbf78;border-radius:50%;font:24px/36px system-ui;color:#efbf78}
+footer{font-size:14px;color:#afc1c3;padding:14px 0}
+p{color:#adbec2;margin:5px 0}
+@media(max-width:640px){footer span{order:-1;text-align:center;width:100%}footer a{padding:10px 0}body,button{font-size:14px}button{padding:5px 10px}header a{padding:11px 13px}}
+.group{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0} .group button{border:0;border-bottom:2px solid #738484} .group button[aria-pressed=true]{border-color:#efbf78;color:#ffcf89}
+button[hidden]{display:none}
+</style>
+<header><div><small>余烬封锁区　/　美术升级 2.2-B</small><h1>医疗隔离区与旧城院落</h1></div>
+<a href="https://zhanghaoyu49.github.io/ember-quarantine/art22b/">进入游戏</a></header>
+<div class="group" role="group" aria-label="设备与图纸"></div><nav aria-label="切换对照机位"></nav>
+<p id="detail" aria-live="polite"></p>
+<figure>
+<img id="fresh" alt="升级后"><img id="old" alt="升级前"><i></i>
+<input aria-label="原版画面所占百分比" type="range" min="0" max="100" value="45">
+</figure>
+<footer><a id="left">左侧 · 2.2 原图</a><span>左右拖动分界线比较同一机位</span><a id="right">右侧 · 2.2-B 原图</a></footer>
+<p>种子 806　·　桌面 1280 × 800 均衡档　·　触屏模拟 844 × 390 与 390 × 844 性能档　·　布局图按实际地图数据绘制</p>
+<script>
+const views=[
+ ['triage','急诊分诊','从接待台看护士站，中央留出担架通道。'],
+ ['hospital','医院前场','条纹坡道和两侧停靠线分开标出人行与车行入口。'],
+ ['wards','留观区','东侧转运口与隔离床之间加入折返墙和隔帘。'],
+ ['campus','住院部','庭院的休息区、花池和排水口沿入口组织。'],
+ ['lab','检验科','检查主门和侧门之间的折返路线。'],
+ ['dispatch','急救车库','检视车库入口、器械推车和相邻车道。'],
+ ['link','手术楼','从手术楼南侧看临时分诊通道。'],
+ ['court','桑树里','院内石板路将自行车、花坛与晾晒区连接起来。'],
+ ['lane','院门','沿窄巷接近旧砖院落，看雨檐和入口灯。'],
+ ['bakery','面包房','橱柜、店面、自行车与人行空间。'],
+ ['orchard','果园大院','查看公寓外廊、树池与庭院座椅。'],
+ ['garage','地下车库','车辙与排水篦子沿车库主入口布置。'],
+ ['shop','修鞋铺','低层店铺与沿街雨棚。'],
+ ['housing','南苑宿舍','观察平屋顶、坡屋顶与楼梯间的尺度差异。']
+];
+const extras=[
+ ['ambulance','急救车道','查看两侧落客区与分流地面标线。'],
+ ['canopy','检验门头','从车道辨认检验科入口。'],
+ ['store','社区底商','面包房外立面与遮雨棚。'],
+ ['steps','阶梯公寓','沿公寓外墙检查楼梯与平台的搭接。'],
+ ['isolation','隔离病房','临时围栏与访客通道。'],
+ ['oxygen','供氧站','从后勤道路看供氧设施。']
+];
+const camera=(prefix,items)=>items.map(([id,...data])=>[prefix+'-'+id+'.jpg',...data]);
+const groups={'桌面':camera('pc',views),'手机横屏':camera('phone',views.concat(extras)),'手机竖屏':camera('portrait',[views[0],views[7]]),'布局图':[
+ ['medical.svg','医疗园区','保留建筑占地和车道。绿色为院落设施，橙色为室内设备。'],
+ ['room.svg','急诊大厅','观察分区、接待台、南门与东门的连通关系。'],
+ ['homes.svg','旧城居民区','四合院、沿街商铺和宿舍片区。'],
+ ['local.svg','桑树里院落','院落北侧加入晾晒架和自行车位。']
+]};
+const get=id=>document.getElementById(id),fig=document.querySelector('figure');
+document.querySelector('input').oninput=e=>fig.style.setProperty('--cut',e.target.value+'%');
+function control(el,label,cb){
+ const b=document.createElement('button');b.textContent=label;el.append(b);
+ b.onclick=()=>{for(const it of el.children)it.setAttribute('aria-pressed',it===b);cb();};
+ return b;
+}
+const bar=document.querySelector('.group'),nav=document.querySelector('nav');
+for(const [label,entries] of Object.entries(groups)){
+ const items=[];
+ control(bar,label,()=>{
+  for(const it of nav.children)it.hidden=!items.includes(it);
+  items[0].click();
+ });
+ for(const [name,title,desc] of entries)items.push(control(nav,title,()=>{
+  get('old').src=get('left').href='before/'+name;
+  get('fresh').src=get('right').href='after/'+name;
+  get('old').alt='2.2 '+title;get('fresh').alt='2.2-B '+title;
+  get('detail').textContent=desc;
+  fig.style.width=name.startsWith('portrait')?'min(100%,390px)':name.endsWith('.svg')?'min(100%,760px)':'100%';
+ }));
+}
+bar.firstElementChild.click();
+</script>
+</html>

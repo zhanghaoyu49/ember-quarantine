@@ -1,0 +1,233 @@
+{
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "renderer": "Chromium SwiftShader",
+  "seed": 806,
+  "views": [
+    [
+      "hospital",
+      33,
+      97,
+      -1.64
+    ],
+    [
+      "triage",
+      32,
+      86,
+      -1.44
+    ],
+    [
+      "wards",
+      41,
+      84,
+      -2.2
+    ],
+    [
+      "campus",
+      42,
+      35,
+      -1.6
+    ],
+    [
+      "lab",
+      56,
+      102,
+      -1.6
+    ],
+    [
+      "dispatch",
+      9,
+      107,
+      -1.38
+    ],
+    [
+      "link",
+      50,
+      74,
+      -2.28
+    ],
+    [
+      "lane",
+      193,
+      176,
+      -1.47
+    ],
+    [
+      "court",
+      194,
+      165,
+      -1.6
+    ],
+    [
+      "bakery",
+      218,
+      199,
+      -1.7
+    ],
+    [
+      "orchard",
+      236,
+      196,
+      -1.74
+    ],
+    [
+      "garage",
+      197,
+      193,
+      -1.5
+    ],
+    [
+      "shop",
+      164,
+      227,
+      -1.8
+    ],
+    [
+      "housing",
+      195,
+      235,
+      1.4
+    ]
+  ],
+  "frames": {
+    "triage": {
+      "quality": "low",
+      "samples": [
+        109.7,
+        106.9,
+        105.2,
+        105.8,
+        104.4,
+        141.5,
+        100.1,
+        101.6,
+        105.7,
+        105,
+        108.6,
+        104.1,
+        128,
+        165.9,
+        96.2,
+        105.3,
+        102.4,
+        129.9,
+        144.3,
+        108.6
+      ],
+      "mean": 113.96,
+      "p95": 144.3,
+      "draws": 141,
+      "triangles": 32395,
+      "geometries": 184,
+      "textures": 27,
+      "enemies": 78
+    },
+    "court": {
+      "quality": "low",
+      "samples": [
+        112.4,
+        142.3,
+        135.1,
+        112.1,
+        113.1,
+        141.4,
+        112.3,
+        112.5,
+        109.8,
+        111.4,
+        111.1,
+        161.2,
+        108.2,
+        175.4,
+        116.6,
+        110.5,
+        111.2,
+        114.5,
+        150.5,
+        126.6
+      ],
+      "mean": 124.41,
+      "p95": 161.2,
+      "draws": 84,
+      "triangles": 29761,
+      "geometries": 230,
+      "textures": 26,
+      "enemies": 78
+    }
+  },
+  "stream": {
+    "hospital": {
+      "cells": 13,
+      "ms": 58.8,
+      "active": 13
+    },
+    "triage": {
+      "cells": 0,
+      "ms": 0,
+      "active": 13
+    },
+    "wards": {
+      "cells": 0,
+      "ms": 0.1,
+      "active": 13
+    },
+    "campus": {
+      "cells": 12,
+      "ms": 42.9,
+      "active": 19
+    },
+    "lab": {
+      "cells": 7,
+      "ms": 7.1,
+      "active": 14
+    },
+    "dispatch": {
+      "cells": 1,
+      "ms": 3.4,
+      "active": 8
+    },
+    "link": {
+      "cells": 11,
+      "ms": 9.4,
+      "active": 18
+    },
+    "lane": {
+      "cells": 27,
+      "ms": 32.6,
+      "active": 27
+    },
+    "court": {
+      "cells": 1,
+      "ms": 2,
+      "active": 25
+    },
+    "bakery": {
+      "cells": 13,
+      "ms": 11.5,
+      "active": 32
+    },
+    "orchard": {
+      "cells": 0,
+      "ms": 0.3,
+      "active": 24
+    },
+    "garage": {
+      "cells": 11,
+      "ms": 5.6,
+      "active": 32
+    },
+    "shop": {
+      "cells": 14,
+      "ms": 18.1,
+      "active": 21
+    },
+    "housing": {
+      "cells": 7,
+      "ms": 3.3,
+      "active": 20
+    }
+  },
+  "errors": []
+}
