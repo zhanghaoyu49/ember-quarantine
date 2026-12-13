@@ -23,7 +23,7 @@ export const detailAssets=[
  {id:'counter-stock',model:'dispensary',layer:'street',position:[100.98,1.30,190.5],scale:1,near:19},
  {id:'ward-gases',model:'oxygen',layer:'street',position:[36.02,1.828,77.04],scale:.8,near:26},
  {id:'service-exhaust',model:'ventilator',layer:'platform',position:[148.2,2.31,42.58],scale:.98,near:26},
- {id:'port-cable',model:'drum',layer:'street',position:[215,1.83,31],scale:1,near:30}
+ {id:'port-cable',model:'drum',layer:'street',position:[215,1.822,31],scale:.8,near:24}
 ];
 const models=new Map();
 function load(name){

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>北部货运港 · 余烬封锁区</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10171a;color:#e9ece6;margin:0 auto;padding:clamp(14px,3vw,42px);max-width:1240px;font:16px/1.6 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(22px,4vw,36px);margin:2px 0;letter-spacing:.03em}
+small{font:600 14px/1.5 system-ui;letter-spacing:.12em;color:#e6ba77}
+a{color:#edc384;text-underline-offset:4px}
+header a{background:#efbf78;color:#16222a;font-weight:bold;text-decoration:none;padding:10px 18px}
+nav{justify-content:start;gap:6px;margin:10px 0 12px}
+button{cursor:pointer;background:#202e33;border:1px solid #3c4c52;color:#c7d3d4;min-height:44px;padding:6px 14px;font:inherit}
+button[aria-pressed=true]{color:#ffcf89;border-color:#ca9e62;background:#383229}
+figure{position:relative;margin:12px auto 0;background:#080f12;max-width:100%;--cut:45%}
+img{display:block;width:100%;height:auto}
+#old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+input{width:100%;height:100%;position:absolute;inset:0;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+figure:focus-within{outline:2px solid #e6ba77}
+i{position:absolute;height:100%;left:var(--cut);top:0;border-left:2px solid #efbf78;pointer-events:none}
+i::before{content:"‹  ›";position:absolute;top:49%;left:-20px;width:38px;line-height:36px;text-align:center;background:#111b21;border:1px solid #efbf78;border-radius:50%;font:24px/36px system-ui;color:#efbf78}
+footer{font-size:14px;color:#afc1c3;padding:14px 0}
+p{color:#adbec2;margin:5px 0}
+@media(max-width:640px){footer span{order:-1;text-align:center;width:100%}footer a{padding:10px 0}body,button{font-size:14px}button{padding:5px 10px}header a{padding:11px 13px}}
+.group{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0} .group button{border:0;border-bottom:2px solid #738484} .group button[aria-pressed=true]{border-color:#efbf78;color:#ffcf89}
+button[hidden]{display:none}
+</style>
+<header><div><small>余烬封锁区　/　美术升级 2.2-D R2</small><h1>北部货运港</h1></div>
+<a href="https://zhanghaoyu49.github.io/ember-quarantine/art22dr2/">进入游戏</a></header>
+<div class="group" role="group" aria-label="设备与图纸"></div><nav aria-label="切换对照机位"></nav>
+<p id="detail" aria-live="polite"></p>
+<figure>
+<img id="fresh" alt="升级后"><img id="old" alt="升级前"><i></i>
+<input aria-label="原版画面所占百分比" type="range" min="0" max="100" value="45">
+</figure>
+<footer><a id="left">左侧 · 2.2-D 原图</a><span>左右拖动分界线比较同一机位</span><a id="right">右侧 · 2.2-D R2 原图</a></footer>
+<p>种子 806　·　桌面 1280 × 800 均衡档　·　触屏模拟 844 × 390 性能档　·　<a href="after/port.svg">北港全图</a>　·　<a href="https://zhanghaoyu49.github.io/ember-quarantine/art22d/review/">首轮升级对照</a></p>
+<script>
+const views=[
+ ['pier','吊柱遮挡','人物走到 G07 西北角。右图只淡化挡住角色的支柱和上方构件，其余立柱保持实体。'],
+ ['boxes','北排堆垛','留意箱顶的折边、编号、长边波纹和端门。箱体占地、层数和箱间走道维持原状。'],
+ ['transfer','铁路转运','T3 空位留给转运车。箱角定位线、排水槽和防越界斜纹区分装卸位与车道。'],
+ ['service','检修平台','机修厂工位增加检修面与配电设备，屋面设备对齐管线。机位保持在南侧。'],
+ ['lift','龙门吊','抬高的双梁横跨 G07 吊场，吊具停在北端。横梁遮挡人物时局部淡化。'],
+ ['entry','入港检查','从旧港吊桥北上。值班亭和扫描台分列通道两边，暖色门架对准桥面。'],
+ ['junction','进港车道','由桥北进入货场。沿原有车道向西到地磅，向东到冷链装卸区。'],
+ ['approach','B03 外部','保税仓南门与货运线之间增设嵌入式轮槽和横越板，停车线对准敞开的装卸口。'],
+ ['inside','B03 仓内','切顶恢复货架、地坪和叉车。黄色通道通往南、东两扇门。'],
+ ['cold','冷链外部','五个保温门前划分独立泊位。冷光引导作业区，雨棚随角色与可见敌人切除。'],
+ ['dock','低温月台','观察屋顶双风机、冷媒总管、保温门、缓冲护栏和封存物资。'],
+ ['shop','吊装机修厂','锯齿采光屋顶下布置双工位。工具台、车床、卷盘和吊柱集中在周边。'],
+ ['yard','集装箱堆场','北端双层堆垛，中间预留作业空位。编号线、轮迹和排水沟标记车辆周转方向。'],
+ ['rail','东道口','双线铁路在东侧接入道岔，嵌入路面的钢轨与公路平交，保留通行净宽。'],
+ ['gantry','吊场南界','警戒带划定吊场边界。保留原有沙袋和运输车辆，入口中央不增加实体。'],
+ ['boss','守卫核心区','保留守卫的起始位置、预警与追击空间。轨道和立柱限定作业界面。'],
+ ['office','港务调度','调度大楼的条窗和天线与低矮的仓房形成对比。'],
+ ['fuel','油料站','双罐、检修盖和供料歧管沿机修厂南侧布置。'],
+ ['vault','军用密库','加固墙体、小天窗和暖光雨棚，仍由原门禁控制通行。'],
+ ['signal','道岔控制房','小型值班建筑保留北端位置，线路旁另设道岔机柜。'],
+ ['weigh','地磅','西侧支路的称重板、仪表和旧值班室。']
+];
+const camera=prefix=>views.map(([id,...data])=>[prefix+'-'+id+'.jpg',...data]);
+const groups={'桌面':camera('pc'),'手机横屏':camera('phone'),'布局图':[
+ ['port.svg','北港总图','按实际地图数据绘制。灰色代表实体，棕色标出工作面，黄色标出新增的设备占地。'],
+ ['yard.svg','北线吊场','保留守卫核心区的四根支柱。机修设备位于西侧围合区，横梁在高处，不参与地面碰撞。'],
+ ['warehouses.svg','仓储转运','东西向双线货轨分隔保税仓与冷链区，通往冷链月台的车道沿东道口穿过。']
+]};
+const get=id=>document.getElementById(id),fig=document.querySelector('figure');
+document.querySelector('input').oninput=e=>fig.style.setProperty('--cut',e.target.value+'%');
+function control(el,label,cb){
+ const b=document.createElement('button');b.textContent=label;el.append(b);
+ b.onclick=()=>{for(const it of el.children)it.setAttribute('aria-pressed',it===b);cb();};
+ return b;
+}
+const bar=document.querySelector('.group'),nav=document.querySelector('nav');
+for(const [label,entries] of Object.entries(groups)){
+ const items=[];
+ control(bar,label,()=>{
+  for(const it of nav.children)it.hidden=!items.includes(it);
+  items[0].click();
+ });
+ for(const [name,title,desc] of entries)items.push(control(nav,title,()=>{
+  get('old').src=get('left').href='before/'+name;
+  get('fresh').src=get('right').href='after/'+name;
+  get('left').textContent=name.endsWith('.svg')?'左侧 · 2.2-C 规划':'左侧 · 2.2-D 原图';
+  get('old').alt=(name.endsWith('.svg')?'2.2-C ':'2.2-D ')+title;get('fresh').alt='2.2-D R2 '+title;
+  get('detail').textContent=(name.endsWith('.svg')?'布局图从 2.2-C 对比到 R2，R2 沿用 2.2-D 碰撞范围。':'')+desc;
+  fig.style.width=name.startsWith('portrait')?'min(100%,390px)':name.endsWith('.svg')?'min(100%,760px)':'100%';
+ }));
+}
+bar.firstElementChild.click();
+</script>
+</html>

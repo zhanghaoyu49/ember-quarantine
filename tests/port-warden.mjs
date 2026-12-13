@@ -48,5 +48,5 @@ for(const seed of [806,807,808,919]){
   cases.push({seed,hp,stage:e.stage,front,back,hide,wind,loss:100-g.player.hp});
  }
 }
-writeFileSync('docs/art22d/warden.json',JSON.stringify(cases,null,2)+'\n');
+writeFileSync(process.env.ARENA_REPORT||'docs/art22d/warden.json',JSON.stringify(cases,null,2)+'\n');
 console.log('G07 arena probes',cases.length);

@@ -2,29 +2,13 @@ import {PlaneGeometry} from 'three';
 import {Batch} from '../game/art.js';
 import {port as p} from './portKit.js';
 import {portSites,pads} from './portPlan.js';
-import {ice,liner,blue,tire,ochre,red,sign,surface,pallet,railing,bollard} from './freightParts.js';
+import {ice,liner,blue,tire,ochre,red,sign,surface,pallet,railing,bollard,freightBox} from './freightParts.js';
 import {legs} from './yard.js';
-import {sidings,crossings} from './quay.js';
+import {sidings,transferPanels} from './quay.js';
 
-const loads=[blue,p.oxide,p.canvas,p.teal,p.trim];
-function boxCargo(a,x,z,w,d,c,stack=false){
- for(let i=0;i<=(stack?1:0);i++){
-  const h=.073+i*1.97;
-  a.box(x,h,z,w,1.95,d,i?p.oxide:c);
-  for(const side of [-1,1]){
-   a.box(x,h+1.95,z+side*d*.47,w,.06,.13,p.lintel);
-   for(const s of [-1,1])a.box(x+side*(w*.5-.06),h,z+s*(d*.5-.06),.126,2,.126,p.frame);
-   a.box(x+w*.23*side,h+.07,z+d/2,w*.43,1.76,.05,i?ochre:c);
-   a.box(x+w*.15*side,h+.11,z+d/2+.05,.066,1.67,.06,p.zinc);
-  }
-  for(let k=1;k<8;k++)a.box(x,h+1.946,z+d*(k/8-.5),w*.93,.053,.064,p.lintel);
-  a.box(x+w*.21,h+1.995,z+d*.29,.51,.02,.34,p.china);
-  a.box(x-w*.37,h+1.997,z-d*.27,.13,.024,.51,p.stripe);
- }
-}
 export function yardContainer(o){
  const a=new Batch();
- boxCargo(a,0,0,2.15,3.7,loads[Math.round(o.x+o.y)%5],o.y===12);
+ freightBox(a,0,0,2.15,3.7,Math.round(o.x+2*o.y)%6,o.y===12);
  const root=a.finish();root.position.set(o.x,0,o.y);return root;
 }
 function equipment(a,[kind,x,z,w,d]){
@@ -81,7 +65,7 @@ function equipment(a,[kind,x,z,w,d]){
    a.box(x,.89,z,w+.04,.57,d+.035,tire);
    a.box(x,1.14,z,w+.05,.14,d+.042,ice);break;
   case 'fence':case 'stop':railing(a,x,z,w);break;
-  case 'bulk':boxCargo(a,x,z,w,d,x<185?p.teal:p.oxide);break;
+  case 'bulk':freightBox(a,x,z,w,d,x<185?3:1);break;
   case 'officeDesk':
    a.box(x,.09,z,w,1.12,d,p.teal);a.box(x,1.2,z,w,.09,d,liner);a.box(x,1.29,z,.81,.6,.19,tire);
    a.box(x,1.38,z+.11,.68,.39,.04,blue);break;
@@ -92,12 +76,12 @@ function equipment(a,[kind,x,z,w,d]){
 const sleeper=new PlaneGeometry().rotateX(-Math.PI/2).toNonIndexed();
 function rail(a){
  for(const [from,to,z] of sidings){
-  const gates=crossings.filter(([x])=>x>from&&x<to);
+  const gates=transferPanels.filter(([x])=>x>from&&x<to);
   for(let x=from+.25;x<to;x+=.69){
-   if(!gates.some(([at,w])=>Math.abs(at-x)<w/2+.17)&&!(x>200&&x<205))
+   if(!gates.some(([at,w])=>Math.abs(at-x)<w/2+.17))
     a.part(sleeper,x,.073,z,.205,.001,2.07,p.trim);
   }
-  for(const [x,w] of [...gates,[202.5,4.7]]){
+  for(const [x,w] of gates){
    a.box(x,.027,z,w,.051,1.32,p.cement);
    for(const s of [-1,1]){
     a.box(x,.027,z+s*1.015,w,.051,.4,p.cement);
@@ -113,9 +97,9 @@ function rail(a){
  for(const s of [-1,1])a.box(242,.116,67.25+.72*s,13.04,.026,.093,p.zinc,-Math.atan2(2.5,12.8));
  a.box(242.31,.066,64.72,.12,.055,2.26,p.frame);
 }
-function gantry(a,top){
+function gantry(top,piers){
  for(const l of legs){
-  const x=l.x+l.w/2,z=l.y+l.d/2;
+  const a=new Batch(),x=l.x+l.w/2,z=l.y+l.d/2;
   a.box(x,.04,z,l.w,5.65,l.d,p.frame);
   for(let k=0;k<4;k++)a.box(x,.23+k*.46,z,.87,.22,.87,ochre);
   a.box(x,2.28,z,.88,3.2,.88,ochre);
@@ -127,6 +111,11 @@ function gantry(a,top){
    for(const u of [-.76,.76])a.box(x+u,8.69,z+.16,.6,.26,.23,ice);
   }
   a.box(x,5.51,z,1.18,.31,1.23,ochre);a.box(x,5.83,z,.19,.24,.19,red);
+  const pier=a.finish(false);
+  pier.userData.independentWall=true;
+  pier.userData.fadeOpacity=.08; // steel core + hazard jacket + edge ribs
+  pier.name='G07-pier-'+piers.length;
+  piers.push(pier);
  }
  for(const x of [218.425,232.425]){
   top.box(x,5.49,20.92,.59,.81,18.77,ochre);
@@ -162,20 +151,29 @@ function frames(a,id){
 const assigns={tracks:[],lift:[],work:['lathe','toolBench','cable','hoist'],check:['booth','scanner'],east:['points','fence'],west:['stop'],weight:['scale'],stack:['bulk'],chill:['buffer','reefer','guard'],office:['officeDesk'],utility:['manifold']};
 export const areas=Object.keys(assigns).map(id=>{
  const [x,y,w,d]=id==='tracks'?[167,64,84,6]:pads[id]||[185,25,9,2];
- return {id,x,y,w,d,portArea:true};
+ // Include detached weigh controls and trackside equipment in the stream.
+ let left=x,north=y,right=x+w,south=y+d;
+ for(const [kind,cx,cz,width,depth] of portSites){
+  if(!assigns[id].includes(kind))continue;
+  left=Math.min(left,cx-width/2);north=Math.min(north,cz-depth/2);
+  right=Math.max(right,cx+width/2);south=Math.max(south,cz+depth/2);
+ }
+ return {id,x:left,y:north,w:right-left,d:south-north,portArea:true};
 });
 export function portArea({id}){
- const fixed=new Batch(),top=new Batch();
+ const fixed=new Batch(),top=new Batch(),piers=[];
  if(['work','check','stack','weight','east','west','lift'].includes(id))surface(fixed,id);
  for(const s of portSites)if(assigns[id].includes(s[0]))equipment(fixed,s);
  if(id==='tracks')rail(fixed);
- if(id==='lift')gantry(fixed,top);else frames(top,id);
+ if(id==='lift')gantry(top,piers);else frames(top,id);
  const root=fixed.finish(false);root.name='port-'+id;
+ if(id==='lift')root.userData.fadeOpacity=.105;
  // Never fade the painted slab along with the overhead beam.
  root.traverse(n=>{
   n.userData.keepVisible=true;
   if(n.material?.isMeshLambertMaterial)n.renderOrder=-1;
  });
+ for(const pier of piers)root.add(pier);
  if(top.buckets.size){
   const span=top.finish(false);span.name='cutawayRoof';root.add(span);
  }

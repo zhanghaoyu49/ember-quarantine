@@ -3,7 +3,7 @@ import {DoubleSide} from "three";
 import {Batch} from '../game/art.js';
 import {interiorWalls} from './access.js';
 import {fixtures} from './fixtures.js';
-import {plate,port,cargoRack,loadingPortal,verge,extractor,canopySpill,liftTruck,dado,weatherStrip,windowLight} from './portKit.js';
+import {pavementTiers,plate,port,cargoRack,loadingPortal,verge,extractor,canopySpill,liftTruck,dado,weatherStrip,windowLight} from './portKit.js';
 
 // The B03 clerestory and all upper wall sections leave with the roof.
 // Near returns fade independently; the ground and the stock are never ghosted.
@@ -100,7 +100,9 @@ export function bondedWarehouse(b){
  const lips=sill.finish(false);lips.name='closedThresholds';shell.add(lips);
  goods.name='shelteredStock';
  shell.add(goods,canopySpill(w,d*.42+1.5));
- shell.add(plate('apron',w,8,mid,.022,d+4));
+ const apron=plate('apron',w,8,mid,.022,d+4);
+ shell.add(apron);
+ shell.userData.surfaceQuality=pavementTiers(floor,apron,...lips.children);
  shell.traverse(n=>{n.userData.keepVisible=true;});
  for(const batch of [east,south]){
   const part=batch.finish();part.userData.independentWall=true;shell.add(part);

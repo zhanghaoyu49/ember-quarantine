@@ -46,5 +46,5 @@ try{
   }
   await page.close();
  }
- await writeFile('docs/art22d/phone-repeat.json',JSON.stringify(report,null,2));
+ await writeFile(process.env.PHONE_REPORT||'docs/art22d/phone-repeat.json',JSON.stringify(report,null,2));
 }finally{await browser.close();}

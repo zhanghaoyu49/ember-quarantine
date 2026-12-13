@@ -231,6 +231,7 @@ export class Renderer3D {
     for(const cell of this.scenery.active.values())for(const building of cell.buildings){
       const {b}=building;
       building.obj.visible=!below&&Math.hypot(Math.max(b.x-p.x,p.x-b.x-b.w,0),Math.max(b.y-p.y,p.y-b.y-b.d,0))<(this.mobile?30:40)+(b.grade==='S'?8:b.grade==='A'?3:0);
+      if(building.obj.visible)building.obj.userData.surfaceQuality?.(this.quality);
       // Overhead members are not rooms. Only fade spans crossing a character sightline.
       if(b.portArea){
         if(building.obj.visible)updateBuildingFade(building,p,this.camera,dt,b.id==='lift'?boss:null);

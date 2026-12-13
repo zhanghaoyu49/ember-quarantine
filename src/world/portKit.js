@@ -171,3 +171,21 @@ export function serviceDoor(a,x,z,width,h,skin=port.trim){
  for(let i=1;i<9;i++)a.box(x,.17+i*.3,z+.057,width,.047,.034,port.frame);
  loadingPortal(a,a,x,z,width,h);
 }
+
+// Only the ground plates use a mobile diffuse approximation. The sheet and
+// the silhouette stay unchanged, including the two threshold strips.
+const diffuse=new WeakMap();
+export function pavementTiers(...surfaces){
+ const tiers=surfaces.map(mesh=>{
+  const full=mesh.material;
+  if(!diffuse.has(full))diffuse.set(full,new THREE.MeshLambertMaterial({map:full.map}));
+  mesh.renderOrder=-1;
+  return [mesh,full,diffuse.get(full)];
+ });
+ let last;
+ return quality=>{
+  if(quality===last)return;
+  last=quality;
+  for(const [mesh,full,low] of tiers)mesh.material=quality==='low'?low:full;
+ };
+}

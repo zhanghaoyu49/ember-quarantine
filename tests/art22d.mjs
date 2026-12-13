@@ -20,7 +20,8 @@ try{
     ['cold',232,93,-1.55],['dock',232,84,-2.04],['shop',188,20,-1.91],
     ['yard',205,24,-1.74],['rail',231,68,-2.4],['gantry',222,32,-1.28],
     ['boss',225,26,-1.3],['office',243,64,-1.65],['fuel',186,38,-1.55],
-    ['vault',184,102,-1.56],['signal',245,18,-1.92],['weigh',167,103,-2.51],['entry',194,118,-1.51],['lift',225,19,-1.64]
+    ['vault',184,102,-1.56],['signal',245,18,-1.92],['weigh',167,103,-2.51],['entry',194,118,-1.51],['lift',225,19,-1.64],
+    ['pier',217,11,.81],['boxes',201,21,-1.38],['transfer',186,77,-1.33],['service',193,24,-2]
   ];
   const metrics=['approach','inside','boss'];
   const report={viewport,renderer:'Chromium SwiftShader',seed:806,views,frames:{}};
