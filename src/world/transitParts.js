@@ -29,8 +29,8 @@ export function board(a,id,x,y,z,w,rot=0){
  a.box(x-Math.sin(rot)*h*.37,y-.03,z-Math.cos(rot)*h*.37,w+.12,h+.09,.092,ink,rot);
 }
 export function deck(a,below){
- if(below)a.box(130,-.17,96,108,.2,128,painted('service-deck',.26));
- else a.box(22.5,.031,14,45,.07,28,painted('station-floor',.13));
+ if(below)a.box(130,-.17,96,108,.2,128,painted('service-deck',.19));
+ else a.box(22.5,.031,14,45,.07,28,painted('station-floor',.08));
 }
 export function cabinet(a,x,z,w,d,h=1.96){
  a.box(x,.04,z,w,.2,d,ink);a.box(x,.24,z,w,h-.24,d,steel);

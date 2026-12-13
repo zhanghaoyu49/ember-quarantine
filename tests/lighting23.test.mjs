@@ -27,3 +27,26 @@ test('ambient and directional changes are invariant to update cadence',()=>{
  }
  assert.ok(sample(60).every((v,i)=>Math.abs(v-sample(15)[i])<1e-6));
 });
+
+import {PracticalLights} from '../src/game/practicalLights.js';
+import {PointLight} from 'three';
+import {createCity} from '../src/game/city.js';
+test('practicals stay on the active floor, fixed to lamps through quality and district changes',()=>{
+ const city=createCity(),lights=[new PointLight(),new PointLight(),new PointLight()];
+ const set=new PracticalLights(city,lights);
+ for(const layer of ['street','platform','street']){
+  for(let i=0;i<130;i++){
+   const p={layer,x:117,y:83+i*.16};
+   set.update(p,1/30,i<60?'medium':'low');
+   for(const l of lights){
+    if(!l.intensity)continue;
+    assert.ok(set.sources[layer].some(s=>s.x===l.position.x&&s.y===l.position.z&&s.h===l.position.y&&s.color.equals(l.color)));
+    assert.ok(!l.castShadow);
+   }
+   if(i>65)assert.equal(lights[2].intensity,0);
+  }
+ }
+ const rig=new CityLighting(new HemisphereLight(),new DirectionalLight(),new Fog(0,10,70));
+ rig.update({layer:'platform',x:117,y:83},false,.2);
+ assert.equal(rig.sun.intensity,0);assert.ok(rig.sky.intensity>1);
+});

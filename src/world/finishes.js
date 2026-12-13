@@ -16,7 +16,7 @@ function texture(name,physical=false){
 }
 function configure(key,m){
  const city=key==='city';
- const [,rough,metal,,relief]=city?['',.71,0,252,.022]:catalog[key];
+ const [,rough,metal,,relief]=city?['',.71,0,252,.013]:catalog[key];
  const variableMetal=['steel','paint','roof','rust'].includes(key);
  const channels=tier==='low'?null:texture(key+'-hrm.webp',true);
  // Three reads R for displacement slope, G for roughness and B for metallic coverage.

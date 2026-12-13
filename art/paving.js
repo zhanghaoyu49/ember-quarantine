@@ -44,7 +44,7 @@ export function paving(city){
       ctx.fillRect(x-.72*pad,y-1.31*pad,w+2.24*pad,d+2*pad);
     }
   }
-  for(let i=0;i<8500;i++){
+  for(let i=0;i<1450;i++){
     const x=r()*15,z=231+r()*21;
     ctx.fillStyle=i%4?'rgba(19,27,33,.18)':'rgba(215,210,184,.2)';
     ctx.fillRect(x,z,.023+r()*.16,.022+r()*.055);
@@ -54,7 +54,7 @@ export function paving(city){
   for(let z=64;z<84;z+=1.5)for(const x of [4.3,11.8])ctx.fillRect(x,z,.11,.96);
   ctx.save();ctx.translate(5.2,80);ctx.fillStyle='rgba(223,206,152,.72)';
   ctx.font='bold 1.1px sans-serif';ctx.fillText('SOUTH  /  07',0,0);ctx.restore();
-  for(let i=0;i<480;i++){
+  for(let i=0;i<186;i++){
     const x=r()*15,z=63+r()*21;
     ctx.fillStyle=i%3?'rgba(18,22,25,.32)':'rgba(201,170,127,.48)';
     ctx.fillRect(x,z,.025+r()*.12,.025+r()*.09);
@@ -141,12 +141,12 @@ function wear(g,city){
  for(const b of city.buildings){
   const edge=b.y+b.d;
   if(!b.recess&&!b.interior)continue;
-  wash(g,b.x+b.w/2,edge+.85,3,1.8,b.region==='medical'?'#90d4c36b':'#fdaa554c');
+  wash(g,b.x+b.w/2,edge+.85,3,1.8,b.region==='medical'?'#e2f1ff47':'#fdaa5534');
  }
  for(const o of city.props){
   if(o.kind==='lamp'){
-   wash(g,o.x+.55,o.y,3.6,3.1,'#ffc37935');
-   wash(g,o.x+.45,o.y-.9,.32,2.6,'#ffd48754');
+   wash(g,o.x+.55,o.y,3.6,3.1,'#ffd19020');
+   wash(g,o.x+.45,o.y-.9,.32,2.6,'#ffd48737');
   }else if(o.kind==='tree'){
    wash(g,o.x+.57,o.y-.22,2.24,1.63,'#13211ed5');
    wash(g,o.x,o.y,.64,.57,'#090f15ed');
@@ -154,7 +154,7 @@ function wear(g,city){
   else if(o.kind==='marketstall')wash(g,o.x,o.y,1.9,1.45,'#140e0aa6');
  }
  for(const [name,[x,y]] of Object.entries(stalls)){
-  const tint=['cloth','lantern','news'].includes(name)?'#eba25a9e':'#62d7c482';
+  const tint=['cloth','lantern','news'].includes(name)?'#eba25a5e':'#62d7c449';
   wash(g,x,y+1,2.8,2.2,tint);
   wash(g,x-.24,y+1.75,.57,2.5,tint);
  }
@@ -192,19 +192,22 @@ export async function bake(city){
  }
  for(let z=0,j=0;z<3072;z++)for(let x=0;x<3072;x++,j+=4){
   const broad=noiseAt(x/56,z/61),mid=noiseAt(x/14,z/13),fine=noiseAt(x/4,z/3);
-  const wet=Math.max(0,Math.min(1,(-broad-.55*mid-.32*fine-.08)*3.8));
+  // Compare the road mask to its neighbours at about 0.7 m. A gutter
+  // retains more water than the crowned middle even in the same rain.
+  const verge=kinds[j]===144&&[j-32,j+32,j-98304,j+98304].some(n=>kinds[n]<144);
+  const wet=kinds[j]===180?1:Math.max(0,Math.min(1,(-broad-.35*mid-.15*fine+(verge?.16:-.10))*2.9));
   const id=Math.round(kinds[j]/36),road=id===4||id===5;
   const i=road&&wet>.45?5:id;
   const repeat=[4,5,3,3,2,2,3][i],k=4*((x*repeat&255)+256*(z*repeat&255));
   const tile=tiles[i],hrm=data[i];
   const exposed=road?wet:wet*.38;
-  const shade=(tile[k+1]-avgs[i])*.54+broad*15+mid*10+fine*7+(r()-.5)*9;
+  const shade=(tile[k+1]-avgs[i])*.36+broad*16+mid*6+fine*3+(r()-.5)*5;
   const gloss=exposed*(.34+.66*Math.max(0,mid+fine+.47));
   for(let band=0;band<3;band++){
-   const v=c[j+band],chipped=v>146&&r()<.13? .66 : 1;
-   c[j+band]=(v*chipped+shade)*(1-.16*exposed)+gloss*(band===0?19:band===1?28:33);
+   const v=c[j+band],chipped=v>146&&r()<.07? .8 : 1;
+   c[j+band]=(v*chipped+shade)*(1-.16*exposed)+gloss*(band===0?12:band===1?17:20);
   }
-  f[j]=hrm[k];f[j+1]=hrm[k+1]*(1-.23*exposed);f[j+2]=0;f[j+3]=255;
+  f[j]=hrm[k];f[j+1]=hrm[k+1]*(1-.15*exposed);f[j+2]=0;f[j+3]=255;
  }
  g.putImageData(base,0,0);p.putImageData(physical,0,0);
  const small=document.createElement('canvas');small.width=small.height=1024;

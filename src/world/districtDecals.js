@@ -8,7 +8,7 @@ function sheet(w,d,paint,size=768){
  const c=document.createElement('canvas');c.width=size;c.height=Math.round(c.width*d/w);
  const g=c.getContext('2d');g.scale(c.width/w,c.height/d);paint(g);
  const r=rng(704);g.globalCompositeOperation='destination-out';
- for(let i=0;i<7500;i++){g.fillStyle='rgba(0,0,0,'+(r()*.65)+')';g.fillRect(r()*w,r()*d,.012+r()*.085,.018+r()*.06);}
+ for(let i=0;i<2300;i++){g.fillStyle='rgba(0,0,0,'+(r()*.65)+')';g.fillRect(r()*w,r()*d,.012+r()*.085,.018+r()*.06);}
  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
  const m=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));
  m.rotation.x=-Math.PI/2;return m;
@@ -23,7 +23,7 @@ export function districtDecals(city){
   for(const x of [3.4,8.6]){
    stripe(g,x,0,.16,7.66,yellow);stripe(g,x,10.4,.16,4.4,yellow);
    for(let k=0;k<6;k++)stripe(g,x-.29,2.55+k*.48,.73,.19,white);
-   spill(g,x,4.8,2.7,'#ffa44776');
+   spill(g,x,4.8,1.85,'#ffa4473b');
   }
   stripe(g,4,6.86,4.1,.22,white);
   for(const y of [1,11.2]){
@@ -36,7 +36,7 @@ export function districtDecals(city){
    stripe(g,x,15.14,2.55,.09,white);stripe(g,x+2.45,12.5,.1,2.64,white);
   }
   for(let i=0;i<8;i++)stripe(g,26.04+i*.61,12.7,.32,1.32,'#d6e7d682');
-  spill(g,28.46,12,4.12,'#7bd8c348');
+  g.save();g.translate(28.46,12);g.scale(1.9,.59);spill(g,0,0,2.5,'#c6f2e936');g.restore();
   ink(g,'07',12.65,13.14,1.32,white);
  });
  inspection.position.set(20,.077,238.5);city.add(inspection);
@@ -44,7 +44,7 @@ export function districtDecals(city){
   for(const [key,[x,z]] of Object.entries(stalls)){
    const warm=['cloth','lantern','news'].includes(key);
    for(const side of [-1,1])stripe(g,x-90+side*1.12,z-163-.87,.056,1.91,'#e5cca389');
-   spill(g,x-90,z-163+.86,2.14,warm?'#ffaf5a90':'#69c5b15f');
+   spill(g,x-90,z-163+.86,2.14,warm?'#ffaf5a49':'#69c5b134');
   }
  });
  market.position.set(107,.075,171.5);city.add(market);
@@ -54,8 +54,8 @@ export function districtDecals(city){
    const x=u-98,y=v-67;
    c.save();c.translate(x,y);c.scale(w*.8+.81,1.49);spill(c,0,0,1,'#07131cdd');c.restore();
   }
-  for(const x of [16,21.5,27])spill(c,x,1.75,4,'#b2e4ffa3');
-  for(const x of [3.6,31.6,19])spill(c,x,x===3.6?9.23:15.47,3.5,'#ffc56687');
+  for(const x of [16,21.5,27])spill(c,x,1.75,4,'#cee6ff6b');
+  for(const x of [3.6,31.6,19])spill(c,x,x===3.6?9.23:15.47,3.5,'#ffc56659');
   for(const x of [15.8,24.55]){
    for(let j=0;j<7;j++)stripe(c,x,.52+j*.264,2.58,.123,'#c4ccc7');
    stripe(c,x,2.32,2.58,.13,'#ebbc69');

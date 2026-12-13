@@ -27,13 +27,13 @@ export function campusPaving(city,{sheet,stripe,spill,ink}){
  }
  patch(20,92.7,26,9.5,c=>{
   for(const u of [28.33,38.97]){
-   spill(c,u,94,3.26,'#bceaff70');
+   spill(c,u,94,3.26,'#e0ecff4a');
    for(let j=-3;j<=3;j++)stripe(c,u+j*.61,95.72,.36,.13,cream);
    grate(c,u-1.66,96.01,3.34);
   }
   for(let j=0;j<8;j++)stripe(c,32.09,93.45+j*.32,2.86,.071,silver);
   for(const u of [31.81,35.02])stripe(c,u,93.37,.13,2.57,yellow);
-  spill(c,33.5,94.16,2.17,'#ffd6908e');
+  spill(c,33.5,94.16,2.17,'#ffd69055');
   ink(c,'急救',32.52,98.42,1.04,'#e9d5a285');
   for(const x of [22,42])for(let j=0;j<4;j++)stripe(c,x+j*.42,93.67,.19,1.49,'#aca7809d');
  });
