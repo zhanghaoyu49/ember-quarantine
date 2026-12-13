@@ -213,7 +213,7 @@ export class Renderer3D {
       // A roof may never visually shield a hostile already visible through an opening.
       if(!below&&e.hp>0){
         const interior=roomAt(g.city,e);
-        if(interior&&(interior.region==='market'||interior.region==='south'))this.exposedRooms.add(interior.uid);
+        if(interior&&(interior.region==='market'||interior.region==='south'||interior.region==='medical'||interior.region==='homes'))this.exposedRooms.add(interior.uid);
       }
       if(!slot.a){slot.a=makeActor(e);this.dynamic.add(slot.a.model);}
       const a=slot.a;updateActor(a,e,this.t,dt,this.camera);if(e.type==='boss'&&e.hp>0&&a.model.visible)boss=e;}

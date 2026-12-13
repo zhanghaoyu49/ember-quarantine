@@ -1,7 +1,7 @@
 import {fabric} from './frontageParts.js';
 import {liftTruck} from './portKit.js';
 import {stalls} from './marketFrontage.js';
-import {yardKits} from './yardFixtures.js';
+import {yardKits,districtSites} from './yardFixtures.js';
 import {Batch,mat,label} from '../game/art.js';
 import {finish} from './finishes.js';
 import {bridges,riverY} from './geography.js';
@@ -73,7 +73,9 @@ export function buildingTrim(b){
 // Ground equipment dimensions are also used by the collision builder.
 export function streetKits(){
  const a=new Batch();
- for(const [kind,x,z,w,d] of yardKits){
+ for(const item of yardKits){
+  if(districtSites.includes(item))continue;
+  const [kind,x,z,w,d]=item;
   if(kind==='garden'){
    a.box(x,0,z,w,.36,d,finish('brick'));a.box(x,.36,z,w-.23,.08,d-.2,dark);
    for(let i=0;i<8;i++)a.sphere(x+(i%4-1.5)*w*.18,.44,z+(i<4?-.22:.22),.54,.51+i%3*.11,.51,mat(i%2?0x708350:0x526b59));

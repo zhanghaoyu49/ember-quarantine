@@ -1,3 +1,7 @@
+import {courtyardAsset} from './courtyardKit.js';
+import {districtSites} from './yardFixtures.js';
+import {medicalBuilding} from './clinicKit.js';
+import {homeBuilding} from './oldTownKit.js';
 import {frontageBuilding,inspectionGate} from './frontageKit.js';
 import {bondedWarehouse} from './bondedWarehouse.js';
 import {buildingTrim,marketStand} from './landmarkKits.js';
@@ -32,6 +36,8 @@ export function releaseNode(root){
  });
 }
 function shell(b){
+ if(b.region==='medical')return {...prepareBuilding(medicalBuilding(b)),b};
+ if(b.region==='homes')return {...prepareBuilding(homeBuilding(b)),b};
  if(b.region==='market'||b.region==='south')return {...prepareBuilding(frontageBuilding(b)),b};
  if(b.uid==='freight-bonded')return {...prepareBuilding(bondedWarehouse(b)),b};
  if(b.interior){const obj=openHall(b);obj.add(fixtureArt(b),buildingTrim(b));return {...prepareBuilding(obj),b};}
@@ -52,11 +58,15 @@ function furniture(o){
 }
 export function cityScenery(root,city){
  const fixture=propAsset({kind:'lamp',x:0,y:0}),matrix=new THREE.Matrix4();
- return new CityStream([...city.buildings,...city.props],records=>{
+ const local=districtSites.map(([kind,x,y,w,d])=>({kind,x,y,w,d,local:true}));
+ return new CityStream([...city.buildings,...city.props,...local],records=>{
   const group=new THREE.Group(),buildings=[],lamps=[];
   for(const r of records){
    if(r.uid){const b=shell(r);group.add(b.obj);buildings.push(b);}
-   else if(r.kind==='gate'&&r.y===233){
+   else if(r.local){
+    const obj=courtyardAsset(r);group.add(obj);
+    buildings.push({...prepareBuilding(obj),b:{x:r.x-r.w/2,y:r.y-r.d/2,w:r.w,d:r.d}});
+   }else if(r.kind==='gate'&&r.y===233){
     const obj=inspectionGate(r);group.add(obj);
     buildings.push({...prepareBuilding(obj),b:{x:r.x-3.2,y:r.y-1,w:6.4,d:2.4}});
    }else if(r.kind==='lamp')lamps.push(r);

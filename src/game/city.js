@@ -1,4 +1,4 @@
-import {yardKits} from '../world/yardFixtures.js';
+import {yardKits,lowSites} from '../world/yardFixtures.js';
 import {fixtures,insideRoom} from '../world/fixtures.js';
 import {regionAt} from '../world/districts.js';
 import {inWater,cordon,piers,bridgeRails} from '../world/geography.js';
@@ -37,7 +37,7 @@ export function createCity(random=()=>0){
   city.roofIndex=collisionIndex(city.rooms,12);
   city.fixtures=city.rooms.flatMap(fixtures);
   city.solids.push(...city.fixtures.filter(f=>f.role!=='decor'));
-  city.solids.push(...yardKits.map(([kind,x,y,w,d])=>({x:x-w/2,y:y-d/2,w,d,material:kind==='forklift'?'metal':'wall'})));
+  city.solids.push(...yardKits.map(([kind,x,y,w,d])=>({x:x-w/2,y:y-d/2,w,d,role:lowSites.has(kind)?'obstacle':'cover',material:kind==='forklift'?'metal':'wall'})));
   city.solids.push(...cordon,...piers,...bridgeRails);
   city.solids.push(...legs.map(p=>({...p,material:'metal'})));
   const safe=[SPAWN,...EXITS,...stairs];

@@ -12,13 +12,18 @@ export function sidePassage(b){return b.recess&&['homes','market','medical'].inc
 export function sideWalls(b){
  const z=b.y+b.d-b.recess,sz=b.recess;
  const walls=[{x:b.x,y:z,w:.2,d:sz}];
- if(sidePassage(b))walls.push({x:b.x+b.w-.2,y:z,w:.2,d:1.5},{x:b.x+b.w-.2,y:z+4.2,w:.2,d:sz-4.2});
+ if(sidePassage(b)){
+  walls.push({x:b.x+b.w-.2,y:z,w:.2,d:1.5});
+  if(sz>4.2)walls.push({x:b.x+b.w-.2,y:z+4.2,w:.2,d:sz-4.2});
+ }
  else walls.push({x:b.x+b.w-.2,y:z,w:.2,d:sz});
  if(b.uid==='market-grocer'||b.uid==='homes-garage'){
   walls.push({x:b.x+b.w*.66,y:z,w:.2,d:sz*.49});
  }
- if(b.region==='medical'){
-  walls.push({x:b.x+b.w*.35,y:z,w:.18,d:2.7},{x:b.x+b.w*.69,y:z+3.65,w:b.w*.26,d:.18});
+ if(b.uid==='medical-isolation'){
+  walls.push({x:b.x+3.57,y:z,w:.18,d:3.27},{x:b.x+6.9,y:z+4.28,w:2.9,d:.18});
+ }else if(b.uid==='medical-lab'){
+  walls.push({x:b.x+6,y:z,w:.2,d:3.05},{x:b.x+12,y:z+4.32,w:5.8,d:.2});
  }
  return walls;
 }
@@ -35,8 +40,10 @@ export function interiorWalls(b){
  if(b.interior==='shed'){wall(w*.27,0,t,4.1);wall(0,d*.4,6,t);}
  if(b.interior==='hall'){wall(w*.21,0,t,3.8);wall(w*.73,0,t,4.2);}
  if(b.interior==='ward'){
-  for(const u of [.31,.66]){wall(w*u,0,t,d*.34);wall(w*u,d*.68,t,d*.32);}
-  wall(0,d*.43,w*.21,t);wall(w*.73,d*.6,w*.27,t);
+  wall(7.13,0,t,5.8);wall(15.18,0,t,6.52);
+  wall(0,7.31,4.83,t);wall(17.3,6.18,5.7,t);
+  wall(7.13,12.48,t,4.52);wall(15.18,11.56,t,5.44);
+  wall(18.72,10.63,4.28,t);
  }
  return walls;
 }
