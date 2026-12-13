@@ -1,3 +1,4 @@
+import {clinicModels} from './clinic-models.mjs';
 // Offline originals. Run with Node from the repository root.
 import {interiorKits} from './interior-kits.mjs';
 import * as T from 'three';
@@ -10,6 +11,7 @@ globalThis.FileReader=class{
 const paint=(color,metalness=.25,roughness=.55,emissive=0)=>new T.MeshStandardMaterial({color,metalness,roughness,emissive});
 const steel=paint(0x526371,.66),dark=paint(0x25363b),cream=paint(0xd9d2b7),red=paint(0xa64c35),glass=paint(0x588c84,.42,.2),amber=paint(0xe3a15e,.25,.38,0x49300c);
 const models={
+ ...clinicModels({dark,steel,cream,amber,paint}),
  ...interiorKits({steel,dark,cream,red,glass,amber,paint}),
  ventilator(add){
   add('box',[0,0,0],[1.9,1.8,.23],dark);
@@ -42,9 +44,10 @@ const models={
 };
 const dest='public/art/city';await mkdir(dest,{recursive:true});
 for(const [id,build] of Object.entries(models)){
+ if(process.argv.length>2&&!process.argv.slice(2).includes(id))continue;
  const batches=new Map();
  function add(shape,pos,scale,m,angle=0){
-  let geo=shape==='box'?new T.BoxGeometry(1,1,1):shape==='blade'?new T.SphereGeometry(.5,8,4):new T.CylinderGeometry(1,1,1,16);
+  let geo=shape==='tyre'?new T.TorusGeometry(.5,.043,5,22):shape==='box'?new T.BoxGeometry(1,1,1):shape==='blade'?new T.SphereGeometry(.5,8,4):new T.CylinderGeometry(1,1,1,16);
   if(geo.index)geo=geo.toNonIndexed();geo.scale(...scale);
   if(shape==='dial')geo.rotateX(Math.PI/2);
   if(shape==='reel')geo.rotateZ(Math.PI/2);

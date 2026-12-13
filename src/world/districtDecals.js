@@ -1,9 +1,10 @@
+import {campusPaving} from './campusPaving.js';
 import {stalls} from './marketFrontage.js';
 import * as T from 'three';
 import {rng} from '../game/config.js';
 // World-sized local floor overlays. Worn ink, cast light and contact dirt share a single draw.
-function sheet(w,d,paint){
- const c=document.createElement('canvas');c.width=768;c.height=Math.round(c.width*d/w);
+function sheet(w,d,paint,size=768){
+ const c=document.createElement('canvas');c.width=size;c.height=Math.round(c.width*d/w);
  const g=c.getContext('2d');g.scale(c.width/w,c.height/d);paint(g);
  const r=rng(704);g.globalCompositeOperation='destination-out';
  for(let i=0;i<7500;i++){g.fillStyle='rgba(0,0,0,'+(r()*.65)+')';g.fillRect(r()*w,r()*d,.012+r()*.085,.018+r()*.06);}
@@ -46,14 +47,7 @@ export function districtDecals(city,tunnel){
   }
  });
  market.position.set(107,.075,171.5);city.add(market);
- const ward=sheet(21,15,g=>{
-  for(const x of [4,10.5,17])spill(g,x,7.4,3.4,'#98d6cc42');
-  for(const x of [2.4,9.3,17])for(const z of [1.7,11.5]){
-   spill(g,x,z,1.55,'#162e35ae');stripe(g,x-.85,z-1.4,1.72,.07,'#5ba29b');}
-  for(const x of [6.2,14.1])stripe(g,x,.4,.16,13.8,'#498c7eaa');
-  stripe(g,.6,7.4,19.7,.22,'#d1ba7ad0');ink(g,'急诊  +',8,9,1.15,'#407e72');ink(g,'02',17,6.7,.9,'#608d83');
- });
- ward.position.set(33.6,.125,84.6);city.add(ward);
+ campusPaving(city,{sheet,stripe,ink,spill});
  const metro=sheet(12.3,11.5,g=>{
   for(const z of [1.6,5.2,9.1]){
    spill(g,.5,z,2.35,'#70adc277');

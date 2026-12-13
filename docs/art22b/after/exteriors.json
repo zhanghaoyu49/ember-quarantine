@@ -1,0 +1,80 @@
+{
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "renderer": "Chromium SwiftShader",
+  "seed": 806,
+  "views": [
+    [
+      "ambulance",
+      26,
+      96,
+      -2.5
+    ],
+    [
+      "canopy",
+      58,
+      103,
+      -0.52
+    ],
+    [
+      "store",
+      217,
+      199,
+      0.2
+    ],
+    [
+      "steps",
+      178,
+      234,
+      2
+    ],
+    [
+      "isolation",
+      10,
+      35,
+      -1.4
+    ],
+    [
+      "oxygen",
+      73,
+      43,
+      -1.6
+    ]
+  ],
+  "frames": {},
+  "stream": {
+    "ambulance": {
+      "cells": 11,
+      "ms": 123.8,
+      "active": 11
+    },
+    "canopy": {
+      "cells": 3,
+      "ms": 2.5,
+      "active": 14
+    },
+    "store": {
+      "cells": 31,
+      "ms": 32.2,
+      "active": 31
+    },
+    "steps": {
+      "cells": 11,
+      "ms": 7.4,
+      "active": 18
+    },
+    "isolation": {
+      "cells": 8,
+      "ms": 30,
+      "active": 8
+    },
+    "oxygen": {
+      "cells": 13,
+      "ms": 44.4,
+      "active": 19
+    }
+  },
+  "errors": []
+}

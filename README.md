@@ -1,4 +1,8 @@
-# 余烬封锁区 · Ember Quarantine · Art Upgrade 2.2
+# 余烬封锁区 · Ember Quarantine · Art Upgrade 2.2-B
+
+[独立试玩](https://zhanghaoyu49.github.io/ember-quarantine/art22b/) · [医疗园区与旧城 40 组对照](https://zhanghaoyu49.github.io/ember-quarantine/art22b/review/) · [资产目录](docs/art22b/ASSETS.md) · [路线与性能](docs/art22b/REPORT.md)
+
+急诊大厅从南侧坡道进入，护士站前向东可转入侧门。旧城桑树里从南巷入院，经过晾晒区和自行车位可返回车库及面包房。存档沿用原站浏览器数据。
 
 [试玩 2.2](https://zhanghaoyu49.github.io/ember-quarantine/art22/) · [南岸与商业街实机对比](https://zhanghaoyu49.github.io/ember-quarantine/art22/review/) · [模型与安装规范](docs/art22/ASSETS.md) · [性能与测试](docs/art22/REPORT.md)
 
