@@ -141,7 +141,7 @@ export function canopySpill(x,z){
  const p=geo.attributes.position,color=[];
  for(let i=0;i<p.count;i++){
   const u=p.getX(i)/1.7,v=p.getZ(i)/2.6;
-  const energy=.48*(1-u*u)*(1-v*v)*Math.exp(-((u+.57)**2*2+v*v*2.2));
+  const energy=.27*(1-u*u)*(1-v*v)*Math.exp(-((u+.57)**2*2+v*v*2.2));
   color.push(energy,energy,energy);
  }
  geo.setAttribute('color',new THREE.Float32BufferAttribute(color,3));

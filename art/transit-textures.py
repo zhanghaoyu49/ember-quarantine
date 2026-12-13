@@ -8,10 +8,11 @@ out=root/'public/art/city'
 data=json.loads(subprocess.check_output(['node','--input-type=module','-e',"""
 import {platforms,track,undergroundObstacles,stairs} from './src/world/transit.js';
 import {createCity} from './src/game/city.js';
+import {boundaryRuns} from './src/world/tunnelShell.js';
 import {fixtures} from './src/world/fixtures.js';
 import {interiorWalls} from './src/world/access.js';
 const b=createCity().buildings.find(b=>b.uid==='metro-concourse');
-console.log(JSON.stringify({platforms,track,stairs,undergroundObstacles,fixtures:fixtures(b),walls:interiorWalls(b)}));
+console.log(JSON.stringify({platforms,track,stairs,undergroundObstacles,lining:boundaryRuns().filter(r=>r.side<0).map(({axis,line,from,to})=>axis?[line,from,line,to]:[from,line,to,line]),fixtures:fixtures(b),walls:interiorWalls(b)}));
 """],cwd=root))
 rng=np.random.default_rng(343)
 def font(size):return ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',size,index=2)
@@ -52,7 +53,15 @@ def contacts(items):
     for a in items:
         x,z,w,d=a['x'],a['y'],a['w'],a['d']
         if a.get('role')=='decor':continue
-        glow(x+w*.5,z+d*.5,w*.64+.68,[-41,-41,-41],d*.64+.68)
+        # Distance to the nearest edge preserves long contact shadows.
+        pad=round(.83*m)
+        a,b=xy(x,z);e,f=xy(x+w,z+d)
+        clip=(a-pad,b-pad,e+pad,f+pad)
+        j,i=np.ogrid[b-pad:f+pad,a-pad:e+pad]
+        dist=np.hypot(np.maximum(np.maximum(a-i,i-e),0),np.maximum(np.maximum(b-j,j-f),0))/m
+        dark=.56*np.exp(-dist*5)+.15*np.exp(-dist*2)
+        crop=np.asarray(img.crop(clip))*(1-dark[:,:,None])
+        img.paste(Image.fromarray(crop.astype('uint8')),clip)
 def bands(x,z,w,d):
     box(x,z,w,d,'#303940')
     for i in np.arange(.08,w,.19):box(x+i,z,.04,d,'#70797a')
@@ -75,7 +84,7 @@ for x,z,t in [(102.6,46.2,'01　候车'),(104,65,'售票'),(132,65,'行李'),(11
 for z in [47,51,55,64]:
     p.polygon([xy(119,z),xy(119.5,z-.6),xy(120,z),xy(119.5,z-.27)],'#496c71')
 for x in [102,109,119,130,137]:
-    for z in [40,48,56,64]:glow(x,z,5.9,[24,33,37])
+    for z in [40,48,56,64]:glow(x,z,4.75,[18,27,31] if z!=48 else [8,13,15],3.8)
 for x,z in [(103,61),(133,63),(119,66)]:glow(x,z,4.6,[60,28,-4])
 contacts(data['fixtures']+data['walls'])
 aged(img,'station-floor',4)
@@ -114,7 +123,7 @@ for x,z,t in [(112.68,92.3,'02'),(102,77.9,'信号'),(87,147.5,'01'),(171,43,'03
 for x,z in [(87,108),(116,66),(122,90),(114,85),(165,49),(104,78),(150,43)]:
     for i in range(12):glow(x+rng.random()*1.5,z+rng.random()*.73,rng.uniform(.36,1.4),[-11,-7,-4],rng.uniform(.18,.41))
 for x,z in [(89,z) for z in range(104,140,7)]+[(117,z) for z in range(49,82,7)]+[(x,45) for x in range(122,163,7)]+[(x,100) for x in range(90,118,7)]+[(99,73),(105,73),(111,75),(112,89),(175,42),(84,142),(117,95)]:
-    glow(x,z,4.6,[29,49,64] if (x+z)%4 else [68,35,9])
+    glow(x,z,3.9,[24,42,55] if (x+z)%4 else [54,30,8],3.4)
 for s in data['stairs']:glow(s['x'],s['y'],3.35,[83,54,19])
 for z in (83,87,91):glow(122.7,z,3.42,[61,38,12])
 for z in (81,89):glow(126,z,5.7,[59,56,44])
@@ -128,5 +137,9 @@ for x,z in [(137,45),(148,45),(89,125),(117,62),(172,46),(102,74)]:
 for x,z in [(86,147),(168,48),(104,73),(120,92)]:
     box(x-.5,z-1.16,1.15,2.3,'#465150')
     bands(x-.43,z-.95,1,.53);bands(x-.43,z+.35,1,.53)
+for u0,v0,u1,v1 in data['lining']:
+    # Interior offset strips of increasing density down to the waterproof toe.
+    for offset in (.59,.31,.12):
+        box(u0,v0,max(offset,u1-u0),max(offset,v1-v0),'#38434a' if offset<.2 else '#525b60')
 contacts(data['undergroundObstacles'])
 aged(img,'service-deck',3.4)

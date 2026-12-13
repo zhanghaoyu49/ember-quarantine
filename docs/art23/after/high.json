@@ -1,0 +1,430 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "tier": "high",
+  "seed": 806,
+  "views": [
+    [
+      "entry",
+      8,
+      243,
+      -1.48
+    ],
+    [
+      "tent",
+      30,
+      244,
+      -1.57
+    ],
+    [
+      "shops",
+      106,
+      198,
+      -1.38
+    ],
+    [
+      "aisle",
+      104,
+      193,
+      -2.5
+    ],
+    [
+      "market",
+      104,
+      175,
+      -0.65
+    ],
+    [
+      "hospital",
+      33,
+      97,
+      -1.64
+    ],
+    [
+      "triage",
+      32,
+      86,
+      -1.44
+    ],
+    [
+      "wards",
+      41,
+      84,
+      -2.2
+    ],
+    [
+      "lane",
+      193,
+      176,
+      -1.47
+    ],
+    [
+      "court",
+      194,
+      165,
+      -1.6
+    ],
+    [
+      "bakery",
+      218,
+      199,
+      -1.7
+    ],
+    [
+      "bridge",
+      105,
+      117,
+      -1.5
+    ],
+    [
+      "square",
+      112,
+      82,
+      -1.4
+    ],
+    [
+      "hall",
+      118,
+      56,
+      -1.77
+    ],
+    [
+      "access",
+      117,
+      85,
+      -1.43
+    ],
+    [
+      "platform",
+      117,
+      89,
+      -0.44,
+      1
+    ],
+    [
+      "service",
+      117,
+      64,
+      -1.5,
+      1
+    ],
+    [
+      "control",
+      101,
+      76,
+      -1.86,
+      1
+    ],
+    [
+      "approach",
+      203,
+      69,
+      -1.57
+    ],
+    [
+      "inside",
+      199,
+      54,
+      0.32
+    ],
+    [
+      "cold",
+      232,
+      93,
+      -1.55
+    ],
+    [
+      "boss",
+      225,
+      26,
+      -1.3
+    ],
+    [
+      "pier",
+      217,
+      11,
+      0.81
+    ]
+  ],
+  "stats": {
+    "entry": {
+      "width": 1280,
+      "height": 800,
+      "draws": 207,
+      "triangles": 44057,
+      "geometries": 154,
+      "textures": 31,
+      "stream": {
+        "ms": 41.2,
+        "active": 14
+      }
+    },
+    "tent": {
+      "width": 1280,
+      "height": 800,
+      "draws": 221,
+      "triangles": 47149,
+      "geometries": 175,
+      "textures": 36,
+      "stream": {
+        "ms": 1,
+        "active": 16
+      }
+    },
+    "shops": {
+      "width": 1280,
+      "height": 800,
+      "draws": 281,
+      "triangles": 58221,
+      "geometries": 224,
+      "textures": 40,
+      "stream": {
+        "ms": 43.1,
+        "active": 21
+      }
+    },
+    "aisle": {
+      "width": 1280,
+      "height": 800,
+      "draws": 237,
+      "triangles": 54983,
+      "geometries": 247,
+      "textures": 40,
+      "stream": {
+        "ms": 2.6,
+        "active": 23
+      }
+    },
+    "market": {
+      "width": 1280,
+      "height": 800,
+      "draws": 250,
+      "triangles": 53843,
+      "geometries": 289,
+      "textures": 41,
+      "stream": {
+        "ms": 4.7,
+        "active": 27
+      }
+    },
+    "hospital": {
+      "width": 1280,
+      "height": 800,
+      "draws": 283,
+      "triangles": 48409,
+      "geometries": 265,
+      "textures": 44,
+      "stream": {
+        "ms": 51.3,
+        "active": 13
+      }
+    },
+    "triage": {
+      "width": 1280,
+      "height": 800,
+      "draws": 247,
+      "triangles": 47931,
+      "geometries": 277,
+      "textures": 47,
+      "stream": {
+        "ms": 0.1,
+        "active": 13
+      }
+    },
+    "wards": {
+      "width": 1280,
+      "height": 800,
+      "draws": 267,
+      "triangles": 50955,
+      "geometries": 285,
+      "textures": 47,
+      "stream": {
+        "ms": 0.1,
+        "active": 13
+      }
+    },
+    "lane": {
+      "width": 1280,
+      "height": 800,
+      "draws": 209,
+      "triangles": 46725,
+      "geometries": 303,
+      "textures": 46,
+      "stream": {
+        "ms": 91.6,
+        "active": 27
+      }
+    },
+    "court": {
+      "width": 1280,
+      "height": 800,
+      "draws": 192,
+      "triangles": 47645,
+      "geometries": 312,
+      "textures": 46,
+      "stream": {
+        "ms": 2.7,
+        "active": 28
+      }
+    },
+    "bakery": {
+      "width": 1280,
+      "height": 800,
+      "draws": 276,
+      "triangles": 51325,
+      "geometries": 359,
+      "textures": 51,
+      "stream": {
+        "ms": 24.8,
+        "active": 33
+      }
+    },
+    "bridge": {
+      "width": 1280,
+      "height": 800,
+      "draws": 156,
+      "triangles": 33847,
+      "geometries": 292,
+      "textures": 47,
+      "stream": {
+        "ms": 40.8,
+        "active": 12
+      }
+    },
+    "square": {
+      "width": 1280,
+      "height": 800,
+      "draws": 183,
+      "triangles": 60487,
+      "geometries": 339,
+      "textures": 53,
+      "stream": {
+        "ms": 111.5,
+        "active": 11
+      }
+    },
+    "hall": {
+      "width": 1280,
+      "height": 800,
+      "draws": 152,
+      "triangles": 41623,
+      "geometries": 368,
+      "textures": 56,
+      "stream": {
+        "ms": 16.8,
+        "active": 17
+      }
+    },
+    "access": {
+      "width": 1280,
+      "height": 800,
+      "draws": 180,
+      "triangles": 60249,
+      "geometries": 348,
+      "textures": 56,
+      "stream": {
+        "ms": 2.6,
+        "active": 12
+      }
+    },
+    "platform": {
+      "width": 1280,
+      "height": 800,
+      "draws": 148,
+      "triangles": 15977,
+      "geometries": 406,
+      "textures": 53,
+      "stream": {
+        "ms": 0,
+        "active": 12
+      }
+    },
+    "service": {
+      "width": 1280,
+      "height": 800,
+      "draws": 55,
+      "triangles": 10161,
+      "geometries": 410,
+      "textures": 54,
+      "stream": {
+        "ms": 0,
+        "active": 12
+      }
+    },
+    "control": {
+      "width": 1280,
+      "height": 800,
+      "draws": 92,
+      "triangles": 11931,
+      "geometries": 424,
+      "textures": 54,
+      "stream": {
+        "ms": 0,
+        "active": 12
+      }
+    },
+    "approach": {
+      "width": 1280,
+      "height": 800,
+      "draws": 160,
+      "triangles": 55079,
+      "geometries": 414,
+      "textures": 56,
+      "stream": {
+        "ms": 131.4,
+        "active": 20
+      }
+    },
+    "inside": {
+      "width": 1280,
+      "height": 800,
+      "draws": 152,
+      "triangles": 54637,
+      "geometries": 436,
+      "textures": 59,
+      "stream": {
+        "ms": 6.7,
+        "active": 26
+      }
+    },
+    "cold": {
+      "width": 1280,
+      "height": 800,
+      "draws": 207,
+      "triangles": 57207,
+      "geometries": 461,
+      "textures": 57,
+      "stream": {
+        "ms": 50.6,
+        "active": 17
+      }
+    },
+    "boss": {
+      "width": 1280,
+      "height": 800,
+      "draws": 281,
+      "triangles": 58675,
+      "geometries": 559,
+      "textures": 60,
+      "stream": {
+        "ms": 52.3,
+        "active": 24
+      }
+    },
+    "pier": {
+      "width": 1280,
+      "height": 800,
+      "draws": 198,
+      "triangles": 55115,
+      "geometries": 559,
+      "textures": 59,
+      "stream": {
+        "ms": 2.1,
+        "active": 21
+      }
+    }
+  },
+  "errors": []
+}

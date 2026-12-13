@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 
 const server=await createServer({base:'/',server:{host:'127.0.0.1',port:4474,strictPort:true,hmr:false,watch:null}});
 await server.listen();
-const browser=await chromium.launch();
+const browser=await chromium.launch({executablePath:process.env.CHROME});
 try{
  const page=await browser.newPage();
  await page.route('**/bake.html',r=>r.fulfill({contentType:'text/html',body:'<!doctype html>'}));

@@ -17,7 +17,8 @@ import {eventMarker} from '../operations/eventArt.js';
 import {cityScenery,releaseNode} from '../world/cityScenery.js';
 import {stairs,layerOf} from '../world/transit.js';
 import {stairArt,passageArt} from '../world/transitArt.js';
-import {CityLighting,lampColour} from './cityLighting.js';
+import {PracticalLights} from './practicalLights.js';
+import {CityLighting} from './cityLighting.js';
 import {impactPool} from './impacts.js';
 import * as THREE from 'three';
 import { Renderer as LegacyRenderer } from './render.js';
@@ -57,7 +58,7 @@ export class Renderer3D {
     this.preference='auto';
     this.frameWindow=[];
     this.resize();window.addEventListener('resize',()=>this.resize());this.renderer.domElement.addEventListener('webglcontextlost',e=>e.preventDefault());
-    const r=rng(429),count=350;this.rainData=new Float32Array(count*6);this.drops=Array.from({length:count},()=>({x:(r()-.5)*48,y:r()*17,z:(r()-.5)*48,s:8+r()*6}));const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(this.rainData,3));this.rain=new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:0xb7cbd7,transparent:true,opacity:.12,depthWrite:false}));this.rain.frustumCulled=false;this.scene.add(this.rain);
+    const r=rng(429),count=350;this.rainData=new Float32Array(count*6);this.drops=Array.from({length:count},()=>({x:(r()-.5)*48,y:r()*17,z:(r()-.5)*48,s:8+r()*6}));const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(this.rainData,3));this.rain=new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:0xb7cbd7,transparent:true,opacity:.092,depthWrite:false}));this.rain.frustumCulled=false;this.scene.add(this.rain);
     this.traces=[];for(let i=0;i<20;i++){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xffdb9d,transparent:true,opacity:0}));line.frustumCulled=false;this.fxRoot.add(line);this.traces.push(line);}
     this.rings=Array.from({length:20},()=>{const m=ring(1,0xffc56b);m.visible=false;this.fxRoot.add(m);return m;});
   }
@@ -101,7 +102,7 @@ export class Renderer3D {
       this.crates.clear();this.bindActors(g);
       return;
     }
-    this.exposedRooms=new Set();this.city=g.city;this.crates=new Map();this.actors=[];this.markers=[];this.lamps=[];this.exits=[];
+    this.exposedRooms=new Set();this.city=g.city;this.crates=new Map();this.actors=[];this.markers=[];this.exits=[];
     const surface=this.street=new THREE.Mesh(streetGrid(SIZE),pavement(this.quality));
     surface.rotation.x=-Math.PI/2;surface.position.set(SIZE/2,-.015,SIZE/2);
     surface.receiveShadow=true;surface.renderOrder=3;
@@ -136,16 +137,13 @@ export class Renderer3D {
     });
     this.scenery=cityScenery(this.cityRoot,g.city);
     this.scenery.update(g.player,29,1);
-    this.lamps=g.city.props.filter(o=>o.kind==='lamp');
     this.localLights=Array.from({length:3},()=>{const l=new THREE.PointLight(0xffc17d,0,12,2);this.dynamic.add(l);return l;});
     this.underground=new THREE.Group();this.scene.add(this.underground);districtDecals(this.cityRoot);this.showDetails=detailDisplay(this.cityRoot,this.underground);this.landings=stairs.map(s=>stairArt(s));this.cityRoot.add(...this.landings);
 
     for(const e of g.city.exits){const m=ring(2.6,0x8cf4bd);m.position.set(e.x,.08,e.y);this.cityRoot.add(m);const m2=ring(2.95,0x57a88a);m2.position.set(e.x,.07,e.y);this.cityRoot.add(m2);const s=label(e.name,'#a6f7c9');s.position.set(e.x,2.2,e.y);this.cityRoot.add(s);const beam=this.glowSprite(0x63efb3,4);beam.position.set(e.x,1.35,e.y);this.cityRoot.add(beam);this.exits.push({m,m2,beam,s,e});}
-    this.localLights.forEach((l,i)=>{
-      const o=this.lamps[i];if(o){l.position.set(o.x+.55,3.15,o.y);l.intensity=51;}
-    });
+    this.practicals=new PracticalLights(g.city,this.localLights);
     this.localLights[2].visible=this.quality!=='low';
-    this.pools=wetStreet(g.city.buildings);this.pools.quality(this.quality);
+    this.pools=wetStreet(g.city.buildings,this.practicals.sources.street);this.pools.quality(this.quality);
     this.cityRoot.add(this.pools.mesh);
     this.bindActors(g);
     this.player=makeActor(g.player,true);this.dynamic.add(this.player.model);this.bossMarker=label('重装守卫 / WARDEN','#ffaf69');this.dynamic.add(this.bossMarker);this.telegraph=ring(1,0xff633f);this.telegraph.visible=false;this.dynamic.add(this.telegraph);
@@ -177,7 +175,7 @@ export class Renderer3D {
   draw(g,dt){
     if(this.city!==g.city)this.resetScene(g);this.t+=dt;const p=g.player;this.view.update(this.cam,p,dt,this.t,this.shake);this.showDetails(p);const unit=60/this.sun.shadow.mapSize.x;
     const sx=Math.round(p.x/unit)*unit,sz=Math.round(p.y/unit)*unit;
-    this.sun.target.position.set(sx,0,sz);this.sun.position.set(sx-25,26,sz+13);this.sun.target.updateMatrixWorld();
+    this.sun.target.position.set(sx,0,sz);this.sun.position.set(sx-26,25,sz+11);this.sun.target.updateMatrixWorld();
     const below=layerOf(p)==='platform';
     if(below&&!this.tunnelBuilt){this.tunnel=passageArt();this.underground.add(this.tunnel);this.tunnelBuilt=true;}
     for(const portal of below?this.tunnel.userData.landings:this.landings){
@@ -199,15 +197,7 @@ export class Renderer3D {
       const start=performance.now();
       if(this.scenery.update(p,this.mobile?28:38,1))this.monitor.add('stream',performance.now()-start);
     }
-    if(!this.lastLamp||Math.hypot(p.x-this.lastLamp.x,p.y-this.lastLamp.y)>2){
-      this.lastLamp={x:p.x,y:p.y};this.nearLamps=this.lamps.slice().sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);
-    }
-    this.localLights.forEach((l,i)=>{
-      const o=this.nearLamps[i];
-      const weight=below||!o?0:1-THREE.MathUtils.smoothstep(dist(o,p),10,17);
-      l.intensity=weight*(room?26:62);
-      if(o){l.position.set(o.x+.55,3.15,o.y);l.color.copy(lampColour(o));}
-    });
+    this.practicals.update(p,dt,this.quality);
     for(const b of g.city.boxes){
       const distance=layerOf(b)===layerOf(p)?dist(b,p):Infinity;
       if(distance<33&&!this.crates.has(b))this.addBox(b);
@@ -253,7 +243,7 @@ export class Renderer3D {
         d.cover=roomAt(g.city,{x,y:z});d.roofX=x;d.roofZ=z;
       }const cover=d.cover;
       if(cover&&d.y<cover.h){data.fill(-200,k,k+6);return;}
-      data[k]=d.x+p.x;data[k+1]=d.y;data[k+2]=d.z+p.y;data[k+3]=d.x+p.x+.12;data[k+4]=d.y+.7;data[k+5]=d.z+p.y+.03;});this.rain.geometry.attributes.position.needsUpdate=true;this.post.draw(this.scene,this.camera,g,this.t);
+      data[k]=d.x+p.x;data[k+1]=d.y;data[k+2]=d.z+p.y;data[k+3]=d.x+p.x+.069;data[k+4]=d.y+.48;data[k+5]=d.z+p.y+.03;});this.rain.geometry.attributes.position.needsUpdate=true;this.post.draw(this.scene,this.camera,g,this.t);
   }
   minimap(g){LegacyRenderer.prototype.minimap.call(this,g);}
 }

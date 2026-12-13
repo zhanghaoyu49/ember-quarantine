@@ -1,0 +1,15 @@
+version.txt identical
+art23/version.txt identical
+art23/art/pbr/city.webp identical
+art23/review/index.html identical
+art-port/version.txt identical
+art2/version.txt identical
+art21/version.txt identical
+art22/version.txt identical
+art22b/version.txt identical
+art22c/version.txt identical
+art22d/version.txt identical
+art22dr2/version.txt identical
+art22d/art/port/operations.webp identical
+art22dr2/art/port/operations.webp identical
+art22dr2/art/port/quay.webp identical

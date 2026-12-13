@@ -18,6 +18,8 @@ function pitched(a,b,clay){
   a.box(w/2+(turn?side*span/2:0),h-.09,d/2+(turn?0:side*span/2),length,.13,.126,ink,angle);
  }
  a.box(w/2,h+rise,d/2,length+.17,.146,.254,colour,angle);
+ const repair=(b.id%3-1)*length*.23;
+ if(b.id%4!==1)a.box(w/2+(turn?0:repair),h+rise+.056,d/2-(turn?repair:0),length*.19,.114,.295,patched,angle);
  // Service dormers face the inner lane, supported by the pitched surface.
  if(length>=12){
   const m=Math.floor(length/6);

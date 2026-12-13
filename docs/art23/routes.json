@@ -1,0 +1,264 @@
+[
+  {
+    "seed": 806,
+    "route": 0,
+    "underEquipped": false,
+    "result": "win",
+    "seconds": 61.3,
+    "distance": 250,
+    "regions": [
+      "south"
+    ],
+    "searched": 7,
+    "encountered": 4,
+    "kills": 4,
+    "shots": 16,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 16
+      }
+    ],
+    "estimate": 703,
+    "net": 703,
+    "bossSeconds": null,
+    "stages": 1
+  },
+  {
+    "seed": 902,
+    "route": 0,
+    "underEquipped": false,
+    "result": "win",
+    "seconds": 60.8,
+    "distance": 246,
+    "regions": [
+      "south"
+    ],
+    "searched": 7,
+    "encountered": 4,
+    "kills": 4,
+    "shots": 16,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 16
+      }
+    ],
+    "estimate": 1190,
+    "net": 1190,
+    "bossSeconds": null,
+    "stages": 1
+  },
+  {
+    "seed": 807,
+    "route": 1,
+    "underEquipped": false,
+    "result": "lose",
+    "seconds": 157.4,
+    "distance": 690.3,
+    "regions": [
+      "south",
+      "market",
+      "platform",
+      "metro",
+      "medical"
+    ],
+    "searched": 10,
+    "encountered": 20,
+    "kills": 16,
+    "shots": 156,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 156
+      },
+      {
+        "type": "kit",
+        "qty": 4
+      },
+      {
+        "type": "wrap",
+        "qty": 2
+      }
+    ],
+    "estimate": 3290,
+    "net": -2193,
+    "bossSeconds": null,
+    "stages": 1,
+    "problem": "Route failed {\"index\":1,\"last\":\"homes-garage-supply\",\"x\":106,\"y\":28.780966942004763,\"hp\":0,\"ammo\":0,\"reserve\":0}"
+  },
+  {
+    "seed": 910,
+    "route": 1,
+    "underEquipped": false,
+    "result": "lose",
+    "seconds": 173.8,
+    "distance": 782.2,
+    "regions": [
+      "south",
+      "market",
+      "platform",
+      "metro",
+      "medical"
+    ],
+    "searched": 10,
+    "encountered": 24,
+    "kills": 17,
+    "shots": 156,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 156
+      },
+      {
+        "type": "kit",
+        "qty": 4
+      },
+      {
+        "type": "wrap",
+        "qty": 2
+      }
+    ],
+    "estimate": 2970,
+    "net": -2193,
+    "bossSeconds": null,
+    "stages": 1,
+    "problem": "Route failed {\"index\":1,\"last\":\"homes-garage-supply\",\"x\":143,\"y\":83,\"hp\":0,\"ammo\":0,\"reserve\":0}"
+  },
+  {
+    "seed": 808,
+    "route": 2,
+    "underEquipped": false,
+    "result": "lose",
+    "seconds": 141.5,
+    "distance": 597,
+    "regions": [
+      "south",
+      "market",
+      "platform",
+      "metro",
+      "freight"
+    ],
+    "searched": 7,
+    "encountered": 14,
+    "kills": 13,
+    "shots": 44,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 44
+      },
+      {
+        "type": "trauma",
+        "qty": 3
+      }
+    ],
+    "estimate": 2584,
+    "net": -3820,
+    "bossSeconds": null,
+    "stages": 1,
+    "problem": "Route failed {\"index\":2,\"last\":\"warden\",\"x\":231.5864101185212,\"y\":22.04884701752972,\"hp\":0,\"ammo\":0,\"reserve\":88}"
+  },
+  {
+    "seed": 919,
+    "route": 2,
+    "underEquipped": false,
+    "result": "lose",
+    "seconds": 149,
+    "distance": 605.6,
+    "regions": [
+      "south",
+      "market",
+      "platform",
+      "metro",
+      "freight"
+    ],
+    "searched": 7,
+    "encountered": 15,
+    "kills": 13,
+    "shots": 51,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 51
+      },
+      {
+        "type": "trauma",
+        "qty": 3
+      }
+    ],
+    "estimate": 3650,
+    "net": -3820,
+    "bossSeconds": null,
+    "stages": 1,
+    "problem": "Route failed {\"index\":2,\"last\":\"warden\",\"x\":226.09017507802298,\"y\":26.69909668419952,\"hp\":0,\"ammo\":0,\"reserve\":69}"
+  },
+  {
+    "seed": 918,
+    "route": 2,
+    "underEquipped": true,
+    "result": "lose",
+    "seconds": 132.2,
+    "distance": 599.5,
+    "regions": [
+      "south",
+      "market",
+      "platform",
+      "metro",
+      "freight"
+    ],
+    "searched": 7,
+    "encountered": 15,
+    "kills": 11,
+    "shots": 60,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 60
+      },
+      {
+        "type": "wrap",
+        "qty": 2
+      }
+    ],
+    "estimate": 1630,
+    "net": 0,
+    "bossSeconds": null,
+    "stages": 1,
+    "problem": "Route failed {\"index\":2,\"last\":\"warden\",\"x\":226.4624719238784,\"y\":21,\"hp\":0,\"ammo\":0,\"reserve\":0}"
+  },
+  {
+    "seed": 920,
+    "route": 2,
+    "underEquipped": true,
+    "result": "lose",
+    "seconds": 135.1,
+    "distance": 600.7,
+    "regions": [
+      "south",
+      "market",
+      "platform",
+      "metro",
+      "freight"
+    ],
+    "searched": 7,
+    "encountered": 17,
+    "kills": 15,
+    "shots": 84,
+    "spent": [
+      {
+        "type": "round",
+        "qty": 84
+      },
+      {
+        "type": "wrap",
+        "qty": 2
+      }
+    ],
+    "estimate": 2305,
+    "net": 0,
+    "bossSeconds": null,
+    "stages": 1,
+    "problem": "Route failed {\"index\":2,\"last\":\"warden\",\"x\":229.7541381871864,\"y\":24,\"hp\":0,\"ammo\":0,\"reserve\":0}"
+  }
+]
