@@ -177,7 +177,7 @@ export class Renderer3D {
   draw(g,dt){
     if(this.city!==g.city)this.resetScene(g);this.t+=dt;const p=g.player;this.view.update(this.cam,p,dt,this.t,this.shake);this.showDetails(p);const unit=60/this.sun.shadow.mapSize.x;
     const sx=Math.round(p.x/unit)*unit,sz=Math.round(p.y/unit)*unit;
-    this.sun.target.position.set(sx,0,sz);this.sun.position.set(sx-25,26,sz+13);this.sun.target.updateMatrixWorld();
+    this.sun.target.position.set(sx,0,sz);this.sun.position.set(sx-26,25,sz+11);this.sun.target.updateMatrixWorld();
     const below=layerOf(p)==='platform';
     if(below&&!this.tunnelBuilt){this.tunnel=passageArt();this.underground.add(this.tunnel);this.tunnelBuilt=true;}
     for(const portal of below?this.tunnel.userData.landings:this.landings){

@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {CityLighting} from '../src/game/cityLighting.js';
+import {fixtureShadows} from '../src/world/fixtureShadows.js';
+import {HemisphereLight,DirectionalLight,Fog} from 'three';
+test('room contact penumbra follows the footprint without a texture or dynamic receiver',()=>{
+ const b={x:110,y:70},f={x:113,y:72,w:1.2,d:2.4,h:.9,role:'obstacle'};
+ const m=fixtureShadows(b,[f,{...f,role:'decor'}]);
+ const {position:q,color:c}=m.geometry.attributes;
+ assert.equal(q.count,12);
+ assert.ok(Math.abs(q.getX(2)-q.getX(0)-f.w)<1e-4);
+ assert.ok(Math.abs(q.getZ(2)-q.getZ(0)-f.d)<1e-4);
+ assert.ok(c.getW(0)>c.getW(4)&&c.getW(4)>c.getW(8)&&!c.getW(8));
+ assert.equal(m.material.depthWrite,false);
+ assert.equal(m.material.map,null);
+ for(let j=0;j<m.geometry.index.count;j+=3){
+  const [a,b,d]=m.geometry.index.array.slice(j,j+3);
+  assert.ok((q.getZ(b)-q.getZ(a))*(q.getX(d)-q.getX(a))>(q.getX(b)-q.getX(a))*(q.getZ(d)-q.getZ(a)));
+ }
+});
+test('ambient and directional changes are invariant to update cadence',()=>{
+ function sample(n){
+  const rig=new CityLighting(new HemisphereLight(),new DirectionalLight(),new Fog(0,12,100));
+  const p={x:32,y:93};rig.update(p,false,0);
+  for(let j=0;j<n;j++)rig.update(p,true,1/n);
+  return [rig.sky.intensity,rig.sun.intensity];
+ }
+ assert.ok(sample(60).every((v,i)=>Math.abs(v-sample(15)[i])<1e-6));
+});

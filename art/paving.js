@@ -24,10 +24,24 @@ export function paving(city){
       ctx.fillRect(x,z,.13+r()*.45,.04+r()*.16);
     }
   }
-  for(const b of [...city.buildings,...city.covers]){
-    for(let k=8;k>0;k--){
-      const pad=k*.087;ctx.fillStyle='rgba(8,12,17,.055)';
-      ctx.fillRect(b.x-pad,b.y-pad,b.w+pad*2,b.d+pad*2);
+  // A broad penumbra on the lee side and a much narrower contact at
+  // the foundation. No second wall wash over this one in wear().
+  for(const b of city.buildings){
+    const depth=Math.min(3.1,.38*b.h);
+    for(let k=9;k>0;k--){
+      const distance=k/9,pad=.25+.49*distance;
+      ctx.fillStyle='rgba(11,19,29,.037)';
+      ctx.fillRect(b.x+depth*distance-pad,b.y-.42*depth*distance-pad,b.w+2*pad,b.d+2*pad);
+      const rim=.085*k;
+      ctx.fillStyle='rgba(12,20,23,.071)';
+      ctx.fillRect(b.x-rim,b.y-rim,b.w+rim*2,b.d+rim*2);
+    }
+  }
+  for(const {x,y,w,d} of city.covers){
+    for(let k=7;k>0;k--){
+      const pad=.073*k;
+      ctx.fillStyle='rgba(7,14,19,.125)';
+      ctx.fillRect(x-.72*pad,y-1.31*pad,w+2.24*pad,d+2*pad);
     }
   }
   for(let i=0;i<8500;i++){
@@ -126,11 +140,6 @@ function wear(g,city){
  }
  for(const b of city.buildings){
   const edge=b.y+b.d;
-  // Wide, low density penumbra. Opaque building geometry covers the interior.
-  for(let i=1;i<8;i++){
-   const pad=.13*i;
-   g.fillStyle='#0e151c0a';g.fillRect(b.x-pad,b.y-pad,b.w+2*pad,b.d+pad*1.7);
-  }
   if(!b.recess&&!b.interior)continue;
   wash(g,b.x+b.w/2,edge+.85,3,1.8,b.region==='medical'?'#90d4c36b':'#fdaa554c');
  }
@@ -138,7 +147,10 @@ function wear(g,city){
   if(o.kind==='lamp'){
    wash(g,o.x+.55,o.y,3.6,3.1,'#ffc37935');
    wash(g,o.x+.45,o.y-.9,.32,2.6,'#ffd48754');
-  }else if(o.kind==='tree')wash(g,o.x,o.y,2.2,2.1,'#152918bf');
+  }else if(o.kind==='tree'){
+   wash(g,o.x+.57,o.y-.22,2.24,1.63,'#13211ed5');
+   wash(g,o.x,o.y,.64,.57,'#090f15ed');
+  }
   else if(o.kind==='marketstall')wash(g,o.x,o.y,1.9,1.45,'#140e0aa6');
  }
  for(const [name,[x,y]] of Object.entries(stalls)){
