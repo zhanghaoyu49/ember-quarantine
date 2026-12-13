@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="1131.6407766990292" viewBox="0 0 880 1131.6407766990292">
+  <rect width="100%" height="100%" fill="#0d1b21"/><g font-family="sans-serif" fill="#ebe9dd">
+  <text x="20" y="40" font-size="26" font-weight="bold">地下维修线与站台　2.2-C</text>
+  <text x="20" y="69" font-size="15" fill="#acc3c6">北向上　·　宽 103 米　·　种子 806</text>
+  <svg x="20" y="90" width="840" height="978.6407766990292" viewBox="78 35 103 120" overflow="hidden">
+<rect x="78" y="35" width="103" height="120" fill="#203139" />
+<polyline points="89,148 89,100 117,100 117,87 117,45 173,45" fill="none" stroke="#597575" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="96" y="70" width="12" height="11" fill="#265453" />
+<rect x="106" y="73" width="12" height="4.5" fill="#265453" />
+<rect x="82" y="139" width="14" height="12" fill="#265453" />
+<rect x="110" y="82" width="14" height="12" fill="#265453" />
+<rect x="161" y="39" width="16" height="12" fill="#265453" />
+<rect x="146.295" y="42.31" width="3.81" height="1.08" fill="#eead5a" />
+<rect x="134.84" y="42.325" width="4.32" height="1.05" fill="#eead5a" />
+<rect x="114.29" y="60.81" width="1.1" height="3.52" fill="#eead5a" />
+<rect x="114.41000000000001" y="54.470000000000006" width="1.04" height="2.46" fill="#eead5a" />
+<rect x="86.42" y="122.025" width="1.16" height="3.95" fill="#eead5a" />
+<rect x="90.29499999999999" y="111.86" width="1.11" height="2.28" fill="#eead5a" />
+<rect x="110.61999999999999" y="87.25999999999999" width="1.68" height="3.68" fill="#eead5a" />
+<rect x="110" y="85.825" width="3.4" height="0.19" fill="#eead5a" />
+<rect x="103.35000000000001" y="78.91" width="3.92" height="0.18" fill="#eead5a" />
+<rect x="106.43499999999999" y="70.49" width="1.05" height="1.84" fill="#eead5a" />
+<rect x="82.22" y="140.30499999999998" width="1.18" height="3.91" fill="#eead5a" />
+<rect x="172.91" y="39.849999999999994" width="3.82" height="1.18" fill="#eead5a" />
+<rect x="161.37" y="39.6" width="1.08" height="3.22" fill="#eead5a" />
+<rect x="169.82" y="49.87" width="4.82" height="0.18" fill="#eead5a" />
+<rect x="94.445" y="139.925" width="0.75" height="0.75" fill="#eead5a" />
+<rect x="94.445" y="149.245" width="0.75" height="0.75" fill="#eead5a" />
+<rect x="87.14" y="142.725" width="0.16" height="2.55" fill="#eead5a" />
+<rect x="90.7" y="142.725" width="0.16" height="2.55" fill="#eead5a" />
+<rect x="115.14" y="81.725" width="0.16" height="2.55" fill="#eead5a" />
+<rect x="118.7" y="81.725" width="0.16" height="2.55" fill="#eead5a" />
+<rect x="164.725" y="43.14" width="2.55" height="0.16" fill="#eead5a" />
+<rect x="164.725" y="46.7" width="2.55" height="0.16" fill="#eead5a" />
+<rect x="123.26" y="80.76" width="0.48" height="0.48" fill="#eead5a" />
+<rect x="123.26" y="85.76" width="0.48" height="0.48" fill="#eead5a" />
+<rect x="123.26" y="90.76" width="0.48" height="0.48" fill="#eead5a" />
+<rect x="98.07499999999999" y="71.1" width="1.05" height="0.88" fill="#eead5a" />
+<rect x="99.29499999999999" y="71.1" width="1.05" height="0.88" fill="#eead5a" />
+<rect x="100.51499999999999" y="71.1" width="1.05" height="0.88" fill="#eead5a" />
+<rect x="101.73499999999999" y="71.1" width="1.05" height="0.88" fill="#eead5a" />
+<rect x="100.275" y="78.66" width="1.45" height="0.68" fill="#eead5a" />
+<rect x="88.07" y="143.12" width="1.86" height="1.76" fill="#ef7463" />
+<text x="91.5" y="144.8" font-size="2.7" fill="#fff">A</text>
+<rect x="116.07" y="82.12" width="1.86" height="1.76" fill="#ef7463" />
+<text x="119.5" y="83.8" font-size="2.7" fill="#fff">B</text>
+<rect x="165.07" y="44.12" width="1.86" height="1.76" fill="#ef7463" />
+<text x="168.5" y="45.8" font-size="2.7" fill="#fff">C</text>
+<circle cx="115" cy="86" r=".46" fill="#f6eac1" stroke="#292720" stroke-width=".11"/>
+<circle cx="86" cy="144" r=".46" fill="#f6eac1" stroke="#292720" stroke-width=".11"/>
+<circle cx="162.8" cy="47.2" r=".46" fill="#f6eac1" stroke="#292720" stroke-width=".11"/>
+<circle cx="100" cy="75" r=".46" fill="#f6eac1" stroke="#292720" stroke-width=".11"/>
+</svg>
+<rect x="20" y="1092.6407766990292" width="16" height="16" fill="#ef7463" />
+<text x="44" y="1107.6407766990292" font-size="17">楼梯</text>
+<rect x="189" y="1092.6407766990292" width="16" height="16" fill="#265453" />
+<text x="213" y="1107.6407766990292" font-size="17">室内</text>
+<rect x="358" y="1092.6407766990292" width="16" height="16" fill="#eead5a" />
+<text x="382" y="1107.6407766990292" font-size="17">设备</text>
+<rect x="527" y="1092.6407766990292" width="16" height="16" fill="#597575" />
+<text x="551" y="1107.6407766990292" font-size="17">维修线</text>
+<rect x="696" y="1092.6407766990292" width="16" height="16" fill="#f6eac1" />
+<text x="720" y="1107.6407766990292" font-size="17">搜索点</text></g></svg>
