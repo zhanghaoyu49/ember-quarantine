@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550">
+ <rect width="960" height="550" fill="#101b22"/>
+ <g font-family="sans-serif" fill="#ecf3ed">
+ <text x="42" y="58" font-size="32" font-weight="bold">中央站　/　地上地下换乘</text>
+ <text x="42" y="92" fill="#a1babc" font-size="18">自西南向东北展开　·　示意图不按距离比例绘制　·　交互键 E 或手机上下楼按钮</text>
+ <path fill="#1b323b" d="M36 128H924V264H36Z"/><path fill="#14272e" d="M36 293H924V521H36Z"/>
+ <text x="52" y="161" font-size="19" fill="#adcecc">地面</text>
+ <text x="52" y="325" font-size="19" fill="#adcecc">地下</text>
+ <path stroke="#e5b473" stroke-dasharray="6 5" stroke-width="4" d="M192 228V371M480 228V371M795 228V371"/>
+ <path fill="none" stroke="#66baba" stroke-width="8" d="M192 371H795M591 371V461H407"/>
+ <g text-anchor="middle" font-size="21">
+ <text x="480" y="160" fill="#a4c9ce" font-size="17">中央站桥 → 广场 → 候车厅南门</text>
+ <text x="192" y="202">夜市地下通道</text><text x="480" y="202">中央信号站</text><text x="795" y="202">货场维修梯</text>
+ <g fill="#e7ba7b"><circle cx="192" cy="228" r="8"/><circle cx="480" cy="228" r="8"/><circle cx="795" cy="228" r="8"/>
+ <text x="192" y="288">A　89,144</text><text x="480" y="288">B　117,83</text><text x="795" y="288">C　166,45</text></g>
+ <g fill="#f1e8d6"><circle cx="192" cy="371" r="10"/><circle cx="480" cy="371" r="10"/><circle cx="795" cy="371" r="10"/><circle cx="407" cy="461" r="9"/></g>
+ <text x="192" y="412">西段储物间</text><text x="480" y="412">地下站台</text><text x="795" y="412">东段配电间</text>
+ <text x="318" y="461" dy="7">信号控制室</text>
+ <text x="330" y="356" font-size="17" fill="#8eb8bc">维修通道</text><text x="684" y="356" font-size="17" fill="#8eb8bc">通风设备</text>
+ </g></g>
+</svg>

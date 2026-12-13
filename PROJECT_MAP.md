@@ -4,6 +4,7 @@
 
 | 修改范围 | 入口与依赖 | 最小验证 |
 | --- | --- | --- |
+| 中央站与地下维修线 | stationPlan.js 与 fixtures.js 定义站前和站内实体，stationKit.js 组装厅体。transit.js 提供层间位置、通道和设备，tunnelShell.js 与 transitArt.js 拼合地下。改占地后运行 art/transit-textures.py 重烘。 | tests/station.test.mjs、tests/art22c.mjs、tests/station-layout.mjs，[资源及约束](docs/art22c/ASSETS.md) |
 | 医疗与旧城 | `neighbourhoodParts.js` 组合 `clinicKit.js` 与 `oldTownKit.js`，`fixtures.js` 及 `yardFixtures.js` 定义碰撞，`campusPaving.js` 描述局部铺装。床位改动须复核 `art/clinic-atlas.py` 的地胶和 `detailAssets.js` 挂点。 | `tests/neighbourhood.test.mjs`、`tests/art22b.mjs`、`tests/clinic-layout.mjs`，[资产目录](docs/art22b/ASSETS.md) |
 | 南岸和霓虹街市 | `cityScenery.js` 按分区装配 `frontageKit.js`，共用件在 `frontageParts.js`。门洞读取 `access.js`，柜台读取 `fixtures.js`，设备挂接见 `detailAssets.js`。可见敌人切顶由 `renderer3d.js` 处理。 | `tests/frontages.test.mjs`、`tests/art22.mjs`，[资产及挂点](docs/art22/ASSETS.md) |
 | 镜头、摇杆、瞄准 | `cameraController.js` 管理镜头、地面射线、遮挡。输入由 `input.js` 采集，`viewBasis.js` 定义相机和引擎共用的地面基向量。三者位于 `src/game/`。 | `node --test tests/camera.test.mjs`，浏览器复测鼠标和双拇指 |
