@@ -1,0 +1,10 @@
+{
+  "url": "https://zhanghaoyu49.github.io/ember-quarantine/art22/",
+  "source": "a5acb95204ffc044e7f4a2a0a42353ebb3137820",
+  "initial": 30,
+  "camera": "PerspectiveCamera",
+  "renderer": "webgl",
+  "mode": "playing",
+  "ammo": 29,
+  "errors": []
+}

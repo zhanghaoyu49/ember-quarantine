@@ -1,4 +1,6 @@
-# 余烬封锁区 · Ember Quarantine · Art Upgrade 2.1
+# 余烬封锁区 · Ember Quarantine · Art Upgrade 2.2
+
+[试玩 2.2](https://zhanghaoyu49.github.io/ember-quarantine/art22/) · [南岸与商业街实机对比](https://zhanghaoyu49.github.io/ember-quarantine/art22/review/) · [模型与安装规范](docs/art22/ASSETS.md) · [性能与测试](docs/art22/REPORT.md)
 
 [试玩 2.1](https://zhanghaoyu49.github.io/ember-quarantine/art21/) · [全图和街区对比](https://zhanghaoyu49.github.io/ember-quarantine/art21/review/) · [路线与点位验收](docs/art21/REPORT.md) · [2.0 材质报告](docs/art2/REPORT.md) · [美术规范](docs/art-direction.md)
 
